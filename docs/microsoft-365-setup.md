@@ -8,8 +8,10 @@ Each part ends with tests, so you know it works before you move on.
 | [1. Entra ID app](#part-1-entra-id-app-sharepoint-onedrive-outlook-and-teams-chats) | SharePoint, OneDrive, Outlook mail and calendar, Teams chats and channels from bots | Entra ID admin                                                    |
 | [2. Teams bot](#part-2-teams-bot-direct-messages-group-chats-and-channels)          | People message a bot in Teams: direct messages, group chats, channels               | Azure subscription, Teams admin                                   |
 | [3. Voice](#part-3-voice-phone-and-teams-calls)                                     | People call a bot by phone or from Teams, and bots place calls                      | Azure subscription, a phone number, Teams Phone for Teams calling |
+| [4. Per-agent accounts](#per-agent-accounts)                                        | An agent acts as its own Microsoft 365 user, Teams contact and phone number         | A licensed user per agent; parts 2 and 3 for its Teams app and number |
 
-Parts 2 and 3 are optional and independent. Part 1 is needed for the bot tools.
+Parts 2, 3 and 4 are optional. Part 1 is needed for the bot tools, and its Entra app is also how
+each agent's own account signs in.
 
 ## Before you start
 
@@ -269,6 +271,72 @@ The **ACS Voice Media WebSocket** URL needs no setup in Azure: AgentZ hands it t
 | In a bot chat, ask "Call me on Teams" (with your Teams user ID) or "Call +353…" | The call rings                            |
 | Open the voice bot's chat in AgentZ                                             | Each spoken turn is in the transcript     |
 
+## Per-agent accounts
+
+By default every bot acts as the organisation's service account from part 1. An agent can instead
+have its own Microsoft 365 user, so its mail, calendar, files and Teams messages are its own, plus
+its own Teams contact and phone number. Agents without their own setup keep using the
+organisation's.
+
+Rules AgentZ enforces:
+
+- Each Microsoft 365 account belongs to one agent only, and is never the organisation's own account.
+- An agent only ever acts as its own account or the organisation's, never another agent's.
+- Only organisation owners and admins connect, change or disconnect an agent's account. Each change
+  is written to the audit log. Disconnecting deletes the agent's stored tokens.
+- Every Microsoft 365 tool result records which account it ran as (`actingAs`).
+
+### 4.1 Create the agent's user
+
+1. In the [Microsoft 365 admin center](https://admin.microsoft.com), **Users → Active users → Add a
+   user**, for example `ava@yourcompany.com`, with a licence that includes Exchange, OneDrive and
+   Teams (Business Basic or higher).
+2. Give it access to the mailboxes, SharePoint sites and Teams it should use, and nothing else.
+3. Sign in once as that user in a private browser window to set its password and MFA.
+
+No new Entra app is needed: the agent signs in through the app from part 1, using the admin consent
+already granted.
+
+### 4.2 Connect the agent's account
+
+1. In AgentZ, open the agent, then its **Microsoft 365** section.
+2. **Connect its own account**, and sign in as the agent's user (not your own).
+3. The section now shows **Uses its own account: ava@yourcompany.com**. **Test** confirms it.
+
+### 4.3 Optional: the agent's own Teams contact
+
+1. Create an Azure Bot for the agent as in 2.1, for example `agentz-ava`, with its own app
+   registration and secret.
+2. **Messaging endpoint:** copy **Messaging endpoint for its Azure Bot** from the agent's Microsoft
+   365 section. It ends in `/agents/<agent-id>`.
+3. Turn on the Microsoft Teams channel, as in 2.1.
+4. In the agent's section, open **Own Teams app and phone number**, enter the **Teams app (Azure
+   Bot) ID** and **Teams app password**, and **Save**.
+5. **Teams app manifest** downloads a manifest with the agent's name. Publish it as in 2.2.
+
+People then find the agent in Teams by its own name, and its messages go to that agent only.
+
+### 4.4 Optional: the agent's own phone number
+
+1. Get another number on the ACS resource from part 3 (3.2), or another Teams resource account (3.3).
+2. In the agent's section, enter it under **Phone number or resource account** (`+353…`, or
+   `8:orgid:<object-id>`), and **Save**.
+
+No Azure change is needed: the Event Grid subscription from 3.4 already sends every incoming call to
+AgentZ, which hands calls to this number to the agent. Calls the agent places show this number.
+
+### 4.5 Test
+
+| Do this                                                        | Expect                                                              |
+| -------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Ask the agent "What's in my inbox?"                            | It reads the agent's own mailbox; the tool result names its account |
+| Ask another agent the same                                     | It reads the organisation's service account mailbox                 |
+| Message the agent's Teams app                                  | That agent replies, not the default Teams bot                       |
+| Call the agent's number                                        | That agent answers                                                  |
+| Ask the agent to call your mobile                              | The call shows the agent's number                                   |
+| **Use the organization's** in the agent's section              | It goes back to the organisation's account, Teams app and number    |
+| Connect the same user for a second agent                       | AgentZ refuses: the account already belongs to the first agent      |
+
 ## Troubleshooting
 
 | Symptom                                                                 | Likely cause and fix                                                                                                                                                                      |
@@ -287,7 +355,8 @@ The **ACS Voice Media WebSocket** URL needs no setup in Azure: AgentZ hands it t
 
 - The client secret, Teams app password and ACS connection string are stored encrypted. Only
   organisation owners and admins can see or change them.
-- Bots act as the service account. Remove its access to anything bots should not read.
+- Bots act as the service account, or as their own account when one is connected (part 4). Remove
+  each account's access to anything its bots should not read.
 - To limit SharePoint to chosen sites, replace `Sites.ReadWrite.All` with `Sites.Selected` and grant
   the app each site. Search across all sites then stops working.
 - To disconnect, click **Disconnect** in AgentZ, then in Entra remove the app's consent (**Enterprise
