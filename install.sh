@@ -330,6 +330,17 @@ registry_login() {
   ok "signed in as ${AGENTZ_INSTALL_USER}; key saved for updates (root only)"
 }
 
+# A release is installable only once both of its images are published; until then nothing changes.
+check_images() { # check_images TAG
+  local image
+  [[ "$DRY_RUN" == true ]] && return 0
+  for image in app computer; do
+    docker manifest inspect "${IMAGE_REPO}/${image}:${1}" >/dev/null 2>&1 ||
+      fail "the ${image} image for AgentZ $(display_version "$1") is not published yet. Nothing was changed; try again later."
+  done
+  ok "images for $(display_version "$1") are published"
+}
+
 fetch_bundle() {
   step "Downloading the AgentZ server files"
   local url tmp
@@ -346,15 +357,16 @@ fetch_bundle() {
   fi
   tar -xzf "${tmp}/agentz-server.tar.gz" -C "$tmp"
   [[ -f "${tmp}/agentz-server/VERSION" ]] || fail "the server bundle is incomplete."
+  RELEASE_TAG="$(sed -nE 's/^tag=(.*)$/\1/p' "${tmp}/agentz-server/VERSION")"
+  RELEASE_COMMIT="$(sed -nE 's/^commit=(.*)$/\1/p' "${tmp}/agentz-server/VERSION")"
+  [[ -n "$RELEASE_TAG" ]] || fail "the server bundle has no version."
+  check_images "$RELEASE_TAG"
   mkdir -p "$COMPOSE_DIR/downloads"
   cp -f "${tmp}"/agentz-server/infra/compose/* "$COMPOSE_DIR/" 2>/dev/null || true
   cp -f "${tmp}/agentz-server/VERSION" "${INSTALL_DIR}/VERSION"
   cp -f "${tmp}/agentz-server/install.sh" "${INSTALL_DIR}/install.sh" 2>/dev/null || true
   chmod +x "$COMPOSE_DIR"/*.sh "${INSTALL_DIR}/install.sh" 2>/dev/null || true
   rm -rf "$tmp"
-  RELEASE_TAG="$(sed -nE 's/^tag=(.*)$/\1/p' "${INSTALL_DIR}/VERSION")"
-  RELEASE_COMMIT="$(sed -nE 's/^commit=(.*)$/\1/p' "${INSTALL_DIR}/VERSION")"
-  [[ -n "$RELEASE_TAG" ]] || fail "the server bundle has no version."
   ok "AgentZ $(display_version "$RELEASE_TAG") (${RELEASE_COMMIT:0:12})"
 }
 
@@ -435,7 +447,7 @@ download_apps() {
   fi
   for name in agentz.apk AgentZ-Setup.exe latest.yml; do
     tmp="${COMPOSE_DIR}/downloads/${name}.tmp"
-    if curl -fsSL "https://github.com/${RELEASES_REPO}/releases/latest/download/${name}" -o "$tmp" && [[ -s "$tmp" ]]; then
+    if curl -fsSL "https://github.com/${RELEASES_REPO}/releases/download/${RELEASE_TAG}/${name}" -o "$tmp" && [[ -s "$tmp" ]]; then
       if [[ "$name" == *.apk && "$(head -c 2 "$tmp")" != PK ]]; then
         rm -f "$tmp"
         warn "${name} from the release is not an APK; skipped"
@@ -451,12 +463,13 @@ download_apps() {
 }
 
 start_stack() {
-  step "Starting AgentZ $(display_version "$RELEASE_TAG") (the first download is several GB and takes a few minutes)"
+  step "Downloading AgentZ $(display_version "$RELEASE_TAG") (the first download is several GB and takes a few minutes)"
   if [[ "$DRY_RUN" == true ]]; then
     compose config --quiet && ok "compose configuration is valid (dry run, nothing started)"
     return 0
   fi
   compose pull --quiet
+  step "Starting AgentZ $(display_version "$RELEASE_TAG")"
   compose up -d --no-build --remove-orphans
   info "Waiting for AgentZ to report healthy..."
 
@@ -515,6 +528,17 @@ EOF
   fi
 }
 
+# Lets a Super Admin start updates from Settings; see infra/compose/host-updater.sh.
+install_host_updater() {
+  [[ "$DRY_RUN" == true ]] && return 0
+  if ! command -v systemctl >/dev/null 2>&1 || [[ ! -d /run/systemd/system ]]; then
+    warn "systemd is not running, so updates cannot start from Settings; use install.sh --update"
+    return 0
+  fi
+  bash "${COMPOSE_DIR}/host-updater.sh" install installer >/dev/null
+  ok "updates can start from Settings > Platform Updates"
+}
+
 write_summary() {
   local lines
   lines="AgentZ $(display_version "$RELEASE_TAG") installed $(date -u +%Y-%m-%dT%H:%M:%SZ)
@@ -551,10 +575,13 @@ update_server() {
   [[ -n "$AGENTZ_INSTALL_KEY" ]] || fail "no saved install key; run the installer again to enter one."
   registry_login
   fetch_bundle
+  # Before the early exit, so a server picks the host updater up on its next update run.
+  install_host_updater
   if [[ "$RELEASE_TAG" == "$previous" && "${AGENTZ_FORCE:-}" != 1 ]]; then
     ok "already on the latest release ($(display_version "$RELEASE_TAG"))"
     exit 0
   fi
+  step "Backing up the database"
   mkdir -p /srv/backups
   compose exec -T postgres pg_dump -U agentz -Fc agentz >"/srv/backups/agentz-pre-${RELEASE_TAG}.dump"
   ok "database backed up to /srv/backups/agentz-pre-${RELEASE_TAG}.dump"
@@ -577,6 +604,7 @@ main() {
   registry_login
   fetch_bundle
   write_env
+  install_host_updater
   download_apps
   start_stack
   bootstrap_admin
