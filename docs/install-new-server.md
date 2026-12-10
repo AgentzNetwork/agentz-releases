@@ -84,7 +84,7 @@ The server images are private. Each server downloads them with its own install k
 One-time setup:
 
 1. Create a GitHub account for installs, for example `agentz-installer`, with its own email address. Turn on two-factor authentication.
-2. Open each package's settings: [app](https://github.com/orgs/AgentzNetwork/packages/container/agentz%2Fapp/settings), [computer](https://github.com/orgs/AgentzNetwork/packages/container/agentz%2Fcomputer/settings). Under **Manage access**, add `agentz-installer` with the **Read** role. The packages appear after the first release publishes them.
+2. Open each package's settings: [app](https://github.com/users/AgentzNetwork/packages/container/agentz%2Fapp/settings), [computer](https://github.com/users/AgentzNetwork/packages/container/agentz%2Fcomputer/settings). Under **Manage access**, choose **Invite**, add `agentz-installer` with the **Read** role, and accept the invitation as `agentz-installer`.
 
 For each customer server:
 
