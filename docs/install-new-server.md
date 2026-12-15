@@ -1,61 +1,113 @@
 # Install AgentZ on a new server
 
-One command installs everything on a clean server and asks a few questions. It takes about 10 minutes, most of it downloading.
+## Purpose
 
-## Before you start
+Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1214.5.
 
-- A server with Ubuntu 22.04 or newer (Debian 12 also works): at least 2 CPU, 4 GB memory (8 GB recommended) and 20 GB free disk.
-- A web address for it, such as `ai.yourcompany.com`, with a DNS **A record** pointing to the server's public IP.
-- Ports 80 and 443 open to the internet in your provider's firewall (for example Hostinger's VPS firewall). HTTPS certificates are issued automatically.
-- An **install key** from AgentZ (see below).
-- Optional: an [OpenRouter](https://openrouter.ai/keys) API key, so agents have models straight away. You can add model keys later in Settings.
+## Who it's for
+
+The person who runs the server: an IT administrator or AgentZ partner with root access to a Linux server. Day-to-day administration after the install is covered in the [Super Admin guide](super-admin-guide.md).
+
+## Prerequisites
+
+- A server with Ubuntu 22.04 or newer (Debian 12 also works), amd64 or arm64, with at least 2 CPU, 4 GB memory (8 GB recommended) and 20 GB free disk.
+- Root access (or a user with `sudo`).
+- A web address for the server, such as `ai.yourcompany.com`, with a DNS **A record** pointing to the server's public IP.
+- Ports 80 and 443 open to the internet in your provider's firewall, and not used by another program on the server. HTTPS certificates are issued automatically.
+- An **install key** from AgentZ (see [Install keys](#install-keys-for-agentz-administrators)).
+- The email address of the first Super Admin.
+- Optional: an [OpenRouter](https://openrouter.ai/keys) API key, so agents have models straight away. You can add model keys later in AgentZ.
+
+The install takes about 10 minutes, most of it downloading.
 
 ## Install
 
-Sign in to the server as root (or a user with sudo) and run:
+1. Sign in to the server as root (or a user with sudo).
+2. Run:
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/AgentzNetwork/agentz-releases/main/install.sh | sudo bash
-```
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/AgentzNetwork/agentz-releases/main/install.sh | sudo bash
+   ```
 
-The installer:
+3. The installer checks the server: operating system, CPU architecture, CPU, memory, disk, and that ports 80 and 443 are free. It stops with a clear message if one of them is not met.
+4. It installs Docker Engine and Compose (from Docker's official repository), curl, git, jq, openssl and the DNS tools, adds 4 GB swap if the server has none, and turns on automatic security updates (without automatic reboots). It does not change the firewall.
+5. Answer its questions:
+   1. **Web address**, for example `https://ai.yourcompany.com`. The installer checks that the DNS record points to this server and, if it does not yet, checks again every 20 seconds until it does.
+   2. **Other organization web addresses** (optional). Add one for each brand or organization that signs in at its own address, for example `https://ai.brand2.com`. Each needs its own DNS A record.
+   3. **Super Admin email**. This account can manage the whole server.
+   4. **Install key** (hidden while you type). It is checked against the AgentZ image registry before the install continues.
+   5. **OpenRouter key** (optional, hidden). Press Enter to skip.
+   6. **Timezone**, for example `Europe/Dublin`.
+   7. **Install new releases automatically every night** (at 03:30 server time). You can also update by hand or from Settings at any time.
+6. The installer writes the server settings to `/srv/agentz/.env` (readable by root only), downloads the latest AgentZ release, starts it with HTTPS, and waits up to 7 minutes for it to be ready.
+7. It copies the Android and Windows apps to your server, so people can download them from your web address.
+8. It creates the Super Admin account with a temporary password and schedules a daily database backup at 02:30 to `/srv/backups` (14 days are kept).
+9. It prints a summary with the web address, the Super Admin email and the temporary password. The summary is also saved to `/root/agentz-install-summary.txt` (root only).
 
-1. Checks the server: operating system, CPU, memory, disk, and that ports 80 and 443 are free.
-2. Installs Docker Engine and Compose (from Docker's official repository), git, curl, jq and openssl, adds 4 GB swap if there is none, and turns on automatic security updates. It does not change the firewall.
-3. Asks:
-   - the web address (and checks its DNS points to this server, with a retry);
-   - other organization web addresses (optional);
-   - the Super Admin email;
-   - the install key (hidden);
-   - an OpenRouter key (optional, hidden);
-   - the timezone;
-   - whether to install new releases automatically every night.
-4. Downloads the latest AgentZ release, starts it with HTTPS, and creates the Super Admin account with a temporary password.
-5. Schedules a daily database backup to `/srv/backups` (14 days kept).
-6. Prints a summary, also saved to `/root/agentz-install-summary.txt` (root only).
+Sign-ups are closed by default: people join through invitations or through their organization's Microsoft or Google sign-in.
 
-Sign in at your web address with the Super Admin email and temporary password, then change the password in Settings.
+## Sign in as the first Super Admin
 
-Sign-ups are closed by default. Invite people from Settings > Organization > Members.
+1. Open your web address in a browser.
+2. Sign in with the Super Admin email and the temporary password from the summary.
+3. Open the account menu (your initial at the bottom of the sidebar) and choose **Settings → General → Security → Change password** to set your own password.
+4. Open `https://<your address>/admin` to reach the Super Admin tools. This page has no link in the menus; only accounts listed as Super Admins can open it. See the [Super Admin guide](super-admin-guide.md).
+5. If you skipped the OpenRouter key, set a model for the whole server in **/admin → Server defaults → Default model**, or let each organization add its own in **Settings → Organization → Models**.
 
-## Apps
+The Super Admin account starts with a personal organization of its own. A personal organization cannot use Microsoft or Google sign-in, so for each company or department create an organization (see [Create an organization](super-admin-guide.md#create-an-organization)) and invite its owner.
 
-- Android: `https://<your address>/downloads/agentz.apk`
+## Turn on Microsoft Entra or Google sign-in for an organization
+
+Each organization can let its people sign in with their Microsoft 365 (Entra ID) or Google Workspace account. The organization's owner or an admin sets it up; a Super Admin then allows it.
+
+1. In the organization's identity provider, create the app registration (Entra) or OAuth client (Google). The exact steps, permissions and redirect addresses are in the [Organization admin guide](org-admin-guide.md#set-up-microsoft-entra-sign-in).
+2. In AgentZ, the owner or an admin opens **Settings → Organization → Sign-in**, chooses **Set up** next to **Microsoft Entra ID** or **Google Workspace**, fills in the form and chooses **Save**.
+3. A Super Admin opens `https://<your address>/admin/organizations` (**Organization sign-in**), chooses the organization marked **Waiting for approval**, and turns on **Entra sign-in allowed** or **Google sign-in allowed**.
+4. People in that organization can now sign in with their work account. AgentZ syncs the user list every day.
+
+If the organization signs in at its own web address, add that address with the installer's **Other organization web addresses** question (run the installer again; see [Run it again](#run-it-again)).
+
+## Apps for Windows and Android
+
+The installer copies the latest apps to your server. Share these links with your users:
+
 - Windows: `https://<your address>/downloads/AgentZ-Setup.exe`
+- Android: `https://<your address>/downloads/agentz.apk`
 
-Enter your web address when the app asks for a server. Installed apps update themselves from GitHub, not from your server.
+The same files are always available from the [latest release](https://github.com/AgentzNetwork/agentz-releases/releases/latest): [AgentZ-Setup.exe](https://github.com/AgentzNetwork/agentz-releases/releases/latest/download/AgentZ-Setup.exe) and [agentz.apk](https://github.com/AgentzNetwork/agentz-releases/releases/latest/download/agentz.apk). Super Admins also find both under **Settings → Updates**.
+
+When the app asks for a server, people enter your web address (Windows: **Existing instance**; Android: **Use a custom server** on the sign-in screen). Installed apps update themselves from GitHub, not from your server. Step-by-step instructions for users are in the [Member guide](member-guide.md#install-the-windows-and-android-apps).
 
 ## Update
 
-```bash
-sudo bash /srv/agentz/install.sh --update
-```
+### Update from Settings
 
-It backs up the database first, then installs the latest release. If you turned on nightly updates, this runs at 03:30.
+A Super Admin can update the server from AgentZ itself.
+
+1. Open the account menu and choose **Settings → Updates**.
+2. Under **Platform Updates**, choose **Check for updates**. The page shows the **Server version** and, if a newer one exists, **Release … is available**.
+3. Choose **Update now**.
+4. The page shows each step as it happens: **Backing up the database...**, **Downloading the new release...**, **Restarting onto the new release...**. It reloads onto the new release when it is done.
+5. If the update fails, the page shows why. The database backup it took first stays on the server, at the path the page names.
+
+![Settings, Updates: server version 26.1214.4 with Update now](images/install/platform-updates.png)
+
+Servers installed before this feature need one more `sudo bash /srv/agentz/install.sh --update` to set it up. Until then the page shows **Run this on the server to update it:** with that command and a **Copy** button instead of **Update now**.
+
+### Update on the server
+
+1. Sign in to the server as root.
+2. Run:
+
+   ```bash
+   sudo bash /srv/agentz/install.sh --update
+   ```
+
+It backs up the database to `/srv/backups/agentz-pre-<release>.dump` first, then installs the latest release. It refuses to start if the new release's images are not published yet, so the running server is never left half-updated. If you turned on nightly updates, the same command runs at 03:30.
 
 ## Run it again
 
-Running the installer again is safe. It keeps the database, the encryption key and every password, and lets you change your answers (for example, add another organization web address).
+Running the installer again is safe. It keeps the database, the encryption key and every password (a copy of the old settings is saved as `/srv/agentz/.env.bak.<time>`), and lets you change your answers, for example to add another organization web address.
 
 Back up `ENCRYPTION_KEY` from `/srv/agentz/.env` somewhere safe. Stored credentials cannot be read without it.
 
@@ -75,7 +127,11 @@ sudo AGENTZ_URL=https://ai.yourcompany.com \
   bash install.sh --yes
 ```
 
-`AGENTZ_VERSION=v26.1210.1` installs a specific release instead of the latest.
+Other options:
+
+- `AGENTZ_VERSION=v26.1214.5` installs a specific release instead of the latest.
+- `AGENTZ_SKIP_DNS_CHECK=1` skips the DNS check, for example behind a proxy.
+- `--dry-run` shows what the installer would do without changing anything.
 
 ## Install keys (for AgentZ administrators)
 
@@ -92,13 +148,17 @@ For each customer server:
 2. Name it after the customer (for example `acme-vps`), set the expiry to 1 year, and tick only **read:packages**.
 3. Copy the token (it starts with `ghp_`) and send it to whoever runs the installer through a secure channel, not email or chat.
 
-Fine-grained tokens do not work with the GitHub container registry, so the key must be a classic token. To revoke a server's access, delete its token. To renew before it expires, create a new token and run the installer again on that server; it asks for the key only if the saved one stops working.
+Fine-grained tokens do not work with the GitHub container registry, so the key must be a classic token. To revoke a server's access, delete its token. To renew before it expires, create a new token and run the installer again on that server; it asks for the key only if the saved one stops working. The key is saved on the server in `/root/.agentz-install-key` (root only).
 
 If the account name is not `agentz-installer`, set `AGENTZ_INSTALL_USER` when running the installer.
 
 ## Troubleshooting
 
 - **Port 80 or 443 is in use**: another web server is running. Stop it (for example `systemctl disable --now apache2`) and run the installer again.
-- **The install key was refused**: check it was copied in full, has `read:packages`, has not expired, and that the account has Read access on both packages.
+- **The DNS check keeps waiting**: the A record does not point to this server's public IP yet. Fix the record and wait; the installer checks again every 20 seconds.
+- **The install key was refused**: check it was copied in full, is a classic token with `read:packages`, has not expired, and that the account has Read access on both packages.
 - **HTTPS does not work**: check the DNS A record points to this server and ports 80 and 443 are open in your provider's firewall. Certificates are issued as soon as both are right.
+- **Settings → Updates shows a command instead of Update now**: the server was installed before in-app updates existed. Run `sudo bash /srv/agentz/install.sh --update` once.
+- **An update failed**: the page names the backup it took. Check the logs (below), then try again from Settings or run the update command on the server.
+- **A person cannot sign in with Microsoft or Google**: check that a Super Admin has allowed the organization's sign-in in `/admin/organizations`, and see [Troubleshooting](org-admin-guide.md#troubleshooting) in the Organization admin guide.
 - **Logs**: `cd /srv/agentz && docker compose -p agentz-prod logs --tail=80 api`
