@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, and set server-wide defaults such as the model and bot computers. It matches AgentZ 26.1215.1.
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and bot computers. It matches AgentZ 26.1215.2.
 
 Everything an organization's owner or admin can do inside their own organization (members, Spaces, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -38,6 +38,7 @@ Only a Super Admin can:
 - Set the server's default model and key, the bot computer provider, and the MCP OAuth clients for everyone.
 - Grant free access and review plugin submissions.
 - Add local (command-line) MCP servers to agents.
+- Set the server's app catalog credentials under **Settings → App catalog**.
 - Sign in on any organization's own domain. Everyone else is sent to their own organization's address.
 
 ## Open the admin pages
@@ -60,6 +61,35 @@ If the server is several releases behind, a notice at the top of this page says 
 ![Platform Updates: server version, Update now, and the Windows and Android downloads](images/super-admin/platform-updates.png)
 
 The same page has **Download APK** and **Download Windows (.exe)** for the apps. If the page shows **Run this on the server to update it:** instead of **Update now**, the server needs one update from the command line first; see [Update](install-new-server.md#update).
+
+## Set up the app catalog
+
+The app catalog is the set of apps that agents on this server can connect to. It comes from Composio, Pipedream and DigitalOcean, and you enter their credentials in Settings. Only Super Admins see this page, on the web and Windows apps.
+
+1. Open **Settings → App catalog**. Each provider has a group with a link to its site.
+2. Enter the provider's credentials and choose **Save**:
+   - **Composio**: **API key**.
+   - **Pipedream**: **Client ID**, **Client secret**, **Project ID** and **Environment** (**Production** or **Development**).
+   - **DigitalOcean**: **Action Gateway token**.
+3. Choose **Test connection**. The status reads **Connected**, **Failing** (with the last error) or **Not configured**, with when it was last checked.
+4. Check the app summary, for example **812 apps available**. Some Composio apps stay hidden until you add your own sign-in setup for them in Composio (for example Shopify or X).
+
+A saved key shows only its last four characters, for example **•••• 1234**. Use **Replace** to enter a new one or **Remove** to delete it ("Remove the Composio credentials?"). The footer shows who last changed it and when.
+
+Changes apply without a restart: at once on the server, and within about 10 seconds for agents' runs. Saving or replacing a key reloads the app list. Choose **Refresh app list** to clear the one-hour cache everywhere.
+
+![App catalog: Composio connected, with its app list](images/super-admin/app-catalog.png)
+
+If a provider shows **Set by the server's environment**, its keys come from the server's environment file and are read-only here. Edit them on the server and restart to change them.
+
+### Choose which apps the server offers
+
+1. In **Settings → App catalog**, find **Available apps**. It reads **All apps**, **Only N apps** or **All apps except N apps**.
+2. Choose **Choose apps** and pick **All apps** (the default), **Only these** or **All except these**.
+3. Use **Search apps** and tick the apps. Chosen apps are listed first.
+4. Check the count line, for example "12 apps offered; every other app is hidden." or "3 apps blocked. Existing connections to them stop working.", then choose **Save**.
+
+Blocked apps disappear from every organization's **Integrations** catalog and from agents' tools. Existing connections stay listed, marked **Blocked by your server administrator**, and stop working until the app is allowed again. Organizations can only narrow this list further for their members.
 
 ## Manage users
 

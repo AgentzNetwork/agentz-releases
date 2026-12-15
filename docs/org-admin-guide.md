@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize Spaces and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1215.1.
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize Spaces and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1215.2.
 
 ## Who it's for
 
@@ -31,6 +31,20 @@ In an organization's Spaces, only owners and admins (and Super Admins) can:
 - Set the organization's domain, its public link rules and branding, and the Archive.
 
 Agents in a member's own Personal Space are the exception: there the member manages their own agents.
+
+## Get started
+
+New owners and admins see **Get started** at the top of Home (and the Android inbox), with five steps and a count such as **3 of 5 done**:
+
+1. **Pair your PC**
+2. **Add a bot from a template**
+3. **Connect an app**
+4. **Try an approval** (**Try it**)
+5. **Publish a Page** (**Ask for a Page**)
+
+Each step is ticked off on its own once it is done. Done steps fold into a **Done:** row, and **You're all set** shows when all five are done. Choose **×** (**Hide Get started**) to hide it, and turn on **Show Get started** in **Settings > General** to bring it back. Members see the same list with **Meet your bots** and **Try a Page** instead.
+
+![Get started on Home](images/org-admin/get-started.png)
 
 ## Invite members
 
@@ -152,6 +166,8 @@ Only owners and admins configure agents in the organization's Spaces.
    - **Voice**, **Call instructions** and **How other bots see it**.
 4. Changes save as you make them.
 
+The panel's **Activity** section lists the agent's latest runs; **See all** opens the full list with filters. See "See an agent's activity" in the [Member guide](member-guide.md).
+
 ![The agent panel: computer, routines and settings](images/org-admin/bot-settings.png)
 
 ![Agent settings: model, thinking, notifications and instructions](images/org-admin/bot-settings-lower.png)
@@ -202,6 +218,8 @@ The approval model is used by the **Auto** approval mode ("A model approves rout
 
 1. Choose **Connect apps** at the bottom of the sidebar, pick an app, set **Available to** to your organization, and connect it. Every member's agents can use it; members see it as **Organization** and cannot change or remove it.
 2. To let each member connect their own account instead, open **Settings → Organization → Apps and branding** and turn the app on under **Apps members connect themselves**.
+
+If an app is missing or marked **Blocked by your server administrator**, the Super Admin has left it out of the server's app catalog. Agents can't use its tools until it is allowed again; ask your Super Admin.
 
 ## Add knowledge sources
 

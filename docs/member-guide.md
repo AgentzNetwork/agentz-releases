@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you, work with files and projects, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1215.1.
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and projects, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1215.2.
 
 ## Who it's for
 
@@ -49,7 +49,15 @@ Both apps update themselves. The app may show your organization's own name and i
 
 ## Chat with agents
 
-Your agents are listed in the sidebar, grouped in sections.
+Your agents are listed in the sidebar as rows: **Pinned** at the top, then your Spaces, then **Unassigned**. Each row shows the agent's avatar, a presence dot, its name, a one-line status and a time.
+
+- **Presence dot**: green while it is working, amber when it needs you, red on an error, and no dot when it is idle.
+- **Status line**: what it is doing, for example **Reading…**, **Writing…**, **Thinking…**, **Using the computer…**, **Waiting in line…** or **Starting…**. When it needs you, the line shows its question or **Needs your answer**; on an error, **Error**. Otherwise it shows the last message.
+- The compact density keeps the status and time. In the folded mini sidebar you see only the amber dot, and a blue dot at the top right for unread messages.
+
+The rail on the far left has labelled icons: **Home**, **Chats**, **Projects** and **Board**. Home's amber badge counts the chats waiting on you (up to 99+). On Android the inbox uses the same rows, in one list called **Chats**.
+
+![Sidebar rows with presence](images/member/sidebar-rows.png)
 
 1. Choose an agent in the sidebar.
 2. Type in the message box and press Enter. Attach files with **+**. Use the microphone to dictate, or the phone and camera icons at the top to call.
@@ -58,6 +66,24 @@ Your agents are listed in the sidebar, grouped in sections.
    - **Private**: only you see it. If you leave the Space, private chats are kept for you for 30 days.
 4. Right-click an agent for **Mark as Unread**, **Snooze**, **Export chat** and **Clear conversation**.
 
+Under the agent's latest reply you may see up to three suggested replies as chips, for example **Draft notice to Northwind**. Choose one to send it as your message. On a touch screen, the message actions (reactions, reply and more) show under the latest reply only; tap another message to show its actions.
+
+Tables in replies have a toolbar showing, for example, **Table · 4 rows**. Use the copy button (**Copy rows**) to copy the rows as tab-separated text, **CSV** to download them, or **Expand** to open it in the canvas beside the chat. Choose a column header to sort by it. On a phone, a wide table shows **Scroll for 3 more columns** at its edge. Diagrams appear in the chat.
+
+![A table reply with suggested replies under it](images/member/table-follow-ups.png)
+
+### Open diagrams, tables and files beside the chat
+
+Large diagrams, tables, images and files open at full size in the canvas, a panel on the right of the chat. On a wide screen, a new diagram from an agent opens there by itself.
+
+1. In the chat, choose the item's card (**Open**), or **Open beside chat** in a file's preview.
+2. When an agent revises an item, pick a version from the switcher next to its name, for example **v2**. The footer says what changed.
+3. For a diagram, switch between **Diagram** and **Source**. Zoom with **−** and **+**, fit it to the panel, or drag to pan; Ctrl+scroll also zooms.
+4. Use **Copy**, **Export** (PNG, SVG, PDF or CSV, depending on the item) or **Save as Page**.
+5. Drag the panel's edge to resize it. Maximize it to fill the window (Esc restores it), or close it with **×**.
+
+![A diagram in the canvas beside the chat](images/member/artifact-canvas.png)
+
 An agent uses your own connected accounts when you message it, and only you answer the questions it asks you.
 
 ## Answer questions and approvals
@@ -65,27 +91,92 @@ An agent uses your own connected accounts when you message it, and only you answ
 Agents ask with cards in the chat.
 
 1. **Question cards** offer choices (A, B, C…). Choose one, or type your own answer. Choose **×** to dismiss.
-2. **Approval cards** show what the agent wants to do, for example writing a note to another app. Choose:
-   - **Allow once**: just this action.
-   - **Always allow this tool** (or **Allow in this space**): stop asking for this.
+2. **Approval cards** show the agent, **Needs you**, and what it wants to do, with details such as the recipient and subject as labelled rows. Tags show the risk: **Sends externally**, **Deletes**, **Uses your PC** or **Spends money**.
+3. Pick how far the allow reaches, then choose the main button, which takes the choice's name:
+   - **Allow once** (**Only this time**): just this action.
+   - **Always allow this tool**, or for a site, for example, **Always allow halden.example**: stop asking for it. You can change this later in **Settings**.
    - **Deny**: the agent does not do it.
-3. When an agent uses someone's computer for a task, the card offers **Allow for this task**, which covers that task's other commands and the same app.
+4. An answered card folds to one line; choose **Show details** to open it again.
+5. When an agent uses someone's computer for a task, the card offers **Allow for this task**, which covers that task's other commands and the same app.
 
 ![A question card](images/member/question-card.png)
 
-![An approval card](images/member/approval-card.png)
+![An approval card with risk tags and scope choices](images/member/approval-card.png)
+
+### Review all waiting approvals
+
+When several approvals are waiting, a strip under the card says, for example, **2 more waiting**. Choose **Review all** to open **Approvals**, a queue of every approval waiting for you across chats. You can also open it from **Review all** under **Needs you** on Home, or from **Approvals queue** in the command menu.
+
+1. Choose an approval in the list, or press J and K to move between them.
+2. Pick a scope, then press A to allow or D to deny. The next approval opens on its own.
+3. Choose **Open chat** to see the conversation. Drafts and instruction or routine reviews show **Review this one in its chat.**
+
+When the queue is empty, it shows **Nothing is waiting for you.** and **Back to chats**.
+
+![The Approvals queue](images/member/approvals-queue.png)
 
 ## See what needs you
 
-1. A bell with a number on a section heading in the sidebar shows how many chats in it are waiting on you. A bell appears on each waiting chat too.
-2. The bell at the top of the sidebar opens **Activity**. **Needs attention** lists every chat with an open question or approval. Choose one to go to it.
+1. An amber dot and a bell on an agent's row mean it is waiting on you. A bell with a number on a section heading shows how many chats in it are waiting, and the badge on **Home** in the rail counts them all.
+2. The bell at the top of the sidebar opens **Activity**; its amber dot means something is waiting on you. **Needs attention** lists every chat with an open question or approval. Choose one to go to it.
 3. To fold the sidebar, right-click any section heading and choose **Collapse all**. Choose **Expand all** to open every section again. A folded section still shows its bell.
 
-![Bells in the sidebar](images/member/sidebar-bells.png)
+![Waiting chats in the sidebar and on Home](images/member/sidebar-rows.png)
 
 ![Collapse all and Expand all on a section heading](images/member/collapse-all-menu.png)
 
 ![Activity: Needs attention](images/member/activity.png)
+
+## Use Home
+
+Home gives you one view of everything that needs you or is running. It is on the web and Windows apps.
+
+1. Choose **Home** in the rail. The header shows the date and a summary, for example "2 things need you, 3 bots working, and 2 Pages updated today".
+2. Under **Needs you**, each item shows the agent, its kind (**Approval**, **Question** or **Sign-in**) and when it was asked. Answer it in place, for example **Allow once** or **Deny**, or pick an option. Choose **Open chat** to see the whole conversation.
+3. **Working now** lists agents that are running and the step they are on, such as **Reading…** or **Writing…**. An agent showing **Waiting for you** is paused on a question or approval; choose it to jump to its card under **Needs you**.
+4. **Recent Pages** shows the latest Pages with the agent and when each was updated. Choose **All Pages** to see the rest.
+5. **Routines today** lists today's scheduled runs as **Done**, **Running**, **Next** or **Later**. **Computers** shows whether your computers are **Online** or **Offline**.
+6. Use **Search or run a command** (Ctrl+K) or **New task** at the top to start something new.
+
+When you are new, **Get started** at the top of Home lists five first steps, for example **Meet your bots**, **Connect an app**, **Try an approval** (**Try it**) and **Try a Page** (**Ask for a Page**), with a count such as **3 of 5 done**. Each step has one button. Done steps fold into a **Done:** row; choose it to open them, and **Hide done steps** to fold them again. Choose **×** (**Hide Get started**) to hide the list. To bring it back, turn on **Show Get started** in **Settings > General**. On Android the list is at the top of the inbox.
+
+Empty lists also point to a next step, for example **No Pages yet** with **Ask for a Page**, or **Ask a bot for a file** in Artifacts.
+
+When nothing is waiting or running, Home shows **All caught up.** with shortcuts to **Open Chats**, **Browse Pages** and your recent chats.
+
+To choose what AgentZ opens on, go to **Settings** > **Account** > **Start page** and pick **Home** or **Chats**.
+
+![Home](images/member/home.png)
+
+## Find anything with the command menu
+
+1. Press Ctrl+K (Cmd+K on macOS), or choose **Search** at the top of the sidebar. In the folded rail, choose the search icon.
+2. Type to search. Results are grouped under **Needs you**, **Recent**, **Bots**, **Chats** (including messages), **Pages**, **Files**, **Projects**, **People**, **Present**, **Actions** and **Settings**.
+3. To narrow the search, choose a chip: **All**, **Bots**, **Chats**, **Files**, **Projects**, **People** or **Actions**. If nothing matches, choose **Search all instead**.
+4. Use the arrow keys to move and Enter to open. On a **Needs you** row, Enter opens it for review.
+5. Type > first to list only actions, for example **New chat**, **Present…**, **New group chat**, **Switch to dark theme**, **Keyboard shortcuts** or a settings page by name. Admins also see **New bot**.
+
+**Approvals queue** leads **Needs you** when approvals are waiting and shows how many, for example **2 waiting**. Press Ctrl+/ for all keyboard shortcuts. In the Windows app, Ctrl+1 to Ctrl+9 opens the first nine agents.
+
+The icon at the top of the sidebar that used to search is now **Filter chats**.
+
+![The command menu with the Approvals queue under Needs you](images/member/command-menu.png)
+
+## See an agent's activity
+
+Each agent's panel lists its recent runs, so you can see what it did, who started it and how it went.
+
+1. Choose the agent's name at the top of the chat to open its panel. **Activity** shows the three latest runs.
+2. Choose **See all** to open the full list, for example **Ledger activity**.
+3. Filter by **Status** (**All runs**, **Working**, **Needs you**, **Failed** or **Done**) and **Started by** (**Anyone**, **Me**, **Routines** or **Other agents**).
+4. Each run shows its title, when it ran (or **running 3m**), who or what started it, how long it took, its cost where recorded, its status and the tools it used. A failed run shows the error.
+5. Choose a run to open its chat at that point. Choose **Load older runs** for more.
+
+On Android, open **Bots**, choose the agent, then **Activity**. You only see runs from private chats that are your own.
+
+![An agent's panel with Activity](images/member/bot-activity-panel.png)
+
+![The full Activity list](images/member/bot-activity-log.png)
 
 ## Use Artifacts and folders
 
@@ -121,6 +212,8 @@ A public link lets anyone open a file without signing in, for example to send a 
 The list shows each link's expiry, **View only** or **Can download**, how many times it was opened and who made it. A link always shows the file's latest version and uses your organization's own domain if it has one.
 
 To stop a link, choose **Revoke**. It stops at once and can't be turned back on. Anyone opening a revoked, expired or unknown link sees **This link isn't available**.
+
+A public link to a PowerPoint file opens straight into Present. Visitors can download the file only if the link allows it; leaving Present shows the file page, with a **Present** button to start again.
 
 ![What a visitor sees: the file with the organization's branding](images/member/public-link-page.png)
 
@@ -190,6 +283,7 @@ If your organization gives you a personal space, you manage the agents in it you
 - **The Windows app cannot connect**: check the address starts with `https://` and choose **Check connection** again. Plain HTTP does not pair a computer.
 - **"Not paired" under Your devices**: make sure you are signed in to the app on that computer, then turn **Let bots use this computer** off and on, or choose **Retry**.
 - **My computer shows Offline**: open the AgentZ app on it and keep it signed in.
+- **No dot next to an agent**: it is idle. There is no separate offline state.
 - **No bell, but an agent is waiting**: open **Activity** to see **Needs attention**.
 - **An agent refused to change its setup**: that is expected for members. Ask an admin.
 - **Public links says "Only organization admins can create public links." or "Your organization has turned off public links."**: your organization's rules don't let you create links. Ask an admin to share the file.
