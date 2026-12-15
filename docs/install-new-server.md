@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1214.5.
+Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1215.1.
 
 ## Who it's for
 
@@ -65,7 +65,15 @@ Each organization can let its people sign in with their Microsoft 365 (Entra ID)
 3. A Super Admin opens `https://<your address>/admin/organizations` (**Organization sign-in**), chooses the organization marked **Waiting for approval**, and turns on **Entra sign-in allowed** or **Google sign-in allowed**.
 4. People in that organization can now sign in with their work account. AgentZ syncs the user list every day.
 
-If the organization signs in at its own web address, add that address with the installer's **Other organization web addresses** question (run the installer again; see [Run it again](#run-it-again)).
+## Give an organization its own domain
+
+An organization can use its own address, for example `https://ai.contoso.com`, for sign-in, invitations, notifications, public links and the apps. The server's main address keeps working for every organization.
+
+1. Point the domain's DNS `A` record at this server.
+2. The organization's owner or an admin enters it under **Connect apps → Integrations → Microsoft 365 & Teams → Organization Custom Domain** and chooses **Apply to Caddy**. HTTPS is issued automatically the first time the domain is opened; no restart is needed.
+3. They add the extra redirect address shown in **Settings → Organization → Sign-in** to their Entra app or Google OAuth client. See [Use your organization's own domain](org-admin-guide.md#use-your-organizations-own-domain).
+
+Domains added this way are trusted for sign-in automatically. The installer's **Other organization web addresses** question is only needed for extra addresses that are not set up in the app.
 
 ## Apps for Windows and Android
 
@@ -76,7 +84,7 @@ The installer copies the latest apps to your server. Share these links with your
 
 The same files are always available from the [latest release](https://github.com/AgentzNetwork/agentz-releases/releases/latest): [AgentZ-Setup.exe](https://github.com/AgentzNetwork/agentz-releases/releases/latest/download/AgentZ-Setup.exe) and [agentz.apk](https://github.com/AgentzNetwork/agentz-releases/releases/latest/download/agentz.apk). Super Admins also find both under **Settings → Updates**.
 
-When the app asks for a server, people enter your web address (Windows: **Existing instance**; Android: **Use a custom server** on the sign-in screen). Installed apps update themselves from GitHub, not from your server. Step-by-step instructions for users are in the [Member guide](member-guide.md#install-the-windows-and-android-apps).
+When the app asks for a server, people enter your web address, or their organization's own domain if it has one (Windows: **Existing instance**; Android: **Use a custom server** on the sign-in screen). Installed apps update themselves from GitHub, not from your server. Step-by-step instructions for users are in the [Member guide](member-guide.md#install-the-windows-and-android-apps).
 
 ## Update
 

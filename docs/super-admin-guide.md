@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, and set server-wide defaults such as the model and bot computers. It matches AgentZ 26.1214.5.
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, and set server-wide defaults such as the model and bot computers. It matches AgentZ 26.1215.1.
 
 Everything an organization's owner or admin can do inside their own organization (members, Spaces, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -25,7 +25,7 @@ AgentZ has three levels of access:
 | Role | Who | Can manage |
 |------|-----|------------|
 | Super Admin | Verified accounts whose email is in `AGENTZ_ADMIN_EMAILS` | The whole server, plus everything in the organizations they belong to |
-| Organization owner or admin | Set per organization in **Settings → Organization → Members** | Their own organization: members, Spaces, agents, models, apps, knowledge sources, sign-in |
+| Organization owner or admin | Set per organization in **Settings → Organization → Members** | Their own organization: members, Spaces, agents, models, apps, knowledge sources, sign-in, its own domain, public link rules and the Archive |
 | Member | Everyone else | Their own account, chats, files and devices |
 
 Only a Super Admin can:
@@ -38,6 +38,7 @@ Only a Super Admin can:
 - Set the server's default model and key, the bot computer provider, and the MCP OAuth clients for everyone.
 - Grant free access and review plugin submissions.
 - Add local (command-line) MCP servers to agents.
+- Sign in on any organization's own domain. Everyone else is sent to their own organization's address.
 
 ## Open the admin pages
 

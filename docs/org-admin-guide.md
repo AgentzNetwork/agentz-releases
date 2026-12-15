@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize Spaces and sections, create and configure agents, share models and apps, add knowledge sources, and set the organization's branding. It matches AgentZ 26.1214.5.
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize Spaces and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1215.1.
 
 ## Who it's for
 
@@ -28,6 +28,7 @@ In an organization's Spaces, only owners and admins (and Super Admins) can:
 - Create Spaces and sections, and pin, move or reorder agents in the sidebar.
 - Add organization models, apps and knowledge sources.
 - Add, move and lock files in a Space's Artifacts.
+- Set the organization's domain, its public link rules and branding, and the Archive.
 
 Agents in a member's own Personal Space are the exception: there the member manages their own agents.
 
@@ -54,6 +55,7 @@ People sign in with their Microsoft 365 account, and AgentZ keeps the member lis
 3. Open **Identity → Applications → App registrations** and choose **New registration**.
 4. Enter a name, for example `AgentZ`. Under **Supported account types**, choose **Accounts in this organizational directory only**.
 5. Under **Redirect URI**, choose **Web** and paste the redirect URI from step 1. Choose **Register**. The web app, the Windows app and the Android app all use this one address.
+   If your organization has its own domain (see [Use your organization's own domain](#use-your-organizations-own-domain)), AgentZ also shows **Redirect URI on** your domain ("People who open your domain sign in through this one."). In the app's **Authentication** page, add it as a second **Web** redirect URI.
 6. Open **API permissions → Add a permission → Microsoft Graph → Application permissions** and add **User.Read.All**. If you will limit sign-in to groups or map groups to Spaces, also add **GroupMember.Read.All**. Choose **Grant admin consent** and confirm.
 7. Open **Token configuration → Add optional claim**, choose **ID**, tick **email** and **xms_edov**, and choose **Add**.
 8. Open **Certificates & secrets → Client secrets → New client secret**, choose an expiry and **Add**. Copy the secret's **Value** now; Entra shows it only once.
@@ -78,10 +80,10 @@ If you later change the tenant ID, client ID or email domains, the approval ends
 
 ## Set up Google Workspace sign-in
 
-1. In AgentZ, open **Settings → Organization → Sign-in** and choose **Set up** next to **Google Workspace**. Copy the **Sign-in redirect URI** and the **Directory redirect URI**.
+1. In AgentZ, open **Settings → Organization → Sign-in** and choose **Set up** next to **Google Workspace**. Copy the **Sign-in redirect URI** and the **Directory redirect URI**. With your own domain, also copy **Sign-in redirect URI on** your domain.
 2. In the [Google Cloud console](https://console.cloud.google.com), pick or create a project, open **APIs & Services → Library** and enable **Admin SDK API**.
 3. Open **OAuth consent screen**, choose **Internal**, and fill in the app name and support email.
-4. Open **Credentials → Create credentials → OAuth client ID**, choose **Web application**, and add both redirect URIs under **Authorized redirect URIs**. Choose **Create** and copy the **Client ID** and **Client secret**. Use a new client for this, not one used for Google Drive.
+4. Open **Credentials → Create credentials → OAuth client ID**, choose **Web application**, and add the redirect URIs under **Authorized redirect URIs** (two, or three with your own domain). Choose **Create** and copy the **Client ID** and **Client secret**. Use a new client for this, not one used for Google Drive.
 5. In the [Google Admin console](https://admin.google.com), open **Account → Account settings** and copy the **Customer ID**.
 6. In AgentZ, enter the **Customer ID**, **Client ID**, **Client secret** and **Email domains**. Optionally list group email addresses under **Only these groups can sign in**, choose the **Space for new people**, and map groups under **Groups that choose a Space**. Choose **Save**.
 7. Choose **Connect directory** and sign in as a Workspace admin. AgentZ asks only for read-only access to users, group members and domains.
@@ -101,6 +103,27 @@ Once sign-in is allowed:
 ![People synced from Entra](images/org-admin/sign-in-people.png)
 
 A person who is removed or disabled in Entra or Google is removed from the organization through the normal removal process. Only people the sync added are removed by it.
+
+## Use your organization's own domain
+
+Your organization can have its own web address, for example `ai.contoso.com`. Sign-in, invitations, notifications, public links and the apps then use it. The server's main address keeps working for everyone, so existing links don't break.
+
+1. Ask your IT team to point the domain's DNS `A` record at the AgentZ server. HTTPS is issued automatically the first time the domain is opened.
+2. In AgentZ, choose **Connect apps** at the bottom of the sidebar, then **Integrations → Microsoft 365 & Teams**.
+3. Under **Organization Custom Domain (Automatic Caddy HTTPS)**, enter the **Custom hostname** and choose **Apply to Caddy**. The callback addresses on that page change to the new domain.
+4. In **Settings → Organization → Sign-in**, open each provider's setup and add the extra redirect address it shows (**Redirect URI on** your domain for Entra, **Sign-in redirect URI on** your domain for Google) to your Entra app or Google OAuth client. Without it, the provider refuses sign-in on your domain.
+5. Tell members to use the new address in the browser and as the server address in the Windows and Android apps.
+
+![Entra setup with the extra redirect URI for the organization's domain](images/org-admin/entra-domain-redirect.png)
+
+On your domain:
+
+- The sign-in page reads **Sign in to** your organization's name and opens your Microsoft or Google sign-in at once. With both providers allowed, people choose **Continue with Microsoft** or **Continue with Google**.
+- Only your organization's links and sign-in open. A link from another organization shows **This link isn't available**, and people from another organization are sent to their own address.
+- Invitations, notification and push links, and emails for your organization use your domain.
+- Signing in on your domain doesn't sign people in on the server's main address, and the other way round.
+
+Limits: passkeys work only on the server's main address, and after a domain is changed or removed the old one can keep working for up to a minute. To remove the domain, choose **Remove domain** on the same page.
 
 ## Organize Spaces and sections
 
@@ -222,10 +245,113 @@ Projects are open to members too. A project has its own chat, board, **Knowledge
 
 1. Open **Settings → Organization → Apps and branding**.
 2. **App name**: what members' Android and Windows apps are called once they sign in here.
-3. **App icon**: used for the Windows shortcut.
-4. **Give members a personal space**: on gives each person a private space of their own with an assistant; off puts them in the default Space, and unused personal spaces are removed.
+3. **App icon**: used for the Windows shortcut and on public pages.
+4. **Brand colour**: a bar in this colour runs along the top of public pages.
+5. **Give members a personal space**: on gives each person a private space of their own with an assistant; off puts them in the default Space, and unused personal spaces are removed.
 
 ![Apps and branding: app name, icon, personal spaces and member apps](images/org-admin/apps-branding.png)
+
+## Control public links
+
+Members and admins can share a file, image, presentation or Page with anyone through a public link that needs no sign-in. You decide who may do this.
+
+1. Open **Settings → Organization → Apps and branding** and find **Public links**.
+2. Under **Who can create public links**, choose **Admins and members** (the default), **Admins only** or **No one**. Guests can never create public links.
+3. Under **Longest link expiry**, set 1 to 90 days (30 by default). People can choose a shorter expiry when they create a link.
+
+![Apps and branding: brand colour and public link rules](images/org-admin/public-links-policy.png)
+
+Good to know:
+
+- Links made before you change the rules keep working until they expire or are revoked. To stop sharing at once, choose **No one** and revoke the existing links.
+- Public pages show your organization's logo, name and brand colour, are hidden from search engines, and are never cached.
+- A public link always opens through AgentZ, so it keeps working if the file later moves to the Archive.
+- Creating and revoking links and changing these rules are recorded in the organization's audit log.
+
+## Set up the Archive
+
+The Archive keeps your organization's files in your own SharePoint site or Google Shared Drive, so AgentZ is not the only copy. Only owners, admins and Super Admins can set it up; members see the page but can't change it.
+
+### Before you start
+
+- For SharePoint: the organization's Microsoft 365 connection must be set up (**Connect apps → Integrations → Microsoft 365 & Teams**), including its tenant ID, and a SharePoint admin must grant the app access to one site.
+- For Google Drive: the organization's Google Workspace connection must be set up, with the `drive` scope on its consent screen. Create a Shared Drive for the Archive (for example `AgentZ Archive`) and add the Workspace service account to it as **Content manager**.
+
+### Pick a SharePoint location
+
+1. In the [Microsoft Entra admin center](https://entra.microsoft.com), open **App registrations** and the app your Microsoft 365 connection uses. Under **API permissions**, add **Microsoft Graph → Application permissions → Sites.Selected**, then **Grant admin consent**.
+2. Give the app one site. `Sites.Selected` reaches no site until you grant one. A SharePoint admin runs, for example:
+
+   ```powershell
+   Grant-PnPAzureADAppSitePermission -AppId <the app's client ID> -DisplayName AgentZ `
+     -Site https://contoso.sharepoint.com/sites/Records -Permissions Write
+   ```
+
+3. In AgentZ, open **Settings → Organization → Archive**. Under **Pick a location**, choose **SharePoint** as the **Store** if asked, paste the **Site address** (for example `https://contoso.sharepoint.com/sites/Records`) and choose **Find site**.
+4. Open a document library, pick or create a folder, and choose **Use this folder**.
+5. Choose **Test and save**. AgentZ writes, reads and deletes a small test file. If a step fails, the page says which one and nothing is saved. When it passes: "Test passed. The Archive location is saved."
+
+![Archive: pick a SharePoint location](images/org-admin/archive-location.png)
+
+### Pick a Google Drive location
+
+1. Open **Settings → Organization → Archive** and, under **Pick a location**, choose **Google Drive** as the **Store**.
+2. Under **Archive access**, choose **Allow archive**. Google asks once to let AgentZ add and remove files in Shared Drives, then returns you to the Google Workspace settings. Go back to **Archive**. Knowledge sources and agent tools stay read-only.
+3. Browse to the Shared Drive and folder, and save.
+4. AgentZ writes, reads back and deletes a small test file. The location can be used only after the test passes.
+
+Large files upload in parts and survive a dropped connection. Files can be moved or renamed inside the Shared Drive and keep working.
+
+### Choose a policy
+
+Policies stay off until a location passes the test. Under **Policy**, choose:
+
+- **Off**: nothing new is archived. Files already archived stay there.
+- **Primary: new files**: new files go to the Archive. AgentZ keeps recent files in a local cache and deletes its own copy only after the Archive's copy is read back and its checksum matches. While the Archive can't be reached, files wait locally as **Waiting to upload** and upload when it is back.
+- **Scheduled: idle files**: files stay in AgentZ and move to the Archive at night once nobody has opened them for a while. Set it up in the schedule that appears:
+  - **Runs at**: the hour of the nightly run (02:00 by default), in the **Time zone** below. The row shows the **Next run**.
+  - **Move files not opened for**: 7 to 3650 days (90 by default). Files never opened count from when they were created.
+  - **Keep in AgentZ**: **Pinned files** (on by default) keeps files pinned to the organization, a project, an agent or knowledge; **Recently shared publicly** keeps files that had a public link in the last 30 days.
+  - **Run now** starts a run straight away. **Recent runs** shows each run's progress, for example "Moving 120 of 400", what it moved and what failed.
+
+  Live Pages and meeting transcripts are never moved by the schedule. If the provider slows a run down, it pauses and carries on from the same file.
+
+![Archive on a Google Shared Drive with the Scheduled policy and an alert](images/org-admin/archive-scheduled.png)
+
+![Schedule settings, Keep in AgentZ and Recent runs](images/org-admin/archive-schedule-runs.png)
+
+Files are filed as `Archive/<Space>/<Project or Bot>/<YYYY-MM>/` under your folder. Under **Project folders**, choose a project and a folder to send that project's files elsewhere.
+
+![Archive: location, policy and project folders](images/org-admin/archive-policy.png)
+
+### What people see
+
+- Files stay where they were in AgentZ: chat cards, **Artifacts**, project folders, agent recall, search and public links all keep working. The first open of an archived file is a little slower, then cached.
+- In **Artifacts**, files show **Archived**, **Waiting to upload** or **Removed from archive**.
+- Editing an archived file writes a new version back to the Archive.
+- AgentZ decides who can open what, as before. Members don't need their own SharePoint access.
+- What moves: files, chat attachments, Artifacts and presentations. Chats, memory, credentials and agent workspaces stay in AgentZ.
+
+### Archive a Page
+
+The owner of a Page can keep a snapshot of it in the Archive. Open the Page on the web or desktop app and open its **Archive** menu:
+
+- **Archive**: saves a PDF and an HTML copy under `Archive/<Space>/Pages/<YYYY-MM>/`. The live Page keeps working.
+- **Archive and retire**: does the same, then points the Page's public link at the HTML copy. The Page itself is not deleted.
+- **Put link back on live page**: the public link opens the live Page again.
+
+The PDF is text only (pictures appear as `[Image: description]`); the HTML copy keeps pictures and charts.
+
+### Alerts
+
+When something needs you, a notice appears at the top of **Archive**: files removed from the store, failed uploads, lost access or a failed scheduled run. Choose **Mark as reviewed** to clear it. Alerts are also in the activity log; there are no emails.
+
+### Change or remove the location
+
+1. Choose **Bring files back**. AgentZ copies every archived file back, checks each one and turns the policy off. The copies in SharePoint stay where they are.
+2. When it finishes (refresh the page to see progress), choose **Change** or **Remove**. **Remove** stops AgentZ using the folder; nothing in it is deleted. Retired Pages go back to their live link.
+
+**Test again** reruns the write, read and delete test at any time, and **Open** opens the folder in SharePoint or Google Drive. Archive settings are not in the mobile apps.
 
 ## Troubleshooting
 
@@ -235,4 +361,11 @@ Projects are open to members too. A project has its own chat, board, **Knowledge
 - **A member says the agent refused to change its setup**: that is expected. Make the change yourself in the agent panel, or make the person an admin.
 - **Auto approval is not available ("Add a model in Settings to use this.")**: choose an organization model as the **Approval model** in **Settings → Models**.
 - **Add or Move to folder is missing in Artifacts**: you are not an admin of that Space, or the folder is locked to the Knowledge Agent.
+- **Sign-in fails only on your own domain**: add the provider's **Redirect URI on** your domain to the Entra app or Google OAuth client.
+- **Your domain doesn't open, or shows a certificate error**: check the DNS `A` record points at the server, then open the domain again; HTTPS is issued on first use.
+- **Members see "Only organization admins can create public links." or "Your organization has turned off public links."**: check **Who can create public links** under **Apps and branding**.
+- **The Archive test fails while connecting or opening the folder**: check `Sites.Selected` has admin consent and the site was granted to the app with write access.
+- **A file shows Removed from archive**: someone deleted it in SharePoint or the Shared Drive. Restore it there from the recycle bin or trash if you still need it.
+- **A scheduled run stopped with an alert about access**: the Workspace service account lost its **Content manager** role on the Shared Drive, or **Archive access** was revoked. Fix it and choose **Allow archive** again if needed; the next night's run tries again.
+- **Archive is missing from a Page's menu**: only the Page's owner can archive it, on the web or desktop app.
 - **A knowledge source never starts**: check that the organization's Microsoft 365 or Google connection is set up and that your Super Admin has the Knowledge Agent and that source type turned on.
