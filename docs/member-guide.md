@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and projects, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1215.2.
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1216.1.
 
 ## Who it's for
 
@@ -22,7 +22,7 @@ Members of an organization on an AgentZ server. Admins also need the [Organizati
 
 ![Sign in to AgentZ](images/member/sign-in.png)
 
-On first sign-in you land in your organization's Space for new people, or the Space your group belongs to.
+On first sign-in you land in your organization's project for new people, or the project your group belongs to.
 
 If your organization has its own address (for example `https://ai.contoso.com`), use that one. Its sign-in page reads **Sign in to** your organization's name and opens Microsoft or Google sign-in straight away, or offers **Continue with Microsoft**, **Continue with Google** and **Continue with email**. Signing in there doesn't sign you in on the server's main address.
 
@@ -45,32 +45,64 @@ Your admin shares download links, usually `https://<your address>/downloads/Agen
 2. On the sign-in screen, tap **Use a custom server** and enter your organization's address (its own domain, if it has one).
 3. Sign in as on the web.
 
+The bar at the bottom of the Android app has **Home**, **Chats**, **Artifacts**, **Board** and **More**. The badge on **Home** counts what needs you. Your agents are rows in **Chats**. **More** holds your profile, **Workstreams**, **Board**, **Integrations**, **Skills**, **Artifacts** and Pages shared with you, then settings such as **General** and **Models**, **Computers**, **This phone** and the organization switcher.
+
+On the Android **Board** tab, the chip at the top right filters the tickets: **All tickets**, **Open tickets** or **Archived**. An empty board says "No tickets yet"; with a filter on, "No matching tickets". Pull down to refresh.
+
+![The Board tab on Android with its filter open](images/member/android-board-filter.png)
+
 Both apps update themselves. The app may show your organization's own name and icon.
 
 ## Chat with agents
 
-Your agents are listed in the sidebar as rows: **Pinned** at the top, then your Spaces, then **Unassigned**. Each row shows the agent's avatar, a presence dot, its name, a one-line status and a time.
+Your agents are listed in the sidebar as rows: **Pinned** at the top, then your sections, then **Chats**. Each row shows the agent's avatar, a presence dot, its name, a one-line status and a time.
 
 - **Presence dot**: green while it is working, amber when it needs you, red on an error, and no dot when it is idle.
 - **Status line**: what it is doing, for example **Reading…**, **Writing…**, **Thinking…**, **Using the computer…**, **Waiting in line…** or **Starting…**. When it needs you, the line shows its question or **Needs your answer**; on an error, **Error**. Otherwise it shows the last message.
 - The compact density keeps the status and time. In the folded mini sidebar you see only the amber dot, and a blue dot at the top right for unread messages.
 
-The rail on the far left has labelled icons: **Home**, **Chats**, **Projects** and **Board**. Home's amber badge counts the chats waiting on you (up to 99+). On Android the inbox uses the same rows, in one list called **Chats**.
+The rail on the far left has labelled icons: **Home**, **Chats**, **Streams** (Workstreams) and **Board**. Home's amber badge counts the chats waiting on you (up to 99+). On Android the inbox uses the same rows, in one list called **Chats**.
 
 ![Sidebar rows with presence](images/member/sidebar-rows.png)
 
 1. Choose an agent in the sidebar.
 2. Type in the message box and press Enter. Attach files with **+**. Use the microphone to dictate, or the phone and camera icons at the top to call.
 3. At the top of the chat, choose **Shared** or **Private**:
-   - **Shared**: everyone in the Space sees the chat.
-   - **Private**: only you see it. If you leave the Space, private chats are kept for you for 30 days.
+   - **Shared**: everyone in the project sees the chat.
+   - **Private**: only you see it. If you leave the project, private chats are kept for you for 30 days.
 4. Right-click an agent for **Mark as Unread**, **Snooze**, **Export chat** and **Clear conversation**.
 
 Under the agent's latest reply you may see up to three suggested replies as chips, for example **Draft notice to Northwind**. Choose one to send it as your message. On a touch screen, the message actions (reactions, reply and more) show under the latest reply only; tap another message to show its actions.
 
 Tables in replies have a toolbar showing, for example, **Table · 4 rows**. Use the copy button (**Copy rows**) to copy the rows as tab-separated text, **CSV** to download them, or **Expand** to open it in the canvas beside the chat. Choose a column header to sort by it. On a phone, a wide table shows **Scroll for 3 more columns** at its edge. Diagrams appear in the chat.
 
+On Android, tables have the same toolbar (**Table**, the row count, **CSV** and **Expand**); tap a column header to sort, shown by ↑ or ↓. In an agent's own chat, your messages take that agent's colour.
+
+If an agent can't do something in a **Shared** chat, for example read your inbox, its reply has **Switch to Private**. Choose it to open your private chat with that agent, with your request ready to send in the message box.
+
+![A table card and Switch to Private on Android](images/member/android-table-switch-private.png)
+
 ![A table reply with suggested replies under it](images/member/table-follow-ups.png)
+
+### Keep several private chats with an agent
+
+You can have several private chats with each agent, each with its own title. The notice at the top of a private chat says who can read it: "Only visible to you.", or "Only you and your organization's admins can see this." when your organization's owners and admins can read private chats (see the [Organization admin guide](org-admin-guide.md)). The Android app shows the same notice.
+
+![A private chat's notice when admins can read it](images/member/private-chat-admins-notice.png)
+
+1. Choose **Private** to open your most recent private chat with that agent.
+2. The switcher next to **Shared** and **Private** shows the chat's title. Choose it to see **Private chats with** and the agent's name, listing your private chats with that agent; the one you're in is checked. Long titles are shortened, and the full title shows when you point at it. With more than five chats, each row shows when it was last used, for example **2d**. Choose a chat to switch to it.
+3. To start another, choose **New private chat with** and the agent's name. Enter a **Title (optional)** and choose **Start chat**. If you leave the title empty, the chat is named after your first message.
+4. To rename the chat you're in, choose **Rename this chat**, edit the title and choose **Save**.
+5. You can also start one from **+** at the top of the sidebar: choose **New private chat with…**, then pick the agent under **Private chat with:**. It opens a new untitled chat that names itself from your first message.
+
+![The private chat switcher with New private chat and Rename this chat](images/member/private-chats-switcher.png)
+
+![New private chat with Chief](images/member/private-chat-new.png)
+
+![Private chat with: choosing an agent from the + menu](images/member/private-chat-picker.png)
+
+When an agent in your private chat hands work to another agent, that agent does it in a hidden conversation tied to your private chat, never in its own shared chat. The answer comes back to your private chat, with a **Delegated to** chip naming the agent; choose it to see the exchange. Only you see that work in Activity, and clearing or stopping your private chat also clears or stops it. Delegated work can't write to the agent's memory.
 
 ### Open diagrams, tables and files beside the chat
 
@@ -84,7 +116,113 @@ Large diagrams, tables, images and files open at full size in the canvas, a pane
 
 ![A diagram in the canvas beside the chat](images/member/artifact-canvas.png)
 
+On Android, choose **Open diagram** on a diagram's card. It opens in a full-height sheet:
+
+1. Pick a version from the pills, for example **v1** or **v2 Latest**. The line under them says what changed, for example "v1 → v2: added Partner post, Publish".
+2. Switch between **Diagram** and **Source**.
+3. Use **Copy source** or **Share**, and close the sheet with **×**.
+
+![A diagram in the full-height sheet on Android](images/member/android-canvas-sheet.png)
+
 An agent uses your own connected accounts when you message it, and only you answer the questions it asks you.
+
+### Follow an agent's steps
+
+When an agent uses tools for a reply, a timeline at the top of the reply names its first and last steps and ends with the count and total time, for example **Open calendar … Check conflicts · 8 steps, 12s**. It shows from the moment the agent starts.
+
+1. Choose **Show steps** to see each step with how long it took, for example **0.8s** or **1m 05s**. On a long run, choose **+3 earlier steps** to see the hidden ones.
+2. Choose **Hide steps** to fold it. On Android, tap the timeline.
+3. A failed step shows as, for example, **1 failed** in amber. If the run itself failed, the timeline shows **Failed** with a red icon.
+
+The timeline is on by default. To hide it, turn off **Show tool activity** in **Settings**.
+
+![The step timeline, open](images/member/step-timeline.png)
+
+### Keep memory in a private chat
+
+In a private chat, or a group chat limited to chosen people, anything the agent saves when you ask it to remember something is kept for that chat only, and recalled only there.
+
+1. Once something is saved, a **Chat memory** button appears in the chat header. Choose it to see the entries, for example "Things Chief remembers from this private chat. Only this chat uses them unless you share one."
+2. To let the agent use an entry in every chat in the project, choose the share button beside it (its tooltip names the project, for example **Share to Harbour Labs**). The confirmation, **Share to Harbour Labs?**, explains that the agent can use it in every chat in the project and that you can edit or remove it in the agent's **Knowledge**. Choose **Share**.
+3. You see "Shared to Harbour Labs", and the entry shows **Shared** instead of the button. "Already shared to Harbour Labs" means it was there already. "Could not share to Harbour Labs" means nothing was shared; try again.
+
+If the agent wants to save something to the project's memory from one of these chats, it asks for your approval first, with one click. On Android, **Chat memory** is in the chat header too and works the same way.
+
+![The Chat memory button in a private chat's header](images/member/chat-memory-button.png)
+
+![Chat memory: one entry shared, one with its share button](images/member/chat-memory.png)
+
+![Share to Harbour Labs?](images/member/chat-memory-share.png)
+
+### Files in private and restricted chats
+
+Files, Pages and images made in a private chat or a restricted group chat stay with that chat, and so do files you upload there. Only the chat's people and the organization's admins see them; they don't appear in the project's **Artifacts**, search or public links for anyone else.
+
+1. In a private chat, choose **Show files in this chat** under the notice at the top. It shows the count, for example **Show files in this chat (2)**, once the chat has a file. In a group chat, the files are under **Files** in its settings.
+2. To give everyone in the project a file, choose the share button next to it (its tooltip reads **Share to** and the project's name), or open it in **Artifacts** and choose **Share to** there.
+3. Confirm. Every version is shared and the share is recorded in the audit log. Shared files show **Shared** instead of the button.
+
+## Organize your sidebar
+
+Your sections, pins and chat order are your own: only you see your sections. When this arrived, any shared sections were copied to everyone once, so your sidebar looked the same. Chats that aren't in a section are listed under **Chats** (previously **Unassigned**).
+
+1. To add a section, choose **+** at the top of the sidebar and **New section**, or use **New section** in the command menu. Enter a name and choose **Create**.
+2. To file a chat, drag it onto a section heading, or right-click it, choose **Move to** and pick a section; **Chats** takes it out again. In the command menu, **Move** followed by the chat name **to section…** opens **Move to section**, where **No section** also takes it out.
+3. To keep a chat at the top, right-click it and choose **Pin**. It moves to **Pinned**; **Unpin** puts it back.
+4. Right-click a section heading for **Rename section**, **Delete section**, **Colour**, **Move section up** or **Move section down**, **Collapse all sections** and **Expand all sections**. A colour shows as a small bar beside the section name. Deleting a section doesn't delete anything: its chats move to **Chats**.
+5. Drag section headings to reorder them. Click a heading to fold that section; each device remembers which sections are folded.
+6. Each private chat has a lock row under its agent, showing the chat's title (**New chat** until it has one). If you pin it or move it to a section, it appears there with the agent's name. Its **Move to** menu also offers **Under** and the agent's name, to put it back.
+7. Right-click a private chat for **Pin**, **Rename**, **Move to**, **Snooze** and **Archive**. **Rename** opens **Rename this chat**, as in the chat header's menu; edit the **Title** and choose **Save**, and the new title shows in the sidebar and the chat header at once. **Snooze** uses the same times as other chats. A snoozed private chat sits on the **Snoozed** shelf with a lock. Archiving shows "Chat archived" with **Undo**; the chat comes back when there's a new message.
+8. An empty section shows "Drag a chat here, or choose Move to from its menu."
+
+On Android, the **Chats** tab shows the same sections and private chats:
+
+1. Long-press a chat, or a private chat under its agent, to open its sheet: **Pin**, **Rename…** (private chats), and under **Move to** your sections, **No section** and **New section**.
+2. An empty section says "Long-press a chat and choose Move to."
+3. Admins also have **+** at the top, with **New bot**, **Import an agent**, **New private chat with…**, **New group chat**, **New section** and **New personal project**. **New section** says "Create a section to file chats in. Only you see your sections."
+
+![A private chat's sheet on Android with Pin, Rename and Move to](images/member/android-private-row-sheet.png)
+
+![The + menu on Android for an admin](images/member/android-create-menu.png)
+
+![Pinned, coloured sections, Chats, and private chats under their agents](images/member/sidebar-sections.png)
+
+![Titled private chats under an agent, and an empty section's hint](images/member/sidebar-private-chats.png)
+
+![A snoozed private chat on the Snoozed shelf](images/member/snoozed-private-chat.png)
+
+![Chat archived, with Undo](images/member/chat-archived.png)
+
+![The + menu for a member: New group chat, New private chat with…, New section and New personal project](images/member/create-menu.png)
+
+![A section heading's menu with Colour](images/member/section-menu.png)
+
+![A private chat's menu: Pin, Rename, Move to, Snooze and Archive](images/member/private-chat-menu.png)
+
+![The Move to section dialog](images/member/move-to-section.png)
+
+If you see "Could not move the chat", the move wasn't saved. Check your connection and try again.
+
+## Start a group chat
+
+A group chat brings several agents, and the people you choose, into one conversation. In an organization's project, any member can start one with the project's existing agents.
+
+1. Choose **+** at the top of the sidebar and **New group chat**.
+2. Under **Who can see it**, choose **Everyone in this project** or **Only people I add**.
+3. Under **People** (with the count, for example **People (2)**), add colleagues from the same project (use **Filter people** to find them). You are always included, shown as your name with **(you)**.
+4. Under **Bots**, pick the agents, name the chat and choose **Create group**.
+
+![New group: Only people I add, with People and Bots](images/member/restricted-group-create.png)
+
+On Android, admins create group chats from **+**; members start them on the web or Windows app for now. The Android **New group chat** has the same **Who can see it** choices. With **Only people I add**, it notes "Admins can view this chat, and each visit is logged." and shows the count as, for example, **People (2 of 100)**.
+
+![New group chat on Android with Only people I add](images/member/android-group-people.png)
+
+Everyone listed can post. As the creator, you can later rename the chat, change its agents, change who can see it and add or remove people; someone you remove loses the chat at once. Archiving or deleting the chat and changing agents' own settings stay with admins.
+
+A chat limited to chosen people shows **Admins can view this chat** in its header. Your organization's admins (and the server's Super Admins) can read it without being listed, and each time they do it is recorded in the audit log. They can post only if they join the chat, and then the chat shows that they joined as an admin. If an agent in the chat hands work to an agent that isn't in it, that agent works in a hidden helper conversation, so nothing from the group reaches its own chat.
+
+![A restricted group chat: Admins can view this chat](images/member/restricted-group-header.png)
 
 ## Answer questions and approvals
 
@@ -119,13 +257,7 @@ When the queue is empty, it shows **Nothing is waiting for you.** and **Back to 
 
 1. An amber dot and a bell on an agent's row mean it is waiting on you. A bell with a number on a section heading shows how many chats in it are waiting, and the badge on **Home** in the rail counts them all.
 2. The bell at the top of the sidebar opens **Activity**; its amber dot means something is waiting on you. **Needs attention** lists every chat with an open question or approval. Choose one to go to it.
-3. To fold the sidebar, right-click any section heading and choose **Collapse all**. Choose **Expand all** to open every section again. A folded section still shows its bell.
-
-![Waiting chats in the sidebar and on Home](images/member/sidebar-rows.png)
-
-![Collapse all and Expand all on a section heading](images/member/collapse-all-menu.png)
-
-![Activity: Needs attention](images/member/activity.png)
+3. To fold the sidebar, right-click any section heading and choose **Collapse all sections**. Choose **Expand all sections** to open every section again. A folded section still shows its bell.
 
 ## Use Home
 
@@ -138,7 +270,7 @@ Home gives you one view of everything that needs you or is running. It is on the
 5. **Routines today** lists today's scheduled runs as **Done**, **Running**, **Next** or **Later**. **Computers** shows whether your computers are **Online** or **Offline**.
 6. Use **Search or run a command** (Ctrl+K) or **New task** at the top to start something new.
 
-When you are new, **Get started** at the top of Home lists five first steps, for example **Meet your bots**, **Connect an app**, **Try an approval** (**Try it**) and **Try a Page** (**Ask for a Page**), with a count such as **3 of 5 done**. Each step has one button. Done steps fold into a **Done:** row; choose it to open them, and **Hide done steps** to fold them again. Choose **×** (**Hide Get started**) to hide the list. To bring it back, turn on **Show Get started** in **Settings > General**. On Android the list is at the top of the inbox.
+When you are new, **Get started** at the top of Home lists five first steps, for example **Meet your bots**, **Connect an app**, **Try an approval** (**Try it**) and **Try a Page** (**Ask for a Page**), with a count such as **3 of 5 done**. Each step has one button. Done steps fold into a **Done:** row; choose it to open them, and **Hide done steps** to fold them again. Choose **×** (**Hide Get started**) to hide the list. To bring it back, turn on **Show Get started** in **Settings > General**. On Android the list is at the top of the **Chats** tab; turn it on or off under **More > General**.
 
 Empty lists also point to a next step, for example **No Pages yet** with **Ask for a Page**, or **Ask a bot for a file** in Artifacts.
 
@@ -148,11 +280,15 @@ To choose what AgentZ opens on, go to **Settings** > **Account** > **Start page*
 
 ![Home](images/member/home.png)
 
+On Android, tap **Home** in the bottom bar. It shows **Needs you**, where you answer approvals in place (for example **Allow once** or **Deny**), and **Working now**. The search icon at the top opens search. Admins also see **+**, which opens the same create menu as **Chats**.
+
+![Home on Android](images/member/android-home.png)
+
 ## Find anything with the command menu
 
 1. Press Ctrl+K (Cmd+K on macOS), or choose **Search** at the top of the sidebar. In the folded rail, choose the search icon.
-2. Type to search. Results are grouped under **Needs you**, **Recent**, **Bots**, **Chats** (including messages), **Pages**, **Files**, **Projects**, **People**, **Present**, **Actions** and **Settings**.
-3. To narrow the search, choose a chip: **All**, **Bots**, **Chats**, **Files**, **Projects**, **People** or **Actions**. If nothing matches, choose **Search all instead**.
+2. Type to search. Results are grouped under **Needs you**, **Recent**, **Bots**, **Chats** (including messages), **Pages**, **Files**, **Workstreams**, **People**, **Present**, **Actions** and **Settings**.
+3. To narrow the search, choose a chip: **All**, **Bots**, **Chats**, **Files**, **Workstreams**, **People** or **Actions**. If nothing matches, choose **Search all instead**. To switch to another project, type its name or "project" and choose **Switch to** and its name.
 4. Use the arrow keys to move and Enter to open. On a **Needs you** row, Enter opens it for review.
 5. Type > first to list only actions, for example **New chat**, **Present…**, **New group chat**, **Switch to dark theme**, **Keyboard shortcuts** or a settings page by name. Admins also see **New bot**.
 
@@ -160,7 +296,9 @@ To choose what AgentZ opens on, go to **Settings** > **Account** > **Start page*
 
 The icon at the top of the sidebar that used to search is now **Filter chats**.
 
-![The command menu with the Approvals queue under Needs you](images/member/command-menu.png)
+On Android, tap the search icon at the top of **Home** or **Chats** and type. Results list matching **Bots** and **Messages**, with the matched words in bold.
+
+![The command menu with its filter chips, including Workstreams](images/member/command-menu.png)
 
 ## See an agent's activity
 
@@ -172,7 +310,9 @@ Each agent's panel lists its recent runs, so you can see what it did, who starte
 4. Each run shows its title, when it ran (or **running 3m**), who or what started it, how long it took, its cost where recorded, its status and the tools it used. A failed run shows the error.
 5. Choose a run to open its chat at that point. Choose **Load older runs** for more.
 
-On Android, open **Bots**, choose the agent, then **Activity**. You only see runs from private chats that are your own.
+Runs from a private chat, or a group chat limited to chosen people, are shown only to the people in that chat (and, for limited group chats, to your organization's admins).
+
+On Android, open **Chats**, tap the agent's chat, tap its name in the header to open its profile, then tap **Activity**. You only see runs from private chats that are your own.
 
 ![An agent's panel with Activity](images/member/bot-activity-panel.png)
 
@@ -180,13 +320,13 @@ On Android, open **Bots**, choose the agent, then **Activity**. You only see run
 
 ## Use Artifacts and folders
 
-Files your agents make, and files shared with the Space, are in **Artifacts** (the files icon in the left rail).
+Files your agents make, and files shared with the project, are in **Artifacts** (the files icon in the left rail).
 
 1. Open **Artifacts**. Use **Filter by folder** and the type and date filters to find a file.
 2. Open a file to preview it, see its versions or download it.
 3. Files marked **Knowledge Agent** come from your organization's knowledge sources and are kept up to date from their source. Change them at the source, not in AgentZ.
 
-The Space library is curated by admins: to add or file something there, ask an admin. Your own files go in a project.
+The project library is curated by admins: to add or file something there, ask an admin. Your own files go in a workstream.
 
 If your organization uses the Archive, some files show a badge:
 
@@ -202,7 +342,7 @@ If the Archive is briefly offline, a file may show "Temporarily unavailable, ret
 
 A public link lets anyone open a file without signing in, for example to send a report to a client. Your organization's admins decide whether members can create them and for how long.
 
-1. Open the file in **Artifacts** and choose **Share** above the preview. On Android, tap **More**, then **Public link**.
+1. Open the file in **Artifacts** and choose **Share** above the preview. On Android, tap **More** in the open file's header (next to **Download**, **Share** and **Delete**), then **Public link**.
 2. In **Public links**, choose how long it lasts in **Expires after**.
 3. Turn on **Allow download** if people may save the file. Without it the link is view only.
 4. Choose **Create link**, then **Copy**, and send the link.
@@ -229,13 +369,15 @@ For a Page, choose **Present** at the top right. A Page built as slides shows on
 
 Some PowerPoint content isn't shown: SmartArt, animations, embedded fonts and charts other than bar, line, area and pie. If a file can't be shown you see "This presentation couldn't be opened." or "This file isn't a PowerPoint presentation AgentZ can show." On Android, tap **Present** on a Page; the back button exits.
 
-## Work in projects
+## Work in workstreams
 
-1. Open **Projects** in the left rail. Public projects in your organization and the projects you belong to are listed.
-2. Choose **New** to create one. Give it a name, choose **Public** or **Private**, add teammates and agents, and choose **Create project**. You become an owner.
-3. Use the project's **Chat**, **Board** and **Knowledge & Artifacts** tabs. In **Knowledge & Artifacts**, project members add files and links; choose **Share to workspace** to share one with the whole Space.
+1. Open **Streams** in the left rail; the page is called **Workstreams**. Public workstreams in your organization and the workstreams you belong to are listed.
+2. Choose **New** to create one. Give it a name, choose **Public** or **Private**, add teammates and agents, and choose **Create workstream**. You become an owner.
+3. Use the workstream's **Chat**, **Board** and **Knowledge & Artifacts** tabs. In **Knowledge & Artifacts**, workstream members add files and links; choose **Share to project** to share one with the whole project.
 4. On **Team**, an owner can choose **Make owner** or **Make member** for anyone. All owners have the same rights.
-5. To leave, choose **Leave project**. The last owner must make someone else an owner first.
+5. To leave, choose **Leave workstream**. The last owner must make someone else an owner first.
+
+![A workstream's Knowledge & Artifacts tab with Share to project](images/member/workstreams.png)
 
 ## Let agents use your computer
 
@@ -244,7 +386,7 @@ Agents can run commands and use apps on a Windows computer that has the AgentZ a
 1. Install and sign in to the Windows app.
 2. In the app, open **Settings → Computers**. Under **Your devices**, turn on **Let bots use this computer**, and confirm **Allow bots to use this computer?**
 3. The computer shows as **Connected** while the app is running.
-4. In a chat, ask your agent to do something on your computer. It asks before it first uses each app or runs its first command in a Space; **Allow in this space** covers the rest of that Space. Risky commands, such as deleting files or sending data away, always ask with **Allow once**.
+4. In a chat, ask your agent to do something on your computer. It asks before it first uses each app or runs its first command in a project; **Allow in this project** covers the rest of that project. Risky commands, such as deleting files or sending data away, always ask with **Allow once**.
 
 ![Your devices in Settings, Computers](images/member/computers.png)
 
@@ -260,22 +402,62 @@ Your agents use your computer only in chats you start with them, never from rout
 
 ![Letting other people's bots use this computer](images/member/computer-others-bots.png)
 
+## Import an agent
+
+You can bring an agent over from OpenClaw, Hermes Agent, Grok Bot, another AgentZ server or another assistant such as ChatGPT or Claude. It becomes a new agent in the project you have open, next to your other agents.
+
+1. On the web or Windows app, open **Settings → General** and choose **Import an agent**. On Android, admins can also tap **+** on the **Chats** tab and choose **Import an agent**; members without the admin role don't see **+** on Android.
+2. Pick where the agent comes from. OpenClaw and Hermes need the agent's folder or a backup of it, so use the web or Windows app for those.
+3. For Grok Bot or another assistant, under **1. Send this prompt to your assistant** choose **Copy prompt** and send it to your old assistant. Under **2. Paste the reply**, paste its whole reply, or choose **Choose a file instead**, then choose **Continue**.
+4. For an AgentZ agent, choose the export files from that agent's **Export**.
+5. In **Review import**, check the **Name** and untick anything you don't want, such as some instructions or memory. Choose **Create**.
+
+Routines come over paused, and the agent asks before it uses an MCP server. The new agent opens with a checklist of anything that still needs you. Your other agents are not changed.
+
+![Send the prompt and paste the reply, on Android](images/member/android-import-prompt.png)
+
+![Review import with Name, Instructions and Memory, on Android](images/member/android-import-review.png)
+
+## Settings shared by your project
+
+In a project someone else owns, your agents can use the memory, models and voice the project owner set up. Each shows who set it and who pays for it, and your own choices always come first.
+
+### Memory
+
+1. Open **Settings → Memory**.
+2. If your project's agents use a memory provider someone else connected, **Memory provider** shows it read-only: its name and connection, for example **Hindsight Cloud**, "Used in Project Foundry, set by Sam Admin", its default scope (**Isolated** or **Shared**) and **Connected**.
+3. **Your own provider** is for projects you own. Connecting one doesn't change the provider that project's agents use.
+
+![Settings, Memory: the provider a project's agents use](images/member/memory-provider.png)
+
+### Models
+
+**Settings → Models** shows the models your agents use in that project, including the owner's fallbacks and their approval, image and video models. Each row shows, for example, "Used in Harbour Labs, set by Ada Lovelace" and "Billed to Ada Lovelace". Runs on the owner's key are billed to the owner, and neither of you sees the other's keys. Choose **Use my own model instead** to pick your own model for that role.
+
+![Settings, Models: models set by the project owner](images/member/models-shared.png)
+
+### Voice
+
+If you have no voice key of your own, **Settings → Voice** shows the voice your project shares, for example **ElevenLabs**, "Voice: Bella", who set it and who is billed. Choose **Use my own key instead** to connect your own; your own key always wins.
+
+![Settings, Voice: a voice shared by the project](images/member/voice-shared.png)
+
 ## What members can't do
 
-In your organization's Spaces, only owners and admins can:
+In your organization's projects, only owners and admins can:
 
 - Create, configure, clone, archive, delete or transfer agents, or change their instructions, models, tools or computer.
 - Change an agent's setup through chat. Since version 26.1214.5, if you ask, the agent answers "Only your organization's admins can change this bot's setup — ask an admin."
-- Pin, move or reorder agents, or rename and delete sections. When you right-click an agent, you see **Mark as Unread**, **Snooze**, **Export chat** and **Clear conversation**.
-- Invite people, change models for the organization, or add knowledge sources outside a project.
+- Change the shared order of agents in the sidebar. Your own sections and pins are yours to arrange. When you right-click an agent, you see **Mark as Unread**, **Snooze**, **Export chat** and **Clear conversation**.
+- Invite people, change models for the organization, or add knowledge sources outside a workstream.
 
 ![A member's right-click menu on an organization agent](images/member/member-bot-menu.png)
 
-Ask an admin for these. In **Settings**, members see **General**, **Spaces**, **Models** (read-only: "Organization admins choose the models used here"), **Computers**, **Usage** and **Labs**.
+Ask an admin for these. In **Settings**, members see **General**, **Projects**, **Models** (read-only: "Organization admins choose the models used here"), **Computers**, **Usage** and **Labs**.
 
 ![Settings as a member](images/member/settings-member.png)
 
-If your organization gives you a personal space, you manage the agents in it yourself.
+If your organization gives you a personal project, you manage the agents in it yourself.
 
 ## Troubleshooting
 
@@ -288,4 +470,4 @@ If your organization gives you a personal space, you manage the agents in it you
 - **An agent refused to change its setup**: that is expected for members. Ask an admin.
 - **Public links says "Only organization admins can create public links." or "Your organization has turned off public links."**: your organization's rules don't let you create links. Ask an admin to share the file.
 - **Sign-in on your organization's domain sends you somewhere else**: you are signed in with an account from another organization. Sign in with your work account there.
-- **I can't add a file to Artifacts**: add it in a project, or ask an admin to add it to the Space.
+- **I can't add a file to Artifacts**: add it in a workstream, or ask an admin to add it to the project.

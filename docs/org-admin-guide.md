@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize Spaces and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1215.2.
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1216.1.
 
 ## Who it's for
 
@@ -20,21 +20,23 @@ Most steps start in **Settings**: open the account menu (your initial at the bot
 
 ## What admins can do that members cannot
 
-In an organization's Spaces, only owners and admins (and Super Admins) can:
+In an organization's projects, only owners and admins (and Super Admins) can:
 
 - Create, configure, clone, archive and delete agents, and transfer an agent to a new owner.
 - Change an agent's setup through chat (from version 26.1214.5). When a member asks an agent to change its own or another agent's setup, the agent refuses with "Only your organization's admins can change this bot's setup — ask an admin.", and a member cannot approve such a change.
 - Invite and remove members, and change roles.
-- Create Spaces and sections, and pin, move or reorder agents in the sidebar.
+- Create projects, and set the shared order of agents in the sidebar. Sections and pins are personal: each person arranges their own.
 - Add organization models, apps and knowledge sources.
-- Add, move and lock files in a Space's Artifacts.
+- Add, move and lock files in a project's Artifacts.
 - Set the organization's domain, its public link rules and branding, and the Archive.
 
-Agents in a member's own Personal Space are the exception: there the member manages their own agents.
+Agents in a member's own personal project are the exception: there the member manages their own agents.
+
+On Android, admins also find **Approvals**, **Vault**, **Wallet** and **Spending limit** under **More**.
 
 ## Get started
 
-New owners and admins see **Get started** at the top of Home (and the Android inbox), with five steps and a count such as **3 of 5 done**:
+New owners and admins see **Get started** at the top of Home (and at the top of the **Chats** tab on Android), with five steps and a count such as **3 of 5 done**:
 
 1. **Pair your PC**
 2. **Add a bot from a template**
@@ -52,7 +54,7 @@ Each step is ticked off on its own once it is done. Done steps fold into a **Don
 2. Enter the person's **Email** and choose **Invite**. They get an email with a **Join** button that names your organization. You can also choose **Copy invite link** and send the link yourself.
 3. The person appears as **Invited** until they accept.
 4. To change a role, open the **…** menu on a member's row and choose **Make admin** or **Make member**.
-5. To remove someone, choose **Remove**. Spaces only they use pass to you.
+5. To remove someone, choose **Remove**. Projects only they use pass to you.
 
 ![Members: invite by email](images/org-admin/members-invite.png)
 
@@ -70,7 +72,7 @@ People sign in with their Microsoft 365 account, and AgentZ keeps the member lis
 4. Enter a name, for example `AgentZ`. Under **Supported account types**, choose **Accounts in this organizational directory only**.
 5. Under **Redirect URI**, choose **Web** and paste the redirect URI from step 1. Choose **Register**. The web app, the Windows app and the Android app all use this one address.
    If your organization has its own domain (see [Use your organization's own domain](#use-your-organizations-own-domain)), AgentZ also shows **Redirect URI on** your domain ("People who open your domain sign in through this one."). In the app's **Authentication** page, add it as a second **Web** redirect URI.
-6. Open **API permissions → Add a permission → Microsoft Graph → Application permissions** and add **User.Read.All**. If you will limit sign-in to groups or map groups to Spaces, also add **GroupMember.Read.All**. Choose **Grant admin consent** and confirm.
+6. Open **API permissions → Add a permission → Microsoft Graph → Application permissions** and add **User.Read.All**. If you will limit sign-in to groups or map groups to projects, also add **GroupMember.Read.All**. Choose **Grant admin consent** and confirm.
 7. Open **Token configuration → Add optional claim**, choose **ID**, tick **email** and **xms_edov**, and choose **Add**.
 8. Open **Certificates & secrets → Client secrets → New client secret**, choose an expiry and **Add**. Copy the secret's **Value** now; Entra shows it only once.
 
@@ -81,14 +83,12 @@ People sign in with their Microsoft 365 account, and AgentZ keeps the member lis
    2. **Client secret**: the secret's Value. AgentZ encrypts it and never shows it again.
    3. **Email domains**: one per line, for example `contoso.com`. Each must be a verified domain in your tenant.
 2. Optional: under **Only these groups can sign in**, add each security group's Object ID, one per line. Leave it empty to let everyone with an allowed domain in.
-3. Choose the **Space for new people**: the Space new members land in.
-4. Optional: under **Groups that choose a Space**, choose **Add group**, enter a group's Object ID, and pick its **Space** and **Role** (Member or Admin).
+3. Choose the **Project for new people**: the project new members land in.
+4. Optional: under **Groups that choose a project**, choose **Add group**, enter a group's Object ID, and pick its **Project** and **Role** (Member or Admin).
 5. Choose **Save**. Then open the **…** menu next to Microsoft Entra ID and choose **Test sign-in** to check the secret, permissions, groups and domains.
 6. Ask your Super Admin to allow the organization's sign-in. Sign-in and new members only start after that.
 
 ![Entra sign-in setup: redirect URI, tenant and client IDs, secret](images/org-admin/entra-setup.png)
-
-![Entra sign-in setup: group restriction, Space for new people and group-to-Space mapping](images/org-admin/entra-setup-groups.png)
 
 If you later change the tenant ID, client ID or email domains, the approval ends and the Super Admin must allow it again.
 
@@ -99,7 +99,7 @@ If you later change the tenant ID, client ID or email domains, the approval ends
 3. Open **OAuth consent screen**, choose **Internal**, and fill in the app name and support email.
 4. Open **Credentials → Create credentials → OAuth client ID**, choose **Web application**, and add the redirect URIs under **Authorized redirect URIs** (two, or three with your own domain). Choose **Create** and copy the **Client ID** and **Client secret**. Use a new client for this, not one used for Google Drive.
 5. In the [Google Admin console](https://admin.google.com), open **Account → Account settings** and copy the **Customer ID**.
-6. In AgentZ, enter the **Customer ID**, **Client ID**, **Client secret** and **Email domains**. Optionally list group email addresses under **Only these groups can sign in**, choose the **Space for new people**, and map groups under **Groups that choose a Space**. Choose **Save**.
+6. In AgentZ, enter the **Customer ID**, **Client ID**, **Client secret** and **Email domains**. Optionally list group email addresses under **Only these groups can sign in**, choose the **Project for new people**, and map groups under **Groups that choose a project**. Choose **Save**.
 7. Choose **Connect directory** and sign in as a Workspace admin. AgentZ asks only for read-only access to users, group members and domains.
 8. Ask your Super Admin to allow the organization's sign-in.
 
@@ -107,16 +107,19 @@ If you later change the tenant ID, client ID or email domains, the approval ends
 
 Once sign-in is allowed:
 
-1. Open **Settings → Organization → Sign-in**. The page shows **Last sync** (added, updated, removed) and **Next sync**. The sync runs once a day.
-2. Choose **Refresh users now** in the provider's **…** menu to sync at once.
-3. Under **People**, see everyone the providers manage, where they come from, and whether they are still pending their first sign-in.
-4. Optional: turn on **Require Microsoft sign-in for** your domain (or Google) so people on that domain cannot use a password. The owner and Super Admins can still use their password.
+1. Open **Settings → Organization → Sign-in**. Each provider (**Microsoft Entra ID**, **Google Workspace**) has its own heading, starting with its **Sign-in** row. It shows **Last sync**, with its result (for example "2 added, 1 updated, 1 disabled, 1 removed", or **Not synced yet**), and **Next sync**. The sync runs once a day.
+2. To sync at once, choose **Sync now** on the **Last sync** row. It reads **Syncing** while it runs, and **Sync finished** shows the result when it is done. One sync runs at a time, at most once a minute per provider.
+3. Under **People**, see everyone the providers manage. Each person shows their email, when they were synced, and **Last signed in** with the date and time, or **Never signed in**. The status reads **Active**, **Pending** (not signed in yet), **Disabled** or **Removed**; the source (Entra or Google) is added only when the list mixes both.
+4. To find someone, type a name, email, status or group ID in **Search people**, or choose a filter: **Everyone**, **Active**, **Disabled**, **Removed** or **Never signed in**. A row matched by group shows **Group** and the group's name. If nothing matches, choose **Clear filters**.
+5. Optional: turn on **Require Microsoft sign-in for** your domain (or Google) so people on that domain cannot use a password. The owner and Super Admins can still use their password.
 
-![Sign-in configured: last and next sync, require Microsoft sign-in](images/org-admin/sign-in-configured.png)
+![Sign-in: Last sync with Sync now, Next sync and Require Microsoft sign-in](images/org-admin/sign-in-configured.png)
 
-![People synced from Entra](images/org-admin/sign-in-people.png)
+![People synced from Entra, with search, the status filter and last sign-in](images/org-admin/sign-in-people.png)
 
 A person who is removed or disabled in Entra or Google is removed from the organization through the normal removal process. Only people the sync added are removed by it.
+
+**Disabled** means the account is turned off in the directory. **Removed** means it was deleted there or is no longer in the allowed groups. The audit log records each **Sync now** under the admin who chose it, and the daily sync under the system.
 
 ## Use your organization's own domain
 
@@ -139,28 +142,74 @@ On your domain:
 
 Limits: passkeys work only on the server's main address, and after a domain is changed or removed the old one can keep working for up to a minute. To remove the domain, choose **Remove domain** on the same page.
 
-## Organize Spaces and sections
+## Organize projects and sections
 
-A Space is a shared area with its own members, agents, chats and files. A section groups agents in the sidebar.
+A Project is a shared area with its own members, agents, chats and files. A section groups agents in the sidebar.
 
-1. To create a Space, choose **+** at the top of the sidebar and **New space**, then name it.
-2. To manage a Space, open **Settings → Spaces** and choose it, or use the settings icon next to its heading in the sidebar. There you can rename it, choose **Invite** to add organization members (or **Invite by email** and **Copy invite link** for people outside the organization, who then see only this Space), and **Customize** its models, voice, approvals, vault and memory provider.
-3. To create a section, right-click an agent in the sidebar, choose **Move to → New section**, and name it. Drag agents between sections, or use **Move to**.
-4. To rename or delete a section, right-click its heading.
-5. To choose the Space new people land in, set **Space for new people** in **Settings → Organization → Sign-in**.
+1. To create a project, choose **+** at the top of the sidebar and **New project**, then name it.
+2. To manage a project, open **Settings → Projects** and choose it, or use the settings icon next to its heading in the sidebar. There you can rename it, choose **Invite** to add organization members (or **Invite by email** and **Copy invite link** for people outside the organization, who then see only this project), and **Customize** its models, voice, approvals, vault and memory provider.
+3. Sections are personal: each person files their own chats into their own sections (see "Organize your sidebar" in the [Member guide](member-guide.md)). Sections that existed before 26.1216.1 were copied to every member once. The order of agents that admins set stays shared.
+4. To choose the project new people land in, set **Project for new people** in **Settings → Organization → Sign-in**.
 
-![Space settings: members, invite and per-Space settings](images/org-admin/space-settings.png)
+![Project settings: models, voice, approvals and vault for this project](images/org-admin/project-settings.png)
+
+## Group chats
+
+Members can start group chats in your projects and limit them to the people they add (see "Start a group chat" in the [Member guide](member-guide.md)). As an owner or admin you can see every group chat in your organization's projects.
+
+1. In the sidebar, open **Group chats**. It lists group chats in your organization, separate from your own chats.
+2. Use **Search group chats**, or choose the filters icon to filter by project (**All projects** or one project), visibility (**All chats**, **Everyone** or **Restricted**) and whether you're in the chat (**Doesn't include me**, the default, **Includes me** or **With or without me**).
+3. Choose a chat to read it. Its header says where it is and who sees it, for example "In Home, limited to chosen people" or "In Home, seen by everyone in it". If you aren't listed in it, it opens read-only with a **Viewing as admin** bar.
+4. To post, choose **Join this chat**. **Join Surprise party?** warns that members will see that you joined; choose **Join**. The chat then shows, for example, "Dana Owner joined as an admin".
+5. To manage a chat, open its settings: rename it, change its agents, change who can see it, or add and remove people. Archive and delete stay with admins.
+
+![Group chats filters in the sidebar](images/org-admin/admin-group-chats-sidebar.png)
+
+![A restricted chat opened by an admin: Viewing as admin and Join this chat](images/org-admin/admin-group-chat-view.png)
+
+![Join Surprise party?](images/org-admin/admin-group-join-confirm.png)
+
+![The chat after an admin joins](images/org-admin/admin-group-joined-line.png)
+
+On Android, open **More → Group chats**. Filter with **Project**, **Visibility** and **Membership** (**Chats I'm not in** by default). A chat you aren't in opens with "Viewing as admin. This visit is recorded in the audit log." and **Join this chat**; joining asks you to confirm, noting that members will see that you joined and you'll get its notifications.
+
+![Group chats on Android with Project, Visibility and Membership filters](images/org-admin/android-group-chats.png)
+
+![Viewing as admin on Android, with Join this chat](images/org-admin/android-viewing-as-admin.png)
+
+Every time an admin opens a restricted chat they aren't listed in, the audit log records a `chat.admin_viewed` event.
+
+Agent activity from a restricted chat shows only to the people in it and to admins who can view it. What an agent remembers in a restricted chat stays in that chat unless a member shares it to the project.
+
+### Read a member's private chats
+
+**Settings → Organization → Conversations** lets owners and admins read a member's private chats and the restricted group chats they're in. The link shows once someone besides the owner is in the organization.
+
+1. Open **Settings → Organization** and choose **Conversations**. The back arrow next to the title returns to **Organization**.
+2. Under **Member**, pick the person whose chats you want to read.
+3. Narrow the list with **Bot** (**All bots** or one agent), **From** and **To**. Each row says what it is, for example "Restricted group chat in Acme" or "Private chat with Family in Acme". If nothing fits, you see "No chats in this range".
+4. Choose a chat to read it. It opens read-only with the bar "Viewing as admin. This visit is recorded in the audit log.", and its header says, for example, "In Acme, Ada Member's private chat". Private chats have no **Join this chat**.
+
+Members can tell when this applies: in an organization with an owner or admin who can read it, a private chat's notice says "Only you and your organization's admins can see this." instead of "Only visible to you."
+
+![Conversations: a member's private and restricted chats](images/org-admin/conversations.png)
+
+![A chat opened from Conversations, read-only](images/org-admin/conversation-view.png)
+
+To stop new group chats from being limited to chosen people, open **Settings → Organization → Apps and branding**, and under **Chats** turn off **Let group chats be limited to chosen people**. Chats that are already limited stay that way, and admins can always view them.
+
+![The Chats setting: Let group chats be limited to chosen people](images/org-admin/organization-restricted-group-chats.png)
 
 ## Create and configure agents
 
-Only owners and admins configure agents in the organization's Spaces.
+Only owners and admins configure agents in the organization's projects.
 
 1. Choose **+** at the top of the sidebar and **New bot**. Choose a name and, if offered, a template.
 2. Open the agent's chat and choose its name at the top to open the agent panel.
 3. Under **Settings**, set:
    - **Model** and **Thinking** level.
    - **Notifications** for when it finishes or needs input.
-   - **Own computer**: off uses the Space's Team computer; on gives the agent a private computer.
+   - **Own computer**: off uses the project's Team computer; on gives the agent a private computer.
    - **Instructions**: what the agent does and how. **Instruction history** lets you restore an earlier version.
    - **Tools**: turn individual tools on or off.
    - **Voice**, **Call instructions** and **How other bots see it**.
@@ -172,7 +221,7 @@ The panel's **Activity** section lists the agent's latest runs; **See all** open
 
 ![Agent settings: model, thinking, notifications and instructions](images/org-admin/bot-settings-lower.png)
 
-Other actions are in the agent's right-click menu in the sidebar: **Pin**, **Move to**, **Mark as Unread**, **Snooze**, **Edit Profile**, **Duplicate**, **Clone…** (copies its setup to another Space or section; chats, files and routines stay behind), **Transfer ownership…**, **Export chat**, **Clear conversation**, **Archive** and **Delete**. Members see only **Mark as Unread**, **Snooze**, **Export chat** and **Clear conversation**.
+Other actions are in the agent's right-click menu in the sidebar: **Pin**, **Move to**, **Mark as Unread**, **Snooze**, **Edit Profile**, **Duplicate**, **Clone…** (copies its setup to another project or section; chats, files and routines stay behind), **Transfer ownership…**, **Export chat**, **Clear conversation**, **Archive** and **Delete**. Members see only **Mark as Unread**, **Snooze**, **Export chat** and **Clear conversation**.
 
 ![An agent's right-click menu](images/org-admin/bot-menu.png)
 
@@ -181,7 +230,7 @@ Other actions are in the agent's right-click menu in the sidebar: **Pin**, **Mov
 Available from version 26.1214.5. Every agent has an owner, shown as **Owner:** and their name, under the agent's name in the agent panel. An agent acts for its owner: it uses the owner's computer, phone and calendar.
 
 1. Right-click the agent in the sidebar and choose **Transfer ownership…**. You can also open the agent panel, choose **More actions** (**…**) and **Transfer ownership…**. On Android, use **Transfer ownership…** in the agent's Chat settings.
-2. The dialog shows who owns it now. Under **New owner**, choose a member of the agent's Space and choose **Continue**.
+2. The dialog shows who owns it now. Under **New owner**, choose a member of the agent's project and choose **Continue**.
 3. Read what changes and choose **Transfer** (or **Back** to pick someone else). Nothing changes until you choose **Transfer**.
 
 ![The agent panel shows its owner](images/org-admin/bot-owner.png)
@@ -193,19 +242,19 @@ Available from version 26.1214.5. Every agent has an owner, shown as **Owner:** 
 After the transfer:
 
 - The agent is the new owner's: it uses their computer, phone and calendar, and calls go to them.
-- A dedicated agent computer moves with it; the Space's Team computer stays with the Space.
+- A dedicated agent computer moves with it; the project's Team computer stays with the project.
 - On the previous owner's computers it counts as someone else's agent, so it can use them only where they allow other people's agents.
 - Chats and memory stay with the agent. Routines stay with whoever created them.
 - The new owner is notified, and the change is recorded in the organization's audit log.
 
-Only owners, admins and Super Admins can transfer agents. Guests cannot own agents, and agents in a Personal Space cannot be transferred ("Bots in a Personal Space can't be transferred."). If no one else can own it, the dialog says "No one else in this Space can own it. Guests can't own bots."
+Only owners, admins and Super Admins can transfer agents. Guests cannot own agents, and agents in a personal project cannot be transferred ("Bots in a personal project can't be transferred."). If no one else can own it, the dialog says "No one else in this project can own it. Guests can't own bots."
 
 ## Share organization models
 
 Organization models let every member's agents use the same model and key, without each person adding their own.
 
 1. Open **Settings → Organization → Models** and choose **Add model**. Pick the provider and model and enter the API key.
-2. Open **Settings → Models**. Under **Main model**, choose the organization model. Members in your Spaces use these models and see them read-only.
+2. Open **Settings → Models**. Under **Main model**, choose the organization model. Members in your projects use these models and see them read-only.
 3. Under **Approval model**, choose the model that checks agents' actions before they run (the approval checker). It can be an organization model too.
 
 ![Organization models](images/org-admin/org-models.png)
@@ -213,6 +262,10 @@ Organization models let every member's agents use the same model and key, withou
 ![Settings, Models: choosing the approval model](images/org-admin/approval-model.png)
 
 The approval model is used by the **Auto** approval mode ("A model approves routine actions and asks you about the rest"). Without one, Auto shows "Add a model in Settings to use this." Members see the models you choose under **Settings → Models**, with the note "Organization admins choose the models used here."
+
+In a project someone else owns, members also use that owner's fallback, approval, image and video models, billed to the owner. To stop this, turn off **Members can use the project owner's model keys** ("Usage is billed to the project owner") in the organization's **Models** settings. Organization models still apply, and so do the model allowlist and zero data retention rules.
+
+![Organization Models with the project owner's model keys switch](images/org-admin/models-owner-keys.png)
 
 ## Connect apps for members
 
@@ -229,17 +282,17 @@ The Knowledge Agent reads your documents and websites and builds knowledge your 
 2. Choose what to read: **Microsoft 365** (a SharePoint site, library, folder or OneDrive folder), **Website** (a public site from a start page) or **Google Drive**. Microsoft 365 and Google Drive need the organization's connection first (**Connect Microsoft 365**, **Connect Google Workspace**).
 3. Enter the link or **Start page** and choose **Check**. For a website, set **Paths to skip**, **Link depth** and **Most pages**. For a folder, tick the **Folders to read** or leave all unticked to read everything.
 4. Fill in **What it is** and the **Brief for the Knowledge Agent**: who will ask about it, what matters most and what to leave out.
-5. Choose the **Space that gets it** and the **Folder in Artifacts**, or **Let the agent suggest**. Optionally tick **Lock this folder to the Knowledge Agent** so nobody adds or moves files there by hand.
+5. Choose the **Project that gets it** and the **Folder in Artifacts**, or **Let the agent suggest**. Optionally tick **Lock this folder to the Knowledge Agent** so nobody adds or moves files there by hand.
 6. Choose **Start reading**.
 7. When a draft is ready, **Knowledge** shows **Waiting for review (N)**. Choose **Review**, then **Approve and publish**, **Request changes** (with what should change) or **Reject**.
 
 ![Add a knowledge source: Microsoft 365, website or Google Drive](images/org-admin/knowledge-add.png)
 
-Each source shows its versions, last and next check, and **Refresh now**, **Pause** and **Remove**. Project members can add sources to their project; the project's owners review them.
+Each source shows its versions, last and next check, and **Refresh now**, **Pause** and **Remove**. Workstream members can add sources to their workstream; the workstream's owners review them.
 
 ## Organize Artifacts in folders
 
-Each Space has an Artifacts library (the files icon in the left rail). Only admins add, link or move files in a Space's library; members use the files and keep their own in projects.
+Each project has an Artifacts library (the files icon in the left rail). Only admins add, link or move files in a project's library; members use the files and keep their own in workstreams.
 
 1. Open **Artifacts** and choose **Manage folders**.
 2. Enter a **New folder** name, choose where it goes (top level or inside another folder; one level of subfolders), and choose **Create folder**.
@@ -251,23 +304,23 @@ Each Space has an Artifacts library (the files icon in the left rail). Only admi
 
 Files published by the Knowledge Agent carry a **Knowledge Agent** badge with when they were published and last checked. Under **Assigned Artifacts & Resources**, items kept by the agent show **Managed by Knowledge Agent**.
 
-## Projects
+## Workstreams
 
-Projects are open to members too. A project has its own chat, board, **Knowledge & Artifacts** and **Team**.
+Workstreams are open to members too. A workstream has its own chat, board, **Knowledge & Artifacts** and **Team**.
 
-1. Open **Projects** in the left rail and choose **New** (**New project** when the list is empty). Enter a **Name**, choose **Public** or **Private** under **Visibility**, add **Teammates** and **Agents**, and choose **Create project**.
+1. Open **Streams** in the left rail (the **Workstreams** page) and choose **New** (**New workstream** when the list is empty). Enter a **Name**, choose **Public** or **Private** under **Visibility**, add **Teammates** and **Agents**, and choose **Create workstream**.
 2. On **Team**, add members. Every owner has the same rights; choose **Make owner** or **Make member** on a row. The last owner cannot leave until someone else is an owner.
-3. On **Knowledge & Artifacts**, members add files and knowledge sources for the project. Choose **Share to workspace** to share a file with the whole Space.
+3. On **Knowledge & Artifacts**, members add files and knowledge sources for the workstream. Choose **Share to project** to share a file with the whole project.
 
-## Branding and personal spaces
+## Branding and personal projects
 
 1. Open **Settings → Organization → Apps and branding**.
 2. **App name**: what members' Android and Windows apps are called once they sign in here.
 3. **App icon**: used for the Windows shortcut and on public pages.
 4. **Brand colour**: a bar in this colour runs along the top of public pages.
-5. **Give members a personal space**: on gives each person a private space of their own with an assistant; off puts them in the default Space, and unused personal spaces are removed.
+5. **Give members a personal project**: on gives each person a personal project of their own with an assistant; off puts them in the default project, and unused personal projects are removed.
 
-![Apps and branding: app name, icon, personal spaces and member apps](images/org-admin/apps-branding.png)
+![Apps and branding: app name, icon, personal projects and member apps](images/org-admin/apps-branding.png)
 
 ## Control public links
 
@@ -329,7 +382,7 @@ Policies stay off until a location passes the test. Under **Policy**, choose:
 - **Scheduled: idle files**: files stay in AgentZ and move to the Archive at night once nobody has opened them for a while. Set it up in the schedule that appears:
   - **Runs at**: the hour of the nightly run (02:00 by default), in the **Time zone** below. The row shows the **Next run**.
   - **Move files not opened for**: 7 to 3650 days (90 by default). Files never opened count from when they were created.
-  - **Keep in AgentZ**: **Pinned files** (on by default) keeps files pinned to the organization, a project, an agent or knowledge; **Recently shared publicly** keeps files that had a public link in the last 30 days.
+  - **Keep in AgentZ**: **Pinned files** (on by default) keeps files pinned to the organization, a workstream, an agent or knowledge; **Recently shared publicly** keeps files that had a public link in the last 30 days.
   - **Run now** starts a run straight away. **Recent runs** shows each run's progress, for example "Moving 120 of 400", what it moved and what failed.
 
   Live Pages and meeting transcripts are never moved by the schedule. If the provider slows a run down, it pauses and carries on from the same file.
@@ -338,13 +391,15 @@ Policies stay off until a location passes the test. Under **Policy**, choose:
 
 ![Schedule settings, Keep in AgentZ and Recent runs](images/org-admin/archive-schedule-runs.png)
 
-Files are filed as `Archive/<Space>/<Project or Bot>/<YYYY-MM>/` under your folder. Under **Project folders**, choose a project and a folder to send that project's files elsewhere.
+Files go to `Archive/<Project>/<Workstream or Bot>/<YYYY-MM>/` under your folder by default; each part is named after the actual project, workstream or agent. Under **Workstream folders**, choose a workstream and a folder to send that workstream's files elsewhere.
 
-![Archive: location, policy and project folders](images/org-admin/archive-policy.png)
+Files from a private chat or a restricted group chat that nobody shared to the project go to `Archive/<Project>/Restricted chats/<Chat>/<YYYY-MM>/` instead, so you can give that folder narrower access. A private chat's folder is named `Private chat with <Bot>, <Person>`.
+
+![Archive: location, policy and workstream folders](images/org-admin/archive-policy.png)
 
 ### What people see
 
-- Files stay where they were in AgentZ: chat cards, **Artifacts**, project folders, agent recall, search and public links all keep working. The first open of an archived file is a little slower, then cached.
+- Files stay where they were in AgentZ: chat cards, **Artifacts**, workstream folders, agent recall, search and public links all keep working. The first open of an archived file is a little slower, then cached.
 - In **Artifacts**, files show **Archived**, **Waiting to upload** or **Removed from archive**.
 - Editing an archived file writes a new version back to the Archive.
 - AgentZ decides who can open what, as before. Members don't need their own SharePoint access.
@@ -354,7 +409,7 @@ Files are filed as `Archive/<Space>/<Project or Bot>/<YYYY-MM>/` under your fold
 
 The owner of a Page can keep a snapshot of it in the Archive. Open the Page on the web or desktop app and open its **Archive** menu:
 
-- **Archive**: saves a PDF and an HTML copy under `Archive/<Space>/Pages/<YYYY-MM>/`. The live Page keeps working.
+- **Archive**: saves a PDF and an HTML copy under `Archive/<Project>/Pages/<YYYY-MM>/`. The live Page keeps working.
 - **Archive and retire**: does the same, then points the Page's public link at the HTML copy. The Page itself is not deleted.
 - **Put link back on live page**: the public link opens the live Page again.
 
@@ -375,10 +430,11 @@ When something needs you, a notice appears at the top of **Archive**: files remo
 
 - **The Sign-in page says a personal organization cannot use organization sign-in**: sign-in works only in an organization created for a company or team. Ask your Super Admin to create one.
 - **People cannot sign in after setup**: check that the Super Admin has allowed it, that their email domain is listed, and, if you limit sign-in to groups, that they are in one of them. Use **Test sign-in**.
+- **Sync now says "A sync ran less than a minute ago"**: each provider syncs at most once a minute. Wait a minute and try again. If it says a sync is already running, its result appears on the **Last sync** row when it finishes.
 - **The sync removed nobody, or someone is still listed**: a person is removed only when they are inactive in every provider that links them, and only if the sync added them.
 - **A member says the agent refused to change its setup**: that is expected. Make the change yourself in the agent panel, or make the person an admin.
 - **Auto approval is not available ("Add a model in Settings to use this.")**: choose an organization model as the **Approval model** in **Settings → Models**.
-- **Add or Move to folder is missing in Artifacts**: you are not an admin of that Space, or the folder is locked to the Knowledge Agent.
+- **Add or Move to folder is missing in Artifacts**: you are not an admin of that project, or the folder is locked to the Knowledge Agent.
 - **Sign-in fails only on your own domain**: add the provider's **Redirect URI on** your domain to the Entra app or Google OAuth client.
 - **Your domain doesn't open, or shows a certificate error**: check the DNS `A` record points at the server, then open the domain again; HTTPS is issued on first use.
 - **Members see "Only organization admins can create public links." or "Your organization has turned off public links."**: check **Who can create public links** under **Apps and branding**.

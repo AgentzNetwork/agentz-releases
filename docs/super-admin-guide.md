@@ -2,9 +2,9 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and bot computers. It matches AgentZ 26.1215.2.
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and bot computers. It matches AgentZ 26.1216.1.
 
-Everything an organization's owner or admin can do inside their own organization (members, Spaces, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
+Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
 ## Who it's for
 
@@ -25,7 +25,7 @@ AgentZ has three levels of access:
 | Role | Who | Can manage |
 |------|-----|------------|
 | Super Admin | Verified accounts whose email is in `AGENTZ_ADMIN_EMAILS` | The whole server, plus everything in the organizations they belong to |
-| Organization owner or admin | Set per organization in **Settings → Organization → Members** | Their own organization: members, Spaces, agents, models, apps, knowledge sources, sign-in, its own domain, public link rules and the Archive |
+| Organization owner or admin | Set per organization in **Settings → Organization → Members** | Their own organization: members, projects, agents, models, apps, knowledge sources, sign-in, its own domain, public link rules and the Archive |
 | Member | Everyone else | Their own account, chats, files and devices |
 
 Only a Super Admin can:
@@ -84,19 +84,34 @@ If a provider shows **Set by the server's environment**, its keys come from the 
 
 ### Choose which apps the server offers
 
-1. In **Settings → App catalog**, find **Available apps**. It reads **All apps**, **Only N apps** or **All apps except N apps**.
+1. In **Settings → App catalog**, find **Available apps**. It reads **All apps**, **Only N apps** or **All apps except N apps** (shown as **Currently:** while you choose).
 2. Choose **Choose apps** and pick **All apps** (the default), **Only these** or **All except these**.
-3. Use **Search apps** and tick the apps. Chosen apps are listed first.
-4. Check the count line, for example "12 apps offered; every other app is hidden." or "3 apps blocked. Existing connections to them stop working.", then choose **Save**.
+3. Use **Search apps** and tick the apps. Chosen apps are listed first, and the list shows, for example, **Showing 20 of 812 apps**. Apps without a logo show their first letter.
+4. Check the line above **Save**, for example "Saving will offer only 12 apps. Every other app will be hidden." or "Saving will block 3 apps. Their existing connections will stop working.", then choose **Save**.
 
 Blocked apps disappear from every organization's **Integrations** catalog and from agents' tools. Existing connections stay listed, marked **Blocked by your server administrator**, and stop working until the app is allowed again. Organizations can only narrow this list further for their members.
+
+## Group chats across the server
+
+As a Super Admin you see every group chat on the server, including those limited to chosen people.
+
+1. In the sidebar, open **Group chats**. Filter by **Organization**, **Project**, **Visibility** and **Includes me**, or use **Search group chats**.
+2. Choose a chat to read it. It opens read-only with a **Viewing as admin** bar. To post, choose **Join this chat** and confirm with **Join**; members see that you joined as an admin.
+
+See "Group chats" in the [Organization admin guide](org-admin-guide.md) for screenshots.
+
+Each time you open a restricted chat you aren't listed in, the audit log records a `chat.admin_viewed` event, and the chat's header tells its people **Admins can view this chat**.
+
+## Read conversations
+
+Super Admins have the same page as organization admins at **Admin → Conversations**, with an extra organization filter: pick an organization and a member, then filter by **Bot**, **From** and **To**. Chats open read-only, and each one you open is recorded in the audit log. See "Read a member's private chats" in the [Organization admin guide](org-admin-guide.md).
 
 ## Manage users
 
 1. Go to **/admin → Users**.
 2. To create an account:
    1. Enter the **Email** and, optionally, the **Name**.
-   2. Choose an **Organization** to add the person to, or **None (personal workspace only)**. Only organizations you own or administer are listed.
+   2. Choose an **Organization** to add the person to, or **None (personal project only)**. Only organizations you own or administer are listed.
    3. Leave **Temporary password** blank to generate one, or type one of at least 16 characters.
    4. Optionally set an **Account expiry** date; the account is suspended automatically on that date.
    5. Choose **Create user**, then **Copy login** and send the details to the person through a secure channel.
@@ -105,7 +120,7 @@ Blocked apps disappear from every organization's **Integrations** catalog and fr
    - **Reset password** issues a new temporary password.
    - **Suspend** blocks sign-in and ends the person's active sessions at once. **Unsuspend** restores it.
    - The **Account expiry** date sets or clears an automatic suspension date.
-   - **Delete** permanently removes the account and all of its sessions, Spaces, bots, chats, files, secrets and computers. This cannot be undone.
+   - **Delete** permanently removes the account and all of its sessions, projects, bots, chats, files, secrets and computers. This cannot be undone.
 4. Use **Filter by name or email…**, **All statuses**, **All organizations** and **Any expiry** to find accounts.
 
 ![Users: create an account and manage existing ones](images/super-admin/users.png)
@@ -114,7 +129,7 @@ People who sign in with their organization's Microsoft or Google account are cre
 
 ## Create an organization
 
-An organization holds a company's or department's members, Spaces, agents, models and sign-in. Anyone who manages settings can create one; the creator becomes its owner. As Super Admin you typically create the organization for a new customer and then hand it over.
+An organization holds a company's or department's members, projects, agents, models and sign-in. Anyone who manages settings can create one; the creator becomes its owner. As Super Admin you typically create the organization for a new customer and then hand it over.
 
 1. Open the account menu and choose the organization name to open the organization menu.
 2. Choose **New organization**.
@@ -123,7 +138,7 @@ An organization holds a company's or department's members, Spaces, agents, model
 
 ![Create organization](images/super-admin/new-organization.png)
 
-New organizations start with personal spaces turned off: members join the organization's shared Space. The owner can change this under **Settings → Organization → Apps and branding**.
+New organizations start with personal projects turned off: members join the organization's shared project. The owner can change this under **Settings → Organization → Apps and branding**.
 
 ## Allow an organization's Microsoft or Google sign-in
 

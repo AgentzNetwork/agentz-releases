@@ -21,6 +21,6 @@ Releases are published automatically from the AgentZ release workflows. Installe
 
 - [Install AgentZ on a new server](docs/install-new-server.md): the one-command installer, the first Super Admin, Microsoft or Google sign-in, the Windows and Android apps, updates, and install keys.
 - [Super Admin guide](docs/super-admin-guide.md): server-wide tasks: platform updates, all accounts, organizations and their sign-in, the Knowledge Agent, and server defaults.
-- [Organization admin guide](docs/org-admin-guide.md): members, Entra or Google sign-in and user sync, Spaces, agents and ownership, models, apps, knowledge sources, Artifacts folders and branding.
-- [Member guide](docs/member-guide.md): signing in, the apps, chatting with agents, cards and approvals, Activity, Artifacts, projects, and letting agents use your computer.
+- [Organization admin guide](docs/org-admin-guide.md): members, Entra or Google sign-in and user sync, projects, agents and ownership, models, apps, knowledge sources, Artifacts folders and branding.
+- [Member guide](docs/member-guide.md): signing in, the apps, chatting with agents, cards and approvals, Activity, Artifacts, workstreams, and letting agents use your computer.
 - [Microsoft 365, Teams and voice setup](docs/microsoft-365-setup.md): the Entra ID app and its permissions, the Teams bot and phone or Teams calls, step by step with a test after each part.
