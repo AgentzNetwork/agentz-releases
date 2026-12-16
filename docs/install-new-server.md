@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1216.2.
+Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1216.3.
 
 ## Who it's for
 
@@ -70,7 +70,7 @@ Each organization can let its people sign in with their Microsoft 365 (Entra ID)
 An organization can use its own address, for example `https://ai.contoso.com`, for sign-in, invitations, notifications, public links and the apps. The server's main address keeps working for every organization.
 
 1. Point the domain's DNS `A` record at this server.
-2. The organization's owner or an admin enters it under **Connect apps → Integrations → Microsoft 365 & Teams → Organization Custom Domain** and chooses **Apply to Caddy**. HTTPS is issued automatically the first time the domain is opened; no restart is needed.
+2. The organization's owner or an admin enters it under **Settings → Organization → Custom domain** (**Custom hostname**) and chooses **Apply to Caddy**. HTTPS is issued automatically the first time the domain is opened; no restart is needed.
 3. They add the extra redirect address shown in **Settings → Organization → Sign-in** to their Entra app or Google OAuth client. See [Use your organization's own domain](org-admin-guide.md#use-your-organizations-own-domain).
 
 Domains added this way are trusted for sign-in automatically. The installer's **Other organization web addresses** question is only needed for extra addresses that are not set up in the app.

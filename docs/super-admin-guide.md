@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1216.2.
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1216.3.
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -25,7 +25,7 @@ AgentZ has three levels of access:
 | Role | Who | Can manage |
 |------|-----|------------|
 | Super Admin | Verified accounts whose email is in `AGENTZ_ADMIN_EMAILS` | The whole server, plus everything in the organizations they belong to |
-| Organization owner or admin | Set per organization in **Settings → Organization → Members** | Their own organization: members, projects, agents, models, apps, knowledge sources, sign-in, its own domain, public link rules and the Archive |
+| Organization owner or admin | Set per organization in **Settings → Organization → Members** | Their own organization: members, projects, agent ownership and call instructions, approvals, apps, knowledge sources, sign-in, its own domain, public link rules and the Archive |
 | Member | Everyone else | Their own account, chats, files and devices |
 
 Only a Super Admin can:
@@ -36,6 +36,8 @@ Only a Super Admin can:
 - Allow an organization's Microsoft Entra or Google Workspace sign-in, and manage any organization's sign-in without being a member of it.
 - Configure the Knowledge Agent: its model, instructions, tools, limits and refresh schedule.
 - Set the server's default model and key, the agent computer provider, and the MCP OAuth clients for everyone.
+- Connect, test, rotate and disconnect each organization's Memory, Voice, Models and Image and video services, give a project its own memory, voice or models, allow the platform connection, and let members use their own keys.
+- Create, import, duplicate, clone, archive and delete agents in an organization's projects, change their setup, and choose their **Owner**.
 - Grant free access and review plugin submissions.
 - Add local (command-line) MCP servers to agents.
 - Set the server's app catalog credentials under **Settings → App catalog**.
@@ -134,12 +136,103 @@ An organization holds a company's or department's members, projects, agents, mod
 1. At the bottom left of the sidebar, choose your name to open the account menu.
 2. Point to or choose the organization row (the building icon with the current organization's name). The organization menu opens beside it.
 3. Choose **+ New organization**.
+
+   Or open **Settings → Organization**, choose the **…** menu and choose **New organization**. On Android, open **Settings → Organization**, choose **…** (**Organization options**) and choose **New organization**.
+
+   ![Settings, Organization: the … menu with New organization](images/super-admin/org-options-menu.png)
+
 4. Enter a **Name** and choose **Create**.
 5. Open **Settings → Organization → Members** and invite the person who will run it. After they join, open the **…** menu on their row and choose **Make admin**.
 
 ![Create organization](images/super-admin/new-organization.png)
 
 New organizations start with personal projects turned off: members join the organization's shared project. The owner can change this under **Settings → Organization → Apps and branding**.
+
+## Create and configure agents
+
+In an organization's projects, only a Super Admin creates, imports, duplicates, clones, archives and deletes agents, and changes their setup. Org admins can transfer agents and edit their **Call instructions**. In personal projects, people manage their own agents as before.
+
+1. Choose **+** at the top of the sidebar and **New agent**. Choose a name and, if offered, a template.
+2. Under **Owner**, choose who the agent acts for. It defaults to your name with **(you)** and lists the project's members (guests can't own agents). The person you choose is notified, and the audit log records it as for a transfer. **Owner** also appears in **Agent templates** (above the sample) and in **Import an agent** (under **Name**). It is hidden in personal projects and isn't in the Android app yet. Anyone else who tries to choose an owner sees "Only your platform administrator can choose who owns a new agent."
+3. Open the agent's chat and choose its name at the top to open the agent panel.
+4. Under **Settings**, set:
+   - **Model** and **Thinking** level.
+   - **Notifications** for when it finishes or needs input.
+   - **Own computer**: off uses the project's Team computer; on gives the agent a private computer.
+   - **Instructions**: what the agent does and how. **Instruction history** lets you restore an earlier version.
+   - **Tools**: turn individual tools on or off.
+   - **Voice**, **Call instructions** and **How other agents see it**. In an organization's projects, the **Voice** picker offers **Organization default** or **Platform default** (with the voice's name, for example "Organization default (Bella)"), or says "Voice isn't set up for this organization" when no voice connection applies. Personal projects show **Account default**.
+5. Changes save as you make them.
+
+![Agent settings: model, thinking, notifications and instructions](images/super-admin/agent-settings.png)
+
+Other actions are in the agent's right-click menu in the sidebar: **Pin**, **Move to**, **Mark as Unread**, **Snooze**, **Edit Profile**, **Duplicate**, **Clone…** (copies its setup to another project or section; chats, files and routines stay behind), **Transfer ownership…**, **Export chat**, **Clear conversation**, **Archive** and **Delete**.
+
+![An agent's right-click menu](images/super-admin/agent-menu.png)
+
+## Connect organization services
+
+Each organization has its own connections for **Memory**, **Voice**, **Models** and **Image and video**. Only a Super Admin can connect, change, test or remove them, and only a Super Admin can change the switches below. Org owners and admins see them read-only, and members can't open **Services**. Anyone else who tries sees "Only a Super Admin can change this organization's services."
+
+### Connect a service
+
+1. Open **Settings → Organization** for the organization and choose **Services**. There is one card per service.
+2. On a card, choose **Connect**. Enter a **Label** and the **API key**. For models, also enter the **Main model** and the **Fallback models** (model IDs in order, separated by commas). Then save.
+3. Choose **Test**. **Status** shows **Working**, **Failing** or **Not tested yet**, with when it was last tested.
+
+![Services: one card per service, with connection and status](images/super-admin/organization-services.png)
+
+![Connect a service: label, API key and models](images/super-admin/organization-services-connect.png)
+
+Each card's **Connection** row shows the provider, the label, the last four characters of the key (for example "•••• 1234") and, for models, the **Main**, **Fallback**, **Image** and **Video** models. The footer shows who changed it last and when.
+
+### Change or remove a connection
+
+- **Edit**: change the label or models. Leave **API key** blank to keep the current key.
+- **Rotate key**: enter the **New API key**. The provider and settings stay the same.
+- **Disconnect**: remove the connection. The feature is off for the organization unless a fallback applies (see below).
+
+Keys are stored per organization and never shown again after you save them. Every change is recorded in the audit log as **org.service.changed**, with who made it, the service and the provider, but never the key. Deleting an organization removes all of its service keys.
+
+### Allow the platform connection
+
+Each card has a switch, for example **Allow platform memory** or **Allow platform voice**. When it is on, the server's own connection (see [Set platform defaults](#set-platform-defaults)) stands in when the organization has none. It is off by default, except **Models**, which stays on for organizations that already run on the server's models.
+
+For memory, AgentZ warns: "Memories will be stored in the platform's provider account, not the organization's."
+
+![Allow platform memory, with its warning](images/super-admin/organization-services-platform-fallback.png)
+
+### Let members use their own keys
+
+Under **Members' own keys**, turn on **Members may use their own keys** ("Lets members connect their own key for their own runs. Off by default."). When it is on, a member's own key applies only to their own runs in this organization, and members can keep their own models or voice for a project.
+
+![Members' own keys](images/super-admin/organization-services-personal-keys.png)
+
+### How agents pick a connection
+
+For each service, agents use the first of these that applies:
+
+1. The project's own connection, set by a Super Admin.
+2. The organization's connection.
+3. The member's own key, if **Members may use their own keys** is on.
+4. The platform connection, if the **Allow platform** switch for that service is on.
+5. None: the feature is off, and people see a message such as "Your organization hasn't set up voice. Ask a Super Admin."
+
+Only a Super Admin can give a single project its own memory, voice or models. Org admins can see such an override but not change it; if they try, they see "Only a Super Admin can give a Project its own memory, voice or models." Approvals and Vault overrides stay with Org admins.
+
+Personal projects outside an organization work as before: the person's own key, then the platform connection.
+
+After updating to 26.1216.3, members' own keys stop applying in an organization's projects until you turn on **Members may use their own keys** for that organization. If an organization's agents ran on a Super Admin's own Hindsight memory and ElevenLabs voice, the update copies them into that organization's **Memory** and **Voice** connections. Check **Services** for each organization after updating.
+
+## Set platform defaults
+
+**Settings → Platform defaults** ("The server's own memory, voice and models, which organizations can fall back to.") holds the server's own **Memory**, **Voice**, **Models** and **Image and video** connections. Organizations use them only where you turn on the **Allow platform** switch for that service.
+
+Values set in the server's deployment environment appear on each card under **From the server's environment**: "Read-only. Edit them on the server, then restart to apply."
+
+![Platform defaults](images/super-admin/platform-defaults.png)
+
+In **Settings → Usage**, calls made on these connections show **Platform** under **Billed to**, so you can recharge them.
 
 ## Allow an organization's Microsoft or Google sign-in
 

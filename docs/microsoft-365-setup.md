@@ -13,6 +13,12 @@ Each part ends with tests, so you know it works before you move on.
 Parts 2, 3 and 4 are optional. Part 1 is needed for the bot tools, and its Entra app is also how
 each agent's own account signs in.
 
+Sign-in and Microsoft 365 are separate. **Sign-in** (Settings → Organization → Sign-in) lets people
+sign in to AgentZ with their Microsoft account; see the
+[Organization admin guide](org-admin-guide.md#set-up-microsoft-entra-sign-in). **Microsoft 365**
+(Settings → Organization → Microsoft 365) gives agents access to mail, calendar, files, Teams and
+calls. You can set up either one without the other.
+
 ## Before you start
 
 You need:
@@ -25,15 +31,19 @@ You need:
 - **A service account:** a licensed Microsoft 365 user the bots act as, for example
   `agentz@yourcompany.com`. Bots read and send mail, files and messages as this account, so give it
   access only to what the bots should see. A dedicated account is safer than an administrator's own.
-- **Voice (part 3):** an ElevenLabs connection on the AgentZ account of the person who owns the voice
-  bot (Settings, Voice). Calls use ElevenLabs live transcription and its voices.
+- **Voice (part 3):** an ElevenLabs connection for the organization, set up by a Super Admin under
+  **Settings → Organization → Services**. Calls use ElevenLabs live transcription and its voices.
 
 ### Step 0: pick the address and copy the four URLs
 
-1. In AgentZ, open **Settings → Integrations → Microsoft 365**.
-2. If this organisation uses its own hostname (for example `ai.yourcompany.com`), set it first under
-   **Organization Custom Domain** and click **Apply to Caddy**. Point the hostname's DNS `A` record at
-   the server before you do: HTTPS is issued on first use. The URLs below change to that hostname.
+1. In AgentZ, open **Settings → Organization → Microsoft 365** (right after **Sign-in**; owners and
+   admins only). **Connect apps → Integrations → Microsoft 365 & Teams** opens the same page.
+
+   ![Settings, Organization, Microsoft 365](images/org-admin/m365-settings.png)
+
+2. If this organisation uses its own hostname (for example `ai.yourcompany.com`), set it up first:
+   see [Use your organization's own domain](org-admin-guide.md#use-your-organizations-own-domain).
+   The URLs below then use that hostname.
 3. Copy the four URLs under **Azure & Entra ID Callback Endpoints** into a note:
    - **Entra ID OAuth Redirect URI**: `https://<host>/api/oauth/microsoft/callback`
    - **Teams Bot Messaging Endpoint (Per-Org)**: `https://<host>/api/messaging/teams/webhook/<org-id>`
@@ -88,9 +98,11 @@ These are delegated permissions: bots can only reach what the service account it
 
 ### 1.4 Connect AgentZ
 
-1. Back in **Settings → Integrations → Microsoft 365**, section **1. SharePoint, OneDrive & Outlook**.
+1. Back in **Settings → Organization → Microsoft 365**, section **1. SharePoint, OneDrive & Outlook**.
 2. Choose **Bring Your Own Entra App**.
-3. Enter **Tenant ID**, **Application (Client) ID** and **Client Secret**, then **Save**.
+3. Enter **Tenant ID**, **Application (Client) ID** and **Client secret**, then choose
+   **Save M365 Configuration**. Once a secret is saved, the field shows **Saved** ("Saved. Enter a new
+   one to replace it."); leave it as is to keep the secret.
 4. Click **Connect Microsoft 365**, sign in as the **service account**, and accept.
 5. The section shows **Connected** with the account's email.
 
@@ -152,7 +164,7 @@ its reply is posted back in the same chat.
 
 ### 2.3 Connect AgentZ
 
-1. In **Settings → Integrations → Microsoft 365**, section **2. Microsoft Teams Messaging**, turn the
+1. In **Settings → Organization → Microsoft 365**, section **2. Microsoft Teams Messaging**, turn the
    switch on.
 2. **Teams Bot App ID:** the bot's Application (client) ID.
 3. **App password:** the client secret **Value** of that app.
@@ -249,9 +261,11 @@ The **ACS Voice Media WebSocket** URL needs no setup in Azure: AgentZ hands it t
 
 ### 3.5 Connect AgentZ
 
-1. The person who owns the voice bot connects **ElevenLabs** in **Settings → Voice** and accepts the AI
-   data-sharing prompt. Without it calls are answered but cannot hear or speak.
-2. In **Settings → Integrations → Microsoft 365**, section **3. Voice**, turn the switch on and enter:
+1. Make sure the organization has an **ElevenLabs** voice connection. A Super Admin connects it in
+   **Settings → Organization → Services** (see the
+   [Super Admin guide](super-admin-guide.md#connect-organization-services)). Without it calls are
+   answered but cannot hear or speak.
+2. In **Settings → Organization → Microsoft 365**, section **3. Microsoft Teams Voice Calls**, turn the switch on and enter:
    - **ACS connection string** from 3.1
    - **Teams Resource Account / Caller ID**: the ACS phone number (`+…`) from 3.2, or
      `8:orgid:<object-id>` from 3.3
@@ -300,6 +314,14 @@ already granted.
 ### 4.2 Connect the agent's account
 
 1. In AgentZ, open the agent, then its **Microsoft 365** section.
+   The section appears only after Part 1 (**Tenant ID**, **Application (Client) ID** and **Client secret**) is
+   saved and connected. Until then, owners and admins see a **Microsoft 365** card that says "Set up
+   Microsoft 365 for your organization first", with **Open Microsoft 365 settings**. On Android, the
+   same line appears under **Microsoft 365** in the agent's settings, with "Organization owners and
+   admins set it up in Organization settings on the web."
+
+   ![The agent's Microsoft 365 card before Part 1 is set up](images/org-admin/m365-agent-setup-card.png)
+
 2. **Connect its own account**, and sign in as the agent's user (not your own).
 3. The section now shows **Uses its own account: ava@yourcompany.com**. **Test** confirms it.
 
@@ -348,7 +370,7 @@ AgentZ, which hands calls to this number to the agent. Calls the agent places sh
 | Teams messages get no reply                                             | The messaging endpoint is wrong, the Teams channel is not enabled on the Azure Bot, the app password is not the app's secret Value, or no Default Teams Bot is set.                       |
 | The Teams app is not found in Teams                                     | It is not approved in Teams admin center, or a permission policy blocks it.                                                                                                               |
 | Calls ring but are not answered                                         | The Event Grid subscription is missing or filtered to other events, the Voice switch is off, or the connection string is wrong.                                                           |
-| Calls connect but stay silent                                           | The voice bot's owner has no ElevenLabs connection or has not accepted data sharing (3.5 step 1).                                                                                         |
+| Calls connect but stay silent                                           | The organization has no ElevenLabs voice connection (3.5 step 1). Ask a Super Admin.                                                                                                      |
 | The bot cannot call Teams users                                         | `Set-CsTeamsAcsFederationConfiguration` was not run with your immutable resource ID, the change has not propagated yet (allow 24 hours), or the person called has no Teams Phone licence. |
 
 ## Security notes

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1216.2.
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1216.3.
 
 ## Who it's for
 
@@ -22,11 +22,11 @@ Most steps start in **Settings**: open the account menu (your initial at the bot
 
 In an organization's projects, only owners and admins (and Super Admins) can:
 
-- Create, configure, clone, archive and delete agents, and transfer an agent to a new owner.
-- Change an agent's setup through chat (from version 26.1214.5). When a member asks an agent to change its own or another agent's setup, the agent refuses with "Only your organization's admins can change this agent's setup — ask an admin.", and a member cannot approve such a change.
+- Transfer an agent to a new owner, and edit an agent's **Call instructions**. Creating, configuring, cloning, archiving and deleting agents is for Super Admins (see [Agents in your organization](#agents-in-your-organization)).
+- Change organization setup through chat: groups, projects, MCP servers, connected apps, skills and email addresses. When a member asks an agent for these, the agent refuses with "Only your organization's admins can change this agent's setup — ask an admin.", and a member cannot approve such a change. Agent setup itself (creating, archiving or updating agents, their instructions or models) is for Super Admins: asked by a member or an Org admin, the agent answers "Only your platform administrator can change an agent's setup in this organization. Organization admins can change its call instructions in the agent's settings."
 - Invite and remove members, and change roles.
 - Create projects, and set the shared order of agents in the sidebar. Sections and pins are personal: each person arranges their own.
-- Add organization models, apps and knowledge sources.
+- Add apps and knowledge sources, and choose the approval model. Memory, voice, models and image and video connections are managed by your Super Admin.
 - Add, move and lock files in a project's Artifacts.
 - Set the organization's domain, its public link rules and branding, and the Archive.
 
@@ -44,7 +44,7 @@ New owners and admins see **Get started** at the top of Home (and at the top of 
 4. **Try an approval** (**Try it**)
 5. **Publish a Page** (**Ask for a Page**)
 
-Each step is ticked off on its own once it is done. Done steps fold into a **Done:** row, and **You're all set** shows when all five are done. Choose **×** (**Hide Get started**) to hide it, and turn on **Show Get started** in **Settings > General** to bring it back. Members see the same list with **Meet your agents** and **Try a Page** instead.
+Each step is ticked off on its own once it is done. Done steps fold into a **Done:** row, and **You're all set** shows when all five are done. Choose **×** (**Hide Get started**) to hide it, and turn on **Show Get started** in **Settings → General** to bring it back. In an organization's projects, Org admins don't see **Add an agent from a template**; it stays for Super Admins and in personal projects. Members see the same list with **Meet your agents** and **Try a Page** instead.
 
 ## Invite members
 
@@ -59,6 +59,10 @@ Each step is ticked off on its own once it is done. Done steps fold into a **Don
 If the organization uses Microsoft or Google sign-in, you do not need to invite people one by one: they are added when they first sign in or when the daily sync runs.
 
 ## Set up Microsoft Entra sign-in
+
+Sign-in and Microsoft 365 are separate. **Settings → Organization → Sign-in** lets people sign in to AgentZ with their Microsoft account. **Settings → Organization → Microsoft 365** gives agents access to mail, calendar, files, Teams and calls (see [Microsoft 365, Teams and voice setup](microsoft-365-setup.md)). You can set up either one without the other. Each page links to the other: **Sign-in** says "Agents' Microsoft 365 access is set up under Microsoft 365."
+
+![Sign-in, with the link to Microsoft 365](images/org-admin/sign-in-m365-link.png)
 
 People sign in with their Microsoft 365 account, and AgentZ keeps the member list in step with Entra.
 
@@ -124,10 +128,12 @@ A person who is removed or disabled in Entra or Google is removed from the organ
 Your organization can have its own web address, for example `ai.contoso.com`. Sign-in, invitations, notifications, public links and the apps then use it. The server's main address keeps working for everyone, so existing links don't break.
 
 1. Ask your IT team to point the domain's DNS `A` record at the AgentZ server. HTTPS is issued automatically the first time the domain is opened.
-2. In AgentZ, choose **Connect apps** at the bottom of the sidebar, then **Integrations → Microsoft 365 & Teams**.
-3. Under **Organization Custom Domain (Automatic Caddy HTTPS)**, enter the **Custom hostname** and choose **Apply to Caddy**. The callback addresses on that page change to the new domain.
+2. In AgentZ, open **Settings → Organization → Custom domain**.
+3. Enter the **Custom hostname**, for example `ai.contoso.com`, and choose **Apply to Caddy**. The result appears below, for example "ai.contoso.com points to this server and HTTPS is ready." The callback addresses on the **Microsoft 365** page change to the new domain. To stop using the domain, choose **Remove domain**.
 4. In **Settings → Organization → Sign-in**, open each provider's setup and add the extra redirect address it shows (**Redirect URI on** your domain for Entra, **Sign-in redirect URI on** your domain for Google) to your Entra app or Google OAuth client. Without it, the provider refuses sign-in on your domain.
 5. Tell members to use the new address in the browser and as the server address in the Windows and Android apps.
+
+![Settings, Organization, Custom domain](images/org-admin/custom-domain.png)
 
 ![Entra setup with the extra redirect URI for the organization's domain](images/org-admin/entra-domain-redirect.png)
 
@@ -198,30 +204,32 @@ To stop new group chats from being limited to chosen people, open **Settings →
 
 ![The Chats setting: Let group chats be limited to chosen people](images/org-admin/organization-restricted-group-chats.png)
 
-## Create and configure agents
+## Agents in your organization
 
-Only owners and admins configure agents in the organization's projects.
+In the organization's projects, only a Super Admin creates, imports, duplicates, clones, archives and deletes agents, and changes their setup. As an Org admin you can open an agent's settings, change its **Call instructions** and your own **Notifications**, and transfer it to a new owner. The panel says "Only your platform administrator can change this agent's setup. You can change its call instructions and your notifications." Your platform administrator is the Super Admin.
 
-1. Choose **+** at the top of the sidebar and **New agent**. Choose a name and, if offered, a template.
-2. Open the agent's chat and choose its name at the top to open the agent panel.
-3. Under **Settings**, set:
-   - **Model** and **Thinking** level.
-   - **Notifications** for when it finishes or needs input.
-   - **Own computer**: off uses the project's Team computer; on gives the agent a private computer.
-   - **Instructions**: what the agent does and how. **Instruction history** lets you restore an earlier version.
-   - **Tools**: turn individual tools on or off.
-   - **Voice**, **Call instructions** and **How other agents see it**.
-4. Changes save as you make them.
+1. Open the agent's chat and choose its name at the top to open the agent panel.
+2. Under **Settings**, **Model**, **Voice**, read replies aloud, **Own computer**, built-in tools and skills are view-only. **Instructions**, **Instruction history** and **How other agents see it** are hidden.
+3. Edit **Call instructions**: how the agent behaves on voice calls, added after the organization's call instructions. Changes save as you make them.
+4. Turn **Notifications** on or off for yourself.
+
+If you try to change anything else, AgentZ answers "Only your platform administrator can change this agent's setup. Organization admins can change its call instructions." You can also ask an agent in chat to update its call instructions. Asking it to change anything else gets "Only your platform administrator can change an agent's setup in this organization. Organization admins can change its call instructions in the agent's settings." The organization-wide call instructions under **Settings → Organization → Voice calls** stay yours to edit.
 
 The panel's **Activity** section lists the agent's latest runs; **See all** opens the full list with filters. See "See an agent's activity" in the [Member guide](member-guide.md).
 
 ![The agent panel: computer, routines and settings](images/org-admin/bot-settings.png)
 
-![Agent settings: model, thinking, notifications and instructions](images/org-admin/bot-settings-lower.png)
+The agent's right-click menu in the sidebar shows **Pin**, **Move to**, **Mark as Unread**, **Snooze**, **Edit Profile** (opens its settings, view-only apart from **Call instructions**), **Transfer ownership…**, **Export chat** and **Clear conversation**. In the agent panel's **…** menu you keep **Transfer ownership…** and **Clear conversation**. **New agent**, **Agent templates** and **Import an agent** are not shown to you in the organization's projects.
 
-Other actions are in the agent's right-click menu in the sidebar: **Pin**, **Move to**, **Mark as Unread**, **Snooze**, **Edit Profile**, **Duplicate**, **Clone…** (copies its setup to another project or section; chats, files and routines stay behind), **Transfer ownership…**, **Export chat**, **Clear conversation**, **Archive** and **Delete**. Members see only **Mark as Unread**, **Snooze**, **Export chat** and **Clear conversation**.
+On Android, the agent's settings show the same banner. **Notifications** and **Call instructions** are editable. The name, avatar, **Model**, **Thinking**, **Own computer**, **Read replies aloud**, **Voice**, **Reply in short texts** and the permission switches are view-only: they show their value as plain text, such as **On** or **Off**. **Instructions**, their history, **How other agents see it** and **Export** are hidden. The agent profile no longer offers **Duplicate**, **Archive**, **Delete** or **Get an email address**; chat export and **Clear conversation** stay. In the organization's projects, **+** doesn't offer **New agent** or **Import an agent**, and a template's **Create agent** button reads "Only your platform administrator can create agents here." (Your platform administrator is the Super Admin.)
 
-![An agent's right-click menu](images/org-admin/bot-menu.png)
+![The + menu on Android for an Org admin in an organization's project](images/org-admin/android-create-menu-org.png)
+
+![An agent's profile on Android for an Org admin: Export chat and Clear conversation](images/org-admin/android-agent-actions.png)
+
+![Agent settings on Android for an Org admin: the banner, Notifications editable, the rest shown as plain values](images/org-admin/android-agent-settings.png)
+
+In your personal project, nothing changes: you create, import and configure your own agents there.
 
 ## Transfer ownership of an agent
 
@@ -245,23 +253,32 @@ After the transfer:
 
 Only owners, admins and Super Admins can transfer agents. Guests cannot own agents, and agents in a personal project cannot be transferred ("Agents in a personal project can't be transferred."). If no one else can own it, the dialog says "No one else in this project can own it. Guests can't own agents."
 
-## Share organization models
+## See your organization's services
 
-Organization models let every member's agents use the same model and key, without each person adding their own.
+Your organization's **Memory**, **Voice**, **Models** and **Image and video** connections are managed by your platform administrator (the Super Admin). You can see them but not change them. Sign-in (Microsoft Entra, Google Workspace) and Microsoft 365 stay with you.
 
-1. Open **Settings → Organization → Models** and choose **Add model**. Pick the provider and model and enter the API key.
-2. Open **Settings → Models**. Under **Main model**, choose the organization model. Members in your projects use these models and see them read-only.
-3. Under **Approval model**, choose the model that checks agents' actions before they run (the approval checker). It can be an organization model too.
+1. Open **Settings → Organization** and choose **Services**. The page shows "Managed by your platform administrator."
+2. Each card shows the provider, its label, the last four characters of the key, its status (**Working**, **Failing** or **Not tested yet**) and when it was last tested. Switches such as **Allow platform voice** and **Members may use their own keys** show as **On** or **Off**.
+3. Choose **See usage** to see what the services cost (see [Review usage](#review-usage)).
 
-![Organization models](images/org-admin/org-models.png)
+A project can also have its own memory, voice or models, set by a Super Admin. You can see it but not change it.
+
+![Services, read-only for Org admins](images/org-admin/services.png)
+
+On Android, open **Settings → Organization → Services** to see the same cards read-only. A service without a connection shows **Not connected** ("Off until your platform administrator connects it.", meaning the Super Admin), and **Members' own keys** shows whether members may use their own keys, for example **Not allowed**.
+
+![Services on Android](images/org-admin/android-services.png)
+
+If a service has no connection, the feature is off and members see a message such as "Your organization hasn't set up voice. Ask a Super Admin." Ask your Super Admin to connect it, to allow the platform connection, or to turn on **Members may use their own keys**.
+
+### Choose the approval model
+
+1. Open **Settings → Models**.
+2. Under **Approval model**, choose the model that checks agents' actions before they run (the approval checker).
 
 ![Settings, Models: choosing the approval model](images/org-admin/approval-model.png)
 
-The approval model is used by the **Auto** approval mode ("A model approves routine actions and asks you about the rest"). Without one, Auto shows "Add a model in Settings to use this." Members see the models you choose under **Settings → Models**, with the note "Organization admins choose the models used here."
-
-In a project someone else owns, members also use that owner's fallback, approval, image and video models, billed to the owner. To stop this, turn off **Members can use the project owner's model keys** ("Usage is billed to the project owner") in the organization's **Models** settings. Organization models still apply, and so do the model allowlist and zero data retention rules.
-
-![Organization Models with the project owner's model keys switch](images/org-admin/models-owner-keys.png)
+The approval model is used by the **Auto** approval mode ("A model approves routine actions and asks you about the rest"). Without one, Auto shows "Add a model in Settings to use this."
 
 ## Connect apps for members
 
@@ -341,7 +358,7 @@ The Archive keeps your organization's files in your own SharePoint site or Googl
 
 ### Before you start
 
-- For SharePoint: the organization's Microsoft 365 connection must be set up (**Connect apps → Integrations → Microsoft 365 & Teams**), including its tenant ID, and a SharePoint admin must grant the app access to one site.
+- For SharePoint: the organization's Microsoft 365 connection must be set up (**Settings → Organization → Microsoft 365**), including its tenant ID, and a SharePoint admin must grant the app access to one site.
 - For Google Drive: the organization's Google Workspace connection must be set up, with the `drive` scope on its consent screen. Create a Shared Drive for the Archive (for example `AgentZ Archive`) and add the Workspace service account to it as **Content manager**.
 
 ### Pick a SharePoint location
@@ -428,7 +445,7 @@ When something needs you, a notice appears at the top of **Archive**: files remo
 
 1. Open **Settings → Usage**. Filter by **Project**, agent and **Model**, and pick a **Date range** (**Today**, **7 days**, **30 days** or **All time**).
 2. **Type** splits calls and cost into **Chat models**, **Images**, **Videos** and **Voice**. Voice counts each speech request, live transcription and phone call on your own voice key. Its cost shows as **—**: "Voice providers don't report cost, so totals exclude voice.", and the **Cost** total says **Excludes voice**.
-3. **Billed to** shows who pays: a person, **Organization key**, or **Former member**. Calls made on someone else's shared key count under the key's owner, with a note such as "Includes 97 calls by others using Mark's API key".
+3. **Billed to** shows who pays: **Organization key** (your organization's connection), **Platform** (the server's own connection), a project's name (that project's own connection) or a member's name (their own key, where allowed). Calls by people or projects that no longer exist show **Former member** or **Deleted Project**.
 
 ![Usage: totals, Type and Billed to](images/org-admin/usage.png)
 

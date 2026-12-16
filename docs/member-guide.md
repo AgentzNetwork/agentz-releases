@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1216.2.
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1216.3.
 
 ## Who it's for
 
@@ -48,6 +48,8 @@ Your admin shares download links, usually `https://<your address>/downloads/Agen
 The bar at the bottom of the Android app has **Home**, **Chats**, **Artifacts**, **Board** and **More**. The badge on **Home** counts what needs you. Your agents are rows in **Chats**. **More** holds your profile, **Workstreams**, **Board**, **Integrations**, **Skills**, **Artifacts** and Pages shared with you, then settings such as **General** and **Models**, **Computers**, **This phone** and the organization switcher.
 
 On the Android **Board** tab, the chip at the top right filters the tickets: **All tickets**, **Open tickets** or **Archived**. An empty board says "No tickets yet"; with a filter on, "No matching tickets". Pull down to refresh.
+
+![The Board tab on Android with its filter open](images/member/android-board-filter.png)
 
 Both apps update themselves. The app may show your organization's own name and icon.
 
@@ -177,9 +179,11 @@ On Android, the **Chats** tab shows the same sections and private chats:
 
 1. Long-press a chat, or a private chat under its agent, to open its sheet: **Pin**, **Rename…** (private chats), and under **Move to** your sections, **No section** and **New section**.
 2. An empty section says "Long-press a chat and choose Move to."
-3. **+** at the top offers what you can create: **New private chat with…**, **New group chat**, **New section** and, if your organization allows it, **New personal project**. Admins also see **New agent** and **Import an agent**. **New section** says "Create a section to file chats in. Only you see your sections."
+3. **+** at the top offers what you can create: **New private chat with…**, **New group chat**, **New section** and, if your organization allows it, **New personal project**. In your personal project, and for Super Admins, it also offers **New agent** and **Import an agent**. **New section** says "Create a section to file chats in. Only you see your sections."
 
 ![A private chat's sheet on Android with Pin, Rename and Move to](images/member/android-private-row-sheet.png)
+
+![The + menu on Android for a Super Admin, or in a personal project](images/member/android-create-menu.png)
 
 ![Pinned, coloured sections, Chats, and private chats under their agents](images/member/sidebar-sections.png)
 
@@ -286,7 +290,7 @@ On Android, tap **Home** in the bottom bar. It shows **Needs you**, where you an
 2. Type to search. Results are grouped under **Needs you**, **Recent**, **Agents**, **Chats** (including messages), **Pages**, **Files**, **Workstreams**, **People**, **Present**, **Actions** and **Settings**.
 3. To narrow the search, choose a chip: **All**, **Agents**, **Chats**, **Files**, **Workstreams**, **People** or **Actions**. If nothing matches, choose **Search all instead**. To switch to another project, type its name or "project" and choose **Switch to** and its name.
 4. Use the arrow keys to move and Enter to open. On a **Needs you** row, Enter opens it for review.
-5. Type > first to list only actions, for example **New chat**, **Present…**, **New group chat**, **Switch to dark theme**, **Keyboard shortcuts** or a settings page by name. Admins also see **New agent**.
+5. Type > first to list only actions, for example **New chat**, **Present…**, **New group chat**, **Switch to dark theme**, **Keyboard shortcuts** or a settings page by name. In your personal project, and for Super Admins, you also see **New agent**, **Agent templates** and **Import an agent**.
 
 **Approvals queue** leads **Needs you** when approvals are waiting and shows how many, for example **2 waiting**. Press Ctrl+/ for all keyboard shortcuts. In the Windows app, Ctrl+1 to Ctrl+9 opens the first nine agents.
 
@@ -398,9 +402,9 @@ Your agents use your computer only in chats you start with them, never from rout
 
 ## Import an agent
 
-You can bring an agent over from OpenClaw, Hermes Agent, Grok Bot, another AgentZ server or another assistant such as ChatGPT or Claude. It becomes a new agent in the project you have open, next to your other agents.
+You can bring an agent over from OpenClaw, Hermes Agent, Grok Bot, another AgentZ server or another assistant such as ChatGPT or Claude. It becomes a new agent in the project you have open, next to your other agents. In an organization's projects only a Super Admin can import agents; in your personal project you can.
 
-1. On the web or Windows app, open **Settings → General** and choose **Import an agent**. On Android, admins can also tap **+** on the **Chats** tab and choose **Import an agent**.
+1. On the web or Windows app, open **Settings → General** and choose **Import an agent**. On Android, you can also tap **+** on the **Chats** tab and choose **Import an agent**.
 2. Pick where the agent comes from. OpenClaw and Hermes need the agent's folder or a backup of it, so use the web or Windows app for those.
 3. For Grok Bot or another assistant, under **1. Send this prompt to your assistant** choose **Copy prompt** and send it to your old assistant. Under **2. Paste the reply**, paste its whole reply, or choose **Choose a file instead**, then choose **Continue**.
 4. For an AgentZ agent, choose the export files from that agent's **Export**.
@@ -412,42 +416,40 @@ Routines come over paused, and the agent asks before it uses an MCP server. The 
 
 ![Review import with Name, Instructions and Memory, on Android](images/member/android-import-review.png)
 
-## Settings shared by your project
+## Settings provided by your organization
 
-In a project someone else owns, your agents can use the memory, models and voice the project owner set up. Each shows who set it and who pays for it, and your own choices always come first.
+In an organization, your agents use the memory, voice and models your organization provides. **Settings → Memory**, **Settings → Voice** and **Settings → Models** show them read-only, marked "Provided by your organization", or "Set for this project by a Super Admin" when a project has its own.
 
-### Memory
+1. Open **Settings → Memory**, **Voice** or **Models** to see the provider your agents use.
+2. If your organization allows it, choose **Use my own key** to connect your own. Your key applies only to your own runs in that organization. Without the button, your own keys don't apply in the organization's projects.
+3. If a feature is off, you see a message such as "Your organization hasn't set up voice. Ask a Super Admin." Ask your organization's admin.
 
-1. Open **Settings → Memory**.
-2. If your project's agents use a memory provider someone else connected, **Memory provider** shows it read-only: its name and connection, for example **Hindsight Cloud**, "Used in Project Foundry, set by Sam Admin", its default scope (**Isolated** or **Shared**) and **Connected**.
-3. **Your own provider** is for projects you own. Connecting one doesn't change the provider that project's agents use.
+![Settings, Memory: provided by your organization](images/member/memory-provided.png)
 
-![Settings, Memory: the provider a project's agents use](images/member/memory-provider.png)
+![Settings, Voice: provided by your organization](images/member/voice-provided.png)
 
-### Models
+The Android app shows the same in **Settings → Voice**, **Models** and **Memory**.
 
-**Settings → Models** shows the models your agents use in that project, including the owner's fallbacks and their approval, image and video models. Each row shows, for example, "Used in Harbour Labs, set by Ada Lovelace" and "Billed to Ada Lovelace". Runs on the owner's key are billed to the owner, and neither of you sees the other's keys. Choose **Use my own model instead** to pick your own model for that role.
+![Voice on Android: provided by your organization](images/member/android-voice-provided.png)
 
-![Settings, Models: models set by the project owner](images/member/models-shared.png)
+On Android, a service that isn't set up says to ask your platform administrator, which means the Super Admin.
 
-### Voice
-
-If you have no voice key of your own, **Settings → Voice** shows the voice your project shares, for example **ElevenLabs**, "Voice: Bella", who set it and who is billed. Choose **Use my own key instead** to connect your own; your own key always wins.
-
-![Settings, Voice: a voice shared by the project](images/member/voice-shared.png)
+In your personal project (outside an organization), you connect your own memory, voice and models as before.
 
 ## What members can't do
 
-In your organization's projects, only owners and admins can:
+In your organization's projects, only a Super Admin can create, import, configure, clone, archive or delete agents, or change their instructions, models, tools or computer. If you ask your agent to, it answers "Only your platform administrator can change an agent's setup in this organization. Organization admins can change its call instructions in the agent's settings." Your platform administrator is the Super Admin.
 
-- Create, configure, clone, archive, delete or transfer agents, or change their instructions, models, tools or computer.
-- Change an agent's setup through chat. Since version 26.1214.5, if you ask, the agent answers "Only your organization's admins can change this agent's setup — ask an admin."
+Only owners and admins can:
+
+- Transfer agents to a new owner.
+- Change other organization setup through chat, such as groups, projects, MCP servers, connected apps, skills and email addresses. If you ask, the agent answers "Only your organization's admins can change this agent's setup — ask an admin."
 - Change the shared order of agents in the sidebar. Your own sections and pins are yours to arrange. When you right-click an agent, you see **Mark as Unread**, **Snooze**, **Export chat** and **Clear conversation**.
 - Invite people, change models for the organization, or add knowledge sources outside a workstream.
 
 ![A member's right-click menu on an organization agent](images/member/member-bot-menu.png)
 
-Ask an admin for these. In **Settings**, members see **General**, **Projects**, **Models** (read-only: "Organization admins choose the models used here"), **Computers**, plus **Labs** when the server has optional features to try. Usage and plan limits are for admins.
+Ask an admin (or, for agent setup, a Super Admin) for these. In **Settings**, members see **General**, **Projects**, **Models** (read-only: "Organization admins choose the models used here"), **Computers**, plus **Labs** when the server has optional features to try. Usage and plan limits are for admins.
 
 ![Settings as a member](images/member/settings-member.png)
 
@@ -462,6 +464,9 @@ If your organization gives you a personal project, you manage the agents in it y
 - **No dot next to an agent**: it is idle. There is no separate offline state.
 - **No bell, but an agent is waiting**: open **Activity** to see **Needs attention**.
 - **An agent refused to change its setup**: that is expected for members. Ask an admin.
+- **A run stops with "Your organization hasn't set up models. Ask a Super Admin."** (or the same for voice or memory): your organization has no connection for that service yet. Ask an admin to contact the Super Admin.
+- **A run stops with "Your organization doesn't allow personal keys. Ask a Super Admin."**: your own key doesn't apply in this organization. Remove it, or ask for **Members may use their own keys** to be turned on.
+- **A run stops with "Your organization's model connection changed. Try again."**: the Super Admin changed the connection while the run was going. Send the message again.
 - **Public links says "Only organization admins can create public links." or "Your organization has turned off public links."**: your organization's rules don't let you create links. Ask an admin to share the file.
 - **Sign-in on your organization's domain sends you somewhere else**: you are signed in with an account from another organization. Sign in with your work account there.
 - **I can't add a file to Artifacts**: add it in a workstream, or ask an admin to add it to the project.
