@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1216.1.
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1216.2.
 
 ## Who it's for
 
@@ -48,8 +48,6 @@ Your admin shares download links, usually `https://<your address>/downloads/Agen
 The bar at the bottom of the Android app has **Home**, **Chats**, **Artifacts**, **Board** and **More**. The badge on **Home** counts what needs you. Your agents are rows in **Chats**. **More** holds your profile, **Workstreams**, **Board**, **Integrations**, **Skills**, **Artifacts** and Pages shared with you, then settings such as **General** and **Models**, **Computers**, **This phone** and the organization switcher.
 
 On the Android **Board** tab, the chip at the top right filters the tickets: **All tickets**, **Open tickets** or **Archived**. An empty board says "No tickets yet"; with a filter on, "No matching tickets". Pull down to refresh.
-
-![The Board tab on Android with its filter open](images/member/android-board-filter.png)
 
 Both apps update themselves. The app may show your organization's own name and icon.
 
@@ -179,11 +177,9 @@ On Android, the **Chats** tab shows the same sections and private chats:
 
 1. Long-press a chat, or a private chat under its agent, to open its sheet: **Pin**, **Rename…** (private chats), and under **Move to** your sections, **No section** and **New section**.
 2. An empty section says "Long-press a chat and choose Move to."
-3. Admins also have **+** at the top, with **New bot**, **Import an agent**, **New private chat with…**, **New group chat**, **New section** and **New personal project**. **New section** says "Create a section to file chats in. Only you see your sections."
+3. **+** at the top offers what you can create: **New private chat with…**, **New group chat**, **New section** and, if your organization allows it, **New personal project**. Admins also see **New agent** and **Import an agent**. **New section** says "Create a section to file chats in. Only you see your sections."
 
 ![A private chat's sheet on Android with Pin, Rename and Move to](images/member/android-private-row-sheet.png)
-
-![The + menu on Android for an admin](images/member/android-create-menu.png)
 
 ![Pinned, coloured sections, Chats, and private chats under their agents](images/member/sidebar-sections.png)
 
@@ -210,11 +206,11 @@ A group chat brings several agents, and the people you choose, into one conversa
 1. Choose **+** at the top of the sidebar and **New group chat**.
 2. Under **Who can see it**, choose **Everyone in this project** or **Only people I add**.
 3. Under **People** (with the count, for example **People (2)**), add colleagues from the same project (use **Filter people** to find them). You are always included, shown as your name with **(you)**.
-4. Under **Bots**, pick the agents, name the chat and choose **Create group**.
+4. Under **Agents**, pick the agents, name the chat and choose **Create group**.
 
-![New group: Only people I add, with People and Bots](images/member/restricted-group-create.png)
+![New group: Only people I add, with People and Agents](images/member/restricted-group-create.png)
 
-On Android, admins create group chats from **+**; members start them on the web or Windows app for now. The Android **New group chat** has the same **Who can see it** choices. With **Only people I add**, it notes "Admins can view this chat, and each visit is logged." and shows the count as, for example, **People (2 of 100)**.
+On Android, choose **+** on **Home** or **Chats** and **New group chat**. It has the same **Who can see it** choices. With **Only people I add**, it notes "Admins can view this chat, and each visit is logged." and shows the count as, for example, **People (2 of 100)**.
 
 ![New group chat on Android with Only people I add](images/member/android-group-people.png)
 
@@ -263,16 +259,16 @@ When the queue is empty, it shows **Nothing is waiting for you.** and **Back to 
 
 Home gives you one view of everything that needs you or is running. It is on the web and Windows apps.
 
-1. Choose **Home** in the rail. The header shows the date and a summary, for example "2 things need you, 3 bots working, and 2 Pages updated today".
+1. Choose **Home** in the rail. The header shows the date and a summary, for example "2 things need you, 3 agents working, and 2 Pages updated today".
 2. Under **Needs you**, each item shows the agent, its kind (**Approval**, **Question** or **Sign-in**) and when it was asked. Answer it in place, for example **Allow once** or **Deny**, or pick an option. Choose **Open chat** to see the whole conversation.
 3. **Working now** lists agents that are running and the step they are on, such as **Reading…** or **Writing…**. An agent showing **Waiting for you** is paused on a question or approval; choose it to jump to its card under **Needs you**.
 4. **Recent Pages** shows the latest Pages with the agent and when each was updated. Choose **All Pages** to see the rest.
 5. **Routines today** lists today's scheduled runs as **Done**, **Running**, **Next** or **Later**. **Computers** shows whether your computers are **Online** or **Offline**.
 6. Use **Search or run a command** (Ctrl+K) or **New task** at the top to start something new.
 
-When you are new, **Get started** at the top of Home lists five first steps, for example **Meet your bots**, **Connect an app**, **Try an approval** (**Try it**) and **Try a Page** (**Ask for a Page**), with a count such as **3 of 5 done**. Each step has one button. Done steps fold into a **Done:** row; choose it to open them, and **Hide done steps** to fold them again. Choose **×** (**Hide Get started**) to hide the list. To bring it back, turn on **Show Get started** in **Settings > General**. On Android the list is at the top of the **Chats** tab; turn it on or off under **More > General**.
+When you are new, **Get started** at the top of Home lists five first steps, for example **Meet your agents**, **Connect an app**, **Try an approval** (**Try it**) and **Try a Page** (**Ask for a Page**), with a count such as **3 of 5 done**. Each step has one button. Done steps fold into a **Done:** row; choose it to open them, and **Hide done steps** to fold them again. Choose **×** (**Hide Get started**) to hide the list. To bring it back, turn on **Show Get started** in **Settings > General**. On Android the list is at the top of the **Chats** tab; turn it on or off under **More > General**.
 
-Empty lists also point to a next step, for example **No Pages yet** with **Ask for a Page**, or **Ask a bot for a file** in Artifacts.
+Empty lists also point to a next step, for example **No Pages yet** with **Ask for a Page**, or **Ask an agent for a file** in Artifacts.
 
 When nothing is waiting or running, Home shows **All caught up.** with shortcuts to **Open Chats**, **Browse Pages** and your recent chats.
 
@@ -280,23 +276,23 @@ To choose what AgentZ opens on, go to **Settings** > **Account** > **Start page*
 
 ![Home](images/member/home.png)
 
-On Android, tap **Home** in the bottom bar. It shows **Needs you**, where you answer approvals in place (for example **Allow once** or **Deny**), and **Working now**. The search icon at the top opens search. Admins also see **+**, which opens the same create menu as **Chats**.
+On Android, tap **Home** in the bottom bar. It shows **Needs you**, where you answer approvals in place (for example **Allow once** or **Deny**), and **Working now**. The search icon at the top opens search, and **+** opens the same create menu as **Chats**.
 
 ![Home on Android](images/member/android-home.png)
 
 ## Find anything with the command menu
 
 1. Press Ctrl+K (Cmd+K on macOS), or choose **Search** at the top of the sidebar. In the folded rail, choose the search icon.
-2. Type to search. Results are grouped under **Needs you**, **Recent**, **Bots**, **Chats** (including messages), **Pages**, **Files**, **Workstreams**, **People**, **Present**, **Actions** and **Settings**.
-3. To narrow the search, choose a chip: **All**, **Bots**, **Chats**, **Files**, **Workstreams**, **People** or **Actions**. If nothing matches, choose **Search all instead**. To switch to another project, type its name or "project" and choose **Switch to** and its name.
+2. Type to search. Results are grouped under **Needs you**, **Recent**, **Agents**, **Chats** (including messages), **Pages**, **Files**, **Workstreams**, **People**, **Present**, **Actions** and **Settings**.
+3. To narrow the search, choose a chip: **All**, **Agents**, **Chats**, **Files**, **Workstreams**, **People** or **Actions**. If nothing matches, choose **Search all instead**. To switch to another project, type its name or "project" and choose **Switch to** and its name.
 4. Use the arrow keys to move and Enter to open. On a **Needs you** row, Enter opens it for review.
-5. Type > first to list only actions, for example **New chat**, **Present…**, **New group chat**, **Switch to dark theme**, **Keyboard shortcuts** or a settings page by name. Admins also see **New bot**.
+5. Type > first to list only actions, for example **New chat**, **Present…**, **New group chat**, **Switch to dark theme**, **Keyboard shortcuts** or a settings page by name. Admins also see **New agent**.
 
 **Approvals queue** leads **Needs you** when approvals are waiting and shows how many, for example **2 waiting**. Press Ctrl+/ for all keyboard shortcuts. In the Windows app, Ctrl+1 to Ctrl+9 opens the first nine agents.
 
 The icon at the top of the sidebar that used to search is now **Filter chats**.
 
-On Android, tap the search icon at the top of **Home** or **Chats** and type. Results list matching **Bots** and **Messages**, with the matched words in bold.
+On Android, tap the search icon at the top of **Home** or **Chats** and type. Results list matching **Agents** and **Messages**, with the matched words in bold.
 
 ![The command menu with its filter chips, including Workstreams](images/member/command-menu.png)
 
@@ -384,7 +380,7 @@ Some PowerPoint content isn't shown: SmartArt, animations, embedded fonts and ch
 Agents can run commands and use apps on a Windows computer that has the AgentZ app.
 
 1. Install and sign in to the Windows app.
-2. In the app, open **Settings → Computers**. Under **Your devices**, turn on **Let bots use this computer**, and confirm **Allow bots to use this computer?**
+2. In the app, open **Settings → Computers**. Under **Your devices**, turn on **Let agents use this computer**, and confirm **Allow agents to use this computer?**
 3. The computer shows as **Connected** while the app is running.
 4. In a chat, ask your agent to do something on your computer. It asks before it first uses each app or runs its first command in a project; **Allow in this project** covers the rest of that project. Risky commands, such as deleting files or sending data away, always ask with **Allow once**.
 
@@ -396,17 +392,15 @@ Your agents use your computer only in chats you start with them, never from rout
 
 ### Let a colleague's agent use your computer
 
-1. In **Settings → Computers**, on your computer, turn on **Let other people's bots use this computer when I ask**.
+1. In **Settings → Computers**, on your computer, turn on **Let other people's agents use this computer when I ask**.
 2. Chat with the colleague's agent yourself and ask it to use your computer. It works only in your own chat with that agent, and every action asks you first; **Allow for this task** covers the rest of that task.
-3. Agents that used your computer are listed under the device. Choose **Stop letting this bot** to stop one.
-
-![Letting other people's bots use this computer](images/member/computer-others-bots.png)
+3. Agents that used your computer are listed under the device. Choose **Stop letting this agent** to stop one.
 
 ## Import an agent
 
 You can bring an agent over from OpenClaw, Hermes Agent, Grok Bot, another AgentZ server or another assistant such as ChatGPT or Claude. It becomes a new agent in the project you have open, next to your other agents.
 
-1. On the web or Windows app, open **Settings → General** and choose **Import an agent**. On Android, admins can also tap **+** on the **Chats** tab and choose **Import an agent**; members without the admin role don't see **+** on Android.
+1. On the web or Windows app, open **Settings → General** and choose **Import an agent**. On Android, admins can also tap **+** on the **Chats** tab and choose **Import an agent**.
 2. Pick where the agent comes from. OpenClaw and Hermes need the agent's folder or a backup of it, so use the web or Windows app for those.
 3. For Grok Bot or another assistant, under **1. Send this prompt to your assistant** choose **Copy prompt** and send it to your old assistant. Under **2. Paste the reply**, paste its whole reply, or choose **Choose a file instead**, then choose **Continue**.
 4. For an AgentZ agent, choose the export files from that agent's **Export**.
@@ -447,13 +441,13 @@ If you have no voice key of your own, **Settings → Voice** shows the voice you
 In your organization's projects, only owners and admins can:
 
 - Create, configure, clone, archive, delete or transfer agents, or change their instructions, models, tools or computer.
-- Change an agent's setup through chat. Since version 26.1214.5, if you ask, the agent answers "Only your organization's admins can change this bot's setup — ask an admin."
+- Change an agent's setup through chat. Since version 26.1214.5, if you ask, the agent answers "Only your organization's admins can change this agent's setup — ask an admin."
 - Change the shared order of agents in the sidebar. Your own sections and pins are yours to arrange. When you right-click an agent, you see **Mark as Unread**, **Snooze**, **Export chat** and **Clear conversation**.
 - Invite people, change models for the organization, or add knowledge sources outside a workstream.
 
 ![A member's right-click menu on an organization agent](images/member/member-bot-menu.png)
 
-Ask an admin for these. In **Settings**, members see **General**, **Projects**, **Models** (read-only: "Organization admins choose the models used here"), **Computers**, **Usage** and **Labs**.
+Ask an admin for these. In **Settings**, members see **General**, **Projects**, **Models** (read-only: "Organization admins choose the models used here"), **Computers**, plus **Labs** when the server has optional features to try. Usage and plan limits are for admins.
 
 ![Settings as a member](images/member/settings-member.png)
 
@@ -463,7 +457,7 @@ If your organization gives you a personal project, you manage the agents in it y
 
 - **Sign-in sends me to Microsoft or Google and fails**: your account may not be in an allowed group, or your organization's sign-in is not allowed yet. Ask an admin.
 - **The Windows app cannot connect**: check the address starts with `https://` and choose **Check connection** again. Plain HTTP does not pair a computer.
-- **"Not paired" under Your devices**: make sure you are signed in to the app on that computer, then turn **Let bots use this computer** off and on, or choose **Retry**.
+- **"Not paired" under Your devices**: make sure you are signed in to the app on that computer, then turn **Let agents use this computer** off and on, or choose **Retry**.
 - **My computer shows Offline**: open the AgentZ app on it and keep it signed in.
 - **No dot next to an agent**: it is idle. There is no separate offline state.
 - **No bell, but an agent is waiting**: open **Activity** to see **Needs attention**.

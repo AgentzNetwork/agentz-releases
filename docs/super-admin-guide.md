@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and bot computers. It matches AgentZ 26.1216.1.
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1216.2.
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -35,7 +35,7 @@ Only a Super Admin can:
 - Create, suspend, expire, reset and delete any account on the server.
 - Allow an organization's Microsoft Entra or Google Workspace sign-in, and manage any organization's sign-in without being a member of it.
 - Configure the Knowledge Agent: its model, instructions, tools, limits and refresh schedule.
-- Set the server's default model and key, the bot computer provider, and the MCP OAuth clients for everyone.
+- Set the server's default model and key, the agent computer provider, and the MCP OAuth clients for everyone.
 - Grant free access and review plugin submissions.
 - Add local (command-line) MCP servers to agents.
 - Set the server's app catalog credentials under **Settings → App catalog**.
@@ -104,7 +104,7 @@ Each time you open a restricted chat you aren't listed in, the audit log records
 
 ## Read conversations
 
-Super Admins have the same page as organization admins at **Admin → Conversations**, with an extra organization filter: pick an organization and a member, then filter by **Bot**, **From** and **To**. Chats open read-only, and each one you open is recorded in the audit log. See "Read a member's private chats" in the [Organization admin guide](org-admin-guide.md).
+Super Admins have the same page as organization admins at **Admin → Conversations**, with an extra organization filter: pick an organization and a member, then filter by **Agent**, **From** and **To**. Chats open read-only, and each one you open is recorded in the audit log. See "Read a member's private chats" in the [Organization admin guide](org-admin-guide.md).
 
 ## Manage users
 
@@ -120,7 +120,7 @@ Super Admins have the same page as organization admins at **Admin → Conversati
    - **Reset password** issues a new temporary password.
    - **Suspend** blocks sign-in and ends the person's active sessions at once. **Unsuspend** restores it.
    - The **Account expiry** date sets or clears an automatic suspension date.
-   - **Delete** permanently removes the account and all of its sessions, projects, bots, chats, files, secrets and computers. This cannot be undone.
+   - **Delete** permanently removes the account and all of its sessions, projects, agents, chats, files, secrets and computers. This cannot be undone.
 4. Use **Filter by name or email…**, **All statuses**, **All organizations** and **Any expiry** to find accounts.
 
 ![Users: create an account and manage existing ones](images/super-admin/users.png)
@@ -131,10 +131,11 @@ People who sign in with their organization's Microsoft or Google account are cre
 
 An organization holds a company's or department's members, projects, agents, models and sign-in. Anyone who manages settings can create one; the creator becomes its owner. As Super Admin you typically create the organization for a new customer and then hand it over.
 
-1. Open the account menu and choose the organization name to open the organization menu.
-2. Choose **New organization**.
-3. Enter a **Name** and choose **Create**.
-4. Open **Settings → Organization → Members** and invite the person who will run it. After they join, open the **…** menu on their row and choose **Make admin**.
+1. At the bottom left of the sidebar, choose your name to open the account menu.
+2. Point to or choose the organization row (the building icon with the current organization's name). The organization menu opens beside it.
+3. Choose **+ New organization**.
+4. Enter a **Name** and choose **Create**.
+5. Open **Settings → Organization → Members** and invite the person who will run it. After they join, open the **…** menu on their row and choose **Make admin**.
 
 ![Create organization](images/super-admin/new-organization.png)
 
@@ -190,7 +191,7 @@ If you are also a member of an organization, you are told when its knowledge dra
 **/admin → Server defaults** holds settings for everyone on the server.
 
 1. **Default model**: choose a **Provider**, enter its **API key** and choose a **Model**, then **Save**. Every account and organization without a model of its own uses it, and so does the Knowledge Agent when its **Model** is empty.
-2. **Bot computers**: choose where agents' computers run for everyone (**Everyone's computers run on**) and enter that provider's details. This section appears only when the server offers a choice of computer provider.
+2. **Agent computers**: choose where agents' computers run for everyone (**Everyone's computers run on**) and enter that provider's details. This section appears only when the server offers a choice of computer provider.
 3. **MCP OAuth clients**: choose **Add client** to register an OAuth client that everyone's MCP servers can sign in with. Enter the **Authorization server**, the **MCP servers that use it**, the **Client ID** and, if needed, the **Client secret**, then **Save**.
 
 ![Server defaults: default model and MCP OAuth clients](images/super-admin/server-defaults.png)
@@ -199,6 +200,10 @@ If you are also a member of an organization, you are told when its knowledge dra
 
 - **/admin → Free access**: enter an **Email**, **Credits ($)** and **Free months**, then **Grant**, to give someone model credits or free months. **Revoke** takes back a grant that has not been used. This matters only on servers that charge for model use.
 - **/admin → Plugin submissions**: review plugins people have submitted to the plugin marketplace on this server.
+
+## Review usage
+
+**Settings → Usage** works as for organization admins (see "Review usage" in the [Organization admin guide](org-admin-guide.md)), with an **Organization** selector at the top: pick any organization on the server to see its runs, tokens and cost by model, **Type** and **Billed to**.
 
 ## Troubleshooting
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1216.1.
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1216.2.
 
 ## Who it's for
 
@@ -23,7 +23,7 @@ Most steps start in **Settings**: open the account menu (your initial at the bot
 In an organization's projects, only owners and admins (and Super Admins) can:
 
 - Create, configure, clone, archive and delete agents, and transfer an agent to a new owner.
-- Change an agent's setup through chat (from version 26.1214.5). When a member asks an agent to change its own or another agent's setup, the agent refuses with "Only your organization's admins can change this bot's setup — ask an admin.", and a member cannot approve such a change.
+- Change an agent's setup through chat (from version 26.1214.5). When a member asks an agent to change its own or another agent's setup, the agent refuses with "Only your organization's admins can change this agent's setup — ask an admin.", and a member cannot approve such a change.
 - Invite and remove members, and change roles.
 - Create projects, and set the shared order of agents in the sidebar. Sections and pins are personal: each person arranges their own.
 - Add organization models, apps and knowledge sources.
@@ -39,14 +39,12 @@ On Android, admins also find **Approvals**, **Vault**, **Wallet** and **Spending
 New owners and admins see **Get started** at the top of Home (and at the top of the **Chats** tab on Android), with five steps and a count such as **3 of 5 done**:
 
 1. **Pair your PC**
-2. **Add a bot from a template**
+2. **Add an agent from a template**
 3. **Connect an app**
 4. **Try an approval** (**Try it**)
 5. **Publish a Page** (**Ask for a Page**)
 
-Each step is ticked off on its own once it is done. Done steps fold into a **Done:** row, and **You're all set** shows when all five are done. Choose **×** (**Hide Get started**) to hide it, and turn on **Show Get started** in **Settings > General** to bring it back. Members see the same list with **Meet your bots** and **Try a Page** instead.
-
-![Get started on Home](images/org-admin/get-started.png)
+Each step is ticked off on its own once it is done. Done steps fold into a **Done:** row, and **You're all set** shows when all five are done. Choose **×** (**Hide Get started**) to hide it, and turn on **Show Get started** in **Settings > General** to bring it back. Members see the same list with **Meet your agents** and **Try a Page** instead.
 
 ## Invite members
 
@@ -187,7 +185,7 @@ Agent activity from a restricted chat shows only to the people in it and to admi
 
 1. Open **Settings → Organization** and choose **Conversations**. The back arrow next to the title returns to **Organization**.
 2. Under **Member**, pick the person whose chats you want to read.
-3. Narrow the list with **Bot** (**All bots** or one agent), **From** and **To**. Each row says what it is, for example "Restricted group chat in Acme" or "Private chat with Family in Acme". If nothing fits, you see "No chats in this range".
+3. Narrow the list with **Agent** (**All agents** or one agent), **From** and **To**. Each row says what it is, for example "Restricted group chat in Acme" or "Private chat with Family in Acme". If nothing fits, you see "No chats in this range".
 4. Choose a chat to read it. It opens read-only with the bar "Viewing as admin. This visit is recorded in the audit log.", and its header says, for example, "In Acme, Ada Member's private chat". Private chats have no **Join this chat**.
 
 Members can tell when this applies: in an organization with an owner or admin who can read it, a private chat's notice says "Only you and your organization's admins can see this." instead of "Only visible to you."
@@ -204,7 +202,7 @@ To stop new group chats from being limited to chosen people, open **Settings →
 
 Only owners and admins configure agents in the organization's projects.
 
-1. Choose **+** at the top of the sidebar and **New bot**. Choose a name and, if offered, a template.
+1. Choose **+** at the top of the sidebar and **New agent**. Choose a name and, if offered, a template.
 2. Open the agent's chat and choose its name at the top to open the agent panel.
 3. Under **Settings**, set:
    - **Model** and **Thinking** level.
@@ -212,7 +210,7 @@ Only owners and admins configure agents in the organization's projects.
    - **Own computer**: off uses the project's Team computer; on gives the agent a private computer.
    - **Instructions**: what the agent does and how. **Instruction history** lets you restore an earlier version.
    - **Tools**: turn individual tools on or off.
-   - **Voice**, **Call instructions** and **How other bots see it**.
+   - **Voice**, **Call instructions** and **How other agents see it**.
 4. Changes save as you make them.
 
 The panel's **Activity** section lists the agent's latest runs; **See all** opens the full list with filters. See "See an agent's activity" in the [Member guide](member-guide.md).
@@ -237,8 +235,6 @@ Available from version 26.1214.5. Every agent has an owner, shown as **Owner:** 
 
 ![Transfer ownership: choose the new owner](images/org-admin/transfer-pick.png)
 
-![Transfer ownership: what changes](images/org-admin/transfer-confirm.png)
-
 After the transfer:
 
 - The agent is the new owner's: it uses their computer, phone and calendar, and calls go to them.
@@ -247,7 +243,7 @@ After the transfer:
 - Chats and memory stay with the agent. Routines stay with whoever created them.
 - The new owner is notified, and the change is recorded in the organization's audit log.
 
-Only owners, admins and Super Admins can transfer agents. Guests cannot own agents, and agents in a personal project cannot be transferred ("Bots in a personal project can't be transferred."). If no one else can own it, the dialog says "No one else in this project can own it. Guests can't own bots."
+Only owners, admins and Super Admins can transfer agents. Guests cannot own agents, and agents in a personal project cannot be transferred ("Agents in a personal project can't be transferred."). If no one else can own it, the dialog says "No one else in this project can own it. Guests can't own agents."
 
 ## Share organization models
 
@@ -391,9 +387,9 @@ Policies stay off until a location passes the test. Under **Policy**, choose:
 
 ![Schedule settings, Keep in AgentZ and Recent runs](images/org-admin/archive-schedule-runs.png)
 
-Files go to `Archive/<Project>/<Workstream or Bot>/<YYYY-MM>/` under your folder by default; each part is named after the actual project, workstream or agent. Under **Workstream folders**, choose a workstream and a folder to send that workstream's files elsewhere.
+Files go to `Archive/<Project>/<Workstream or Agent>/<YYYY-MM>/` under your folder by default; each part is named after the actual project, workstream or agent. Under **Workstream folders**, choose a workstream and a folder to send that workstream's files elsewhere.
 
-Files from a private chat or a restricted group chat that nobody shared to the project go to `Archive/<Project>/Restricted chats/<Chat>/<YYYY-MM>/` instead, so you can give that folder narrower access. A private chat's folder is named `Private chat with <Bot>, <Person>`.
+Files from a private chat or a restricted group chat that nobody shared to the project go to `Archive/<Project>/Restricted chats/<Chat>/<YYYY-MM>/` instead, so you can give that folder narrower access. A private chat's folder is named `Private chat with <Agent>, <Person>`.
 
 ![Archive: location, policy and workstream folders](images/org-admin/archive-policy.png)
 
@@ -425,6 +421,18 @@ When something needs you, a notice appears at the top of **Archive**: files remo
 2. When it finishes (refresh the page to see progress), choose **Change** or **Remove**. **Remove** stops AgentZ using the folder; nothing in it is deleted. Retired Pages go back to their live link.
 
 **Test again** reruns the write, read and delete test at any time, and **Open** opens the folder in SharePoint or Google Drive. Archive settings are not in the mobile apps.
+
+## Review usage
+
+**Settings → Usage** shows runs, tokens and cost for everyone in your organization. Only owners, admins and Super Admins see it; members don't.
+
+1. Open **Settings → Usage**. Filter by **Project**, agent and **Model**, and pick a **Date range** (**Today**, **7 days**, **30 days** or **All time**).
+2. **Type** splits calls and cost into **Chat models**, **Images**, **Videos** and **Voice**. Voice counts each speech request, live transcription and phone call on your own voice key. Its cost shows as **—**: "Voice providers don't report cost, so totals exclude voice.", and the **Cost** total says **Excludes voice**.
+3. **Billed to** shows who pays: a person, **Organization key**, or **Former member**. Calls made on someone else's shared key count under the key's owner, with a note such as "Includes 97 calls by others using Mark's API key".
+
+![Usage: totals, Type and Billed to](images/org-admin/usage.png)
+
+On Android, **Settings** shows a **Usage** summary. For the full breakdown, type `/` at the start of a message in an agent's chat and choose **Settings: Usage**, or use the web or Windows app.
 
 ## Troubleshooting
 
