@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1217.1.
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1217.2.
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -210,6 +210,8 @@ Under **Members' own keys**, turn on **Members may use their own keys** ("Lets m
 
 ![Members' own keys](images/super-admin/organization-services-personal-keys.png)
 
+A member's own model key is used only for their own requests and for schedules and routines they created, never for someone else's request or in group chats. In an organization shared with others, replies in team chats and knowledge building always use the organization's models. See "Your personal keys and tools" in the [Member guide](member-guide.md#your-personal-keys-and-tools).
+
 ### How agents pick a connection
 
 For each service, agents use the first of these that applies:
@@ -251,7 +253,7 @@ In **Settings → Usage**, calls made on these connections show **Platform** und
 1. Open **Settings → Vault** and choose **Personal**, **Project** or **Organization**. It always shows the vaults of the project you have open. **Organization** shows only in an organization's project; a personal project, or one in a personal organization, has **Personal** and **Project**.
 2. Choose **New** to add an item, or choose an item to see it.
 3. If you can't change a vault, its items are read-only and the description adds "Only people who manage this Project can change them." or "Only organization admins can change them."
-4. Personal items reach only runs you started with your own message, in AgentZ or in your own chat app. Schedules, routines, webhooks, calls, other agents and messages from anyone else, including admins and Super Admins, don't get them.
+4. Personal items reach only runs you started yourself, with your own message in AgentZ or in your own chat app. That includes one of your agents messaging another of yours as part of that request. They are never used in group chats, even when you ask, and never for schedules, routines, webhooks, calls or anyone else's request, including admins and Super Admins.
 5. To share one of your personal items, open it and choose **Move to project vault** or **Move to organization vault**. These are offered only for vaults you can change, and the value stays hidden. Confirm with the button that names the vault, for example **Move to Northwind**. A moved item can't be moved back.
 6. A member who created a project still can't change its vault; ask an admin of the organization.
 

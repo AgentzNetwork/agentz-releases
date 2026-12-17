@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1217.1.
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1217.2.
 
 ## Who it's for
 
@@ -174,6 +174,7 @@ New people wait for an admin's approval before they get into your organization. 
 Good to know:
 
 - Waiting people get no membership and no projects until they are allowed. An invite that is allowed completes on its own.
+- If you remove someone who joined through sign-in or an invite while **Need approval** is on, they go back to **Waiting**. They can't get back in until someone allows them again.
 - Denied people are signed out everywhere, and the sync doesn't add them back. You can allow them again later.
 - The owner can't be denied.
 - People who already had an account before this update are allowed. People you or a Super Admin add with **Add user** are allowed.
@@ -281,6 +282,10 @@ To stop new group chats from being limited to chosen people, open **Settings →
 
 ![The Chats setting: Let group chats be limited to chosen people](images/org-admin/organization-restricted-group-chats.png)
 
+## Personal keys and tools in your organization
+
+Members' own skills, tool servers, installed tools, sign-ins and personal vault items are used only for requests they start themselves, and never in group chats. Their own model keys also cover schedules and routines they created. Replies in team chats and knowledge building use the organization's models. See "Your personal keys and tools" in the [Member guide](member-guide.md#your-personal-keys-and-tools).
+
 ## Agents in your organization
 
 In the organization's projects, only a Super Admin creates, imports, duplicates, clones, archives and deletes agents, and changes their setup. As an Org admin you can open an agent's settings, change its **Call instructions** and your own **Notifications**, and transfer it to a new owner. The panel says "Only your platform administrator can change this agent's setup. You can change its call instructions and your notifications." Your platform administrator is the Super Admin.
@@ -368,7 +373,7 @@ The approval model is used by the **Auto** approval mode ("A model approves rout
 1. Open **Settings → Vault** and choose **Personal**, **Project** or **Organization**. It always shows the vaults of the project you have open. **Organization** shows only in an organization's project; a personal project, or one in a personal organization, has **Personal** and **Project**.
 2. Choose **New** to add an item, or choose an item to see it.
 3. If you can't change a vault, its items are read-only and the description adds "Only people who manage this Project can change them." or "Only organization admins can change them."
-4. Personal items reach only runs you started with your own message, in AgentZ or in your own chat app. Schedules, routines, webhooks, calls, other agents and messages from anyone else, including admins and Super Admins, don't get them.
+4. Personal items reach only runs you started yourself, with your own message in AgentZ or in your own chat app. That includes one of your agents messaging another of yours as part of that request. They are never used in group chats, even when you ask, and never for schedules, routines, webhooks, calls or anyone else's request, including admins and Super Admins.
 5. To share one of your personal items, open it and choose **Move to project vault** or **Move to organization vault**. These are offered only for vaults you can change, and the value stays hidden. Confirm with the button that names the vault, for example **Move to Northwind**. A moved item can't be moved back.
 6. A member who created a project still can't change its vault; ask an admin of the organization.
 

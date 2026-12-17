@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1217.1.
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1217.2.
 
 ## Who it's for
 
@@ -419,7 +419,7 @@ Your agents use your computer only in chats you start with them, never from rout
 1. Open **Settings → Vault** and choose **Personal**, **Project** or **Organization**. It always shows the vaults of the project you have open. **Organization** shows only in an organization's project; a personal project, or one in a personal organization, has **Personal** and **Project**.
 2. Choose **New** to add an item, or choose an item to see it.
 3. If you can't change a vault, its items are read-only and the description adds "Only people who manage this Project can change them." or "Only organization admins can change them."
-4. Personal items reach only runs you started with your own message, in AgentZ or in your own chat app. Schedules, routines, webhooks, calls, other agents and messages from anyone else, including admins and Super Admins, don't get them.
+4. Personal items reach only runs you started yourself, with your own message in AgentZ or in your own chat app. That includes one of your agents messaging another of yours as part of that request. They are never used in group chats, even when you ask, and never for schedules, routines, webhooks, calls or anyone else's request, including admins and Super Admins.
 5. To share one of your personal items, open it and choose **Move to project vault** or **Move to organization vault**. These are offered only for vaults you can change, and the value stays hidden. Confirm with the button that names the vault, for example **Move to Northwind**. A moved item can't be moved back.
 6. A member who created a project still can't change its vault; ask an admin of the organization.
 
@@ -442,6 +442,16 @@ On Android, **Vault** is in your account settings for members too, with the same
 ![The Project vault, read-only for a member](images/member/vault-project-read-only.png)
 
 ![Moving a personal item to the organization vault](images/member/vault-move-confirm.png)
+
+## Your personal keys and tools
+
+Your own skills, tool servers, installed tools and their sign-ins, your personal vault items and your own model keys stay yours.
+
+1. Your skills, tool servers, installed tools and their sign-ins are used only for requests you start yourself. They are never used in group chats, even when you ask there, or for a teammate's request.
+2. Your own model keys are used for your own requests and for schedules and routines you created. They are never used for anyone else's request or in group chats.
+3. When one of your agents messages another of yours as part of your own request, that counts as your request, so your keys and items can be used. A message that starts from a teammate's request or in a group never does.
+4. In an organization shared with others, replies in team chats and knowledge building use the organization's models, not anyone's own key.
+5. In a personal project, a setting that lets members use the project owner's model keys still works. It doesn't apply in an organization's projects.
 
 ## Import an agent
 
