@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1217.2.
+Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1217.3.
 
 ## Who it's for
 
@@ -16,7 +16,6 @@ The person who runs the server: an IT administrator or AgentZ partner with root 
 - Ports 80 and 443 open to the internet in your provider's firewall, and not used by another program on the server. HTTPS certificates are issued automatically.
 - An **install key** from AgentZ (see [Install keys](#install-keys-for-agentz-administrators)).
 - The email address of the first Super Admin.
-- Optional: an [OpenRouter](https://openrouter.ai/keys) API key, so agents have models straight away. You can add model keys later in AgentZ.
 
 The install takes about 10 minutes, most of it downloading.
 
@@ -36,13 +35,14 @@ The install takes about 10 minutes, most of it downloading.
    2. **Other organization web addresses** (optional). Add one for each brand or organization that signs in at its own address, for example `https://ai.brand2.com`. Each needs its own DNS A record.
    3. **Super Admin email**. This account can manage the whole server.
    4. **Install key** (hidden while you type). It is checked against the AgentZ image registry before the install continues.
-   5. **OpenRouter key** (optional, hidden). Press Enter to skip.
-   6. **Timezone**, for example `Europe/Dublin`.
-   7. **Install new releases automatically every night** (at 03:30 server time). You can also update by hand or from Settings at any time.
+   5. **Timezone**, for example `Europe/Dublin`.
+   6. **Install new releases automatically every night** (at 03:30 server time). You can also update by hand or from Settings at any time.
 6. The installer writes the server settings to `/srv/agentz/.env` (readable by root only), downloads the latest AgentZ release, starts it with HTTPS, and waits up to 7 minutes for it to be ready.
 7. It copies the Android and Windows apps to your server, so people can download them from your web address.
 8. It creates the Super Admin account with a temporary password and schedules a daily database backup at 02:30 to `/srv/backups` (14 days are kept).
 9. It prints a summary with the web address, the Super Admin email and the temporary password. The summary is also saved to `/root/agentz-install-summary.txt` (root only).
+
+The installer doesn't ask for a model key. Each organization connects its own models in **Settings → Organization → Services** (see [First steps](#first-steps)); until it does, its agents have no models. A server installed before 26.1217.3 keeps the `OPENROUTER_API_KEY` already in `/srv/agentz/.env` when you update or run the installer again.
 
 Sign-ups are closed by default: people join through invitations or through their organization's Microsoft or Google sign-in.
 
@@ -52,9 +52,17 @@ Sign-ups are closed by default: people join through invitations or through their
 2. Sign in with the Super Admin email and the temporary password from the summary.
 3. Open the account menu (your initial at the bottom of the sidebar) and choose **Settings → General → Security → Change password** to set your own password.
 4. Open `https://<your address>/admin` to reach the Super Admin tools. This page has no link in the menus; only accounts listed as Super Admins can open it. See the [Super Admin guide](super-admin-guide.md).
-5. If you skipped the OpenRouter key, set a model for the whole server in **/admin → Server defaults → Default model**, or connect each organization's own models in **Settings → Organization → Services → Models** (see the [Super Admin guide](super-admin-guide.md#connect-organization-services)).
+AgentZ doesn't ask for a model key when you first sign in. On a new server it opens **Settings → Platform defaults** with "Connect this server's Models, Voice and Memory here." You can connect the server's own connections there for organizations to fall back to, but the usual next step is to create an organization and connect its models (below).
 
-The Super Admin account starts with a personal organization of its own. A personal organization cannot use Microsoft or Google sign-in, so for each company or department create an organization (see [Create an organization](super-admin-guide.md#create-an-organization)) and invite its owner.
+![Platform defaults with Connect this server's Models, Voice and Memory here.](images/install/platform-defaults-setup.png)
+
+## First steps
+
+The Super Admin account starts with a personal organization of its own. A personal organization cannot use Microsoft or Google sign-in, so for each company or department create an organization and invite its owner.
+
+1. Create the organization (see [Create an organization](super-admin-guide.md#create-an-organization)). AgentZ opens its **Settings → Organization → Services**, with "Connect this organization's Models, Voice and Memory here."
+2. On the **Models** card choose **Connect**, enter a **Label**, the OpenRouter **API key** and the **Main model**, then save and choose **Test**. Connect **Voice** and **Memory** too if the organization needs them (see [Connect organization services](super-admin-guide.md#connect-organization-services)). To use the server's own models from **Platform defaults** instead, turn on **Allow platform models**; a new organization has it off.
+3. Invite the person who will run the organization and make them an admin.
 
 ## Turn on Microsoft Entra or Google sign-in for an organization
 
@@ -129,7 +137,6 @@ sudo AGENTZ_URL=https://ai.yourcompany.com \
   AGENTZ_ADMIN_EMAIL=admin@yourcompany.com \
   AGENTZ_INSTALL_KEY=ghp_... \
   AGENTZ_EXTRA_URLS=https://ai.brand2.com \
-  OPENROUTER_API_KEY=sk-or-... \
   AGENTZ_TIMEZONE=Europe/Dublin \
   AGENTZ_AUTO_UPDATE=yes \
   bash install.sh --yes

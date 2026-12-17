@@ -13,7 +13,7 @@
 #   AGENTZ_INSTALL_KEY=ghp_... bash install.sh --yes
 #
 # Variables: AGENTZ_URL, AGENTZ_EXTRA_URLS (comma-separated), AGENTZ_ADMIN_EMAIL,
-# AGENTZ_INSTALL_KEY, AGENTZ_INSTALL_USER (default agentz-installer),
+# AGENTZ_INSTALL_KEY, AGENTZ_INSTALL_USER (default agentz-installer), OPENROUTER_API_KEY,
 # AGENTZ_TIMEZONE, AGENTZ_AUTO_UPDATE (yes/no), AGENTZ_VERSION (pin a release, e.g. v26.1210.1),
 # AGENTZ_DIR (default /srv/agentz), AGENTZ_SKIP_DNS_CHECK=1.
 
@@ -290,9 +290,12 @@ gather_answers() {
     ask_secret AGENTZ_INSTALL_KEY "Install key (hidden)"
   done
 
-  # Model keys are added per organization in Settings, not for the whole server. A key an older
-  # install already wrote to .env is kept, so rerunning the installer does not take models away.
-  OPENROUTER_API_KEY="$(env_value OPENROUTER_API_KEY)"
+  if [[ -z "${OPENROUTER_API_KEY:-}" ]]; then OPENROUTER_API_KEY="$(env_value OPENROUTER_API_KEY)"; fi
+  if [[ -z "${OPENROUTER_API_KEY:-}" && -n "$TTY" ]]; then
+    info "Optional: an OpenRouter key gives every agent models straight away. Press Enter to skip;"
+    info "you can add model keys later in Settings."
+    ask_secret OPENROUTER_API_KEY "OpenRouter API key (hidden, optional)"
+  fi
 
   local current_tz
   current_tz="$(timedatectl show -p Timezone --value 2>/dev/null || echo UTC)"
@@ -424,7 +427,6 @@ ENCRYPTION_KEY=${ENCRYPTION_KEY}
 SANDBOX_SUPERVISOR_TOKEN=${SANDBOX_SUPERVISOR_TOKEN}
 SCREEN_PROXY_SECRET=${SCREEN_PROXY_SECRET}
 EOF
-  # Only a key kept from an older install; new installs never write one.
   [[ -n "${OPENROUTER_API_KEY:-}" ]] && printf '\nOPENROUTER_API_KEY=%s\n' "$OPENROUTER_API_KEY" >>"$ENV_FILE"
   umask 022
   chmod 600 "$ENV_FILE"

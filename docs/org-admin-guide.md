@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1217.2.
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1217.3.
 
 ## Who it's for
 
@@ -272,6 +272,8 @@ Agent activity from a restricted chat shows only to the people in it and to admi
 3. Narrow the list with **Agent** (**All agents** or one agent), **From** and **To**. Each row says what it is, for example "Restricted group chat in Acme" or "Private chat with Family in Acme". If nothing fits, you see "No chats in this range".
 4. Choose a chat to read it. It opens read-only with the bar "Viewing as admin. This visit is recorded in the audit log.", and its header says, for example, "In Acme, Ada Member's private chat". Private chats have no **Join this chat**.
 
+Reading isn't deleting: only the member who owns a private chat can clear or delete it. If you try, AgentZ says "Only the person who owns a private chat can delete it." Each deletion is recorded in the audit log as **private_chat.deleted**, without the chat's content.
+
 Members can tell when this applies: in an organization with an owner or admin who can read it, a private chat's notice says "Only you and your organization's admins can see this." instead of "Only visible to you."
 
 ![Conversations: a member's private and restricted chats](images/org-admin/conversations.png)
@@ -301,11 +303,9 @@ The panel's **Activity** section lists the agent's latest runs; **See all** open
 
 ![The agent panel: computer, routines and settings](images/org-admin/bot-settings.png)
 
-The agent's right-click menu in the sidebar shows **Pin**, **Move to**, **Mark as Unread**, **Snooze**, **Edit Profile** (opens its settings, view-only apart from **Call instructions**), **Transfer ownership…**, **Export chat** and **Clear conversation**. In the agent panel's **…** menu you keep **Transfer ownership…** and **Clear conversation**. **New agent**, **Agent templates** and **Import an agent** are not shown to you in the organization's projects.
+The agent's right-click menu in the sidebar shows **Pin**, **Move to**, **Mark as Unread**, **Snooze**, **Edit Profile** (opens its settings, view-only apart from **Call instructions**), **Transfer ownership…**, **Export chat**, **Clear shared chat** (previously **Clear conversation**) and **Delete all my private chats with** and the agent's name. In the agent panel's **…** menu you keep **Transfer ownership…**, **Clear shared chat** and **Delete all my private chats with** and the agent's name. An agent's title, for example "Sales Manager", shows under its name; only a Super Admin can set it. **New agent**, **Agent templates** and **Import an agent** are not shown to you in the organization's projects.
 
-On Android, the agent's settings show the same banner. **Notifications** and **Call instructions** are editable. The name, avatar, **Model**, **Thinking**, **Own computer**, **Read replies aloud**, **Voice**, **Reply in short texts** and the permission switches are view-only: they show their value as plain text, such as **On** or **Off**. **Instructions**, their history, **How other agents see it** and **Export** are hidden. The agent profile no longer offers **Duplicate**, **Archive**, **Delete** or **Get an email address**; chat export and **Clear conversation** stay. In the organization's projects, **+** doesn't offer **New agent** or **Import an agent**, and a template's **Create agent** button reads "Only your platform administrator can create agents here." (Your platform administrator is the Super Admin.)
-
-![An agent's profile on Android for an Org admin: Export chat and Clear conversation](images/org-admin/android-agent-actions.png)
+On Android, the agent's settings show the same banner. **Notifications** and **Call instructions** are editable. The name, avatar, **Model**, **Thinking**, **Own computer**, **Read replies aloud**, **Voice**, **Reply in short texts** and the permission switches are view-only: they show their value as plain text, such as **On** or **Off**. **Instructions**, their history, **How other agents see it** and **Export** are hidden. The agent profile no longer offers **Duplicate**, **Archive**, **Delete** or **Get an email address**; chat export, **Clear shared chat** and **Delete all my private chats with** and the agent's name stay. In the organization's projects, **+** doesn't offer **New agent** or **Import an agent**, and a template's **Create agent** button reads "Only your platform administrator can create agents here." (Your platform administrator is the Super Admin.)
 
 ![Agent settings on Android for an Org admin: the banner, Notifications editable, the rest shown as plain values](images/org-admin/android-agent-settings.png)
 
@@ -335,9 +335,9 @@ Only owners, admins and Super Admins can transfer agents. Guests cannot own agen
 
 ## See your organization's services
 
-Your organization's **Memory**, **Voice**, **Models** and **Image and video** connections are managed by your platform administrator (the Super Admin). You can see them but not change them. Sign-in (Microsoft Entra, Google Workspace) and Microsoft 365 stay with you.
+Your organization's **Memory**, **Voice**, **Models** and **Image and video** connections are managed by the Super Admin. You can see them but not change them. Sign-in (Microsoft Entra, Google Workspace) and Microsoft 365 stay with you.
 
-1. Open **Settings → Organization** and choose **Services**. The page shows "Managed by your platform administrator."
+1. Open **Settings → Organization** and choose **Services**. The page shows "Managed by a Super Admin."
 2. Each card shows the provider, its label, the last four characters of the key, its status (**Working**, **Failing** or **Not tested yet**) and when it was last tested. Switches such as **Allow platform voice** and **Members may use their own keys** show as **On** or **Off**.
 3. Choose **See usage** to see what the services cost (see [Review usage](#review-usage)).
 
@@ -345,11 +345,11 @@ A project can also have its own voice or models, set by a Super Admin in its **S
 
 ![Services, read-only for Org admins](images/org-admin/services.png)
 
-On Android, open **Settings → Organization → Services** to see the same cards read-only. A service without a connection shows **Not connected** ("Off until your platform administrator connects it.", meaning the Super Admin), and **Members' own keys** shows whether members may use their own keys, for example **Not allowed**.
+On Android, open **Settings → Organization → Services** to see the same cards read-only. A service without a connection shows **Not connected** ("Off until a Super Admin connects it."), and **Members' own keys** shows whether members may use their own keys, for example **Not allowed**.
 
 ![Services on Android](images/org-admin/android-services.png)
 
-If a service has no connection, the feature is off and members see a message such as "Your organization hasn't set up voice. Ask a Super Admin." Ask your Super Admin to connect it, to allow the platform connection, or to turn on **Members may use their own keys**.
+If a service has no connection, the feature is off and members see a message such as "This organization has no voice set up. Ask a Super Admin." A member's own key doesn't change this. Ask your Super Admin to connect it, to allow the platform connection, or to turn on **Members may use their own keys**.
 
 ### Choose the approval model
 

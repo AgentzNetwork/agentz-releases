@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1217.2.
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1217.3.
 
 ## Who it's for
 
@@ -63,10 +63,10 @@ Both apps update themselves. The app may show your organization's own name and i
 
 ## Chat with agents
 
-Your agents are listed in the sidebar as rows: **Pinned** at the top, then your sections, then **Chats**. Each row shows the agent's avatar, a presence dot, its name, a one-line status and a time.
+Your agents are listed in the sidebar as rows: **Pinned** at the top, then your sections, then **Chats**. Once you have sections of your own, the project's name heads them, with your sections and **Chats** indented under it. Each row shows the agent's avatar, a presence dot, its name, a one-line status and a time.
 
 - **Presence dot**: green while it is working, amber when it needs you, red on an error, and no dot when it is idle.
-- **Status line**: what it is doing, for example **Reading…**, **Writing…**, **Thinking…**, **Using the computer…**, **Waiting in line…** or **Starting…**. When it needs you, the line shows its question or **Needs your answer**; on an error, **Error**. Otherwise it shows the last message.
+- **Status line**: what it is doing, for example **Reading…**, **Writing…**, **Thinking…**, **Using the computer…**, **Waiting in line…** or **Starting…**. When it needs you, the line shows its question or **Needs your answer**; on an error, **Error**. Otherwise it shows the last message. If the agent has a title, for example "Sales Manager", the title takes that line and the last message shows when you point to the row.
 - The compact density keeps the status and time. In the folded mini sidebar you see only the amber dot, and a blue dot at the top right for unread messages.
 
 The rail on the far left has labelled icons: **Home**, **Chats**, **Streams** (Workstreams) and **Board**. Home's amber badge counts the chats waiting on you (up to 99+). On Android the inbox uses the same rows, in one list called **Chats**.
@@ -78,7 +78,7 @@ The rail on the far left has labelled icons: **Home**, **Chats**, **Streams** (W
 3. At the top of the chat, choose **Shared** or **Private**:
    - **Shared**: everyone in the project sees the chat.
    - **Private**: only you see it. If you leave the project, private chats are kept for you for 30 days.
-4. Right-click an agent for **Mark as Unread**, **Snooze**, **Export chat** and **Clear conversation**.
+4. Right-click an agent for **Mark as Unread**, **Snooze**, **Export chat**, **Clear shared chat** and **Delete all my private chats with** and the agent's name. **Clear shared chat** (previously **Clear conversation**) removes every message from the agent's shared chat and stops current work; the chat stays.
 
 Under the agent's latest reply you may see up to three suggested replies as chips, for example **Draft notice to Northwind**. Choose one to send it as your message. On a touch screen, the message actions (reactions, reply and more) show under the latest reply only; tap another message to show its actions.
 
@@ -111,6 +111,31 @@ You can have several private chats with each agent, each with its own title. The
 ![Private chat with: choosing an agent from the + menu](images/member/private-chat-picker.png)
 
 When an agent in your private chat hands work to another agent, that agent does it in a hidden conversation tied to your private chat, never in its own shared chat. The answer comes back to your private chat, with a **Delegated to** chip naming the agent; choose it to see the exchange. Only you see that work in Activity, and clearing or stopping your private chat also clears or stops it. Delegated work can't write to the agent's memory.
+
+### Clear or delete a private chat
+
+Available from version 26.1217.3. You can always clear or delete your own private chats. Nobody else can delete them, including admins who can read them.
+
+1. Right-click a private chat under its agent in the sidebar.
+2. Choose **Clear chat** to remove its messages and keep the chat. Confirm **Clear this chat?**.
+3. Choose **Delete chat** to remove the chat itself. The dialog **Delete this chat?** says "This can't be undone. Its messages, files and pages, and what the agent remembers from it, are deleted." Choose **Delete chat**.
+4. To delete all your private chats with one agent, right-click the agent, or open the agent panel's **…** menu, and choose **Delete all my private chats with** and the agent's name. The dialog says "This can't be undone. Only your own private chats are deleted, with everything made in them. The shared chat and other people's private chats stay." Choose **Delete all**.
+
+If you were in the chat you deleted, AgentZ takes you back to the agent's shared chat. Each deletion is recorded in your organization's audit log, without the chat's content.
+
+On Android, long-press a private chat under its agent for **Clear chat** and **Delete chat**. In the agent's profile, the **…** menu (**Agent actions**) has **Clear shared chat** and **Delete all my private chats with** and the agent's name.
+
+![A private chat's menu with Clear chat, Archive and Delete chat](images/member/private-chat-menu-delete.png)
+
+![Delete this chat?](images/member/private-chat-delete-confirm.png)
+
+![The agent panel's … menu with Clear shared chat and Delete all my private chats with Chief](images/member/agent-panel-menu-delete-all.png)
+
+![Delete all your private chats with Chief?](images/member/delete-all-private-chats.png)
+
+![A private chat's sheet on Android with Clear chat and Delete chat](images/member/android-private-chat-clear-delete.png)
+
+![The agent profile's … menu on Android with Delete all my private chats with Researcher](images/member/android-profile-delete-private-chats.png)
 
 ### Open diagrams, tables and files beside the chat
 
@@ -180,18 +205,24 @@ Your sections, pins and chat order are your own: only you see your sections. Whe
 4. Right-click a section heading for **Rename section**, **Delete section**, **Colour**, **Move section up** or **Move section down**, **Collapse all sections** and **Expand all sections**. A colour shows as a small bar beside the section name. Deleting a section doesn't delete anything: its chats move to **Chats**.
 5. Drag section headings to reorder them. Click a heading to fold that section; each device remembers which sections are folded.
 6. Each private chat has a lock row under its agent, showing the chat's title (**New chat** until it has one). If you pin it or move it to a section, it appears there with the agent's name. Its **Move to** menu also offers **Under** and the agent's name, to put it back.
-7. Right-click a private chat for **Pin**, **Rename**, **Move to**, **Snooze** and **Archive**. **Rename** opens **Rename this chat**, as in the chat header's menu; edit the **Title** and choose **Save**, and the new title shows in the sidebar and the chat header at once. **Snooze** uses the same times as other chats. A snoozed private chat sits on the **Snoozed** shelf with a lock. Archiving shows "Chat archived" with **Undo**; the chat comes back when there's a new message.
+7. Right-click a private chat for **Pin**, **Rename**, **Move to**, **Snooze**, **Clear chat**, **Archive** and **Delete chat** (see [Clear or delete a private chat](#clear-or-delete-a-private-chat)). **Rename** opens **Rename this chat**, as in the chat header's menu; edit the **Title** and choose **Save**, and the new title shows in the sidebar and the chat header at once. **Snooze** uses the same times as other chats. A snoozed private chat sits on the **Snoozed** shelf with a lock. Archiving shows "Chat archived" with **Undo**; the chat comes back when there's a new message.
 8. An empty section shows "Drag a chat here, or choose Move to from its menu."
+9. When you have sections, the project's name is the top heading, with your sections and **Chats** indented under it. **Pinned** stays above it. Click the project heading to fold all its sections at once; its bell counts the waiting chats in all of them.
 
 On Android, the **Chats** tab shows the same sections and private chats:
 
-1. Long-press a chat, or a private chat under its agent, to open its sheet: **Pin**, **Rename…** (private chats), and under **Move to** your sections, **No section** and **New section**.
-2. An empty section says "Long-press a chat and choose Move to."
-3. **+** at the top offers what you can create: **New private chat with…**, **New group chat**, **New section** and, if your organization allows it, **New project** ("Project with its own agents and groups."). In your personal project, and for Super Admins, it also offers **New agent** and **Import an agent**. **New section** says "Create a section to file chats in. Only you see your sections."
+1. Long-press a chat, or a private chat under its agent, to open its sheet: **Pin**, **Rename…** (private chats), and under **Move to** your sections, **No section** and **New section**. A private chat's sheet also has **Clear chat** and **Delete chat**.
+2. As on the web, **Pinned** comes first, then the project's name with your sections indented under it, when the project has sections. An agent's title shows under its name.
+3. An empty section says "Long-press a chat and choose Move to."
+4. **+** at the top offers what you can create: **New private chat with…**, **New group chat**, **New section** and, if your organization allows it, **New project** ("Project with its own agents and groups."). In your personal project, and for Super Admins, it also offers **New agent** and **Import an agent**. **New section** says "Create a section to file chats in. Only you see your sections."
 
 ![A private chat's sheet on Android with Pin, Rename and Move to](images/member/android-private-row-sheet.png)
 
+![Chats on Android: Pinned, then the project's name with a section and Chats under it](images/member/android-project-heading.png)
+
 ![The + menu on Android for a Super Admin, or in a personal project](images/member/android-create-menu.png)
+
+![The project's name as a heading, with two sections and Chats under it, and an agent's title under its name](images/member/sidebar-project-heading.png)
 
 ![Pinned, coloured sections, Chats, and private chats under their agents](images/member/sidebar-sections.png)
 
@@ -202,8 +233,6 @@ On Android, the **Chats** tab shows the same sections and private chats:
 ![Chat archived, with Undo](images/member/chat-archived.png)
 
 ![A section heading's menu with Colour](images/member/section-menu.png)
-
-![A private chat's menu: Pin, Rename, Move to, Snooze and Archive](images/member/private-chat-menu.png)
 
 ![The Move to section dialog](images/member/move-to-section.png)
 
@@ -475,7 +504,7 @@ In an organization, your agents use the memory, voice and models your organizati
 
 1. Open **Settings → Memory**, **Voice** or **Models** to see the provider your agents use.
 2. If your organization allows it, choose **Use my own key** to connect your own. Your key applies only to your own runs in that organization. Without the button, your own keys don't apply in the organization's projects.
-3. If a feature is off, you see a message such as "Your organization hasn't set up voice. Ask a Super Admin." Ask your organization's admin.
+3. If a feature is off, you see a message such as "This organization has no voice set up. Ask a Super Admin." Ask your organization's admin.
 
 ![Settings, Memory: provided by your organization](images/member/memory-provided.png)
 
@@ -497,10 +526,8 @@ Only owners and admins can:
 
 - Transfer agents to a new owner.
 - Change other organization setup through chat, such as groups, projects, MCP servers, connected apps, skills and email addresses. If you ask, the agent answers "Only your organization's admins can change this agent's setup — ask an admin."
-- Change the shared order of agents in the sidebar. Your own sections and pins are yours to arrange. When you right-click an agent, you see **Mark as Unread**, **Snooze**, **Export chat** and **Clear conversation**.
+- Change the shared order of agents in the sidebar. Your own sections and pins are yours to arrange. When you right-click an agent, you see **Mark as Unread**, **Snooze**, **Export chat**, **Clear shared chat** and **Delete all my private chats with** and the agent's name.
 - Invite people, change models for the organization, or add knowledge sources outside a workstream.
-
-![A member's right-click menu on an organization agent](images/member/member-bot-menu.png)
 
 Ask an admin (or, for agent setup, a Super Admin) for these. In **Settings**, members see **General**, **Projects**, **Models** (read-only: "Organization admins choose the models used here"), **Vault** (your Personal vault, with the Project and Organization vaults read-only), **Computers**, plus **Labs** when the server has optional features to try. Usage and plan limits are for admins.
 
@@ -517,8 +544,8 @@ If your organization gives you a personal project, you manage the agents in it y
 - **No dot next to an agent**: it is idle. There is no separate offline state.
 - **No bell, but an agent is waiting**: open **Activity** to see **Needs attention**.
 - **An agent refused to change its setup**: that is expected for members. Ask an admin.
-- **A run stops with "Your organization hasn't set up models. Ask a Super Admin."** (or the same for voice or memory): your organization has no connection for that service yet. Ask an admin to contact the Super Admin.
-- **A run stops with "Your organization doesn't allow personal keys. Ask a Super Admin."**: your own key doesn't apply in this organization. Remove it, or ask for **Members may use their own keys** to be turned on.
+- **A message or run stops with "This organization has no models set up. Ask a Super Admin."** (or the same for voice or memory): your organization has no connection for that service yet, and a key of your own doesn't change that. Ask an admin to contact the Super Admin.
+- **"Only the person who owns a private chat can delete it."**: only the person who started a private chat can delete it.
 - **A run stops with "Your organization's model connection changed. Try again."**: the Super Admin changed the connection while the run was going. Send the message again.
 - **Public links says "Only organization admins can create public links." or "Your organization has turned off public links."**: your organization's rules don't let you create links. Ask an admin to share the file.
 - **Sign-in on your organization's domain sends you somewhere else**: you are signed in with an account from another organization. Sign in with your work account there.
