@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1216.4.
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1217.1.
 
 ## Who it's for
 
@@ -57,6 +57,37 @@ Each step is ticked off on its own once it is done. Done steps fold into a **Don
 ![Members: invite by email](images/org-admin/members-invite.png)
 
 If the organization uses Microsoft or Google sign-in, you do not need to invite people one by one: they are added when they first sign in or when the daily sync runs.
+
+## Add and manage users
+
+You can create an account for someone yourself instead of inviting them, and manage it later.
+
+1. Open **Settings → Organization → Members** and choose **Add user**, next to **Invite**.
+2. Enter the **Email** and, optionally, the **Name**.
+3. Leave **Password** blank to generate one, or type one of at least 16 characters ("Leave blank to generate one. At least 16 characters.").
+4. Optionally set **Access ends** ("Optional. They're suspended at the end of this day.").
+5. Choose **Add user**. The **User added** dialog shows the temporary password once ("The password isn't shown again; they can change it after signing in."). Choose **Copy**, send it to the person through a secure channel, then choose **Done**.
+6. To manage an account later, open the **⋯** menu on the member's row:
+   - **Reset password** shows a new password once, in a dialog titled with the person's email ("New password for" followed by the email).
+   - **Set end date…** asks when the person's access ends. They're suspended at the end of that day in your timezone; leave the date empty for no end date. A date already past suspends them now, and a later date reactivates them.
+   - **Suspend** signs the person out of every session at once and blocks sign-in; **Reactivate** lets them sign in again.
+7. Rows show **Suspended**, **Access ended** or **Until** with the end date in your timezone.
+
+![Add user: Email, Name, Password and Access ends](images/org-admin/add-user.png)
+
+![User added, with the temporary password (hidden here), Copy and Done](images/org-admin/user-added.png)
+
+![Members with Add user, Until and Suspended badges, and a member's ⋯ menu](images/org-admin/member-row-menu.png)
+
+**Add user** creates new accounts only. If the email already has an account, you see "An account with that email already exists"; use **Invite** instead. Addresses on a domain your organization's sign-in claims are refused too. Invited people aren't members until they accept, so their rows have none of these actions.
+
+These actions work only for people who belong to your organization alone, who aren't a Super Admin and who don't sign in with your organization's Microsoft or Google sign-in. Admins can't manage the owner or other admins. You can't delete an account, only suspend it; ask your Super Admin to delete one. Every action is recorded in the organization's audit log.
+
+On Android, **Organization → Members** has **Add user** with the same fields ("They sign in with this email and a password, and join this organization."). Long-press a person for **Reset password**, **Set end date…** and **Suspend** or **Reactivate**; each asks you to confirm. A reset signs the person out everywhere. Their status shows **Suspended**, **Access ended** or **Until** with the date.
+
+![Add user on Android](images/org-admin/android-add-user.png)
+
+![A member's actions on Android: Reset password, Set end date…, Suspend](images/org-admin/android-member-actions.png)
 
 ## Set up Microsoft Entra sign-in
 
@@ -145,7 +176,7 @@ Good to know:
 - Waiting people get no membership and no projects until they are allowed. An invite that is allowed completes on its own.
 - Denied people are signed out everywhere, and the sync doesn't add them back. You can allow them again later.
 - The owner can't be denied.
-- People who already had an account before this update are allowed, and so are people a Super Admin creates or adds to the organization.
+- People who already had an account before this update are allowed. People you or a Super Admin add with **Add user** are allowed.
 - Each decision is recorded in the audit log.
 
 On Android, **Organization → Sign-in** has the same **When someone new joins** setting, **Always allow members of these groups** and a **People** list with a **Show** filter. Tick people, or **Select everyone shown**, then choose **Allow** or **Deny**.
@@ -326,10 +357,34 @@ The approval model is used by the **Auto** approval mode ("A model approves rout
 
 ## Vaults
 
-**Settings → Vault** keeps the logins and keys your agents can use.
+**Settings → Vault** keeps the logins and keys agents can use ("Logins and keys your agents can use."). At the top, choose which vault to open:
 
-1. Open **Settings → Vault** to add, view or remove your items.
-2. Your agents use these items only in a run you started with your own message, in AgentZ or in your own chat app. Schedules, routines, webhooks, calls, other agents and messages from anyone else, including admins and Super Admins, don't get them.
+| Vault | What it says | Who can change it |
+|---|---|---|
+| **Personal** | "Your agents use these only when you ask them yourself." | You |
+| **Project** | "Every agent in this Project can use these." | Owners and admins of the project's organization, and the Super Admin |
+| **Organization** | "Every agent in Northwind can use these.", with your organization's name | Owners and admins of the organization, and the Super Admin |
+
+1. Open **Settings → Vault** and choose **Personal**, **Project** or **Organization**. It always shows the vaults of the project you have open. **Organization** shows only in an organization's project; a personal project, or one in a personal organization, has **Personal** and **Project**.
+2. Choose **New** to add an item, or choose an item to see it.
+3. If you can't change a vault, its items are read-only and the description adds "Only people who manage this Project can change them." or "Only organization admins can change them."
+4. Personal items reach only runs you started with your own message, in AgentZ or in your own chat app. Schedules, routines, webhooks, calls, other agents and messages from anyone else, including admins and Super Admins, don't get them.
+5. To share one of your personal items, open it and choose **Move to project vault** or **Move to organization vault**. These are offered only for vaults you can change, and the value stays hidden. Confirm with the button that names the vault, for example **Move to Northwind**. A moved item can't be moved back.
+6. A member who created a project still can't change its vault; ask an admin of the organization.
+
+Good to know:
+
+- Project items reach every agent in that project, including scheduled runs. Organization items reach every agent in every project of the organization.
+- Members see shared items but can't show their values, add, change or remove them. Guests get the Project vault but not the Organization vault.
+- If items in different vaults have the same name, the personal one is used first, then the project's, then the organization's.
+- A moved item keeps its title, note and policy, but its agent limits are dropped, because shared items reach every agent. The audit log records the move by the item's name only. Logins from a credential provider can't be moved.
+- "You can't change this vault." means you can only view it. "This vault already has an item with this name. Choose another name." means an item with the same name is already there.
+
+On Android, **Vault** has the same **Personal**, **Project** and **Organization** switch and **New item**. Long-press one of your personal items for **Move to project vault** or **Move to organization vault**, then confirm with the button that names the vault, for example **Move to Northwind**. In a personal organization there is no organization vault, so only **Move to project vault** is offered.
+
+![Android Vault with Organization selected](images/org-admin/android-vault-organization.png)
+
+![The Organization vault in Settings → Vault](images/org-admin/vault-organization.png)
 
 ## Connect apps for members
 

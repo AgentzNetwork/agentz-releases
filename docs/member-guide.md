@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1216.4.
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1217.1.
 
 ## Who it's for
 
@@ -408,10 +408,40 @@ Your agents use your computer only in chats you start with them, never from rout
 
 ## Vaults
 
-**Settings → Vault** keeps the logins and keys your agents can use.
+**Settings → Vault** keeps the logins and keys agents can use ("Logins and keys your agents can use."). At the top, choose which vault to open:
 
-1. Open **Settings → Vault** to add, view or remove your items.
-2. Your agents use these items only in a run you started with your own message, in AgentZ or in your own chat app. Schedules, routines, webhooks, calls, other agents and messages from anyone else, including admins and Super Admins, don't get them.
+| Vault | What it says | Who can change it |
+|---|---|---|
+| **Personal** | "Your agents use these only when you ask them yourself." | You |
+| **Project** | "Every agent in this Project can use these." | Owners and admins of the project's organization, and the Super Admin |
+| **Organization** | "Every agent in Northwind can use these.", with your organization's name | Owners and admins of the organization, and the Super Admin |
+
+1. Open **Settings → Vault** and choose **Personal**, **Project** or **Organization**. It always shows the vaults of the project you have open. **Organization** shows only in an organization's project; a personal project, or one in a personal organization, has **Personal** and **Project**.
+2. Choose **New** to add an item, or choose an item to see it.
+3. If you can't change a vault, its items are read-only and the description adds "Only people who manage this Project can change them." or "Only organization admins can change them."
+4. Personal items reach only runs you started with your own message, in AgentZ or in your own chat app. Schedules, routines, webhooks, calls, other agents and messages from anyone else, including admins and Super Admins, don't get them.
+5. To share one of your personal items, open it and choose **Move to project vault** or **Move to organization vault**. These are offered only for vaults you can change, and the value stays hidden. Confirm with the button that names the vault, for example **Move to Northwind**. A moved item can't be moved back.
+6. A member who created a project still can't change its vault; ask an admin of the organization.
+
+Good to know:
+
+- Project items reach every agent in that project, including scheduled runs. Organization items reach every agent in every project of the organization.
+- Members see shared items but can't show their values, add, change or remove them. Guests get the Project vault but not the Organization vault.
+- If items in different vaults have the same name, the personal one is used first, then the project's, then the organization's.
+- A moved item keeps its title, note and policy, but its agent limits are dropped, because shared items reach every agent. The audit log records the move by the item's name only. Logins from a credential provider can't be moved.
+- "You can't change this vault." means you can only view it. "This vault already has an item with this name. Choose another name." means an item with the same name is already there.
+
+On Android, **Vault** is in your account settings for members too, with the same **Personal**, **Project** and **Organization** switch and **New item**. Long-press one of your personal items for **Move to project vault** or **Move to organization vault**, then confirm with the button that names the vault, for example **Move to Northwind**. In a personal organization there is no organization vault, so only **Move to project vault** is offered.
+
+![Android Vault: a personal item's menu with Move to project vault and Move to organization vault](images/member/android-vault-move.png)
+
+![Android: confirm moving an item to the Project vault](images/member/android-vault-move-confirm.png)
+
+![Settings → Vault with Personal selected](images/member/vault-personal.png)
+
+![The Project vault, read-only for a member](images/member/vault-project-read-only.png)
+
+![Moving a personal item to the organization vault](images/member/vault-move-confirm.png)
 
 ## Import an agent
 
@@ -462,7 +492,7 @@ Only owners and admins can:
 
 ![A member's right-click menu on an organization agent](images/member/member-bot-menu.png)
 
-Ask an admin (or, for agent setup, a Super Admin) for these. In **Settings**, members see **General**, **Projects**, **Models** (read-only: "Organization admins choose the models used here"), **Computers**, plus **Labs** when the server has optional features to try. Usage and plan limits are for admins.
+Ask an admin (or, for agent setup, a Super Admin) for these. In **Settings**, members see **General**, **Projects**, **Models** (read-only: "Organization admins choose the models used here"), **Vault** (your Personal vault, with the Project and Organization vaults read-only), **Computers**, plus **Labs** when the server has optional features to try. Usage and plan limits are for admins.
 
 ![Settings as a member](images/member/settings-member.png)
 

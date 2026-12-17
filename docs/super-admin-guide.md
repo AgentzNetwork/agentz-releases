@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1216.4.
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1217.1.
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -110,7 +110,7 @@ Super Admins have the same page as organization admins at **Admin → Conversati
 
 ## Manage users
 
-1. Go to **/admin → Users**.
+1. Open **Settings → Users** ("Every account on this server."). It shows the same list as **/admin → Users**.
 2. To create an account:
    1. Enter the **Email** and, optionally, the **Name**.
    2. Choose an **Organization** to add the person to, or **None (personal project only)**. Only organizations you own or administer are listed.
@@ -128,6 +128,8 @@ Super Admins have the same page as organization admins at **Admin → Conversati
 ![Users: create an account and manage existing ones](images/super-admin/users.png)
 
 People who sign in with their organization's Microsoft or Google account are created automatically; you do not need to create them here.
+
+Org owners and admins can also add and manage accounts for their own organization in **Settings → Organization → Members** (see the [Org admin guide](org-admin-guide.md#add-and-manage-users)). Only you can delete an account.
 
 ## Create an organization
 
@@ -238,10 +240,34 @@ In **Settings → Usage**, calls made on these connections show **Platform** und
 
 ## Vaults
 
-**Settings → Vault** keeps the logins and keys your agents can use.
+**Settings → Vault** keeps the logins and keys agents can use ("Logins and keys your agents can use."). At the top, choose which vault to open:
 
-1. Open **Settings → Vault** to add, view or remove your items.
-2. Your agents use these items only in a run you started with your own message, in AgentZ or in your own chat app. Schedules, routines, webhooks, calls, other agents and messages from anyone else, including admins and Super Admins, don't get them.
+| Vault | What it says | Who can change it |
+|---|---|---|
+| **Personal** | "Your agents use these only when you ask them yourself." | You |
+| **Project** | "Every agent in this Project can use these." | Owners and admins of the project's organization, and the Super Admin |
+| **Organization** | "Every agent in Northwind can use these.", with your organization's name | Owners and admins of the organization, and the Super Admin |
+
+1. Open **Settings → Vault** and choose **Personal**, **Project** or **Organization**. It always shows the vaults of the project you have open. **Organization** shows only in an organization's project; a personal project, or one in a personal organization, has **Personal** and **Project**.
+2. Choose **New** to add an item, or choose an item to see it.
+3. If you can't change a vault, its items are read-only and the description adds "Only people who manage this Project can change them." or "Only organization admins can change them."
+4. Personal items reach only runs you started with your own message, in AgentZ or in your own chat app. Schedules, routines, webhooks, calls, other agents and messages from anyone else, including admins and Super Admins, don't get them.
+5. To share one of your personal items, open it and choose **Move to project vault** or **Move to organization vault**. These are offered only for vaults you can change, and the value stays hidden. Confirm with the button that names the vault, for example **Move to Northwind**. A moved item can't be moved back.
+6. A member who created a project still can't change its vault; ask an admin of the organization.
+
+Good to know:
+
+- Project items reach every agent in that project, including scheduled runs. Organization items reach every agent in every project of the organization.
+- Members see shared items but can't show their values, add, change or remove them. Guests get the Project vault but not the Organization vault.
+- If items in different vaults have the same name, the personal one is used first, then the project's, then the organization's.
+- A moved item keeps its title, note and policy, but its agent limits are dropped, because shared items reach every agent. The audit log records the move by the item's name only. Logins from a credential provider can't be moved.
+- "You can't change this vault." means you can only view it. "This vault already has an item with this name. Choose another name." means an item with the same name is already there.
+
+On Android, **Vault** has the same **Personal**, **Project** and **Organization** switch and **New item**. Long-press one of your personal items for **Move to project vault** or **Move to organization vault**, then confirm with the button that names the vault, for example **Move to Northwind**. In a personal organization there is no organization vault, so only **Move to project vault** is offered.
+
+![Android Vault with Organization selected](images/org-admin/android-vault-organization.png)
+
+![The Organization vault in Settings → Vault](images/org-admin/vault-organization.png)
 
 ## Allow an organization's Microsoft or Google sign-in
 
