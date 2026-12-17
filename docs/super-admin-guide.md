@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1217.3.
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1217.4.
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -170,7 +170,8 @@ In an organization's projects, only a Super Admin creates, imports, duplicates, 
    ![An agent's title under its name on Android](images/super-admin/android-agent-title.png)
 
 5. Under **Settings**, set:
-   - **Model** and **Thinking** level.
+   - **Model** and **Thinking** level. **Model** shows the organization's model, for example "Organization default (Grok 4.3)", unless you pick another.
+   - **Fallback models**: the models the agent uses when its main model is unavailable. By default it follows the organization's list, shown read-only, for example "Organization default (Claude Sonnet 5)". Choose **Customize** to set the agent's own list: up to 5 models from the same provider as the main model. Use **Add a fallback model**, reorder with **Move up** and **Move down**, and **Remove** a model. **Use organization default** goes back to the organization's list. Only a Super Admin sees **Customize**. Personal projects are unchanged.
    - **Notifications** for when it finishes or needs input.
    - **Own computer**: off uses the project's Team computer; on gives the agent a private computer.
    - **Instructions**: what the agent does and how. **Instruction history** lets you restore an earlier version.
@@ -183,6 +184,12 @@ If the organization has no models, **New agent** and the agent panel warn "This 
 ![New agent with the no-models warning and Connect Models in Services](images/super-admin/new-agent-no-models.png)
 
 ![Agent settings: model, thinking, notifications and instructions](images/super-admin/agent-settings.png)
+
+![Fallback models following the organization default, with Customize](images/super-admin/fallback-models-org-default.png)
+
+![A customized list of three fallback models, with Use organization default](images/super-admin/fallback-models-customized.png)
+
+When the main model fails and a fallback answers, the reply shows "Answered by fallback:" and the model's name, for example "Answered by fallback: Claude Sonnet 5". The agent then skips the main model for 5 minutes and tries it again; if it fails again, it waits another 5 minutes, until it recovers. The wait applies to that connection and model across all servers, only when the agent has a fallback, and not for errors caused by a single request. The agent's activity shows "Main model skipped (cooling down until" and the time.
 
 Other actions are in the agent's right-click menu in the sidebar: **Pin**, **Move to**, **Mark as Unread**, **Snooze**, **Edit Profile**, **Duplicate**, **Clone…** (copies its setup to another project or section; chats, files and routines stay behind), **Transfer ownership…**, **Export chat**, **Clear shared chat** (previously **Clear conversation**; it empties the agent's shared chat and keeps the chat), **Archive**, **Delete all my private chats with** and the agent's name (only your own private chats), and **Delete agent**. Nobody, including a Super Admin, can delete someone else's private chats.
 
@@ -206,6 +213,25 @@ Each organization has its own connections for **Memory**, **Voice**, **Models** 
 ![Connect Voice: Find voices and the Voice list](images/super-admin/organization-services-voice-picker.png)
 
 Each card's **Connection** row shows the provider, the label, the last four characters of the key (for example "•••• 1234") and, for models, the **Main**, **Fallback**, **Image** and **Video** models. The footer shows who changed it last and when.
+
+### Give an organization its own apps account
+
+Available from version 26.1217.4. The **Apps (Composio)** card gives an organization its own Composio account for connected apps, instead of the server's **Settings → App catalog** key.
+
+1. In **Settings → Organization → Services**, find **Apps (Composio)** and choose **Connect**.
+2. Enter a **Label** (optional) and the Composio **API key**, then choose **Connect**. A key that is too short shows "Paste the Composio API key."; a key Composio refuses shows "Composio rejected that key."
+3. Choose **Test**. **Status** shows **Working** with **Last tested** and the time.
+4. **Allow platform apps** lets the organization use the server's app catalog key when it has no connection of its own ("The platform's apps use the server's Settings › App catalog key. With the organization's own key, people's app connections are made in its own apps account and only work in this organization."). It is off for new organizations and on for organizations that existed before 26.1217.4.
+
+Good to know:
+
+- A project uses its organization's key, then the platform key if **Allow platform apps** is on, and otherwise has no Composio apps. People then see "This organization hasn't set up apps. Ask a Super Admin."
+- Every app connection remembers the account it was made in and is used only with that account, never across organizations. On the platform key, a person's own connections follow them to every organization that allows platform apps. With an organization's own key, members' connections are made in that organization's account and work only there.
+- When an organization switches account, existing connections show "Reconnect needed (organization changed its app account)" and stop being used until the person connects again. Nothing is deleted.
+- The server's **Available apps** choice and the organization's **Apps members connect themselves** still apply.
+- Connecting, rotating and disconnecting are recorded as **org.service.changed** with the service **apps**, never with the key.
+
+![Apps (Composio): connected, with Allow platform apps](images/super-admin/organization-apps-composio.png)
 
 ### Change or remove a connection
 
@@ -354,6 +380,19 @@ If you are also a member of an organization, you are told when its knowledge dra
 ## Review usage
 
 **Settings → Usage** works as for organization admins (see "Review usage" in the [Organization admin guide](org-admin-guide.md)), with an **Organization** selector at the top: pick any organization on the server to see its runs, tokens and cost by model, **Type** and **Billed to**.
+
+## Move to a new server
+
+Account export carries your agents with their titles, departments (recreated by name in the new organization) and fallback model lists. Exporting a single agent, and **Clone…**, carry the same.
+
+1. On the old server, open **Settings → General**. Under **Data**, choose **Export** in the **Your data** row.
+2. In **Confirm it's you**, enter your **Password** and choose **Continue**. A ZIP file downloads.
+3. On the new server, sign in to the organization you are moving into and open **Settings → General**.
+4. Under **Data**, choose **Import** in the **Your data** row, pick the ZIP file and wait for "Imported".
+
+![Confirm it's you before Export, in Settings → General](images/super-admin/account-export-confirm.png)
+
+![Your data with Export and Import, and the Imported message](images/super-admin/account-import.png)
 
 ## Troubleshooting
 

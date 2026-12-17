@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1217.3.
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1217.4.
 
 ## Who it's for
 
@@ -63,10 +63,13 @@ Both apps update themselves. The app may show your organization's own name and i
 
 ## Chat with agents
 
-Your agents are listed in the sidebar as rows: **Pinned** at the top, then your sections, then **Chats**. Once you have sections of your own, the project's name heads them, with your sections and **Chats** indented under it. Each row shows the agent's avatar, a presence dot, its name, a one-line status and a time.
+Your agents are listed in the sidebar as rows: **Pinned** at the top, then your sections, then **Chats**. Once you have sections of your own, or the project has departments, the project's name heads them, with the departments, your sections and **Chats** indented under it. Each row shows the agent's avatar, a presence dot, its name, a one-line status and a time.
 
 - **Presence dot**: green while it is working, amber when it needs you, red on an error, and no dot when it is idle.
-- **Status line**: what it is doing, for example **Reading…**, **Writing…**, **Thinking…**, **Using the computer…**, **Waiting in line…** or **Starting…**. When it needs you, the line shows its question or **Needs your answer**; on an error, **Error**. Otherwise it shows the last message. If the agent has a title, for example "Sales Manager", the title takes that line and the last message shows when you point to the row.
+- **Status line**: what it is doing, for example **Reading…**, **Writing…**, **Thinking…**, **Using the computer…**, **Waiting in line…** or **Starting…**. When it needs you, the line shows its question or **Needs your answer**; on an error, **Error**. Otherwise it shows the last message. If the agent has a title, for example "Sales Manager", the title takes that line and the last message shows when you point to the row. On a tablet-sized window or larger, the chat header also shows the title under the agent's name; on a phone-sized window it shows the name only.
+
+  ![The chat header with the agent's title under its name](images/member/chat-header-title.png)
+
 - The compact density keeps the status and time. In the folded mini sidebar you see only the amber dot, and a blue dot at the top right for unread messages.
 
 The rail on the far left has labelled icons: **Home**, **Chats**, **Streams** (Workstreams) and **Board**. Home's amber badge counts the chats waiting on you (up to 99+). On Android the inbox uses the same rows, in one list called **Chats**.
@@ -91,6 +94,12 @@ If an agent can't do something in a **Shared** chat, for example read your inbox
 ![A table card and Switch to Private on Android](images/member/android-table-switch-private.png)
 
 ![A table reply with suggested replies under it](images/member/table-follow-ups.png)
+
+### When a reply comes from a fallback model
+
+If an agent's main model is unavailable, a backup model may answer. That reply shows "Answered by fallback:" and the model's name, for example "Answered by fallback: Claude Sonnet 5". Other replies show nothing extra. Hover over the label to see why, for example "Grok 4.3 was unavailable", "Grok 4.3 was unavailable; trying it again after" a time, or "Grok 4.3 couldn't take this request".
+
+![Answered by fallback: Claude Sonnet 5, with the reason in a tooltip](images/member/reply-fallback-badge-tooltip.png)
 
 ### Keep several private chats with an agent
 
@@ -207,7 +216,9 @@ Your sections, pins and chat order are your own: only you see your sections. Whe
 6. Each private chat has a lock row under its agent, showing the chat's title (**New chat** until it has one). If you pin it or move it to a section, it appears there with the agent's name. Its **Move to** menu also offers **Under** and the agent's name, to put it back.
 7. Right-click a private chat for **Pin**, **Rename**, **Move to**, **Snooze**, **Clear chat**, **Archive** and **Delete chat** (see [Clear or delete a private chat](#clear-or-delete-a-private-chat)). **Rename** opens **Rename this chat**, as in the chat header's menu; edit the **Title** and choose **Save**, and the new title shows in the sidebar and the chat header at once. **Snooze** uses the same times as other chats. A snoozed private chat sits on the **Snoozed** shelf with a lock. Archiving shows "Chat archived" with **Undo**; the chat comes back when there's a new message.
 8. An empty section shows "Drag a chat here, or choose Move to from its menu."
-9. When you have sections, the project's name is the top heading, with your sections and **Chats** indented under it. **Pinned** stays above it. Click the project heading to fold all its sections at once; its bell counts the waiting chats in all of them.
+9. When you have sections, or the project has departments, the project's name is the top heading, with everything indented under it: the project's departments first, then your sections, then **Chats**. Departments are set by your admins and are the same for everyone. You can fold one, but not rename it or drop chats onto it. If you pin an agent or move it to a section of your own, you see it there instead of under its department. **Pinned** stays above it. Click the project heading to fold all its sections at once; its bell counts the waiting chats in all of them. The Android app shows departments the same way in **Chats**.
+
+   ![The Research department above Chats in the Android app](images/member/android-departments.png)
 
 On Android, the **Chats** tab shows the same sections and private chats:
 
@@ -222,7 +233,9 @@ On Android, the **Chats** tab shows the same sections and private chats:
 
 ![The + menu on Android for a Super Admin, or in a personal project](images/member/android-create-menu.png)
 
-![The project's name as a heading, with two sections and Chats under it, and an agent's title under its name](images/member/sidebar-project-heading.png)
+![The project's name as a heading, with a section and Chats under it, and an agent's title under its name](images/member/sidebar-project-heading.png)
+
+![Departments Sales and Support with colour bars, then a section of your own and Chats](images/member/sidebar-departments.png)
 
 ![Pinned, coloured sections, Chats, and private chats under their agents](images/member/sidebar-sections.png)
 
@@ -482,6 +495,26 @@ Your own skills, tool servers, installed tools and their sign-ins, your personal
 4. In an organization shared with others, replies in team chats and knowledge building use the organization's models, not anyone's own key.
 5. In a personal project, a setting that lets members use the project owner's model keys still works. It doesn't apply in an organization's projects.
 
+## Share an app account with chosen people
+
+In an organization, you can let chosen colleagues use an app account you connect, such as your Gmail, for apps that support it. MCP servers are always shared with the whole organization.
+
+1. Open **Integrations**, choose the app, and choose **Connect**. For an account you already connected, choose **Share** or **Edit people** on its row.
+2. Under **Available to**, choose **Just me**, **Chosen people** or your organization's name.
+3. For **Chosen people**, tick names under **People**. Use **Filter by name or email** to find someone.
+4. To limit the account to some projects, tick **Only in these projects** and pick the projects.
+5. Choose **Connect**, or **Save** when you edit an existing account. To make the account yours again, choose **Stop sharing**.
+
+"They can use it in their own chats, and in group chats only when everyone there is on this list. Only you can change the list, reconnect or remove it."
+
+![Connect Gmail with Available to set to Chosen people](images/member/chosen-people-picker.png)
+
+Each account row says who it comes from: **Shared by** and the person's name (or **Shared by a teammate**), **Organization**, or **Shared with chosen people** for one you shared. Choose **Use by default** to make your agents pick that account first; the row then says **Used by default**, and **Stop using by default** undoes it. Agents see the accounts by name, for example "Gmail – mine", "Gmail – shared by" a name, or "Gmail – Organization", with "(default)" after the default one.
+
+![Gmail accounts: one shared with chosen people and used by default, one shared by a teammate, one from the organization](images/member/chosen-people-accounts.png)
+
+If someone shares an account with you, you can use it but can't share it on, change, reconnect or remove it.
+
 ## Import an agent
 
 You can bring an agent over from OpenClaw, Hermes Agent, Grok Bot, another AgentZ server or another assistant such as ChatGPT or Claude. It becomes a new agent in the project you have open, next to your other agents. In an organization's projects only a Super Admin can import agents; in your personal project you can.
@@ -549,4 +582,10 @@ If your organization gives you a personal project, you manage the agents in it y
 - **A run stops with "Your organization's model connection changed. Try again."**: the Super Admin changed the connection while the run was going. Send the message again.
 - **Public links says "Only organization admins can create public links." or "Your organization has turned off public links."**: your organization's rules don't let you create links. Ask an admin to share the file.
 - **Sign-in on your organization's domain sends you somewhere else**: you are signed in with an account from another organization. Sign in with your work account there.
+- **An agent says "You don't have access to" an app "in this organization"**: the account was shared with chosen people and you aren't on the list, or it is limited to other projects. Ask the person who shared it to add you, or connect your own account.
+- **An app account shows "Reconnect needed (organization changed its app account)"**: your organization moved to its own apps account, so your agents stop using that connection. Open the app from **Connect apps** and connect it again. Nothing was deleted.
+
+  ![Reconnect needed on an app's page](images/member/apps-reconnect-needed.png)
+
+- **"This organization hasn't set up apps. Ask a Super Admin."**: your organization has no apps account yet. Ask an admin.
 - **I can't add a file to Artifacts**: add it in a workstream, or ask an admin to add it to the project.

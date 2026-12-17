@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1217.3.
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1217.4.
 
 ## Who it's for
 
@@ -83,11 +83,11 @@ You can create an account for someone yourself instead of inviting them, and man
 
 These actions work only for people who belong to your organization alone, who aren't a Super Admin and who don't sign in with your organization's Microsoft or Google sign-in. Admins can't manage the owner or other admins. You can't delete an account, only suspend it; ask your Super Admin to delete one. Every action is recorded in the organization's audit log.
 
-On Android, **Organization → Members** has **Add user** with the same fields ("They sign in with this email and a password, and join this organization."). Long-press a person for **Reset password**, **Set end date…** and **Suspend** or **Reactivate**; each asks you to confirm. A reset signs the person out everywhere. Their status shows **Suspended**, **Access ended** or **Until** with the date.
+On Android, **Organization → Members** has **Add user** with the same fields ("They sign in with this email and a password, and join this organization."). Long-press a person for **Reset password**, **Set end date…** and **Suspend** or **Reactivate**; each asks you to confirm. The same menu has **Make admin** and **Remove**. A reset signs the person out everywhere. Their status shows **Suspended**, **Access ended** or **Until** with the date.
 
 ![Add user on Android](images/org-admin/android-add-user.png)
 
-![A member's actions on Android: Reset password, Set end date…, Suspend](images/org-admin/android-member-actions.png)
+![A member's actions on Android: Reset password, Set end date…, Suspend, Make admin, Remove](images/org-admin/android-member-actions.png)
 
 ## Set up Microsoft Entra sign-in
 
@@ -235,6 +235,34 @@ On Android, **New project** has the same **Name** and **Organization** fields (t
 
 ![Customize for this project on Android: Same as your organization](images/org-admin/android-project-follows-organization.png)
 
+### Group a project's agents into departments
+
+Available from version 26.1217.4. Departments group a project's agents in the sidebar for everyone in the project. Owners, admins and Super Admins manage them; everyone else sees them read-only.
+
+1. In the project, open **Settings → Departments** ("How this Project's agents are grouped, for everyone in it.").
+2. Choose **Add department**, enter a **Department name** and choose **Add**.
+3. Under **Agents**, choose each agent's department from its list. **No department** takes it out.
+4. You can also right-click the project's heading in the sidebar and choose **Manage departments**. A Super Admin creating an agent can pick its **Department** (or **No department**) in **New agent**.
+5. Drag departments to reorder them, or open a department's **…** menu for **Rename**, **Colour**, **Move up**, **Move down** and **Delete**.
+6. Deleting asks, for example, "Delete Sales?" ("Its agents stay in the Project, without a department."). Choose **Delete department**.
+
+In the sidebar, everyone in the project sees the departments, in this order and with their colours, under the project's name and before their own sections. Empty departments aren't shown. Members can fold a department but not rename it, drag it or drop chats onto it. A member who pins an agent or files it in a section of their own sees it there instead; everyone else still sees it under its department.
+
+Two departments in a project can't share a name: "This project already has a department with that name." Members who open the page with none set see "No departments yet" and "Your organization's owners and admins add them."
+
+![Settings, Departments: two departments, and each agent's department](images/org-admin/project-departments.png)
+
+On Android:
+
+1. Open the project's settings and choose **Departments** ("Shared groupings of this project's agents, shown to every member above their own sections.").
+2. Type a name in **New department** and choose **Add department**.
+3. Choose a department to open it. Change its name, pick one of the 8 colours, use **Move up** or **Move down**, and tick its agents under **Agents**.
+4. To remove it, choose **Delete department**. The app asks "Delete" and the department's name, and explains "Its agents go back to Chats for everyone in this project. Nobody's own sections change." Choose **Delete**.
+
+![Departments on Android: Research and Customer care](images/org-admin/android-departments.png)
+
+![A department opened on Android: name, colours, order, agents and Delete department](images/org-admin/android-department-editor.png)
+
 ## Group chats
 
 Members can start group chats in your projects and limit them to the people they add (see "Start a group chat" in the [Member guide](member-guide.md)). As an owner or admin you can see every group chat in your organization's projects.
@@ -345,7 +373,7 @@ A project can also have its own voice or models, set by a Super Admin in its **S
 
 ![Services, read-only for Org admins](images/org-admin/services.png)
 
-On Android, open **Settings → Organization → Services** to see the same cards read-only. A service without a connection shows **Not connected** ("Off until a Super Admin connects it."), and **Members' own keys** shows whether members may use their own keys, for example **Not allowed**.
+On Android, open **Settings → Organization → Services** to see the same cards read-only. A service without a connection shows **Not connected** ("Off until a Super Admin connects it."), and **Members' own keys** shows whether members may use their own keys, for example **Not allowed**. **Models** lists the **Main model** and **Fallback models**, and **Apps (Composio)** shows the organization's apps account and **Allow platform apps**.
 
 ![Services on Android](images/org-admin/android-services.png)
 
@@ -395,6 +423,19 @@ On Android, **Vault** has the same **Personal**, **Project** and **Organization*
 
 1. Choose **Connect apps** at the bottom of the sidebar, pick an app, set **Available to** to your organization, and connect it. Every member's agents can use it; members see it as **Organization** and cannot change or remove it.
 2. To let each member connect their own account instead, open **Settings → Organization → Apps and branding** and turn the app on under **Apps members connect themselves**.
+
+3. Members can also set **Available to** to **Chosen people** and share an account with some colleagues, optionally **Only in these projects** (see the member guide). Listed people can use the account but can't share or change it. MCP servers are always shared with the whole organization.
+
+To see every shared account, open **Settings → Organization → Shared connections** ("App connections people here shared with chosen people, and who can use them."). Each row shows the app, who shared it (**Shared by** and a name), the people, the projects (**Only in:** and their names, or **In every project**) and when it was last used. An organization connection limited this way says **Organization, narrowed to chosen people**.
+
+1. Choose **Edit people** on a row, change the ticks under **People** or **Only in these projects**, and choose **Save**. The note reads "Organization admins can change the list."
+2. Choose **Remove sharing** to make a member's account theirs only again. Only the member can reconnect or remove the account itself.
+
+![Connect Gmail for chosen people, only in the Sales project](images/org-admin/chosen-people-projects.png)
+
+If the Super Admin gives your organization its own apps account (**Apps (Composio)** in **Settings → Organization → Services**), members' app connections are made in that account and work only in your organization. After a switch, members see "Reconnect needed (organization changed its app account)" on the app's page and connect again. You see the card read-only.
+
+![Apps (Composio) as an Org admin sees it: read-only, Allow platform apps Off](images/org-admin/services-apps-composio.png)
 
 If an app is missing or marked **Blocked by your server administrator**, the Super Admin has left it out of the server's app catalog. Agents can't use its tools until it is allowed again; ask your Super Admin.
 
