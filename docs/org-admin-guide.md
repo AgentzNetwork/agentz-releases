@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1216.3.
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1216.4.
 
 ## Who it's for
 
@@ -16,7 +16,7 @@ Owners and admins of an organization on an AgentZ server. Members only need the 
 
 Most steps start in **Settings**: open the account menu (your initial at the bottom of the sidebar) and choose **Settings**, then **Organization**.
 
-![Settings, Organization: name, members, models, sign-in, knowledge and branding](images/org-admin/org-settings.png)
+![Settings, Organization: members, services, sign-in, Microsoft 365, custom domain, knowledge and branding](images/org-admin/org-settings.png)
 
 ## What admins can do that members cannot
 
@@ -123,6 +123,35 @@ A person who is removed or disabled in Entra or Google is removed from the organ
 
 **Disabled** means the account is turned off in the directory. **Removed** means it was deleted there or is no longer in the allowed groups. The audit log records each **Sync now** under the admin who chose it, and the daily sync under the system.
 
+## Approve new people
+
+New people wait for an admin's approval before they get into your organization. This applies to people who sign in with Microsoft or Google and to people who accept an invite.
+
+1. Open **Settings → Organization → Sign-in**. Under **New users**, **When someone new joins** ("Applies to people who sign in with your provider and people who accept an invite.") is set to **Need approval**. Choose **Allow automatically** to let everyone in without approval, as before.
+2. Optional: under **Always allow members of these groups**, enter group object IDs, one per line ("Group object IDs, one per line. They skip approval."), and choose **Save groups**.
+3. When someone new is waiting, owners, admins and Super Admins get an email. Its **Allow** and **Deny** links open the confirmation in Settings.
+4. Under **People**, the filter starts on **Waiting** when anyone is waiting. You can also choose **Everyone**, **Allowed** or **Denied**. A row can show **Accepted an invite**, **Asked to join** with a date, and **Never signed in**.
+5. Choose **Allow** or **Deny** on a row. To decide for several people, tick their checkboxes; the bar shows how many are selected, with **Allow** and **Deny**.
+6. Denying asks you to confirm, for example "Deny 2 people?" ("They are signed out everywhere and cannot sign in or join until someone allows them again."). Choose **Deny**.
+
+![New users: When someone new joins set to Need approval, and the always-allow groups](images/org-admin/sign-in-new-users.png)
+
+![People waiting for approval, each with Allow and Deny](images/org-admin/sign-in-people-waiting.png)
+
+![Confirm denying two people](images/org-admin/sign-in-deny.png)
+
+Good to know:
+
+- Waiting people get no membership and no projects until they are allowed. An invite that is allowed completes on its own.
+- Denied people are signed out everywhere, and the sync doesn't add them back. You can allow them again later.
+- The owner can't be denied.
+- People who already had an account before this update are allowed, and so are people a Super Admin creates or adds to the organization.
+- Each decision is recorded in the audit log.
+
+On Android, **Organization → Sign-in** has the same **When someone new joins** setting, **Always allow members of these groups** and a **People** list with a **Show** filter. Tick people, or **Select everyone shown**, then choose **Allow** or **Deny**.
+
+![Android Sign-in: two waiting people selected, with Allow and Deny](images/org-admin/android-sign-in-approval.png)
+
 ## Use your organization's own domain
 
 Your organization can have its own web address, for example `ai.contoso.com`. Sign-in, invitations, notifications, public links and the apps then use it. The server's main address keeps working for everyone, so existing links don't break.
@@ -150,12 +179,29 @@ Limits: passkeys work only on the server's main address, and after a domain is c
 
 A Project is a shared area with its own members, agents, chats and files. A section groups agents in the sidebar.
 
-1. To create a project, choose **+** at the top of the sidebar and **New project**, then name it.
-2. To manage a project, open **Settings → Projects** and choose it, or use the settings icon next to its heading in the sidebar. There you can rename it, choose **Invite** to add organization members (or **Invite by email** and **Copy invite link** for people outside the organization, who then see only this project), and **Customize** its models, voice, approvals, vault and memory provider.
+1. To create a project, choose **+** at the top of the sidebar and **New project** (also in **Settings → Projects** and the command menu). Enter a **Name** and, under **Organization**, choose **Personal** or one of the organizations where you are an owner or admin. It defaults to the organization of the project you're in, and is hidden when you have only one choice. Choose **Create project**. If you pick an organization you can't create in, you see "You can't start a project in that organization. Ask one of its admins to create it."
+
+   ![New project with the Organization picker](images/org-admin/new-project-organization.png)
+
+   **Settings → Projects** shows each project's organization, or **Personal**, at the end of its row. When the sidebar lists several projects, each heading has a small grey label with its organization's name.
+
+   ![Settings, Projects: each project's organization](images/org-admin/projects-organization.png)
+
+   ![Project headings in the sidebar with their organization](images/org-admin/sidebar-project-organization.png)
+
+2. To manage a project, open **Settings → Projects** and choose it, or use the settings icon next to its heading in the sidebar. There you can rename it, choose **Invite** to add organization members (or **Invite by email** and **Copy invite link** for people outside the organization, who then see only this project), and see **Settings for this project**. In an organization's project, each row says "Same as your organization" until it is customized, and **Use organization settings** puts it back. Owners and admins (and Super Admins) can **Customize** **Approvals** and **Vault** here. **Models** and **Voice** can be customized only by a Super Admin, unless the organization has **Members may use their own keys** turned on; then owners and admins can customize them too. A row that a Super Admin has customized shows "Set by your platform administrator" (the Super Admin). The **Memory provider** is for the Super Admin only. Members see "Set by organization admins" and can't change any of these. An agent's skills, secrets and computer stay with the Super Admin. The **Memory provider** row says "Same as your account", because memory follows the owner's account. Personal projects say "Same as your account" and **Use account settings**, and their owner can customize every row.
 3. Sections are personal: each person files their own chats into their own sections (see "Organize your sidebar" in the [Member guide](member-guide.md)). Sections that existed before 26.1216.1 were copied to every member once. The order of agents that admins set stays shared.
 4. To choose the project new people land in, set **Project for new people** in **Settings → Organization → Sign-in**.
 
-![Project settings: models, voice, approvals and vault for this project](images/org-admin/project-settings.png)
+![Settings for this project as an Org admin sees it: Customize on Approvals and Vault only, and Voice set by your platform administrator](images/org-admin/project-settings.png)
+
+On Android, **New project** has the same **Name** and **Organization** fields (the picker shows when you belong to more than one organization, with **Personal** as one choice), then **Create project**. **Projects** shows each project's organization at the end of its row. In a project's settings, **Customize for this project** shows "Same as your organization" on each row until it is customized.
+
+![New project on Android with the Organization picker](images/org-admin/android-new-project-organization.png)
+
+![Projects on Android with each project's organization](images/org-admin/android-projects-organization.png)
+
+![Customize for this project on Android: Same as your organization](images/org-admin/android-project-follows-organization.png)
 
 ## Group chats
 
@@ -223,8 +269,6 @@ The agent's right-click menu in the sidebar shows **Pin**, **Move to**, **Mark a
 
 On Android, the agent's settings show the same banner. **Notifications** and **Call instructions** are editable. The name, avatar, **Model**, **Thinking**, **Own computer**, **Read replies aloud**, **Voice**, **Reply in short texts** and the permission switches are view-only: they show their value as plain text, such as **On** or **Off**. **Instructions**, their history, **How other agents see it** and **Export** are hidden. The agent profile no longer offers **Duplicate**, **Archive**, **Delete** or **Get an email address**; chat export and **Clear conversation** stay. In the organization's projects, **+** doesn't offer **New agent** or **Import an agent**, and a template's **Create agent** button reads "Only your platform administrator can create agents here." (Your platform administrator is the Super Admin.)
 
-![The + menu on Android for an Org admin in an organization's project](images/org-admin/android-create-menu-org.png)
-
 ![An agent's profile on Android for an Org admin: Export chat and Clear conversation](images/org-admin/android-agent-actions.png)
 
 ![Agent settings on Android for an Org admin: the banner, Notifications editable, the rest shown as plain values](images/org-admin/android-agent-settings.png)
@@ -261,7 +305,7 @@ Your organization's **Memory**, **Voice**, **Models** and **Image and video** co
 2. Each card shows the provider, its label, the last four characters of the key, its status (**Working**, **Failing** or **Not tested yet**) and when it was last tested. Switches such as **Allow platform voice** and **Members may use their own keys** show as **On** or **Off**.
 3. Choose **See usage** to see what the services cost (see [Review usage](#review-usage)).
 
-A project can also have its own memory, voice or models, set by a Super Admin. You can see it but not change it.
+A project can also have its own voice or models, set by a Super Admin in its **Settings for this project** (see [Organize projects and sections](#organize-projects-and-sections)). You can see it but not change it, unless **Members may use their own keys** is on.
 
 ![Services, read-only for Org admins](images/org-admin/services.png)
 
@@ -279,6 +323,13 @@ If a service has no connection, the feature is off and members see a message suc
 ![Settings, Models: choosing the approval model](images/org-admin/approval-model.png)
 
 The approval model is used by the **Auto** approval mode ("A model approves routine actions and asks you about the rest"). Without one, Auto shows "Add a model in Settings to use this."
+
+## Vaults
+
+**Settings → Vault** keeps the logins and keys your agents can use.
+
+1. Open **Settings → Vault** to add, view or remove your items.
+2. Your agents use these items only in a run you started with your own message, in AgentZ or in your own chat app. Schedules, routines, webhooks, calls, other agents and messages from anyone else, including admins and Super Admins, don't get them.
 
 ## Connect apps for members
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1216.3.
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1216.4.
 
 ## Who it's for
 
@@ -21,6 +21,14 @@ Members of an organization on an AgentZ server. Admins also need the [Organizati
 4. If you were invited by email, choose the **Join** button (it shows your organization's name) in the invitation email first.
 
 ![Sign in to AgentZ](images/member/sign-in.png)
+
+If your organization approves new people first, you see "Your access is waiting for approval by your organization's admin." and "You can sign in once an admin allows you. If it's taking a while, ask them." Sign in again once an admin has allowed you.
+
+![Sign-in waiting for approval](images/member/sign-in-waiting.png)
+
+After you accept an invite, the **Join** page can show the same notice with "You join as soon as an admin allows you. There is nothing else to do here." Choose **Open AgentZ**; you join on your own once you are allowed.
+
+![Join page waiting for approval](images/member/invite-waiting.png)
 
 On first sign-in you land in your organization's project for new people, or the project your group belongs to.
 
@@ -179,7 +187,7 @@ On Android, the **Chats** tab shows the same sections and private chats:
 
 1. Long-press a chat, or a private chat under its agent, to open its sheet: **Pin**, **Rename…** (private chats), and under **Move to** your sections, **No section** and **New section**.
 2. An empty section says "Long-press a chat and choose Move to."
-3. **+** at the top offers what you can create: **New private chat with…**, **New group chat**, **New section** and, if your organization allows it, **New personal project**. In your personal project, and for Super Admins, it also offers **New agent** and **Import an agent**. **New section** says "Create a section to file chats in. Only you see your sections."
+3. **+** at the top offers what you can create: **New private chat with…**, **New group chat**, **New section** and, if your organization allows it, **New project** ("Project with its own agents and groups."). In your personal project, and for Super Admins, it also offers **New agent** and **Import an agent**. **New section** says "Create a section to file chats in. Only you see your sections."
 
 ![A private chat's sheet on Android with Pin, Rename and Move to](images/member/android-private-row-sheet.png)
 
@@ -192,8 +200,6 @@ On Android, the **Chats** tab shows the same sections and private chats:
 ![A snoozed private chat on the Snoozed shelf](images/member/snoozed-private-chat.png)
 
 ![Chat archived, with Undo](images/member/chat-archived.png)
-
-![The + menu for a member: New group chat, New private chat with…, New section and New personal project](images/member/create-menu.png)
 
 ![A section heading's menu with Colour](images/member/section-menu.png)
 
@@ -399,6 +405,13 @@ Your agents use your computer only in chats you start with them, never from rout
 1. In **Settings → Computers**, on your computer, turn on **Let other people's agents use this computer when I ask**.
 2. Chat with the colleague's agent yourself and ask it to use your computer. It works only in your own chat with that agent, and every action asks you first; **Allow for this task** covers the rest of that task.
 3. Agents that used your computer are listed under the device. Choose **Stop letting this agent** to stop one.
+
+## Vaults
+
+**Settings → Vault** keeps the logins and keys your agents can use.
+
+1. Open **Settings → Vault** to add, view or remove your items.
+2. Your agents use these items only in a run you started with your own message, in AgentZ or in your own chat app. Schedules, routines, webhooks, calls, other agents and messages from anyone else, including admins and Super Admins, don't get them.
 
 ## Import an agent
 

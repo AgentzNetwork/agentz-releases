@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1216.3.
+Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1216.4.
 
 ## Who it's for
 
@@ -52,7 +52,7 @@ Sign-ups are closed by default: people join through invitations or through their
 2. Sign in with the Super Admin email and the temporary password from the summary.
 3. Open the account menu (your initial at the bottom of the sidebar) and choose **Settings → General → Security → Change password** to set your own password.
 4. Open `https://<your address>/admin` to reach the Super Admin tools. This page has no link in the menus; only accounts listed as Super Admins can open it. See the [Super Admin guide](super-admin-guide.md).
-5. If you skipped the OpenRouter key, set a model for the whole server in **/admin → Server defaults → Default model**, or let each organization add its own in **Settings → Organization → Models**.
+5. If you skipped the OpenRouter key, set a model for the whole server in **/admin → Server defaults → Default model**, or connect each organization's own models in **Settings → Organization → Services → Models** (see the [Super Admin guide](super-admin-guide.md#connect-organization-services)).
 
 The Super Admin account starts with a personal organization of its own. A personal organization cannot use Microsoft or Google sign-in, so for each company or department create an organization (see [Create an organization](super-admin-guide.md#create-an-organization)) and invite its owner.
 

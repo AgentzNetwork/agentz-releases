@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1216.3.
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1216.4.
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -224,6 +224,8 @@ Personal projects outside an organization work as before: the person's own key, 
 
 After updating to 26.1216.3, members' own keys stop applying in an organization's projects until you turn on **Members may use their own keys** for that organization. If an organization's agents ran on a Super Admin's own Hindsight memory and ElevenLabs voice, the update copies them into that organization's **Memory** and **Voice** connections. Check **Services** for each organization after updating.
 
+That copy runs once, in the background, and only for organizations that existed before the server first ran it. A new organization starts with empty **Services** and never receives your own keys; connect its services yourself or turn on **Allow platform**. If you own or administer several organizations, none of them get your own keys copied in.
+
 ## Set platform defaults
 
 **Settings → Platform defaults** ("The server's own memory, voice and models, which organizations can fall back to.") holds the server's own **Memory**, **Voice**, **Models** and **Image and video** connections. Organizations use them only where you turn on the **Allow platform** switch for that service.
@@ -233,6 +235,13 @@ Values set in the server's deployment environment appear on each card under **Fr
 ![Platform defaults](images/super-admin/platform-defaults.png)
 
 In **Settings → Usage**, calls made on these connections show **Platform** under **Billed to**, so you can recharge them.
+
+## Vaults
+
+**Settings → Vault** keeps the logins and keys your agents can use.
+
+1. Open **Settings → Vault** to add, view or remove your items.
+2. Your agents use these items only in a run you started with your own message, in AgentZ or in your own chat app. Schedules, routines, webhooks, calls, other agents and messages from anyone else, including admins and Super Admins, don't get them.
 
 ## Allow an organization's Microsoft or Google sign-in
 
@@ -252,6 +261,7 @@ Good to know:
 - If the organization later changes its tenant, client or domains, the approval ends and sign-in stops until you allow it again.
 - When an organization turns on **Require Microsoft sign-in** (or Google) for a domain, people on that domain must use it. The organization's owner and Super Admins can still sign in with a password, so you are never locked out.
 - You can open and change any organization's sign-in from this page, even one you are not a member of.
+- New people then wait for approval by default (**Need approval**). You get an email when someone is waiting in an organization, and you can **Allow** or **Deny** them in that organization's **Settings → Organization → Sign-in**, like its owner and admins (see [Approve new people](org-admin-guide.md#approve-new-people)).
 
 ## Configure the Knowledge Agent
 
