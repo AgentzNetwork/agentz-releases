@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1217.7.
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1218.1.
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -194,6 +194,15 @@ When the main model fails and a fallback answers, the reply shows "Answered by f
 Other actions are in the agent's right-click menu in the sidebar: **Pin**, **Move to**, **Mark as Unread**, **Snooze**, **Edit Profile**, **Duplicate**, **Clone…** (copies its setup to another project or section; chats, files and routines stay behind), **Transfer ownership…**, **Export chat**, **Clear shared chat** (previously **Clear conversation**; it empties the agent's shared chat and keeps the chat), **Archive**, **Delete all my private chats with** and the agent's name (only your own private chats), and **Delete agent**. Nobody, including a Super Admin, can delete someone else's private chats. **Clear shared chat** is only for Super Admins and organization owners and admins; members don't see it. Super Admins can also delete any message in shared and group chats, and see each agent's **External calls** chat (see the Org admin guide).
 
 ![An agent's right-click menu with Clear shared chat, Delete all my private chats and Delete agent](images/super-admin/agent-menu.png)
+
+### Departments
+
+You can manage departments in any project (see [Group a project's agents into departments](org-admin-guide.md#group-a-projects-agents-into-departments) in the Org admin guide).
+
+1. Open **Settings → Departments**. It opens on the project you're working in, headed **Departments for** and the project's name.
+2. To manage another project, choose it in the **Project** switcher next to the heading. It lists the projects you manage, shown as the project's name **in** the organization's name when they're in different organizations.
+
+Tip: Super Admins with a Personal organization: check the Project name before adding departments.
 
 ## Connect organization services
 

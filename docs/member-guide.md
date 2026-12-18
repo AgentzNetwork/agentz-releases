@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1217.7.
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1218.1.
 
 ## Who it's for
 

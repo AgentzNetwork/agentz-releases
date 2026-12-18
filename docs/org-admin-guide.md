@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1217.7.
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1218.1.
 
 ## Who it's for
 
@@ -239,7 +239,7 @@ On Android, **New project** has the same **Name** and **Organization** fields (t
 
 Available from version 26.1217.4. Departments group a project's agents in the sidebar for everyone in the project. Owners, admins and Super Admins manage them; everyone else sees them read-only.
 
-1. In the project, open **Settings → Departments** ("How this Project's agents are grouped, for everyone in it.").
+1. In the project, open **Settings → Departments** ("How this Project's agents are grouped, for everyone in it."). It opens on the project you're working in, headed **Departments for** and the project's name. If you manage two or more projects, use the **Project** switcher next to the heading to pick another. Projects in other organizations show as the project's name **in** the organization's name.
 2. Choose **Add department**, enter a **Department name** and choose **Add**.
 3. Under **Agents**, choose each agent's department from its list. **No department** takes it out.
 4. You can also right-click the project's heading in the sidebar and choose **Manage departments**. A Super Admin creating an agent can pick its **Department** (or **No department**) in **New agent**.
@@ -251,6 +251,10 @@ In the sidebar, everyone in the project sees the departments, in this order and 
 Two departments in a project can't share a name: "This project already has a department with that name." Members who open the page with none set see "No departments yet" and "Your organization's owners and admins add them."
 
 ![Settings, Departments: two departments, and each agent's department](images/org-admin/project-departments.png)
+
+![Departments for Harbor Works, with the Project switcher](images/org-admin/departments-project-switcher.png)
+
+![Departments for Northwind: with one project there is no switcher](images/org-admin/departments-one-project.png)
 
 On Android:
 
