@@ -155,7 +155,7 @@ People sign in with their Microsoft 365 account, and AgentZ keeps the member lis
 
 ### Register the app in Entra
 
-1. In AgentZ, open **Settings → Organization → Sign-in** and choose **Set up** next to **Microsoft Entra ID**. Copy the **Redirect URI** shown at the top (it ends in `/api/auth/callback/entra`). If your organization has an active custom domain, it is on that domain; see [Custom domain or the server's main address](#custom-domain-or-the-servers-main-address).
+1. In AgentZ, open **Settings → Organization → Sign-in** and choose **Set up** next to **Microsoft Entra ID**. Copy the **Redirect URI** shown at the top (it ends in `/api/auth/callback/entra`). If your organization's custom domain is live, it is on that domain; see [Custom domain or the server's main address](#custom-domain-or-the-servers-main-address).
 2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an admin.
 3. Open **Identity → Applications → App registrations** and choose **New registration**.
 4. Enter a name, for example `AgentZ`. Under **Supported account types**, choose **Accounts in this organizational directory only**.
@@ -182,10 +182,10 @@ If you later change the tenant ID, client ID or email domains, the approval ends
 
 ## Set up Google Workspace sign-in
 
-1. In AgentZ, open **Settings → Organization → Sign-in** and choose **Set up** next to **Google Workspace**. Copy the **Sign-in redirect URI** and the **Directory redirect URI**. With an active custom domain, the **Sign-in redirect URI** is on your domain and the **Directory redirect URI** stays on the server's main address.
+1. In AgentZ, open **Settings → Organization → Sign-in** and choose **Set up** next to **Google Workspace**. Copy the **Sign-in redirect URI** and the **Directory redirect URI**. With a live custom domain, the **Sign-in redirect URI** is on your domain and the **Directory redirect URI** stays on the server's main address.
 2. In the [Google Cloud console](https://console.cloud.google.com), pick or create a project, open **APIs & Services → Library** and enable **Admin SDK API**.
 3. Open **OAuth consent screen**, choose **Internal**, and fill in the app name and support email.
-4. Open **Credentials → Create credentials → OAuth client ID**, choose **Web application**, and add both redirect URIs under **Authorized redirect URIs** ("Add both as Authorized redirect URIs of the OAuth client in Google Cloud."). Choose **Create** and copy the **Client ID** and **Client secret**. Use a new client for this, not one used for Google Drive.
+4. Open **Credentials → Create credentials → OAuth client ID**, choose **Web application**, and add the redirect URIs under **Authorized redirect URIs** (two, or three while a custom domain is saved but not live yet). Choose **Create** and copy the **Client ID** and **Client secret**. Use a new client for this, not one used for Google Drive.
 5. In the [Google Admin console](https://admin.google.com), open **Account → Account settings** and copy the **Customer ID**.
 6. In AgentZ, enter the **Customer ID**, **Client ID**, **Client secret** and **Email domains**. Optionally list group email addresses under **Only these groups can sign in**, choose the **Project for new people**, and map groups under **Groups that choose a project**. Choose **Save**.
 7. Choose **Connect directory** and sign in as a Workspace admin. AgentZ asks only for read-only access to users, group members and domains.
@@ -245,8 +245,11 @@ Your organization can have its own web address, for example `ai.contoso.com`. Si
 
 1. Ask your IT team to point the domain's DNS `A` record at the AgentZ server. HTTPS is issued automatically the first time the domain is opened.
 2. In AgentZ, open **Settings → Organization → Custom domain**.
-3. Enter the **Custom hostname**, for example `ai.contoso.com`, and choose **Apply to Caddy**. The result appears below, for example "ai.contoso.com points to this server and HTTPS is ready." The callback addresses on the **Microsoft 365** page change to the new domain. The domain opens AgentZ as soon as it is saved; the server needs no change. To stop using the domain, choose **Remove domain**.
-4. In **Settings → Organization → Sign-in**, open each provider's setup. The **Redirect URI** (Entra) or **Sign-in redirect URI** (Google) is now on your domain, with the note "People sign in with Microsoft only on" your domain (or "with Google") ". The server's main address sends them there." Add it to your Entra app or Google OAuth client. Without it, the provider refuses sign-in. Google's **Directory redirect URI** doesn't change.
+3. Enter the **Custom hostname**, for example `ai.contoso.com`, and choose **Apply to Caddy**. The result appears below. Once DNS, HTTPS and the page all work, it reads "Active: https://ai.contoso.com is live with automatic HTTPS via Caddy." The callback addresses on the **Microsoft 365** page change to the new domain. The domain opens AgentZ as soon as it is saved; the server needs no change. To stop using the domain, choose **Remove domain**.
+4. In **Settings → Organization → Sign-in**, open each provider's setup and add your domain's redirect URI to your Entra app or Google OAuth client, before the domain is live:
+   1. While the domain is saved but not live yet, sign-in stays on the server's main address. Setup shows the main address's URI plus **Redirect URI on** your domain (Entra: "Add both as Web redirect URIs in the Entra app registration.") or **Sign-in redirect URI on** your domain (Google: "Add all three as Authorized redirect URIs of the OAuth client in Google Cloud."), and the note "Sign-in moves to" your domain "once it's live." Add them all.
+   2. Once the domain shows **Active**, Microsoft and Google sign-in move to it. Setup shows only the URI on your domain, with "People sign in with Microsoft only on" your domain (or "with Google") ". The server's main address sends them there." Google's **Directory redirect URI** stays on the main address.
+   If a live domain stops answering, sign-in goes back to the main address until it is live again.
 5. Tell members to use the new address in the browser and as the server address in the apps. Members who enter their email on the main address are sent to your domain anyway.
 
 ![Settings, Organization, Custom domain](images/org-admin/custom-domain.png)
@@ -260,9 +263,9 @@ On your domain:
 
 ## Custom domain or the server's main address
 
-Which address people sign in on depends on whether your organization has an active custom domain.
+Which address people sign in on depends on whether your organization's custom domain is live: **Settings → Organization → Custom domain** shows **Active**. A domain that is saved but not live yet counts as no custom domain here.
 
-| | No custom domain | Active custom domain |
+| | No live custom domain | Live custom domain (**Active**) |
 |---|---|---|
 | Microsoft or Google sign-in | On the server's main address | Only on your domain. On the main address, entering a work email and choosing **Continue** opens your domain's sign-in with the email filled in, then Microsoft or Google. |
 | Redirect URI for Entra | **Redirect URI** on the main address | **Redirect URI** on your domain |
@@ -271,7 +274,7 @@ Which address people sign in on depends on whether your organization has an acti
 | Members in a browser | The main address | Your domain |
 | Windows app | Server address: the main address | Your domain. If someone enters their email on the main address, the app adds your domain as a saved server and signs in there. |
 
-When you add or remove a custom domain, update the redirect URI in your Entra app or Google OAuth client to the one **Sign-in** shows. Owners and Super Admins with a password can always sign in on the main address.
+Add the domain's redirect URI to your Entra app or Google OAuth client while the domain is still being set up, so sign-in keeps working when it goes live. Owners and Super Admins with a password can always sign in on the main address.
 
 Limits: passkeys work only on the server's main address, and after a domain is changed or removed the old one can keep working for up to a minute. To remove the domain, choose **Remove domain** on the same page.
 
@@ -867,7 +870,7 @@ Members never see model or provider names, key or connection names, or other peo
 - **A member says the agent refused to change its setup**: that is expected. Make the change yourself in the agent panel, or make the person an admin.
 - **Auto approval is not available ("Add a model in Settings to use this.")**: choose an organization model as the **Approval model** in **Settings → Models**.
 - **Add or Move to folder is missing in Artifacts**: you are not an admin of that project, or the folder is locked to the Knowledge Agent.
-- **Sign-in fails after you add a custom domain**: add the **Redirect URI** (Entra) or **Sign-in redirect URI** (Google) that **Sign-in** now shows, which is on your domain, to the Entra app or Google OAuth client.
+- **Sign-in fails once your custom domain shows Active**: add the **Redirect URI** (Entra) or **Sign-in redirect URI** (Google) on your domain, as **Sign-in** shows it, to the Entra app or Google OAuth client.
 - **Someone sees "Your organization signs in with Microsoft or Google on its own address. Enter your email to continue there."**: they started Microsoft or Google sign-in on the main address. Ask them to enter their email and choose **Continue**, or to open your domain.
 - **Custom domain says "HTTPS works, but the web app at" your domain "answered" an error**: the server is older than 26.1218.3. Ask your Super Admin to update AgentZ.
 - **Your domain doesn't open, or shows a certificate error**: check the DNS `A` record points at the server, then open the domain again; HTTPS is issued on first use.
