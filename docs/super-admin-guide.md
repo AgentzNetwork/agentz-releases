@@ -302,7 +302,7 @@ Two organization settings control who can change and see agents' models. Both ar
 1. Open **Settings → Organization → Services** and find **Agent models**.
 2. **Org admins can change agent models** ("Lets owners and admins choose an agent's model and backup models in the organization's Projects. The rest of an agent's setup stays with your platform administrator. Off by default."). When it is on, owners and admins can change an agent's model, fallback models and thinking level in the organization's shared projects, using the same searchable lists, on the web and on Android. Its instructions, tools, voice and creating agents stay with Super Admins.
 3. **Show agent models to members** ("Lets members see which models agents use, including on fallback replies. Owners and admins always see them. Off by default."). When it is off:
-   - members don't see an agent's model or fallback models, and the agent panel has no model section for them;
+   - members don't see an agent's model or fallback models anywhere. On the web, a member's agent panel has no **Settings** section in any case; on Android, their **Chat settings** has no **Model** section;
    - members don't see the Project's default model either, unless it runs on their own key;
    - a reply from a fallback model shows only **Fallback reply**, with "The main model was unavailable" or "The main model couldn't take this request" as the reason.
 

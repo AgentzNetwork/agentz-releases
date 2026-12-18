@@ -102,7 +102,7 @@ If an agent's main model is unavailable, a backup model may answer. That reply s
 Many organizations don't show agent models to members (**Show agent models to members** is off by default). Then:
 
 - the label says only **Fallback reply**, and the reason says "The main model was unavailable" or "The main model couldn't take this request";
-- the agent's settings have no model section;
+- on the web, your agent panel never has a **Settings** section, so no model appears there; on Android, **Chat settings** has no **Model** section;
 - **Settings → Models** doesn't name the Project's default model, unless it runs on your own key.
 
 This doesn't apply to agents you set up in your own Personal project.
