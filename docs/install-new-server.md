@@ -111,7 +111,7 @@ An organization can use its own address, for example `https://ai.contoso.com`, f
 
 1. Point the domain's DNS `A` record at this server.
 2. The organization's owner or an admin enters it under **Settings → Organization → Custom domain** (**Custom hostname**) and chooses **Apply to Caddy**. HTTPS is issued automatically the first time the domain is opened. The web server serves the domain as soon as it is saved, so it needs no `AGENTZ_ALLOWED_HOSTS` entry and no restart.
-3. They add the extra redirect address shown in **Settings → Organization → Sign-in** to their Entra app or Google OAuth client. See [Use your organization's own domain](org-admin-guide.md#use-your-organizations-own-domain).
+3. They add the redirect address now shown in **Settings → Organization → Sign-in**, which is on their domain, to their Entra app or Google OAuth client. Microsoft and Google sign-in for that organization then work only on its domain; the main address sends people there. Passwords and passkeys stay on the main address. See [Custom domain or the server's main address](org-admin-guide.md#custom-domain-or-the-servers-main-address).
 
 Domains added this way are trusted for sign-in automatically. The installer's **Other organization web addresses** question is only needed for extra addresses that are not set up in the app.
 

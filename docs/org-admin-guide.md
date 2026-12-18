@@ -155,12 +155,11 @@ People sign in with their Microsoft 365 account, and AgentZ keeps the member lis
 
 ### Register the app in Entra
 
-1. In AgentZ, open **Settings → Organization → Sign-in** and choose **Set up** next to **Microsoft Entra ID**. Copy the **Redirect URI** shown at the top (it ends in `/api/auth/callback/entra`).
+1. In AgentZ, open **Settings → Organization → Sign-in** and choose **Set up** next to **Microsoft Entra ID**. Copy the **Redirect URI** shown at the top (it ends in `/api/auth/callback/entra`). If your organization has an active custom domain, it is on that domain; see [Custom domain or the server's main address](#custom-domain-or-the-servers-main-address).
 2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an admin.
 3. Open **Identity → Applications → App registrations** and choose **New registration**.
 4. Enter a name, for example `AgentZ`. Under **Supported account types**, choose **Accounts in this organizational directory only**.
 5. Under **Redirect URI**, choose **Web** and paste the redirect URI from step 1. Choose **Register**. The web app, the Windows app and the Android app all use this one address.
-   If your organization has its own domain (see [Use your organization's own domain](#use-your-organizations-own-domain)), AgentZ also shows **Redirect URI on** your domain ("People who open your domain sign in through this one."). In the app's **Authentication** page, add it as a second **Web** redirect URI.
 6. Open **API permissions → Add a permission → Microsoft Graph → Application permissions** and add **User.Read.All**. If you will limit sign-in to groups or map groups to projects, also add **GroupMember.Read.All**. Choose **Grant admin consent** and confirm.
 7. Open **Token configuration → Add optional claim**, choose **ID**, tick **email** and **xms_edov**, and choose **Add**.
 8. Open **Certificates & secrets → Client secrets → New client secret**, choose an expiry and **Add**. Copy the secret's **Value** now; Entra shows it only once.
@@ -183,10 +182,10 @@ If you later change the tenant ID, client ID or email domains, the approval ends
 
 ## Set up Google Workspace sign-in
 
-1. In AgentZ, open **Settings → Organization → Sign-in** and choose **Set up** next to **Google Workspace**. Copy the **Sign-in redirect URI** and the **Directory redirect URI**. With your own domain, also copy **Sign-in redirect URI on** your domain.
+1. In AgentZ, open **Settings → Organization → Sign-in** and choose **Set up** next to **Google Workspace**. Copy the **Sign-in redirect URI** and the **Directory redirect URI**. With an active custom domain, the **Sign-in redirect URI** is on your domain and the **Directory redirect URI** stays on the server's main address.
 2. In the [Google Cloud console](https://console.cloud.google.com), pick or create a project, open **APIs & Services → Library** and enable **Admin SDK API**.
 3. Open **OAuth consent screen**, choose **Internal**, and fill in the app name and support email.
-4. Open **Credentials → Create credentials → OAuth client ID**, choose **Web application**, and add the redirect URIs under **Authorized redirect URIs** (two, or three with your own domain). Choose **Create** and copy the **Client ID** and **Client secret**. Use a new client for this, not one used for Google Drive.
+4. Open **Credentials → Create credentials → OAuth client ID**, choose **Web application**, and add both redirect URIs under **Authorized redirect URIs** ("Add both as Authorized redirect URIs of the OAuth client in Google Cloud."). Choose **Create** and copy the **Client ID** and **Client secret**. Use a new client for this, not one used for Google Drive.
 5. In the [Google Admin console](https://admin.google.com), open **Account → Account settings** and copy the **Customer ID**.
 6. In AgentZ, enter the **Customer ID**, **Client ID**, **Client secret** and **Email domains**. Optionally list group email addresses under **Only these groups can sign in**, choose the **Project for new people**, and map groups under **Groups that choose a project**. Choose **Save**.
 7. Choose **Connect directory** and sign in as a Workspace admin. AgentZ asks only for read-only access to users, group members and domains.
@@ -242,17 +241,15 @@ On Android, **Organization → Sign-in** has the same **When someone new joins**
 
 ## Use your organization's own domain
 
-Your organization can have its own web address, for example `ai.contoso.com`. Sign-in, invitations, notifications, public links and the apps then use it. The server's main address keeps working for everyone, so existing links don't break.
+Your organization can have its own web address, for example `ai.contoso.com`. Sign-in, invitations, notifications, public links and the apps then use it. Microsoft and Google sign-in then work only on your domain. The server's main address keeps working for links, passwords and passkeys, so existing links don't break.
 
 1. Ask your IT team to point the domain's DNS `A` record at the AgentZ server. HTTPS is issued automatically the first time the domain is opened.
 2. In AgentZ, open **Settings → Organization → Custom domain**.
 3. Enter the **Custom hostname**, for example `ai.contoso.com`, and choose **Apply to Caddy**. The result appears below, for example "ai.contoso.com points to this server and HTTPS is ready." The callback addresses on the **Microsoft 365** page change to the new domain. The domain opens AgentZ as soon as it is saved; the server needs no change. To stop using the domain, choose **Remove domain**.
-4. In **Settings → Organization → Sign-in**, open each provider's setup and add the extra redirect address it shows (**Redirect URI on** your domain for Entra, **Sign-in redirect URI on** your domain for Google) to your Entra app or Google OAuth client. Without it, the provider refuses sign-in on your domain.
-5. Tell members to use the new address in the browser and as the server address in the Windows and Android apps.
+4. In **Settings → Organization → Sign-in**, open each provider's setup. The **Redirect URI** (Entra) or **Sign-in redirect URI** (Google) is now on your domain, with the note "People sign in with Microsoft only on" your domain (or "with Google") ". The server's main address sends them there." Add it to your Entra app or Google OAuth client. Without it, the provider refuses sign-in. Google's **Directory redirect URI** doesn't change.
+5. Tell members to use the new address in the browser and as the server address in the apps. Members who enter their email on the main address are sent to your domain anyway.
 
 ![Settings, Organization, Custom domain](images/org-admin/custom-domain.png)
-
-![Entra setup with the extra redirect URI for the organization's domain](images/org-admin/entra-domain-redirect.png)
 
 On your domain:
 
@@ -260,6 +257,21 @@ On your domain:
 - Only your organization's links and sign-in open. A link from another organization shows **This link isn't available**, and people from another organization are sent to their own address.
 - Invitations, notification and push links, and emails for your organization use your domain.
 - Signing in on your domain doesn't sign people in on the server's main address, and the other way round.
+
+## Custom domain or the server's main address
+
+Which address people sign in on depends on whether your organization has an active custom domain.
+
+| | No custom domain | Active custom domain |
+|---|---|---|
+| Microsoft or Google sign-in | On the server's main address | Only on your domain. On the main address, entering a work email and choosing **Continue** opens your domain's sign-in with the email filled in, then Microsoft or Google. |
+| Redirect URI for Entra | **Redirect URI** on the main address | **Redirect URI** on your domain |
+| Redirect URIs for Google | **Sign-in redirect URI** and **Directory redirect URI**, both on the main address | **Sign-in redirect URI** on your domain; **Directory redirect URI** still on the main address |
+| Passwords and passkeys | On the main address | Still on the main address. Passkeys work only there. |
+| Members in a browser | The main address | Your domain |
+| Windows app | Server address: the main address | Your domain. If someone enters their email on the main address, the app adds your domain as a saved server and signs in there. |
+
+When you add or remove a custom domain, update the redirect URI in your Entra app or Google OAuth client to the one **Sign-in** shows. Owners and Super Admins with a password can always sign in on the main address.
 
 Limits: passkeys work only on the server's main address, and after a domain is changed or removed the old one can keep working for up to a minute. To remove the domain, choose **Remove domain** on the same page.
 
@@ -855,7 +867,8 @@ Members never see model or provider names, key or connection names, or other peo
 - **A member says the agent refused to change its setup**: that is expected. Make the change yourself in the agent panel, or make the person an admin.
 - **Auto approval is not available ("Add a model in Settings to use this.")**: choose an organization model as the **Approval model** in **Settings → Models**.
 - **Add or Move to folder is missing in Artifacts**: you are not an admin of that project, or the folder is locked to the Knowledge Agent.
-- **Sign-in fails only on your own domain**: add the provider's **Redirect URI on** your domain to the Entra app or Google OAuth client.
+- **Sign-in fails after you add a custom domain**: add the **Redirect URI** (Entra) or **Sign-in redirect URI** (Google) that **Sign-in** now shows, which is on your domain, to the Entra app or Google OAuth client.
+- **Someone sees "Your organization signs in with Microsoft or Google on its own address. Enter your email to continue there."**: they started Microsoft or Google sign-in on the main address. Ask them to enter their email and choose **Continue**, or to open your domain.
 - **Custom domain says "HTTPS works, but the web app at" your domain "answered" an error**: the server is older than 26.1218.3. Ask your Super Admin to update AgentZ.
 - **Your domain doesn't open, or shows a certificate error**: check the DNS `A` record points at the server, then open the domain again; HTTPS is issued on first use.
 - **Members see "Only organization admins can create public links." or "Your organization has turned off public links."**: check **Who can create public links** under **Apps and branding**.

@@ -32,9 +32,9 @@ After you accept an invite, the **Join** page can show the same notice with "You
 
 On first sign-in you land in your organization's project for new people, or the project your group belongs to.
 
-If your organization has its own address (for example `https://ai.contoso.com`), use that one. Its sign-in page reads **Sign in to** your organization's name and opens Microsoft or Google sign-in straight away, or offers **Continue with Microsoft**, **Continue with Google** and **Continue with email**. Signing in there doesn't sign you in on the server's main address.
+If your organization has its own address (for example `https://ai.contoso.com`), use that one. Microsoft and Google sign-in work only there: if you enter your email on the server's main address, AgentZ takes you to your organization's address with your email filled in. Passwords and passkeys still work on the main address. Its sign-in page reads **Sign in to** your organization's name and opens Microsoft or Google sign-in straight away, or offers **Continue with Microsoft**, **Continue with Google** and **Continue with email**. Signing in there doesn't sign you in on the server's main address.
 
-When Microsoft sign-in opens without your email, as it does on your organization's own address, Microsoft asks which account to use. Choose your work account, not a personal or guest one.
+When Microsoft sign-in opens without your email, for example when your organization's address opens Microsoft sign-in straight away, Microsoft asks which account to use. Choose your work account, not a personal or guest one.
 
 If sign-in with Microsoft fails, the sign-in page says why:
 
@@ -53,7 +53,7 @@ Your admin shares download links, usually `https://<your address>/downloads/Agen
 1. Download and run **AgentZ-Setup.exe**.
 2. When the app asks which server to use, choose **Existing instance**.
 3. Enter your organization's address in **Server address** (its own domain, if it has one) and choose **Check connection**.
-4. Sign in as on the web.
+4. Sign in as on the web. If you entered the main address and your organization has its own domain, the app adds that domain as a saved server and continues signing in there.
 
 ### Android
 
