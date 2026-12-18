@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1217.6.
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1217.7.
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -359,6 +359,8 @@ The Knowledge Agent reads the documents and websites an organization adds as kno
 ![Knowledge Agent settings: sources, model and instructions](images/super-admin/knowledge-agent.png)
 
 ![Knowledge Agent: limits, refresh schedule and organization exceptions](images/super-admin/knowledge-agent-refresh.png)
+
+Organizations can send a source's knowledge to their organization library with **Organization (all agents)**, so every agent in the organization can use it; the Knowledge Agent settings above apply the same way. As a Super Admin you can open each organization's **Artifacts** library and manage its folders. You can also review files members submit with **Submit to Knowledge Agent**, at workstream, project and organization level, as organization owners and admins do (see the Org admin guide).
 
 If you are also a member of an organization, you are told when its knowledge drafts are waiting for review.
 

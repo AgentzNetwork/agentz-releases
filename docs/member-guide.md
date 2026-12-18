@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1217.6.
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1217.7.
 
 ## Who it's for
 
@@ -208,7 +208,7 @@ Your private chat stays private, but you can share parts of it. Only you can sha
 
 1. To share a message, point at it, choose **More** (**⋯**) and choose **Share to shared chat** or **Save to project**. For a call, use the call's **⋯** menu. To save the whole chat, open the private chat switcher next to **Shared** and **Private** and choose **Save chat to project**.
 2. **Share to the shared chat?** says "A copy goes to" the agent's "shared chat, where everyone in the project can see it, marked as shared from your private chat. Your private chat stays as it is." Choose **Share**. The copy in the shared chat is labelled **Shared from** and your name's **private chat**.
-3. **Save to project** asks to save it to the project and says a document with it goes to the project's Files, where its people and agents can find and use it. Choose **Save**. You see **Saved to** and the project's **Files**.
+3. **Save to project** asks, for example, "Save to Harbour Labs?", or "Save this chat to Harbour Labs?" for the whole chat. In your personal project it names "your Personal project" instead. It says "A document with this goes to" the project's "Files, where its people and agents can find and use it. Your private chat stays as it is." Choose **Save**. You see, for example, "Saved to your Personal project's Files".
 
 ![A private chat message's More menu with Share to shared chat and Save to project](images/member/private-message-share-menu.png)
 
@@ -218,7 +218,7 @@ Your private chat stays private, but you can share parts of it. Only you can sha
 
 ![The private chat switcher with Save chat to project](images/member/private-chat-save-menu.png)
 
-![Saving the chat to the project](images/member/private-chat-save-confirm.png)
+![Save this chat to your Personal project?](images/member/private-chat-save-confirm.png)
 
 Files in your private chat, uploaded or made by the agent, have a **Share to shared chat** icon that posts a copy of the file in the shared chat. Files you uploaded can also go straight to the project's Files with **Share to** and the project's name.
 
@@ -456,9 +456,94 @@ Files your agents make, and files shared with the project, are in **Artifacts** 
 
 1. Open **Artifacts**. Use **Filter by folder** and the type and date filters to find a file.
 2. Open a file to preview it, see its versions or download it.
-3. Files marked **Knowledge Agent** come from your organization's knowledge sources and are kept up to date from their source. Change them at the source, not in AgentZ.
+3. Files marked **Knowledge Agent** come from your organization's knowledge sources, kept up to date from their source, or were submitted and approved (see [Submit a file to the Knowledge Agent](#submit-a-file-to-the-knowledge-agent)). Change source files at the source, not in AgentZ.
 
 The project library is curated by admins: to add or file something there, ask an admin. Your own files go in a workstream.
+
+### Organization artifacts
+
+Your organization has a library shared by every project in it. Everyone in the organization can open it, and every agent in the organization can read its files. Other organizations never see it.
+
+1. Open the account menu (your initial at the bottom of the sidebar) and choose **Organization**, right under **Artifacts**. It shows only if you are a member of the organization. The library says "Shared with every Project in" and your organization's name.
+2. Browse or search it, and open a file to preview it, choose a version or download it.
+3. Search inside any project also finds the organization's files, marked **Organization**.
+
+![The account menu with Organization](images/member/account-menu-organization.png)
+
+![The Organization library](images/member/organization-library.png)
+
+![A search result marked Organization](images/member/search-organization.png)
+
+To add a copy of a file, open it in a project's **Artifacts** and choose **Share to Organization** in the preview header. In a private chat's **Files** list, choose the file's **Share to Organization** icon. The dialog asks, for example, "Share “Q4 board deck.pptx” to Organization?" and explains "This copies the file and every version of it into the Organization library, where everyone in every Project of the organization can open it and agents can read it. The original stays here." Choose **Share**; you see "Shared to Organization". If the file was shared before, the copy is updated instead and you see **Organization copy of** and the file's name **updated**.
+
+![Share to Organization?](images/member/share-to-organization-confirm.png)
+
+If you don't see **Share to Organization**, your organization lets only admins share there; ask an admin.
+
+To remove a file you shared, choose its trash button in the library (**Remove** and the file's name **from Organization**). The dialog says "Every version leaves the Organization library and agents stop reading it. The file it was shared from stays where it is." Choose **Remove**. You see the trash button only on files you shared; owners, admins and Super Admins see it on every file.
+
+On Android:
+
+1. On the **Artifacts** tab, tap the **Organization** row at the top ("Files shared with every project in" your organization's name). It shows only when you can use the library.
+2. The library is titled with your organization's name and says "Shared with every project in the organization. Its agents can read these too." Filter by folder with the chips (**All**, **Not in a folder** or a folder), or search with **Search the organization's artifacts**. Each file shows **Shared by** and a name, and when. Tap a file to open it with its versions. Search on **Home** or **Chats** also lists organization files, marked **Organization**.
+3. To share a file, open it in a project's **Artifacts**, tap **More** and **Share to organization**. The dialog says a copy of it, with every version, goes to the organization's library for every project in the organization, and the original stays. Tap **Share**; you see "Shared to the organization", or "Already in the organization" if it was shared before.
+4. To remove a file you shared, open it in the library, tap **More** and **Remove from organization**, or long-press its row. The dialog says "Every project in the organization loses it. The original it was shared from stays." Tap **Remove**.
+
+![The Organization row at the top of the Artifacts tab on Android, with Knowledge review for a reviewer](images/member/android-artifacts-organization-row.png)
+
+![The organization library on Android, with search](images/member/android-organization-library.png)
+
+![A project file's More menu on Android with Share to organization](images/member/android-share-to-organization-menu.png)
+
+![A library file's More menu on Android with Remove from organization](images/member/android-remove-from-organization.png)
+
+### Submit a file to the Knowledge Agent
+
+A file you upload or share can be opened by people, but agents don't read it. To make it knowledge your agents can use, submit it to the Knowledge Agent.
+
+1. Open the file in **Artifacts** and choose **Submit to Knowledge Agent** in the viewer header, next to **Share**. Files you upload are in **Artifacts** too. In a private chat's **Files** list, choose the file's book icon (**Submit to Knowledge Agent**).
+2. The dialog explains "The Knowledge Agent reads it, writes notes and suggests a folder. Agents use it only after a reviewer approves it." Under **Where should agents find it?**, choose a workstream, a project or your organization, for example **Project: Pricing** or **Organization: Northwind Traders**. The line under it says who reviews it, for example "An organization admin reviews it."
+3. Optionally add a **Note for the reviewer (optional)**, then choose **Submit**.
+
+![Submit to the Knowledge Agent, with Where should agents find it?](images/member/knowledge-submit.png)
+
+![Destinations: a workstream, projects and the organization](images/member/knowledge-submit-destinations.png)
+
+The Knowledge Agent reads the file, writes notes and topics, suggests a folder, and points out likely duplicates or newer versions of files already there. Nothing reaches agents until a reviewer approves it. When you submit, you see "Submitted to the Knowledge Agent. A reviewer approves it before agents use it.", with **View**.
+
+To follow your files, choose **Submissions** in the header of the **Artifacts** page, next to the title. **Knowledge submissions** ("Files handed to the Knowledge Agent. Agents use them once a reviewer approves.") lists yours under **My submissions**, marked **Waiting for review**, **Approved** or **Rejected**. A rejected file shows who rejected it and why.
+
+You get a notice with the outcome; choose it to open the submission:
+
+- **Approved:** and the file's name: "Agents in" the destination "can now use" the file.
+- **Not approved:** and the file's name, with **Reason:** and the reviewer's reason.
+- **Couldn't read:** and the file's name, when the Knowledge Agent couldn't read the file. Submit it again or try another format.
+
+![A rejected submission with the reviewer's reason](images/member/knowledge-submission-rejected.png)
+
+Who reviews:
+
+| Destination | Reviewed by |
+| --- | --- |
+| A workstream | Its owners, or the organization's owners and admins (or a Super Admin) |
+| A project | The organization's owners and admins (or a Super Admin) |
+| The organization | The organization's owners and admins (or a Super Admin) |
+
+Once approved, the file is published with a **Knowledge Agent** badge, and agents at that level find it when they search knowledge. Uploading a file doesn't submit it, unless it goes into a Knowledge folder.
+
+#### Knowledge folders
+
+Everything uploaded to a Knowledge folder is submitted to the Knowledge Agent. Organization owners and admins can set this on any folder; workstream owners can set it in their workstream's library. Locked folders can't be Knowledge folders.
+
+1. In **Artifacts**, open the folder filter and choose **Manage folders**.
+2. In **Folders**, choose the book icon on the folder (**Make** and the folder's name **a Knowledge folder**). The folder gets a **Knowledge folder** badge.
+3. To turn it off, choose the icon again (**Stop submitting** the folder **to the Knowledge Agent**).
+
+On Android, open the file, tap **More** and **Submit to Knowledge Agent**. Choose where it should go (**Organization**, **Projects** or **Workstreams**), add a **Note for the reviewer (optional)** and tap **Submit**. **Submitted to the Knowledge Agent** says "It reads the file first. Once a reviewer for" the destination "approves it, agents can use it." Knowledge folders are set on the web and Windows apps.
+
+![A file's More menu on Android with Submit to Knowledge Agent](images/member/android-submit-to-knowledge-menu.png)
+
+![Submit to Knowledge Agent on Android, with a note for the reviewer](images/member/android-knowledge-submit.png)
 
 If your organization uses the Archive, some files show a badge:
 

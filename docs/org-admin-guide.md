@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1217.6.
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1217.7.
 
 ## Who it's for
 
@@ -483,7 +483,9 @@ The Knowledge Agent reads your documents and websites and builds knowledge your 
 2. Choose what to read: **Microsoft 365** (a SharePoint site, library, folder or OneDrive folder), **Website** (a public site from a start page) or **Google Drive**. Microsoft 365 and Google Drive need the organization's connection first (**Connect Microsoft 365**, **Connect Google Workspace**).
 3. Enter the link or **Start page** and choose **Check**. For a website, set **Paths to skip**, **Link depth** and **Most pages**. For a folder, tick the **Folders to read** or leave all unticked to read everything.
 4. Fill in **What it is** and the **Brief for the Knowledge Agent**: who will ask about it, what matters most and what to leave out.
-5. Choose the **Project that gets it** and the **Folder in Artifacts**, or **Let the agent suggest**. Optionally tick **Lock this folder to the Knowledge Agent** so nobody adds or moves files there by hand.
+5. Choose the **Project that gets it** and the **Folder in Artifacts**, or **Let the agent suggest**. At the top of the list, **Organization (all agents)** puts the knowledge in the organization library; only owners, admins and Super Admins see it. "It goes in the Organization library. Every agent in every project of this organization can search it once an organization admin approves and publishes it." The folder list then shows the library's folders, with the same **Let the agent suggest** and **Lock this folder to the Knowledge Agent**. The source is listed as, for example, "Website for the Organization (all agents)", and the organization's owners and admins review each draft.
+
+   ![Project that gets it: Organization (all agents)](images/org-admin/knowledge-organization-destination.png) Optionally tick **Lock this folder to the Knowledge Agent** so nobody adds or moves files there by hand.
 6. Choose **Start reading**.
 7. When a draft is ready, **Knowledge** shows **Waiting for review (N)**. Choose **Review**, then **Approve and publish**, **Request changes** (with what should change) or **Reject**.
 
@@ -502,6 +504,58 @@ Each project has an Artifacts library (the files icon in the left rail). Only ad
 5. Use **Filter by folder** to show one folder.
 
 ![Manage folders](images/org-admin/artifact-folders.png)
+
+### The organization library
+
+The organization library ("Shared with every Project in" your organization's name) is open to members of every project, from **Organization** in the account menu. Its files show in search marked **Organization**, and every agent in the organization can read them. It is never visible to another organization.
+
+1. Manage its folders as in a project, with the **All folders** filter and the folders button next to it, and move files with **Move**. Only owners, admins and Super Admins see these.
+2. In **Settings → Organization**, under **Organization artifacts** ("Files shared to Organization are open to everyone in every project of the organization, and its agents read them. Admins can remove any of them; members remove what they shared."), set **Who can share to the organization**: **Admins only** (the default: owners, admins and Super Admins) or **All members**.
+3. **Share to Organization** on any artifact, including a file from a private chat, copies it with every version after a confirmation. The original stays.
+4. To remove a file, choose its trash button (**Remove** and the file's name **from Organization**). "Every version leaves the Organization library and agents stop reading it. The file it was shared from stays where it is." Choose **Remove**. You can remove any file; members see the button only on files they shared.
+
+![Who can share to the organization: Admins only or All members](images/org-admin/who-can-share-to-organization.png)
+
+Each share and removal is recorded in the audit log: who, when and the file, never its content.
+
+### Review files submitted to the Knowledge Agent
+
+Any member can choose **Submit to Knowledge Agent** on a file and send it to a workstream, a project or the organization library, with an optional note (see the member guide). The Knowledge Agent reads it, writes notes and topics, suggests a folder and flags likely duplicates or newer versions. Nothing reaches agents until a reviewer approves it.
+
+- **Workstream**: its owners review, or you as an owner or admin.
+- **Project** and **organization**: owners and admins (and Super Admins) review.
+
+1. In **Artifacts**, choose **Submissions** next to the page title; its badge counts the files waiting for you. In **Knowledge submissions**, choose **To review**. Each notice **Submitted to knowledge:** with a file's name ("Review" the file "for" its destination "before agents use it.") opens that submission directly. Each file shows where it goes and its status, such as **Waiting for review**.
+2. Choose a file. You see who submitted it and where it goes, **Open the file**, the **Note from the submitter**, the **Knowledge Agent's notes** and topics, any warning such as "Looks newer than" another file, and the **Suggested folder**.
+3. Check **Folder in Artifacts** ("Later versions stay in the folder you approve.") and choose **Approve and publish**. You see "Approved and published. Agents can use it now."
+4. Or choose **Reject…**, answer **Why are you rejecting it?** ("The submitter sees this.") and choose **Reject**. You see "Rejected. The submitter has been told why."
+
+![Knowledge submissions: To review](images/org-admin/knowledge-submissions.png)
+
+![Reviewing a submission: notes, a newer-version warning and the folder](images/org-admin/knowledge-submission-review.png)
+
+![Rejecting a submission with a reason](images/org-admin/knowledge-submission-reject.png)
+
+The submitter is told the outcome. An approved file gets the **Knowledge Agent** badge, and agents at that level can find it in knowledge search.
+
+To make a folder take submissions by itself, make it a **Knowledge folder**: in **Artifacts**, open the folder filter, choose **Manage folders**, and in **Folders** choose the folder's book icon (**Make** and the folder's name **a Knowledge folder**). Everything uploaded or moved there is submitted automatically, and the folder shows a **Knowledge folder** badge. Owners and admins can do this on any folder; workstream owners in their workstream's library. Locked folders can't be Knowledge folders.
+
+Submissions, approvals and rejections are recorded in the audit log, without the file's content. On Android, review from the **Artifacts** tab:
+
+1. Tap **Knowledge review** ("Files submitted to the Knowledge Agent"), with the number waiting. **Waiting** lists files to review; **All** includes decided ones, marked for example **Rejected**.
+2. Tap a file. It shows **Status**, **Goes to**, **Submitted**, the **Note** and **What the Knowledge Agent read**.
+3. Under **Publish in**, keep the **Suggested:** folder, or choose **Not in a folder** or **New folder**, and tap **Approve and publish**.
+4. Or, under **Or reject it**, type a short reason ("A short reason, shown to who submitted it") and tap **Reject**.
+
+The knowledge wizard, its settings and Knowledge folders stay on the web.
+
+![Knowledge review on Android, with one file waiting](images/org-admin/android-knowledge-review-list.png)
+
+![A submission on Android: status, destination, note and what the Knowledge Agent read](images/org-admin/android-knowledge-review-item.png)
+
+![Approve and publish, or reject with a reason, on Android](images/org-admin/android-knowledge-review-reject.png)
+
+![A rejected submission under All on Android](images/org-admin/android-knowledge-review-rejected.png)
 
 Files published by the Knowledge Agent carry a **Knowledge Agent** badge with when they were published and last checked. Under **Assigned Artifacts & Resources**, items kept by the agent show **Managed by Knowledge Agent**.
 
