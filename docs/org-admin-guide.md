@@ -647,7 +647,7 @@ With **Chosen people**, open **Settings → Organization → Members**. Each row
 1. Turn the switch on to create the person's Personal project right away.
 2. Turn it off, and in the confirmation (for example "Turn off Priya Shah's Personal project?") choose **Turn off**. If the project is empty, it is removed; if it has chats, agents or files, it is kept and listed under **Personal projects kept**.
 
-On Android, the same switch is on the person's row in **Organization → Members**.
+On Android, open **Organization → Members**. A person who has a Personal project shows **Personal project** under their name, and the footer gives the mode, for example "Personal projects: chosen people. Touch and hold someone to give or take theirs." With **Chosen people**, long-press a person and tick or untick **Personal project**. If it fails, you see "Could not change Personal project".
 
 #### Personal projects kept
 
