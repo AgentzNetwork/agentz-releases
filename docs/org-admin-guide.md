@@ -205,6 +205,14 @@ Once sign-in is allowed:
 
 ![People synced from Entra, with search, the status filter and last sign-in](images/org-admin/sign-in-people.png)
 
+While people from your directory haven't signed in yet, **Members** and each project's members show a note, for example "136 people from Entra haven't signed in yet." Choose **See Sign-in → People** to open **People** filtered to **Never signed in**. Only owners and admins see the note, and it goes once everyone has signed in.
+
+![Members with the note about people from Entra who haven't signed in yet](images/org-admin/members-directory-note.png)
+
+![A project's members with the same note](images/org-admin/project-members-directory-note.png)
+
+![People filtered to Never signed in](images/org-admin/sign-in-people-never.png)
+
 A person who is removed or disabled in Entra or Google is removed from the organization through the normal removal process. Only people the sync added are removed by it.
 
 **Disabled** means the account is turned off in the directory. **Removed** means it was deleted there or is no longer in the allowed groups. The audit log records each **Sync now** under the admin who chose it, and the daily sync under the system.
