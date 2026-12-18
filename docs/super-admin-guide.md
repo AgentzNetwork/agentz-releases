@@ -174,8 +174,8 @@ In an organization's projects, only a Super Admin creates, imports, duplicates, 
    ![An agent's title under its name on Android](images/super-admin/android-agent-title.png)
 
 5. Under **Settings**, set:
-   - **Model** and **Thinking** level. **Model** shows the organization's model, for example "Organization default (Grok 4.3)", unless you pick another. **Organization default** is first; below it are every model the organization's key can use, with search, and **Enter model ID** for one that isn't listed.
-   - **Fallback models**: the models the agent uses when its main model is unavailable. By default it follows the organization's list, shown read-only, for example "Organization default (Claude Sonnet 5)". Choose **Customize** to set the agent's own list: up to 5 models from the same provider as the main model. Use **Add a fallback model**, which searches the same list of the key's models, reorder with **Move up** and **Move down**, and **Remove** a model. **Use organization default** goes back to the organization's list. Only a Super Admin sees **Customize**. Personal projects are unchanged.
+   - **Model** and **Thinking** level. **Model** shows the organization's model, for example "Organization default (Grok 4.3)", unless you pick another. **Organization default** is first; below it are every model the organization's key can use, with **Search by name or ID**, and **Enter model ID** for one that isn't listed. The agent's **Voice** has the same search and **Enter Voice ID**.
+   - **Fallback models**: the models the agent uses when its main model is unavailable. By default it follows the organization's list, shown read-only, for example "Organization default (Claude Sonnet 5)". Choose **Customize** to set the agent's own list: up to 5 models from the same provider as the main model. Use **Add a fallback model**, which shows the same rows as **Model**, reorder with the up and down arrows, and remove a model with **×**. **Use organization default** goes back to the organization's list. Only a Super Admin sees **Customize**. Personal projects are unchanged.
    - **Notifications** for when it finishes or needs input.
    - **Own computer**: off uses the project's Team computer; on gives the agent a private computer.
    - **Instructions**: what the agent does and how. **Instruction history** lets you restore an earlier version.
@@ -216,16 +216,17 @@ Each organization has its own connections for **Memory**, **Voice**, **Models** 
 
 1. Open **Settings → Organization** for the organization and choose **Services**. There is one card per service.
 2. On a card, choose **Connect**. Enter a **Label** and the **API key**. The Models form names its **Provider**, OpenRouter, with the hint "Use an OpenRouter API key (sk-or-…) and OpenRouter model IDs, for example x-ai/grok-4.3." Then save.
-   - For models, pick the **Main model** from the list of models the key can use. Type to search; each model shows its provider, context length and price per million tokens. **Refresh** reloads the list, which is otherwise kept for an hour.
-   - **Fallback models**: add models from the same list, in the order they are tried, and reorder them.
+   - For models, after you type a new key, choose **Find models**. Then pick the **Main model** from the list of models the key can use. Type in **Search by name or ID** to narrow it; each row shows the model's name, its ID, its context (for example **256K context**) and its price (for example **$3 / $15 per 1M tokens**). If nothing matches, you see "No matching models". **Refresh** reloads the list, which is otherwise kept for an hour.
+   - **Fallback models** ("Tried in this order when the main model fails."): choose **Add a fallback model** and pick from the same list. Use the up and down arrows to change the order, and **×** to remove one. With none, the card says "No fallback models. If the main model fails, the run stops."
    - **Image** and **Video** models: the lists show only models that make images or video.
-   - If a model isn't listed, choose **Enter model ID** and type it.
-   - For voice, after you enter an ElevenLabs API key, choose **Find voices** and pick one under **Voice** ("Choose a voice") instead of copying a **Voice ID**. The key is sent to the server for that one search. If it finds none, you see "This key has no voices. Enter a Voice ID instead."
+   - If a model isn't listed, choose **Enter model ID**, type it and choose **Add**. **Choose from list** goes back to the list.
+   - If the list can't load, you see "Couldn't load the models:" and the reason. A key with no models shows "This key has no models. Enter a model ID instead."
+   - For voice, after you enter an ElevenLabs API key, choose **Find voices** and pick one under **Voice** ("Choose a voice") instead of copying a **Voice ID**. The key is sent to the server for that one search. If it finds none, you see "This key has no voices. Enter a Voice ID instead." The list has search, and **Enter Voice ID** for a voice that isn't listed; an ID that isn't in the list gets a warning but still saves. **Search ElevenLabs library** finds voices by name, accent, gender and language; picking one adds it to the account and chooses it.
 3. Choose **Test**. **Status** shows **Working**, **Failing** or **Not tested yet**, with when it was last tested.
 
 ![Services: one card per service, with connection and status](images/super-admin/organization-services.png)
 
-![Connect Models: Provider OpenRouter with its hint, label, API key and models](images/super-admin/organization-services-connect.png)
+![Connect Models: Main model xAI: Grok 5 and two fallback models in order](images/super-admin/organization-services-connect.png)
 
 ![Connect Voice: Find voices and the Voice list](images/super-admin/organization-services-voice-picker.png)
 
@@ -370,7 +371,7 @@ The Knowledge Agent reads the documents and websites an organization adds as kno
 2. Under **Settings**:
    1. **Knowledge Agent on** turns it on or off for the whole server.
    2. Turn **Microsoft 365**, **Website** and **Google Drive** on or off to choose which kinds of source organizations can add.
-3. **Model**: choose a model from the searchable list, as for an organization's **Models**, or leave it empty to use this server's default model.
+3. **Model** ("Choose from the models this server's key can use, or enter one as provider/model."): **Server default** is first, then the models of the server's own **Models** connection in **Platform defaults**, with search, **Refresh** and **Enter model ID**. The model is saved as `provider/model`. Without a server key the list says "Couldn't load the models: That service isn't connected.", but **Server default** and **Enter model ID** still work. In an **Organization exception**, the list comes from that organization's **Models** connection (or the server's, if it has none), and **As above** follows the server setting.
 4. **Instructions**: text added to the Knowledge Agent's built-in instructions for every build, for example your house style for summaries.
 5. **Tools agents get**: choose which knowledge tools the organizations' agents receive, such as **Search knowledge** and **Open an item**.
 6. **Limits**: the ceilings for files, MB per file and tokens per build on this server, and **Defaults for new sources**.

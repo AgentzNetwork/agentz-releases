@@ -455,7 +455,7 @@ Your organization's **Memory**, **Voice**, **Models** and **Image and video** co
 2. Each card shows the provider, its label, the last four characters of the key, its status (**Working**, **Failing** or **Not tested yet**) and when it was last tested. Switches such as **Allow platform voice** and **Members may use their own keys** show as **On** or **Off**.
 3. Choose **See usage** to see what the services cost (see [Review usage](#review-usage)).
 
-When a Super Admin connects **Models**, the main, fallback, image and video models are chosen from the list of models the organization's key can use. The same list, with search, appears wherever an agent's model or fallback models are picked, after **Organization default**.
+When a Super Admin connects **Models**, the main, fallback, image and video models are chosen from the list of models the organization's key can use. The same list, with search, appears wherever an agent's model or fallback models are picked, after **Organization default**. You see it on an agent only if your Super Admin turns on **Org admins can change agent models** (see [Agent models](#agent-models)).
 
 A project can also have its own voice or models, set by a Super Admin in its **Settings for this project** (see [Organize projects and sections](#organize-projects-and-sections)). You can see it but not change it, unless **Members may use their own keys** is on.
 
