@@ -674,6 +674,8 @@ A Personal project is a project of a member's own, inside your organization. Cho
 
 A new Personal project opens empty, with **No agents yet** and **New agent**. AgentZ never adds an assistant to it, in any mode.
 
+![A member's new Personal project in the sidebar, empty, with No agents yet and New agent](images/member/personal-project-empty.png)
+
 #### Choose people
 
 With **Chosen people**, open **Settings → Organization → Members**. Each row has a **Personal project** switch. Owners, admins and Super Admins can change it. In the other modes the row says **Everyone has one** or **Off for this organization**.

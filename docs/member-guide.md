@@ -793,6 +793,8 @@ On Android, open **More**. Under **Your usage by agent** (or **Usage by agent** 
 
 If your organization gives you a Personal project, it starts empty: **No agents yet** ("An agent works for you in chat, on routines and on your computer. Start from a template or describe the one you need.") with **New agent**. Create your own agents there. You choose their models yourself, from any model your organization's key offers, and you see those models even if your organization hides models elsewhere.
 
+![An empty Personal project: No agents yet, with New agent](images/member/personal-project-empty.png)
+
 AgentZ never adds an assistant to a Personal project. If your organization gives Personal projects only to chosen people, an admin turns yours on or off in **Members**.
 
 If your organization lets only a Super Admin set up agents in Personal projects, **New agent** and agent setup aren't offered there; ask a Super Admin. Agents already in it keep chatting and running.
