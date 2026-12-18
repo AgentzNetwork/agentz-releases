@@ -787,12 +787,14 @@ On Android, **Settings** shows a **Usage** summary. For the full breakdown, type
 
 ### Let members see usage
 
-At the bottom of **Settings → Usage**, the **What members see** card decides what members see:
+In **Settings → Usage**, the **What members see** card decides what members see:
 
 1. **Members can see usage**: **Off** (the default), **Their own** or **All agents**. "Shown by agent in their Settings, without model or key names. All agents covers the projects each member is in, never other people's private chats."
 2. **Show costs to members**: off by default ("Off, members see requests and tokens only."). You can turn it on once **Members can see usage** isn't **Off**.
 
 Members never see model or provider names, key or connection names, or other people's names. Your own view doesn't change. These settings are on the web and Windows app only.
+
+![What members see: Members can see usage set to Their own, and Show costs to members](images/org-admin/usage-what-members-see.png)
 
 ## Troubleshooting
 

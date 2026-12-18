@@ -761,6 +761,10 @@ If your organization's admins share usage with members, **Settings** has **Usage
 2. Pick a **Date range**: **Today**, **7 days**, **30 days** (the default) or **All time**.
 3. The cards show **Requests** and **Tokens**, and **Cost** if your organization shows it. The table lists each **Agent** with its **Requests**, **Tokens** and **Cost**. Removed agents show as their name with **(deleted)** or **Deleted agent**, and work not tied to an agent shows as **Other work**.
 
+![Usage from your own chats, calls and runs, by agent, with cost](images/member/usage-own.png)
+
+![Usage of every agent in your projects, including a deleted agent](images/member/usage-all-agents.png)
+
 It never shows which models or keys were used. If nothing was used, you see "No usage in this date range." If usage isn't shared, you see "Your organization's admins have not shared usage with members."
 
 On Android, open **Settings → Account → Usage** for the same view.
