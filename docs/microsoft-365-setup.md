@@ -375,6 +375,7 @@ AgentZ, which hands calls to this number to the agent. Calls the agent places sh
 | Calls ring but are not answered                                         | The Event Grid subscription is missing or filtered to other events, the Voice switch is off, or the connection string is wrong.                                                           |
 | Calls connect but stay silent                                           | The organization has no ElevenLabs voice connection (3.5 step 1). Ask a Super Admin.                                                                                                      |
 | The bot cannot call Teams users                                         | `Set-CsTeamsAcsFederationConfiguration` was not run with your immutable resource ID, the change has not propagated yet (allow 24 hours), or the person called has no Teams Phone licence. |
+| A member's call to the bot's phone number lands in **External calls**  | Known limit: calls to a phone number (DDI) always go to the bot's **External calls**, because members have no phone numbers in AgentZ to match. Teams calls from members follow **Teams and phone calls go to**. |
 
 ## Security notes
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1218.1.
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1218.2.
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -31,7 +31,7 @@ AgentZ has three levels of access:
 Only a Super Admin can:
 
 - Open the admin pages at `https://<your address>/admin`.
-- Update the server from **Settings → Updates**.
+- Update the server from **Settings → Updates**, and choose its **Release channel**.
 - Create, suspend, expire, reset and delete any account on the server.
 - Allow an organization's Microsoft Entra or Google Workspace sign-in, and manage any organization's sign-in without being a member of it.
 - Configure the Knowledge Agent: its model, instructions, tools, limits and refresh schedule.
@@ -63,6 +63,26 @@ If the server is several releases behind, a notice at the top of this page says 
 ![Platform Updates: server version, Update now, and the Windows and Android downloads](images/super-admin/platform-updates.png)
 
 The same page has **Download APK** and **Download Windows (.exe)** for the apps. If the page shows **Run this on the server to update it:** instead of **Update now**, the server needs one update from the command line first; see [Update](install-new-server.md#update).
+
+### Release candidates
+
+A release candidate is a server-only build of the next release, for example `26.1218.02-rc1`, for testing on chosen servers before the release itself is published. It has no Android or Windows app builds, so the apps stay on the official release.
+
+1. Open **Settings → Updates**.
+2. Under **Release channel**, change **Official only** (the default) to **Include release candidates**. The page says "Release candidates are server-only builds for testing a release before it is published. They have no app builds, so the Android and Windows apps stay on the official release. Nightly updates always install official releases."
+3. Choose **Check for updates**. Each published candidate newer than both your server and the latest release is listed, labelled **Release candidate**, with its date and **Release notes**.
+4. Choose **Install** and the version, for example **Install 26.1218.02-rc1**. The update runs as usual: database backup, health check, and rollback if it fails.
+
+![Settings, Updates: Release channel set to Include release candidates, with 26.1218.02-rc1 listed](images/super-admin/release-channel.png)
+
+Good to know:
+
+- The release channel is server-wide, and each change is recorded in the security audit log.
+- Nightly updates and `install.sh --update` never install a candidate on their own. A server on a candidate stays on it until a newer official release is out, then moves to it with its next update.
+- Setting the channel back to **Official only** stops the list. It doesn't move the server off a candidate.
+- To go back to the previous release, restore the database backup taken before the candidate, then install the previous release with `AGENTZ_VERSION`. A candidate's database changes are already applied, so there is no direct downgrade.
+- While the server runs a candidate, the Updates page says so, and the app downloads it serves stay on the release installed before it.
+- Only servers set up with the installer can install a candidate from Settings. To install one from the command line, see [Install a release candidate](install-new-server.md#install-a-release-candidate).
 
 ## Set up the app catalog
 
@@ -135,6 +155,8 @@ Org owners and admins can also add and manage accounts for their own organizatio
 
 An organization holds a company's or department's members, projects, agents, models and sign-in. Anyone who manages settings can create one; the creator becomes its owner. As Super Admin you typically create the organization for a new customer and then hand it over.
 
+A Super Admin never gets a personal organization, Personal project or assistant. On a new server, you create the first organization from **Welcome to AgentZ** with its name, its first project's name and its **Personal projects** setting (see the [install guide](install-new-server.md#sign-in-as-the-first-super-admin)). Later organizations can be created from **Settings → Users**: under **Organizations**, choose **Create organization** ("A new organization with you as its owner, and its first Project."). The same form opens, titled **Create organization** ("A new organization, with you as its owner.") with a back arrow. You can also use the menus below. On a server installed before 26.1218.2, you can remove the personal organization made at your first sign-in with **Remove my empty Personal organization** (see the [install guide](install-new-server.md#servers-installed-before-2612182)).
+
 1. At the bottom left of the sidebar, choose your name to open the account menu.
 2. Point to or choose the organization row (the building icon with the current organization's name). The organization menu opens beside it.
 3. Choose **+ New organization**.
@@ -148,11 +170,13 @@ An organization holds a company's or department's members, projects, agents, mod
 
    ![A new organization's Services with the setup banner](images/super-admin/new-organization-services.png)
 
-6. Open **Settings → Organization → Members** and invite the person who will run it. After they join, open the **…** menu on their row and choose **Make admin**.
+6. Open **Settings → Organization → Members** and invite the person who will run it. After they join, open the **…** menu on their row and choose **Make admin**, or make them an owner and step down with **Transfer ownership** (see [Owners](org-admin-guide.md#owners)).
 
 ![Create organization](images/super-admin/new-organization.png)
 
-A new organization starts with no agents and empty **Services**. New organizations start with personal projects turned off: members join the organization's shared project. The owner can change this under **Settings → Organization → Apps and branding**.
+A new organization starts with no agents and empty **Services**. **Personal projects** start **Off**: members join the organization's shared project. Owners and admins can change this later (see [Personal projects](org-admin-guide.md#personal-projects)). A Personal project never gets an assistant automatically; it opens empty, with **New agent**.
+
+An organization can have several owners. As Super Admin you can make anyone an owner or remove the owner role, but never from the last owner.
 
 ## Create and configure agents
 
@@ -170,8 +194,13 @@ In an organization's projects, only a Super Admin creates, imports, duplicates, 
    ![An agent's title under its name on Android](images/super-admin/android-agent-title.png)
 
 5. Under **Settings**, set:
-   - **Model** and **Thinking** level. **Model** shows the organization's model, for example "Organization default (Grok 4.3)", unless you pick another.
-   - **Fallback models**: the models the agent uses when its main model is unavailable. By default it follows the organization's list, shown read-only, for example "Organization default (Claude Sonnet 5)". Choose **Customize** to set the agent's own list: up to 5 models from the same provider as the main model. Use **Add a fallback model**, reorder with **Move up** and **Move down**, and **Remove** a model. **Use organization default** goes back to the organization's list. Only a Super Admin sees **Customize**. Personal projects are unchanged.
+   - **Model** and **Thinking** level. **Model** shows the organization's model, for example "Organization default (Grok 4.3)", unless you pick another. **Organization default** is first; below it are every model the organization's key can use, with **Search by name or ID**, and **Enter model ID** for one that isn't listed. The agent's **Voice** has the same search and **Enter Voice ID**. On Android, **Chat settings → Model** and **Fallback models** show the same list with **Search**, each model's context and price, **Enter model ID** and **Refresh** ("The list comes from the key and refreshes every hour."). On Android, a Super Admin's **Voice** picker lists **Organization default** and the key's voices, with **Enter Voice ID** and **Search ElevenLabs library**. The library search takes a name or description, an accent, a language and a **Gender**; tap **Add** on a voice to copy it into the organization's ElevenLabs account and pick it. In the organization's shared projects, only Super Admins see the voice picker and the library.
+
+![An agent's Voice picker on Android, with Enter Voice ID and Search ElevenLabs library](images/super-admin/android-voice-picker.png)
+
+![Search ElevenLabs library on Android: Irish voices, each with Add](images/super-admin/android-voice-library.png)
+
+   - **Fallback models**: the models the agent uses when its main model is unavailable. By default it follows the organization's list, shown read-only, for example "Organization default (Claude Sonnet 5)". Choose **Customize** to set the agent's own list: up to 5 models from the same provider as the main model. Use **Add a fallback model**, which shows the same rows as **Model**, reorder with the up and down arrows, and remove a model with **×**. **Use organization default** goes back to the organization's list. Only a Super Admin sees **Customize**. Personal projects are unchanged.
    - **Notifications** for when it finishes or needs input.
    - **Own computer**: off uses the project's Team computer; on gives the agent a private computer.
    - **Instructions**: what the agent does and how. **Instruction history** lets you restore an earlier version.
@@ -211,13 +240,18 @@ Each organization has its own connections for **Memory**, **Voice**, **Models** 
 ### Connect a service
 
 1. Open **Settings → Organization** for the organization and choose **Services**. There is one card per service.
-2. On a card, choose **Connect**. Enter a **Label** and the **API key**. For models, also enter the **Main model** and the **Fallback models** (model IDs in order, separated by commas). The Models form names its **Provider**, OpenRouter, with the hint "Use an OpenRouter API key (sk-or-…) and OpenRouter model IDs, for example x-ai/grok-4.3." Then save.
-   - For voice, after you enter an ElevenLabs API key, choose **Find voices** and pick one under **Voice** ("Choose a voice") instead of copying a **Voice ID**. The key is sent to the server for that one search. If it finds none, you see "This key has no voices. Enter a Voice ID instead."
+2. On a card, choose **Connect**. Enter a **Label** and the **API key**. The Models form names its **Provider**, OpenRouter, with the hint "Use an OpenRouter API key (sk-or-…) and OpenRouter model IDs, for example x-ai/grok-4.3." Then save.
+   - For models, after you type a new key, choose **Find models**. Then pick the **Main model** from the list of models the key can use. Type in **Search by name or ID** to narrow it; each row shows the model's name, its ID, its context (for example **256K context**) and its price (for example **$3 / $15 per 1M tokens**). If nothing matches, you see "No matching models". **Refresh** reloads the list, which is otherwise kept for an hour.
+   - **Fallback models** ("Tried in this order when the main model fails."): choose **Add a fallback model** and pick from the same list. Use the up and down arrows to change the order, and **×** to remove one. With none, the card says "No fallback models. If the main model fails, the run stops."
+   - **Image** and **Video** models: the lists show only models that make images or video.
+   - If a model isn't listed, choose **Enter model ID**, type it and choose **Add**. **Choose from list** goes back to the list.
+   - If the list can't load, you see "Couldn't load the models:" and the reason. A key with no models shows "This key has no models. Enter a model ID instead."
+   - For voice, after you enter an ElevenLabs API key, choose **Find voices** and pick one under **Voice** ("Choose a voice") instead of copying a **Voice ID**. The key is sent to the server for that one search. If it finds none, you see "This key has no voices. Enter a Voice ID instead." The list has search, and **Enter Voice ID** for a voice that isn't listed; an ID that isn't in the list gets a warning but still saves. **Search ElevenLabs library** finds voices by name, accent, gender and language; picking one adds it to the account and chooses it.
 3. Choose **Test**. **Status** shows **Working**, **Failing** or **Not tested yet**, with when it was last tested.
 
 ![Services: one card per service, with connection and status](images/super-admin/organization-services.png)
 
-![Connect Models: Provider OpenRouter with its hint, label, API key and models](images/super-admin/organization-services-connect.png)
+![Connect Models: Main model xAI: Grok 5 and two fallback models in order](images/super-admin/organization-services-connect.png)
 
 ![Connect Voice: Find voices and the Voice list](images/super-admin/organization-services-voice-picker.png)
 
@@ -265,6 +299,25 @@ Under **Members' own keys**, turn on **Members may use their own keys** ("Lets m
 ![Members' own keys](images/super-admin/organization-services-personal-keys.png)
 
 A member's own model key is used only for their own requests and for schedules and routines they created, never for someone else's request or in group chats. In an organization shared with others, replies in team chats and knowledge building always use the organization's models. See "Your personal keys and tools" in the [Member guide](member-guide.md#your-personal-keys-and-tools).
+
+### Agent models for org admins and members
+
+Two organization settings control who can change and see agents' models. Both are **Off** by default, and only a Super Admin can change them. Owners and admins see them read-only, as **On** or **Off**.
+
+1. Open **Settings → Organization → Services** and find **Agent models**.
+2. **Org admins can change agent models** ("Lets owners and admins choose an agent's model and backup models in the organization's Projects. The rest of an agent's setup stays with your platform administrator. Off by default."). When it is on, owners and admins can change an agent's model, fallback models and thinking level in the organization's shared projects, using the same searchable lists, on the web and on Android. Its instructions, tools, voice and creating agents stay with Super Admins.
+3. **Show agent models to members** ("Lets members see which models agents use, including on fallback replies. Owners and admins always see them. Off by default."). When it is off:
+   - members don't see an agent's model or fallback models anywhere. On the web, a member's agent panel has no **Settings** section in any case; on Android, their **Chat settings** has no **Model** section;
+   - members don't see the Project's default model either, unless it runs on their own key;
+   - a reply from a fallback model shows only **Fallback reply**, with "The main model was unavailable" or "The main model couldn't take this request" as the reason.
+
+Owners, admins and Super Admins always see every model. If a change can't be saved, you see "Could not change the agent model settings".
+
+![Services: the Agent models group, with Org admins can change agent models and Show agent models to members both Off](images/super-admin/organization-services-agent-models.png)
+
+In a member's own Personal project, these settings don't apply while **Members can create agents in their Personal project** is on: the member sets up their agents there and can pick any model from the organization's **Models** key. That choice is theirs. See [Who sets up agents there](org-admin-guide.md#who-sets-up-agents-there).
+
+Changes to an agent's model are recorded in the audit log, with who changed it, when, and the old and new model.
 
 ### How agents pick a connection
 
@@ -353,7 +406,7 @@ The Knowledge Agent reads the documents and websites an organization adds as kno
 2. Under **Settings**:
    1. **Knowledge Agent on** turns it on or off for the whole server.
    2. Turn **Microsoft 365**, **Website** and **Google Drive** on or off to choose which kinds of source organizations can add.
-3. **Model**: enter a model as `provider/model`, or leave it empty to use this server's default model.
+3. **Model** ("Choose from the models this server's key can use, or enter one as provider/model."): **Server default** is first, then the models of the server's own **Models** connection in **Platform defaults**, with search, **Refresh** and **Enter model ID**. The model is saved as `provider/model`. Without a server key the list says "Couldn't load the models: That service isn't connected.", but **Server default** and **Enter model ID** still work. In an **Organization exception**, the list comes from that organization's **Models** connection (or the server's, if it has none), and **As above** follows the server setting.
 4. **Instructions**: text added to the Knowledge Agent's built-in instructions for every build, for example your house style for summaries.
 5. **Tools agents get**: choose which knowledge tools the organizations' agents receive, such as **Search knowledge** and **Open an item**.
 6. **Limits**: the ceilings for files, MB per file and tokens per build on this server, and **Defaults for new sources**.

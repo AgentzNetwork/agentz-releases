@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1218.1.
+Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1218.2.
 
 ## Who it's for
 
@@ -39,7 +39,7 @@ The install takes about 10 minutes, most of it downloading.
    6. **Install new releases automatically every night** (at 03:30 server time). You can also update by hand or from Settings at any time.
 6. The installer writes the server settings to `/srv/agentz/.env` (readable by root only), downloads the latest AgentZ release, starts it with HTTPS, and waits up to 7 minutes for it to be ready.
 7. It copies the Android and Windows apps to your server, so people can download them from your web address.
-8. It creates the Super Admin account with a temporary password and schedules a daily database backup at 02:30 to `/srv/backups` (14 days are kept).
+8. It creates the Super Admin account with a temporary password, without an organization, and schedules a daily database backup at 02:30 to `/srv/backups` (14 days are kept).
 9. It prints a summary with the web address, the Super Admin email and the temporary password. The summary is also saved to `/root/agentz-install-summary.txt` (root only).
 
 The installer doesn't ask for a model key. Each organization connects its own models in **Settings → Organization → Services** (see [First steps](#first-steps)); until it does, its agents have no models. A server installed before 26.1217.3 keeps the `OPENROUTER_API_KEY` already in `/srv/agentz/.env` when you update or run the installer again.
@@ -50,19 +50,51 @@ Sign-ups are closed by default: people join through invitations or through their
 
 1. Open your web address in a browser.
 2. Sign in with the Super Admin email and the temporary password from the summary.
-3. Open the account menu (your initial at the bottom of the sidebar) and choose **Settings → General → Security → Change password** to set your own password.
-4. Open `https://<your address>/admin` to reach the Super Admin tools. This page has no link in the menus; only accounts listed as Super Admins can open it. See the [Super Admin guide](super-admin-guide.md).
-AgentZ doesn't ask for a model key when you first sign in. On a new server it opens **Settings → Platform defaults** with "Connect this server's Models, Voice and Memory here." You can connect the server's own connections there for organizations to fall back to, but the usual next step is to create an organization and connect its models (below).
+3. A new server has no organization yet, so AgentZ opens **Welcome to AgentZ** ("Create your first organization to start adding people and agents."). Enter:
+   1. **Organization name**.
+   2. **First Project name**.
+   3. Under **Personal projects**, choose **Off** (the default: "Everyone works in the organization's Projects."), **Everyone** ("Each person who joins gets their own Personal project.") or **Chosen people** ("Only the people you turn on in Members get one."). See [Personal projects](org-admin-guide.md#personal-projects).
+
+   Choose **Create organization**. You become the organization's owner, and AgentZ opens its first project. If it fails, you see "Could not create the organization".
+
+   ![Welcome to AgentZ with Organization name, First Project name and Personal projects](images/install/welcome-create-organization.png)
+
+   Below the form, open **Server settings** ("These server settings work before any organization exists.") for **Users**, **Platform defaults**, **App catalog** and **Updates**. Other `/admin` pages show **Create an organization first** ("This page belongs to an organization. Server settings are on the setup page.") with a **Create organization** button.
+
+   ![Create an organization first, with Create organization](images/install/create-organization-first.png)
+4. Open the account menu (your initial at the bottom of the sidebar) and choose **Settings → General → Security → Change password** to set your own password.
+5. Open `https://<your address>/admin` to reach the Super Admin tools. This page has no link in the menus; only accounts listed as Super Admins can open it. See the [Super Admin guide](super-admin-guide.md).
+
+AgentZ doesn't ask for a model key when you first sign in. On a new server, **Settings → Platform defaults** shows "Connect this server's Models, Voice and Memory here." You can connect the server's own connections there for organizations to fall back to, but the usual next step is to create an organization and connect its models (below).
 
 ![Platform defaults with Connect this server's Models, Voice and Memory here.](images/install/platform-defaults-setup.png)
 
 ## First steps
 
-The Super Admin account starts with a personal organization of its own. A personal organization cannot use Microsoft or Google sign-in, so for each company or department create an organization and invite its owner.
+The Super Admin account has no organization, Personal project or assistant of its own. Each company or department gets its own organization.
 
-1. Create the organization (see [Create an organization](super-admin-guide.md#create-an-organization)). AgentZ opens its **Settings → Organization → Services**, with "Connect this organization's Models, Voice and Memory here."
+1. Create the organization: the first one from **Welcome to AgentZ**, later ones as in [Create an organization](super-admin-guide.md#create-an-organization). AgentZ opens its **Settings → Organization → Services**, with "Connect this organization's Models, Voice and Memory here."
 2. On the **Models** card choose **Connect**, enter a **Label**, the OpenRouter **API key** and the **Main model**, then save and choose **Test**. Connect **Voice** and **Memory** too if the organization needs them (see [Connect organization services](super-admin-guide.md#connect-organization-services)). To use the server's own models from **Platform defaults** instead, turn on **Allow platform models**; a new organization has it off.
-3. Invite the person who will run the organization and make them an admin.
+3. Invite the person who will run the organization and make them an admin, or an owner (see [Owners](org-admin-guide.md#owners)).
+
+If you sign in to the Android app before any organization exists, it shows **Finish setup on the web** ("You manage this AgentZ server, and it has no organization yet. Create the first one on the web: name it and its first Project, and choose who gets a Personal project."), with the `/setup` address and **Open setup on the web**. Organizations are created on the web. After you create the organization, tap **Continue** to go into the app. If there is still no organization, you see **No organization yet** ("Create one on the web first, then tap Continue again.").
+
+![Finish setup on the web on Android, with Open setup on the web](images/install/android-finish-setup-on-web.png)
+
+### Servers installed before 26.1218.2
+
+On older servers, the Super Admin's first sign-in created a personal organization with an assistant called Chief. You can remove it once your real organizations are set up:
+
+1. Create another organization first, if you haven't (see [First steps](#first-steps)).
+2. Open **Settings → Users**. Under **Organizations**, find **Remove my empty Personal organization** ("The organization made when you signed up. Your default becomes another organization's Project.") and choose **Remove**.
+3. **Remove your Personal organization?** says "Nothing was made there besides Chief and departments. They are deleted with it. This can't be undone." Choose **Remove organization**.
+4. You see "Your Personal organization was removed." and your default becomes another organization's project.
+
+If the organization can't be removed yet, the row says "You can't remove it yet." and why, for example "Create another organization first, so you have somewhere to go.", "You chatted there.", "It has memory or knowledge saved." or "Other things were made there."
+
+![Settings, Users: Organizations, with You can't remove it yet.](images/install/remove-personal-organization.png)
+
+The removal is recorded in the audit log.
 
 ## Turn on Microsoft Entra or Google sign-in for an organization
 
@@ -121,6 +153,33 @@ Servers installed before this feature need one more `sudo bash /srv/agentz/insta
 
 It backs up the database to `/srv/backups/agentz-pre-<release>.dump` first, then installs the latest release. It refuses to start if the new release's images are not published yet, so the running server is never left half-updated. If you turned on nightly updates, the same command runs at 03:30.
 
+## Install a release candidate
+
+A release candidate, for example `v26.1218.2-rc1`, is a server-only build for testing the next release on chosen servers. It is never the latest release, has no Android or Windows app builds, and is installed only when you name it.
+
+New server:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AgentzNetwork/agentz-releases/main/install.sh | sudo AGENTZ_VERSION=v26.1218.2-rc1 bash
+```
+
+The installer asks the usual questions, then installs the candidate.
+
+Server that's already installed:
+
+```bash
+sudo AGENTZ_VERSION=v26.1218.2-rc1 bash /srv/agentz/install.sh --update
+```
+
+A Super Admin can also install a candidate from **Settings → Updates** by setting **Release channel** to **Include release candidates** (see [Release candidates](super-admin-guide.md#release-candidates)).
+
+Good to know:
+
+- The installer backs up the database first, to `/srv/backups/agentz-pre-v26.1218.2-rc1.dump`, and **Settings → Updates** shows the version as `26.1218.02-rc1`, labelled **Release candidate**.
+- Nightly updates don't move the server off the candidate. Once the official release is out, for example `v26.1218.2`, the next update installs it.
+- The app downloads the server serves stay on the release installed before the candidate.
+- To go back, restore the backup taken before the candidate, then install the previous release with `AGENTZ_VERSION`.
+
 ## Run it again
 
 Running the installer again is safe. It keeps the database, the encryption key and every password (a copy of the old settings is saved as `/srv/agentz/.env.bak.<time>`), and lets you change your answers, for example to add another organization web address.
@@ -144,7 +203,7 @@ sudo AGENTZ_URL=https://ai.yourcompany.com \
 
 Other options:
 
-- `AGENTZ_VERSION=v26.1214.5` installs a specific release instead of the latest.
+- `AGENTZ_VERSION=v26.1214.5` installs a specific release instead of the latest, and `AGENTZ_VERSION=v26.1218.2-rc1` a release candidate (see [Install a release candidate](#install-a-release-candidate)).
 - `AGENTZ_SKIP_DNS_CHECK=1` skips the DNS check, for example behind a proxy.
 - `--dry-run` shows what the installer would do without changing anything.
 
@@ -176,4 +235,6 @@ If the account name is not `agentz-installer`, set `AGENTZ_INSTALL_USER` when ru
 - **Settings → Updates shows a command instead of Update now**: the server was installed before in-app updates existed. Run `sudo bash /srv/agentz/install.sh --update` once.
 - **An update failed**: the page names the backup it took. Check the logs (below), then try again from Settings or run the update command on the server.
 - **A person cannot sign in with Microsoft or Google**: check that a Super Admin has allowed the organization's sign-in in `/admin/organizations`, and see [Troubleshooting](org-admin-guide.md#troubleshooting) in the Organization admin guide.
+- **Signing up with the Super Admin email shows Check your email or "Email verification required"**: don't sign up; sign in with the Super Admin email and the installer's temporary password. If that account isn't verified, run the installer again: its account step creates a verified Super Admin account. Either way, the Super Admin has no organization until they create one on **Welcome to AgentZ**.
+- **Remove my empty Personal organization is refused**: the row says "You can't remove it yet." and why, for example "Other people belong to it." or "It has files." Create another organization first, or move or delete what is listed. If removing fails for another reason, you see "Could not remove your Personal organization".
 - **Logs**: `cd /srv/agentz && docker compose -p agentz-prod logs --tail=80 api`

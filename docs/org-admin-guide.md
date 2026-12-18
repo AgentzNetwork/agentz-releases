@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1218.1.
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1218.2.
 
 ## Who it's for
 
@@ -30,7 +30,7 @@ In an organization's projects, only owners and admins (and Super Admins) can:
 - Add, move and lock files in a project's Artifacts.
 - Set the organization's domain, its public link rules and branding, and the Archive.
 
-Agents in a member's own personal project are the exception: there the member manages their own agents.
+Agents in a member's own personal project are the exception: there the member manages their own agents, unless you turn off **Members can create agents in their Personal project** (see [Personal projects](#personal-projects)).
 
 On Android, admins also find **Approvals**, **Vault**, **Wallet** and **Spending limit** under **More**.
 
@@ -81,13 +81,69 @@ You can create an account for someone yourself instead of inviting them, and man
 
 **Add user** creates new accounts only. If the email already has an account, you see "An account with that email already exists"; use **Invite** instead. Addresses on a domain your organization's sign-in claims are refused too. Invited people aren't members until they accept, so their rows have none of these actions.
 
-These actions work only for people who belong to your organization alone, who aren't a Super Admin and who don't sign in with your organization's Microsoft or Google sign-in. Admins can't manage the owner or other admins. You can't delete an account, only suspend it; ask your Super Admin to delete one. Every action is recorded in the organization's audit log.
+These actions work only for people who belong to your organization alone, who aren't a Super Admin and who don't sign in with your organization's Microsoft or Google sign-in. Admins can't manage owners or other admins. You can't delete an account, only suspend it; ask your Super Admin to delete one. Every action is recorded in the organization's audit log.
 
 On Android, **Organization → Members** has **Add user** with the same fields ("They sign in with this email and a password, and join this organization."). Long-press a person for **Reset password**, **Set end date…** and **Suspend** or **Reactivate**; each asks you to confirm. The same menu has **Make admin** and **Remove**. A reset signs the person out everywhere. Their status shows **Suspended**, **Access ended** or **Until** with the date.
 
 ![Add user on Android](images/org-admin/android-add-user.png)
 
 ![A member's actions on Android: Reset password, Set end date…, Suspend, Make admin, Remove](images/org-admin/android-member-actions.png)
+
+## Owners
+
+An organization can have several owners, and every owner has the same rights: renaming or deleting the organization, managing admins and owners, and signing in with a password when Microsoft or Google sign-in is required.
+
+Owners have an **Owner** badge in **Settings → Organization → Members**, and admins an **Admin** badge.
+
+### Change someone's role
+
+1. Open **Settings → Organization → Members**.
+2. Open the **…** menu on the person's row. It lists the roles they don't have yet:
+   - **Make owner**: "Manages the organization and its owners". Only owners and Super Admins see it.
+   - **Make admin**: "Invites and manages members"
+   - **Make member**: "Uses the organization's Projects"
+3. To remove the owner role from someone, choose **Make admin** or **Make member** on their row.
+
+Admins see no menu on an owner's row.
+
+![A member's … menu with Make owner, Make admin and Transfer ownership…](images/org-admin/owners-role-menu.png)
+
+### Transfer ownership
+
+1. As an owner, open the **…** menu on the row of someone who isn't an owner yet and choose **Transfer ownership…**.
+2. **Make** and their name **an owner?** says "They'll manage the organization with you, including its owners."
+3. To step down at the same time, tick **Change me to admin** ("You'll no longer be an owner."). It is unticked to start with.
+4. Choose **Transfer ownership**. The message says, for example, **Priya Shah is now an owner**.
+
+![Make Priya Shah an owner?, with Change me to admin ticked](images/org-admin/owners-transfer-dialog.png)
+
+### The last owner
+
+An organization always keeps at least one owner. The last owner's row has no **Remove** or role options. If the last owner's role is changed or they are removed anyway, AgentZ says "An organization needs at least one owner. Make someone else an owner first."
+
+If you are the only owner and try to delete your account in **Settings → General → Delete account** while others are still in the organization, you see "An organization needs at least one owner. Make someone else an owner, or remove its other members, before deleting your account."
+
+![Delete account refused for the last owner](images/org-admin/owners-last-owner.png)
+
+Adding, removing and transferring owners is recorded in the audit log.
+
+### Owners on Android
+
+On Android, open **Organization → Members** and long-press a person:
+
+- **Change role…** opens **Role for** and their name, with **Owner** ("Manages the organization and its owners", only for owners and Super Admins), **Admin** ("Invites and manages members") and **Member** ("Uses the organization's Projects"). Their current role is ticked.
+- **Transfer ownership…** shows only to owners, on people who aren't owners. **Make** and their name **an owner?** says "They'll manage the organization with you, including its owners. Transfer ownership also changes you to admin." Choose:
+  - **Make owner** to add them as an owner and stay an owner yourself;
+  - **Transfer ownership** to make them an owner and change yourself to admin;
+  - **Cancel** to leave things as they are.
+
+The same menu has **Reset password**, **Set end date…**, **Suspend**, **Personal project** (see [Choose people](#choose-people)) and **Remove**.
+
+![A person's menu in Members on Android, with Change role…, Transfer ownership… and Personal project](images/org-admin/android-members-menu.png)
+
+![Role for Aoife Byrne on Android: Owner, Admin and Member](images/org-admin/android-role-sheet.png)
+
+![Make Aoife Byrne an owner? on Android, with Transfer ownership, Make owner and Cancel](images/org-admin/android-transfer-ownership.png)
 
 ## Set up Microsoft Entra sign-in
 
@@ -372,6 +428,34 @@ On Android, the agent's settings show the same banner. **Notifications** and **C
 
 In your personal project, nothing changes: you create, import and configure your own agents there.
 
+### Agent models
+
+Two settings under **Settings → Organization → Services → Agent models** decide who changes and sees agents' models. Only a Super Admin can change them; you see them as **On** or **Off**. Both are **Off** by default.
+
+- **Org admins can change agent models**: when your Super Admin turns it on, owners and admins can change an agent's model, fallback models and thinking level in the organization's shared projects. The rest of the agent's setup stays with your Super Admin.
+- **Show agent models to members**: when it is off, members don't see which model or fallback models an agent uses, or the Project's default model, and a reply from a fallback model shows **Fallback reply** without the model's name. You always see the models.
+
+![The Agent models group in Services, both Off by default](images/super-admin/organization-services-agent-models.png)
+
+To change an agent's model when it is allowed:
+
+1. Open the agent's settings. On Android, open the agent's profile and **Chat settings**.
+2. Choose **Model**. **Organization default** is first, then every model the organization's key can use, each with its ID, context and price.
+3. Type in the search box to narrow the list. If a model isn't listed, choose **Enter model ID**. On Android, type it under **Model ID** and tap **Use**. On Android, **Refresh** reloads the list ("The list comes from the key and refreshes every hour.").
+4. Choose **Fallback models** to set the models tried, in order, when the main model fails. On Android, tap one to move or remove it.
+
+![Model, Thinking and Fallback models in an agent's Chat settings on Android](images/org-admin/android-agent-model-section.png)
+
+![The Model picker on Android: Organization default, then the key's models with context and price](images/org-admin/android-model-picker.png)
+
+![Searching the Model picker on Android, with Enter model ID and Refresh](images/org-admin/android-model-search.png)
+
+![Enter model ID on Android, with Model ID, Cancel and Use](images/org-admin/android-enter-model-id.png)
+
+![Fallback models on Android, in order](images/org-admin/android-fallback-models-picker.png)
+
+Changes to an agent's model are recorded in the organization's audit log.
+
 ## Transfer ownership of an agent
 
 Available from version 26.1214.5. Every agent has an owner, shown as **Owner:** and their name, under the agent's name in the agent panel. An agent acts for its owner: it uses the owner's computer, phone and calendar.
@@ -401,6 +485,8 @@ Your organization's **Memory**, **Voice**, **Models** and **Image and video** co
 1. Open **Settings → Organization** and choose **Services**. The page shows "Managed by a Super Admin."
 2. Each card shows the provider, its label, the last four characters of the key, its status (**Working**, **Failing** or **Not tested yet**) and when it was last tested. Switches such as **Allow platform voice** and **Members may use their own keys** show as **On** or **Off**.
 3. Choose **See usage** to see what the services cost (see [Review usage](#review-usage)).
+
+When a Super Admin connects **Models**, the main, fallback, image and video models are chosen from the list of models the organization's key can use. The same list, with search, appears wherever an agent's model or fallback models are picked, after **Organization default**. You see it on an agent only if your Super Admin turns on **Org admins can change agent models** (see [Agent models](#agent-models)).
 
 A project can also have its own voice or models, set by a Super Admin in its **Settings for this project** (see [Organize projects and sections](#organize-projects-and-sections)). You can see it but not change it, unless **Members may use their own keys** is on.
 
@@ -577,9 +663,56 @@ Workstreams are open to members too. A workstream has its own chat, board, **Kno
 2. **App name**: what members' Android and Windows apps are called once they sign in here.
 3. **App icon**: used for the Windows shortcut and on public pages.
 4. **Brand colour**: a bar in this colour runs along the top of public pages.
-5. **Give members a personal project**: on gives each person a personal project of their own with an assistant; off puts them in the default project, and unused personal projects are removed.
 
-![Apps and branding: app name, icon, personal projects and member apps](images/org-admin/apps-branding.png)
+### Personal projects
+
+A Personal project is a project of a member's own, inside your organization. Choose who gets one:
+
+1. Open **Settings → Organization → Apps and branding** and find **Personal projects**. It replaces **Give members a personal project**.
+2. Under **Who gets a Personal project**, choose:
+   - **Off** (the default for new organizations): "Nobody has one. Everyone works in the organization's projects."
+   - **Everyone**: "Each member gets their own Personal project when they join." Members who are already in the organization get an empty one.
+   - **Chosen people**: "Only the people you turn on in Members get one."
+3. If the change means fewer people get one (for example **Everyone** to **Off**), **Change who gets a Personal project?** explains that empty ones are removed and ones with chats, agents or files are kept. Choose **Change**.
+
+![Personal projects in Apps and branding: Who gets a Personal project set to Chosen people](images/org-admin/apps-branding.png)
+
+![Change who gets a Personal project?, with Change and Cancel](images/org-admin/personal-projects-change-confirm.png)
+
+A new Personal project opens empty, with **No agents yet** and **New agent**. AgentZ never adds an assistant to it, in any mode.
+
+![A member's new Personal project in the sidebar, empty, with No agents yet and New agent](images/member/personal-project-empty.png)
+
+#### Choose people
+
+With **Chosen people**, open **Settings → Organization → Members**. Each row has a **Personal project** switch. Owners, admins and Super Admins can change it. In the other modes the row says **Everyone has one** or **Off for this organization**.
+
+1. Turn the switch on to create the person's Personal project right away.
+2. Turn it off, and in the confirmation (for example "Turn off Aoife Byrne's Personal project?") choose **Turn off**. If the project is empty, it is removed; if it has chats, agents or files, it is kept and listed under **Personal projects kept**.
+
+![Members in Chosen people mode, each with a Personal project switch](images/org-admin/members-personal-project.png)
+
+![Turn off Aoife Byrne's Personal project?](images/org-admin/member-personal-project-off-confirm.png)
+
+On Android, open **Organization → Members**. A person who has a Personal project shows **Personal project** under their name, and the footer gives the mode, for example "Personal projects: chosen people. Touch and hold someone to give or take theirs." With **Chosen people**, long-press a person and tick or untick **Personal project**. If it fails, you see "Could not change Personal project".
+
+#### Personal projects kept
+
+**Personal projects kept** lists the people who no longer get a Personal project but whose project has chats, agents or files, with a line such as **1 agent, 3 chats, 0 files**. Only admins see it. Turning that person back on gives them the same project again.
+
+![Personal projects kept: Aoife Byrne, 1 agent, 0 chats, 0 files](images/org-admin/personal-projects-kept.png)
+
+#### Who sets up agents there
+
+**Members can create agents in their Personal project** is **On** by default: "Members add and set up agents in their own Personal project." Turn it **Off** and "Only a Super Admin can add or change agents there. Existing agents keep working." Members then see no **New agent** or agent setup in their Personal project, but their agents keep chatting and running.
+
+While it is **On**, members choose their Personal-project agents' models themselves, from any model the organization's **Models** key offers. **Org admins can change agent models** and **Show agent models to members** don't limit them there. Which model a member picks is their own decision.
+
+![Members can create agents in their Personal project, turned off](images/org-admin/personal-projects-member-agents-off.png)
+
+The **Who gets a Personal project** and **Members can create agents in their Personal project** settings are on the web only.
+
+Organizations that had **Give members a personal project** turned on now have **Everyone**; those that had it off have **Off**.
 
 ## Control public links
 
@@ -687,7 +820,7 @@ When something needs you, a notice appears at the top of **Archive**: files remo
 
 ## Review usage
 
-**Settings → Usage** shows runs, tokens and cost for everyone in your organization. Only owners, admins and Super Admins see it; members don't.
+**Settings → Usage** shows runs, tokens and cost for everyone in your organization. Owners, admins and Super Admins see the full breakdown. Members see only what you allow (see [Let members see usage](#let-members-see-usage)).
 
 1. Open **Settings → Usage**. Filter by **Project**, agent and **Model**, and pick a **Date range** (**Today**, **7 days**, **30 days** or **All time**).
 2. **Type** splits calls and cost into **Chat models**, **Images**, **Videos** and **Voice**. Voice counts each speech request, live transcription and phone call on your own voice key. Its cost shows as **—**: "Voice providers don't report cost, so totals exclude voice.", and the **Cost** total says **Excludes voice**.
@@ -697,8 +830,20 @@ When something needs you, a notice appears at the top of **Archive**: files remo
 
 On Android, **Settings** shows a **Usage** summary. For the full breakdown, type `/` at the start of a message in an agent's chat and choose **Settings: Usage**, or use the web or Windows app.
 
+### Let members see usage
+
+In **Settings → Usage**, the **What members see** card decides what members see:
+
+1. **Members can see usage**: **Off** (the default), **Their own** or **All agents**. "Shown by agent in their Settings, without model or key names. All agents covers the projects each member is in, never other people's private chats."
+2. **Show costs to members**: off by default ("Off, members see requests and tokens only."). You can turn it on once **Members can see usage** isn't **Off**.
+
+Members never see model or provider names, key or connection names, or other people's names. Your own view doesn't change. These settings are on the web and Windows app only.
+
+![What members see: Members can see usage set to Their own, and Show costs to members](images/org-admin/usage-what-members-see.png)
+
 ## Troubleshooting
 
+- **A member's call to an agent's phone number is in External calls, not their private chat**: this is a known limit. Calls to a phone number (DDI) always go to the agent's **External calls**, because members have no phone numbers in AgentZ to match. Teams calls from members follow **Teams and phone calls go to**.
 - **The Sign-in page says a personal organization cannot use organization sign-in**: sign-in works only in an organization created for a company or team. Ask your Super Admin to create one.
 - **People cannot sign in after setup**: check that the Super Admin has allowed it, that their email domain is listed, and, if you limit sign-in to groups, that they are in one of them. Use **Test sign-in**.
 - **Sync now says "A sync ran less than a minute ago"**: each provider syncs at most once a minute. Wait a minute and try again. If it says a sync is already running, its result appears on the **Last sync** row when it finishes.

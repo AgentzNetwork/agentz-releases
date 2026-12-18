@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1218.1.
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1218.2.
 
 ## Who it's for
 
@@ -99,13 +99,31 @@ If an agent can't do something in a **Shared** chat, for example read your inbox
 
 If an agent's main model is unavailable, a backup model may answer. That reply shows "Answered by fallback:" and the model's name, for example "Answered by fallback: Claude Sonnet 5". Other replies show nothing extra. Hover over the label to see why, for example "Grok 4.3 was unavailable", "Grok 4.3 was unavailable; trying it again after" a time, or "Grok 4.3 couldn't take this request".
 
+Many organizations don't show agent models to members (**Show agent models to members** is off by default). Then:
+
+- the label says only **Fallback reply**. Hover over it to see the reason, "The main model was unavailable" or "The main model couldn't take this request". On Android, the reason shows under the label;
+- on the web, your agent panel never has a **Settings** section, so no model appears there; on Android, **Chat settings** has no **Model** section;
+- **Settings → Models** doesn't name the Project's default model, unless it runs on your own key.
+
+This doesn't apply to agents you set up in your own Personal project.
+
+![A member's view of a shared agent: Fallback reply under the reply, and the agent panel with no Settings section](images/member/member-fallback-reply-panel.png)
+
+![Fallback reply, with the tooltip The main model was unavailable](images/member/member-fallback-reply-tooltip.png)
+
+![A member's agent panel: profile, Computer, Routines and Activity, with no Settings](images/member/member-agent-panel.png)
+
 ![Answered by fallback: Claude Sonnet 5, with the reason in a tooltip](images/member/reply-fallback-badge-tooltip.png)
 
-The Android app shows the same label under the reply. In an agent's **Chat settings**, under **Advanced**, **Fallback models** shows the agent's list read-only, for example "Organization default (Claude Sonnet 4.5)".
+The Android app shows the same label under the reply. Where your organization shows models, an agent's **Chat settings**, under **Advanced**, shows **Fallback models** read-only, for example "Organization default (Claude Sonnet 4.5)". Where it doesn't, **Chat settings** has no **Model** section. Where you can change an agent's model, such as in your Personal project, the Android **Model** and **Fallback models** pickers list every model your organization's key can use, after **Organization default**, with search and **Enter model ID**.
 
 ![Answered by fallback under a reply on Android](images/member/android-fallback-reply.png)
 
+![Fallback reply and The main model was unavailable under a reply on Android, when models aren't shown to members](images/member/android-fallback-reply-hidden.png)
+
 ![Fallback models under Model in Chat settings on Android](images/member/android-fallback-models.png)
+
+![Chat settings on Android as a member, with no Model section](images/member/android-member-agent-settings.png)
 
 ### Call an agent
 
@@ -174,6 +192,8 @@ On Android, long-press a private chat under its agent for **Clear chat** and **D
 ![A private chat's sheet on Android with Clear chat and Delete chat](images/member/android-private-chat-clear-delete.png)
 
 ![The agent profile's … menu on Android, as an admin sees it, with Clear shared chat and Delete all my private chats with Researcher](images/member/android-profile-delete-private-chats.png)
+
+![A member's menu for a shared agent: no Clear shared chat](images/member/android-profile-member-menu.png)
 
 ### Delete your messages
 
@@ -495,6 +515,8 @@ On Android:
 
 ![A project file's More menu on Android with Share to organization](images/member/android-share-to-organization-menu.png)
 
+![Share "Brand guidelines.md" to Northwind Consulting? on Android, with Cancel and Share](images/member/android-share-to-organization-confirm.png)
+
 ![A library file's More menu on Android with Remove from organization](images/member/android-remove-from-organization.png)
 
 ### Submit a file to the Knowledge Agent
@@ -751,11 +773,37 @@ Only owners and admins can:
 - Change the shared order of agents in the sidebar. Your own sections and pins are yours to arrange. When you right-click an agent, you see **Mark as Unread**, **Snooze**, **Export chat** and **Delete all my private chats with** and the agent's name.
 - Invite people, change models for the organization, or add knowledge sources outside a workstream.
 
-Ask an admin (or, for agent setup, a Super Admin) for these. In **Settings**, members see **General**, **Projects**, **Models** (read-only: "Organization admins choose the models used here"), **Vault** (your Personal vault, with the Project and Organization vaults read-only), **Computers**, plus **Labs** when the server has optional features to try. Usage and plan limits are for admins.
+Ask an admin (or, for agent setup, a Super Admin) for these. In **Settings**, members see **General**, **Projects**, **Models** (read-only: "Organization admins choose the models used here"), **Vault** (your Personal vault, with the Project and Organization vaults read-only), **Computers**, plus **Labs** when the server has optional features to try. Plan limits are for admins.
+
+### See your usage
+
+If your organization's admins share usage with members, **Settings** has **Usage**:
+
+1. Open **Settings → Usage**. The intro says what it covers: "Usage from your own chats, calls and runs, by agent.", or "Usage of every agent in your projects, by agent. Other people's private chats are not included."
+2. Pick a **Date range**: **Today**, **7 days**, **30 days** (the default) or **All time**.
+3. The cards show **Requests** and **Tokens**, and **Cost** if your organization shows it. The table lists each **Agent** with its **Requests**, **Tokens** and **Cost**. Removed agents show as their name with **(deleted)** or **Deleted agent**, and work not tied to an agent shows as **Other work**.
+
+![Usage from your own chats, calls and runs, by agent, with cost](images/member/usage-own.png)
+
+![Usage of every agent in your projects, including a deleted agent](images/member/usage-all-agents.png)
+
+It never shows which models or keys were used. If nothing was used, you see "No usage in this date range." If usage isn't shared, you see "Your organization's admins have not shared usage with members."
+
+On Android, open **More**. Under **Your usage by agent** (or **Usage by agent** when you see all agents), pick a **Date range** and see the **Total** and each agent's requests and tokens, with cost if your organization shows it. If nothing was used, it says "No usage in this date range." If usage isn't shared, the section says "Your organization's admins have not shared usage with members."
+
+![Your usage by agent on Android, with Date range, Total and each agent](images/member/android-usage-by-agent.png)
 
 ![Settings as a member](images/member/settings-member.png)
 
-If your organization gives you a personal project, you manage the agents in it yourself.
+### Your Personal project
+
+If your organization gives you a Personal project, it starts empty: **No agents yet** ("An agent works for you in chat, on routines and on your computer. Start from a template or describe the one you need.") with **New agent**. Create your own agents there. You choose their models yourself, from any model your organization's key offers, and you see those models even if your organization hides models elsewhere.
+
+![An empty Personal project: No agents yet, with New agent](images/member/personal-project-empty.png)
+
+AgentZ never adds an assistant to a Personal project. If your organization gives Personal projects only to chosen people, an admin turns yours on or off in **Members**.
+
+If your organization lets only a Super Admin set up agents in Personal projects, **New agent** and agent setup aren't offered there; ask a Super Admin. Agents already in it keep chatting and running.
 
 ## Troubleshooting
 
