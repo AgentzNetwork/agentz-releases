@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1218.1.
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1218.1.
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -31,7 +31,7 @@ AgentZ has three levels of access:
 Only a Super Admin can:
 
 - Open the admin pages at `https://<your address>/admin`.
-- Update the server from **Settings → Updates**.
+- Update the server from **Settings → Updates**, and choose its **Release channel**.
 - Create, suspend, expire, reset and delete any account on the server.
 - Allow an organization's Microsoft Entra or Google Workspace sign-in, and manage any organization's sign-in without being a member of it.
 - Configure the Knowledge Agent: its model, instructions, tools, limits and refresh schedule.
@@ -63,6 +63,26 @@ If the server is several releases behind, a notice at the top of this page says 
 ![Platform Updates: server version, Update now, and the Windows and Android downloads](images/super-admin/platform-updates.png)
 
 The same page has **Download APK** and **Download Windows (.exe)** for the apps. If the page shows **Run this on the server to update it:** instead of **Update now**, the server needs one update from the command line first; see [Update](install-new-server.md#update).
+
+### Release candidates
+
+A release candidate is a server-only build of the next release, for example `26.1218.02-rc1`, for testing on chosen servers before the release itself is published. It has no Android or Windows app builds, so the apps stay on the official release.
+
+1. Open **Settings → Updates**.
+2. Under **Release channel**, change **Official only** (the default) to **Include release candidates**. The page says "Release candidates are server-only builds for testing a release before it is published. They have no app builds, so the Android and Windows apps stay on the official release. Nightly updates always install official releases."
+3. Choose **Check for updates**. Each published candidate newer than both your server and the latest release is listed, labelled **Release candidate**, with its date and **Release notes**.
+4. Choose **Install** and the version, for example **Install 26.1218.02-rc1**. The update runs as usual: database backup, health check, and rollback if it fails.
+
+![Settings, Updates: Release channel set to Include release candidates, with 26.1218.02-rc1 listed](images/super-admin/release-channel.png)
+
+Good to know:
+
+- The release channel is server-wide, and each change is recorded in the security audit log.
+- Nightly updates and `install.sh --update` never install a candidate on their own. A server on a candidate stays on it until a newer official release is out, then moves to it with its next update.
+- Setting the channel back to **Official only** stops the list. It doesn't move the server off a candidate.
+- To go back to the previous release, restore the database backup taken before the candidate, then install the previous release with `AGENTZ_VERSION`. A candidate's database changes are already applied, so there is no direct downgrade.
+- While the server runs a candidate, the Updates page says so, and the app downloads it serves stay on the release installed before it.
+- Only servers set up with the installer can install a candidate from Settings. To install one from the command line, see [Install a release candidate](install-new-server.md#install-a-release-candidate).
 
 ## Set up the app catalog
 
@@ -174,7 +194,7 @@ In an organization's projects, only a Super Admin creates, imports, duplicates, 
    ![An agent's title under its name on Android](images/super-admin/android-agent-title.png)
 
 5. Under **Settings**, set:
-   - **Model** and **Thinking** level. **Model** shows the organization's model, for example "Organization default (Grok 4.3)", unless you pick another. **Organization default** is first; below it are every model the organization's key can use, with **Search by name or ID**, and **Enter model ID** for one that isn't listed. The agent's **Voice** has the same search and **Enter Voice ID**.
+   - **Model** and **Thinking** level. **Model** shows the organization's model, for example "Organization default (Grok 4.3)", unless you pick another. **Organization default** is first; below it are every model the organization's key can use, with **Search by name or ID**, and **Enter model ID** for one that isn't listed. The agent's **Voice** has the same search and **Enter Voice ID**. On Android, **Chat settings → Model** and **Fallback models** show the same list with **Search**, each model's context and price, **Enter model ID** and **Refresh** ("The list comes from the key and refreshes every hour."). On Android, **Voice** has **Enter Voice ID** and the ElevenLabs **Voice library**.
    - **Fallback models**: the models the agent uses when its main model is unavailable. By default it follows the organization's list, shown read-only, for example "Organization default (Claude Sonnet 5)". Choose **Customize** to set the agent's own list: up to 5 models from the same provider as the main model. Use **Add a fallback model**, which shows the same rows as **Model**, reorder with the up and down arrows, and remove a model with **×**. **Use organization default** goes back to the organization's list. Only a Super Admin sees **Customize**. Personal projects are unchanged.
    - **Notifications** for when it finishes or needs input.
    - **Own computer**: off uses the project's Team computer; on gives the agent a private computer.
@@ -277,10 +297,18 @@ A member's own model key is used only for their own requests and for schedules a
 
 ### Agent models for org admins and members
 
-Two organization settings control who can change and see agents' models. Both are **Off** by default.
+Two organization settings control who can change and see agents' models. Both are **Off** by default, and only a Super Admin can change them. Owners and admins see them read-only, as **On** or **Off**.
 
-- **Org admins can change agent models**: only a Super Admin can set it. When it is on, the organization's owners and admins can change an agent's model and fallback models in the organization's shared projects, using the same searchable lists. Everything else in the agent's setup, including its instructions, tools and voice, and creating agents, stays with Super Admins.
-- **Show agent models to members**: when it is off, members don't see an agent's model or fallback models, the agent panel has no model section for them, and a reply from a fallback model shows only **Fallback reply**, without a model name. Owners, admins and Super Admins still see every model.
+1. Open **Settings → Organization → Services** and find **Agent models**.
+2. **Org admins can change agent models** ("Lets owners and admins choose an agent's model and backup models in the organization's Projects. The rest of an agent's setup stays with your platform administrator. Off by default."). When it is on, owners and admins can change an agent's model, fallback models and thinking level in the organization's shared projects, using the same searchable lists, on the web and on Android. Its instructions, tools, voice and creating agents stay with Super Admins.
+3. **Show agent models to members** ("Lets members see which models agents use, including on fallback replies. Owners and admins always see them. Off by default."). When it is off:
+   - members don't see an agent's model or fallback models, and the agent panel has no model section for them;
+   - members don't see the Project's default model either, unless it runs on their own key;
+   - a reply from a fallback model shows only **Fallback reply**, with "The main model was unavailable" or "The main model couldn't take this request" as the reason.
+
+Owners, admins and Super Admins always see every model. If a change can't be saved, you see "Could not change the agent model settings".
+
+In a member's own Personal project, these settings don't apply while **Members can create agents in their Personal project** is on: the member sets up their agents there and can pick any model from the organization's **Models** key. That choice is theirs. See [Who sets up agents there](org-admin-guide.md#who-sets-up-agents-there).
 
 Changes to an agent's model are recorded in the audit log, with who changed it, when, and the old and new model.
 

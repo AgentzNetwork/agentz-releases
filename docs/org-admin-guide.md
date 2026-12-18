@@ -134,6 +134,14 @@ On Android, open **Organization → Members** and long-press a person:
 - **Change role…** opens **Role for** and their name, with **Owner** ("Manages the organization and its owners", only for owners and Super Admins), **Admin** ("Invites and manages members") and **Member** ("Uses the organization's Projects"). Their current role is ticked.
 - **Transfer ownership…** shows only to owners, on people who aren't owners. **Make** and their name **an owner?** has **Cancel**, **Change me to admin** and **Transfer ownership**. To step down, choose **Change me to admin**.
 
+The same menu has **Reset password**, **Set end date…**, **Suspend**, **Personal project** (see [Choose people](#choose-people)) and **Remove**.
+
+![A person's menu in Members on Android, with Change role…, Transfer ownership… and Personal project](images/org-admin/android-members-menu.png)
+
+![Role for Aoife Byrne on Android: Owner, Admin and Member](images/org-admin/android-role-sheet.png)
+
+![Make Aoife Byrne an owner? on Android, with Transfer ownership and Change me to admin](images/org-admin/android-transfer-ownership.png)
+
 ## Set up Microsoft Entra sign-in
 
 Sign-in and Microsoft 365 are separate. **Settings → Organization → Sign-in** lets people sign in to AgentZ with their Microsoft account. **Settings → Organization → Microsoft 365** gives agents access to mail, calendar, files, Teams and calls (see [Microsoft 365, Teams and voice setup](microsoft-365-setup.md)). You can set up either one without the other. Each page links to the other: **Sign-in** says "Agents' Microsoft 365 access is set up under Microsoft 365."
@@ -419,9 +427,25 @@ In your personal project, nothing changes: you create, import and configure your
 
 ### Agent models
 
-If your Super Admin turns on **Org admins can change agent models**, owners and admins can change an agent's model and fallback models in the organization's shared projects. Open the agent's settings and pick from the searchable lists, after **Organization default**. The rest of the agent's setup stays with your Super Admin. It is **Off** by default.
+Two settings under **Settings → Organization → Services → Agent models** decide who changes and sees agents' models. Only a Super Admin can change them; you see them as **On** or **Off**. Both are **Off** by default.
 
-**Show agent models to members** is **Off** by default: members don't see which model or fallback models an agent uses, and a reply from a fallback model shows **Fallback reply** without the model's name. Turn it on to show them. You always see the models.
+- **Org admins can change agent models**: when your Super Admin turns it on, owners and admins can change an agent's model, fallback models and thinking level in the organization's shared projects. The rest of the agent's setup stays with your Super Admin.
+- **Show agent models to members**: when it is off, members don't see which model or fallback models an agent uses, or the Project's default model, and a reply from a fallback model shows **Fallback reply** without the model's name. You always see the models.
+
+To change an agent's model when it is allowed:
+
+1. Open the agent's settings. On Android, open the agent's profile and **Chat settings**.
+2. Choose **Model**. **Organization default** is first, then every model the organization's key can use, each with its ID, context and price.
+3. Type in the search box to narrow the list. If a model isn't listed, choose **Enter model ID**. On Android, **Refresh** reloads the list ("The list comes from the key and refreshes every hour.").
+4. Choose **Fallback models** to set the models tried, in order, when the main model fails. On Android, tap one to move or remove it.
+
+![Model, Thinking and Fallback models in an agent's Chat settings on Android](images/org-admin/android-agent-model-section.png)
+
+![The Model picker on Android: Organization default, then the key's models with context and price](images/org-admin/android-model-picker.png)
+
+![Searching the Model picker on Android, with Enter model ID and Refresh](images/org-admin/android-model-search.png)
+
+![Fallback models on Android, in order](images/org-admin/android-fallback-models-picker.png)
 
 Changes to an agent's model are recorded in the organization's audit log.
 
@@ -673,6 +697,8 @@ On Android, open **Organization → Members**. A person who has a Personal proje
 
 **Members can create agents in their Personal project** is **On** by default: "Members add and set up agents in their own Personal project." Turn it **Off** and "Only a Super Admin can add or change agents there. Existing agents keep working." Members then see no **New agent** or agent setup in their Personal project, but their agents keep chatting and running.
 
+While it is **On**, members choose their Personal-project agents' models themselves, from any model the organization's **Models** key offers. **Org admins can change agent models** and **Show agent models to members** don't limit them there. Which model a member picks is their own decision.
+
 ![Members can create agents in their Personal project, turned off](images/org-admin/personal-projects-member-agents-off.png)
 
 The **Who gets a Personal project** and **Members can create agents in their Personal project** settings are on the web only.
@@ -808,6 +834,7 @@ Members never see model or provider names, key or connection names, or other peo
 
 ## Troubleshooting
 
+- **A member's call to an agent's phone number is in External calls, not their private chat**: this is a known limit. Calls to a phone number (DDI) always go to the agent's **External calls**, because members have no phone numbers in AgentZ to match. Teams calls from members follow **Teams and phone calls go to**.
 - **The Sign-in page says a personal organization cannot use organization sign-in**: sign-in works only in an organization created for a company or team. Ask your Super Admin to create one.
 - **People cannot sign in after setup**: check that the Super Admin has allowed it, that their email domain is listed, and, if you limit sign-in to groups, that they are in one of them. Use **Test sign-in**.
 - **Sync now says "A sync ran less than a minute ago"**: each provider syncs at most once a minute. Wait a minute and try again. If it says a sync is already running, its result appears on the **Last sync** row when it finishes.

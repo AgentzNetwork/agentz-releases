@@ -77,7 +77,9 @@ The Super Admin account has no organization, Personal project or assistant of it
 2. On the **Models** card choose **Connect**, enter a **Label**, the OpenRouter **API key** and the **Main model**, then save and choose **Test**. Connect **Voice** and **Memory** too if the organization needs them (see [Connect organization services](super-admin-guide.md#connect-organization-services)). To use the server's own models from **Platform defaults** instead, turn on **Allow platform models**; a new organization has it off.
 3. Invite the person who will run the organization and make them an admin, or an owner (see [Owners](org-admin-guide.md#owners)).
 
-If you sign in to the Android app before any organization exists, it shows **Finish setup on the web**, with a link. Organizations are created on the web.
+If you sign in to the Android app before any organization exists, it shows **Finish setup on the web** ("You manage this AgentZ server, and it has no organization yet. Create the first one on the web: name it and its first Project, and choose who gets a Personal project."), with the `/setup` address and **Open setup on the web**. Organizations are created on the web. After you create the organization, tap **Continue** to go into the app. If there is still no organization, you see **No organization yet** ("Create one on the web first, then tap Continue again.").
+
+![Finish setup on the web on Android, with Open setup on the web](images/install/android-finish-setup-on-web.png)
 
 ### Servers installed before 26.1218.2
 
@@ -151,6 +153,33 @@ Servers installed before this feature need one more `sudo bash /srv/agentz/insta
 
 It backs up the database to `/srv/backups/agentz-pre-<release>.dump` first, then installs the latest release. It refuses to start if the new release's images are not published yet, so the running server is never left half-updated. If you turned on nightly updates, the same command runs at 03:30.
 
+## Install a release candidate
+
+A release candidate, for example `v26.1218.2-rc1`, is a server-only build for testing the next release on chosen servers. It is never the latest release, has no Android or Windows app builds, and is installed only when you name it.
+
+New server:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AgentzNetwork/agentz-releases/main/install.sh | sudo AGENTZ_VERSION=v26.1218.2-rc1 bash
+```
+
+The installer asks the usual questions, then installs the candidate.
+
+Server that's already installed:
+
+```bash
+sudo AGENTZ_VERSION=v26.1218.2-rc1 bash /srv/agentz/install.sh --update
+```
+
+A Super Admin can also install a candidate from **Settings → Updates** by setting **Release channel** to **Include release candidates** (see [Release candidates](super-admin-guide.md#release-candidates)).
+
+Good to know:
+
+- The installer backs up the database first, to `/srv/backups/agentz-pre-v26.1218.2-rc1.dump`, and **Settings → Updates** shows the version as `26.1218.02-rc1`, labelled **Release candidate**.
+- Nightly updates don't move the server off the candidate. Once the official release is out, for example `v26.1218.2`, the next update installs it.
+- The app downloads the server serves stay on the release installed before the candidate.
+- To go back, restore the backup taken before the candidate, then install the previous release with `AGENTZ_VERSION`.
+
 ## Run it again
 
 Running the installer again is safe. It keeps the database, the encryption key and every password (a copy of the old settings is saved as `/srv/agentz/.env.bak.<time>`), and lets you change your answers, for example to add another organization web address.
@@ -174,7 +203,7 @@ sudo AGENTZ_URL=https://ai.yourcompany.com \
 
 Other options:
 
-- `AGENTZ_VERSION=v26.1214.5` installs a specific release instead of the latest.
+- `AGENTZ_VERSION=v26.1214.5` installs a specific release instead of the latest, and `AGENTZ_VERSION=v26.1218.2-rc1` a release candidate (see [Install a release candidate](#install-a-release-candidate)).
 - `AGENTZ_SKIP_DNS_CHECK=1` skips the DNS check, for example behind a proxy.
 - `--dry-run` shows what the installer would do without changing anything.
 

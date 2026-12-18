@@ -97,15 +97,27 @@ If an agent can't do something in a **Shared** chat, for example read your inbox
 
 ### When a reply comes from a fallback model
 
-If an agent's main model is unavailable, a backup model may answer. That reply shows "Answered by fallback:" and the model's name, for example "Answered by fallback: Claude Sonnet 5". Other replies show nothing extra. If your organization doesn't show agent models to members, the label says only **Fallback reply**, and the agent's settings don't show its models. Hover over the label to see why, for example "Grok 4.3 was unavailable", "Grok 4.3 was unavailable; trying it again after" a time, or "Grok 4.3 couldn't take this request".
+If an agent's main model is unavailable, a backup model may answer. That reply shows "Answered by fallback:" and the model's name, for example "Answered by fallback: Claude Sonnet 5". Other replies show nothing extra. Hover over the label to see why, for example "Grok 4.3 was unavailable", "Grok 4.3 was unavailable; trying it again after" a time, or "Grok 4.3 couldn't take this request".
+
+Many organizations don't show agent models to members (**Show agent models to members** is off by default). Then:
+
+- the label says only **Fallback reply**, and the reason says "The main model was unavailable" or "The main model couldn't take this request";
+- the agent's settings have no model section;
+- **Settings → Models** doesn't name the Project's default model, unless it runs on your own key.
+
+This doesn't apply to agents you set up in your own Personal project.
 
 ![Answered by fallback: Claude Sonnet 5, with the reason in a tooltip](images/member/reply-fallback-badge-tooltip.png)
 
-The Android app shows the same label under the reply. In an agent's **Chat settings**, under **Advanced**, **Fallback models** shows the agent's list read-only, for example "Organization default (Claude Sonnet 4.5)". Where you can change an agent's model, such as in your Personal project, the Android model and fallback pickers list every model your organization's key can use, with search, after **Organization default**.
+The Android app shows the same label under the reply. Where your organization shows models, an agent's **Chat settings**, under **Advanced**, shows **Fallback models** read-only, for example "Organization default (Claude Sonnet 4.5)". Where it doesn't, **Chat settings** has no **Model** section. Where you can change an agent's model, such as in your Personal project, the Android **Model** and **Fallback models** pickers list every model your organization's key can use, after **Organization default**, with search and **Enter model ID**.
 
 ![Answered by fallback under a reply on Android](images/member/android-fallback-reply.png)
 
+![Fallback reply under a reply on Android, when models aren't shown to members](images/member/android-fallback-reply-hidden.png)
+
 ![Fallback models under Model in Chat settings on Android](images/member/android-fallback-models.png)
+
+![Chat settings on Android as a member, with no Model section](images/member/android-member-agent-settings.png)
 
 ### Call an agent
 
@@ -174,6 +186,8 @@ On Android, long-press a private chat under its agent for **Clear chat** and **D
 ![A private chat's sheet on Android with Clear chat and Delete chat](images/member/android-private-chat-clear-delete.png)
 
 ![The agent profile's … menu on Android, as an admin sees it, with Clear shared chat and Delete all my private chats with Researcher](images/member/android-profile-delete-private-chats.png)
+
+![The agent profile's … menu on Android for an agent in your Personal project, with Delete all my private chats with Researcher and no Clear shared chat](images/member/android-profile-member-menu.png)
 
 ### Delete your messages
 
@@ -767,13 +781,17 @@ If your organization's admins share usage with members, **Settings** has **Usage
 
 It never shows which models or keys were used. If nothing was used, you see "No usage in this date range." If usage isn't shared, you see "Your organization's admins have not shared usage with members."
 
-On Android, open **Settings → Account → Usage** for the same view.
+On Android, open **More**. Under **Your usage by agent** (or **Usage by agent** when you see all agents), pick a **Range** and see the **Total** and each agent's requests and tokens, with cost if your organization shows it. If usage isn't shared, the section says "Your organization's admins have not shared usage with members."
+
+![Your usage by agent on Android, with Range, Total and each agent](images/member/android-usage-by-agent.png)
 
 ![Settings as a member](images/member/settings-member.png)
 
 ### Your Personal project
 
-If your organization gives you a Personal project, it starts empty: **No agents yet** ("An agent works for you in chat, on routines and on your computer. Start from a template or describe the one you need.") with **New agent**. Create your own agents there.
+If your organization gives you a Personal project, it starts empty: **No agents yet** ("An agent works for you in chat, on routines and on your computer. Start from a template or describe the one you need.") with **New agent**. Create your own agents there. You choose their models yourself, from any model your organization's key offers, and you see those models even if your organization hides models elsewhere.
+
+AgentZ never adds an assistant to a Personal project. If your organization gives Personal projects only to chosen people, an admin turns yours on or off in **Members**.
 
 If your organization lets only a Super Admin set up agents in Personal projects, **New agent** and agent setup aren't offered there; ask a Super Admin. Agents already in it keep chatting and running.
 
