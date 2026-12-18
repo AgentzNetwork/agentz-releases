@@ -101,11 +101,17 @@ If an agent's main model is unavailable, a backup model may answer. That reply s
 
 Many organizations don't show agent models to members (**Show agent models to members** is off by default). Then:
 
-- the label says only **Fallback reply**, and the reason says "The main model was unavailable" or "The main model couldn't take this request";
+- the label says only **Fallback reply**. Hover over it to see the reason, "The main model was unavailable" or "The main model couldn't take this request". On Android, the reason shows under the label;
 - on the web, your agent panel never has a **Settings** section, so no model appears there; on Android, **Chat settings** has no **Model** section;
 - **Settings → Models** doesn't name the Project's default model, unless it runs on your own key.
 
 This doesn't apply to agents you set up in your own Personal project.
+
+![A member's view of a shared agent: Fallback reply under the reply, and the agent panel with no Settings section](images/member/member-fallback-reply-panel.png)
+
+![Fallback reply, with the tooltip The main model was unavailable](images/member/member-fallback-reply-tooltip.png)
+
+![A member's agent panel: profile, Computer, Routines and Activity, with no Settings](images/member/member-agent-panel.png)
 
 ![Answered by fallback: Claude Sonnet 5, with the reason in a tooltip](images/member/reply-fallback-badge-tooltip.png)
 
@@ -113,7 +119,7 @@ The Android app shows the same label under the reply. Where your organization sh
 
 ![Answered by fallback under a reply on Android](images/member/android-fallback-reply.png)
 
-![Fallback reply under a reply on Android, when models aren't shown to members](images/member/android-fallback-reply-hidden.png)
+![Fallback reply and The main model was unavailable under a reply on Android, when models aren't shown to members](images/member/android-fallback-reply-hidden.png)
 
 ![Fallback models under Model in Chat settings on Android](images/member/android-fallback-models.png)
 
@@ -783,9 +789,9 @@ If your organization's admins share usage with members, **Settings** has **Usage
 
 It never shows which models or keys were used. If nothing was used, you see "No usage in this date range." If usage isn't shared, you see "Your organization's admins have not shared usage with members."
 
-On Android, open **More**. Under **Your usage by agent** (or **Usage by agent** when you see all agents), pick a **Range** and see the **Total** and each agent's requests and tokens, with cost if your organization shows it. If usage isn't shared, the section says "Your organization's admins have not shared usage with members."
+On Android, open **More**. Under **Your usage by agent** (or **Usage by agent** when you see all agents), pick a **Date range** and see the **Total** and each agent's requests and tokens, with cost if your organization shows it. If nothing was used, it says "No usage in this date range." If usage isn't shared, the section says "Your organization's admins have not shared usage with members."
 
-![Your usage by agent on Android, with Range, Total and each agent](images/member/android-usage-by-agent.png)
+![Your usage by agent on Android, with Date range, Total and each agent](images/member/android-usage-by-agent.png)
 
 ![Settings as a member](images/member/settings-member.png)
 

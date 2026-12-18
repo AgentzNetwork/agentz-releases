@@ -132,7 +132,10 @@ Adding, removing and transferring owners is recorded in the audit log.
 On Android, open **Organization → Members** and long-press a person:
 
 - **Change role…** opens **Role for** and their name, with **Owner** ("Manages the organization and its owners", only for owners and Super Admins), **Admin** ("Invites and manages members") and **Member** ("Uses the organization's Projects"). Their current role is ticked.
-- **Transfer ownership…** shows only to owners, on people who aren't owners. **Make** and their name **an owner?** has **Cancel**, **Change me to admin** and **Transfer ownership**. To step down, choose **Change me to admin**.
+- **Transfer ownership…** shows only to owners, on people who aren't owners. **Make** and their name **an owner?** says "They'll manage the organization with you, including its owners. Transfer ownership also changes you to admin." Choose:
+  - **Make owner** to add them as an owner and stay an owner yourself;
+  - **Transfer ownership** to make them an owner and change yourself to admin;
+  - **Cancel** to leave things as they are.
 
 The same menu has **Reset password**, **Set end date…**, **Suspend**, **Personal project** (see [Choose people](#choose-people)) and **Remove**.
 
@@ -140,7 +143,7 @@ The same menu has **Reset password**, **Set end date…**, **Suspend**, **Person
 
 ![Role for Aoife Byrne on Android: Owner, Admin and Member](images/org-admin/android-role-sheet.png)
 
-![Make Aoife Byrne an owner? on Android, with Transfer ownership and Change me to admin](images/org-admin/android-transfer-ownership.png)
+![Make Aoife Byrne an owner? on Android, with Transfer ownership, Make owner and Cancel](images/org-admin/android-transfer-ownership.png)
 
 ## Set up Microsoft Entra sign-in
 
@@ -438,7 +441,7 @@ To change an agent's model when it is allowed:
 
 1. Open the agent's settings. On Android, open the agent's profile and **Chat settings**.
 2. Choose **Model**. **Organization default** is first, then every model the organization's key can use, each with its ID, context and price.
-3. Type in the search box to narrow the list. If a model isn't listed, choose **Enter model ID**. On Android, **Refresh** reloads the list ("The list comes from the key and refreshes every hour.").
+3. Type in the search box to narrow the list. If a model isn't listed, choose **Enter model ID**. On Android, type it under **Model ID** and tap **Use**. On Android, **Refresh** reloads the list ("The list comes from the key and refreshes every hour.").
 4. Choose **Fallback models** to set the models tried, in order, when the main model fails. On Android, tap one to move or remove it.
 
 ![Model, Thinking and Fallback models in an agent's Chat settings on Android](images/org-admin/android-agent-model-section.png)
@@ -446,6 +449,8 @@ To change an agent's model when it is allowed:
 ![The Model picker on Android: Organization default, then the key's models with context and price](images/org-admin/android-model-picker.png)
 
 ![Searching the Model picker on Android, with Enter model ID and Refresh](images/org-admin/android-model-search.png)
+
+![Enter model ID on Android, with Model ID, Cancel and Use](images/org-admin/android-enter-model-id.png)
 
 ![Fallback models on Android, in order](images/org-admin/android-fallback-models-picker.png)
 
