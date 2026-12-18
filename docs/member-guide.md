@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1217.4.
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1217.5.
 
 ## Who it's for
 
@@ -100,6 +100,12 @@ If an agent can't do something in a **Shared** chat, for example read your inbox
 If an agent's main model is unavailable, a backup model may answer. That reply shows "Answered by fallback:" and the model's name, for example "Answered by fallback: Claude Sonnet 5". Other replies show nothing extra. Hover over the label to see why, for example "Grok 4.3 was unavailable", "Grok 4.3 was unavailable; trying it again after" a time, or "Grok 4.3 couldn't take this request".
 
 ![Answered by fallback: Claude Sonnet 5, with the reason in a tooltip](images/member/reply-fallback-badge-tooltip.png)
+
+The Android app shows the same label under the reply. In an agent's **Chat settings**, under **Advanced**, **Fallback models** shows the agent's list read-only, for example "Organization default (Claude Sonnet 4.5)".
+
+![Answered by fallback under a reply on Android](images/member/android-fallback-reply.png)
+
+![Fallback models under Model in Chat settings on Android](images/member/android-fallback-models.png)
 
 ### Keep several private chats with an agent
 
@@ -497,7 +503,7 @@ Your own skills, tool servers, installed tools and their sign-ins, your personal
 
 ## Share an app account with chosen people
 
-In an organization, you can let chosen colleagues use an app account you connect, such as your Gmail, for apps that support it. MCP servers are always shared with the whole organization.
+In an organization, you can let chosen colleagues use an app account you connect, such as your Gmail, for apps that support it, or an MCP server you added.
 
 1. Open **Integrations**, choose the app, and choose **Connect**. For an account you already connected, choose **Share** or **Edit people** on its row.
 2. Under **Available to**, choose **Just me**, **Chosen people** or your organization's name.
@@ -514,6 +520,26 @@ Each account row says who it comes from: **Shared by** and the person's name (or
 ![Gmail accounts: one shared with chosen people and used by default, one shared by a teammate, one from the organization](images/member/chosen-people-accounts.png)
 
 If someone shares an account with you, you can use it but can't share it on, change, reconnect or remove it.
+
+On Android, **Integrations** shows the same notes under each account and MCP server: **Shared by** and a name (or **Shared by a teammate**), **Organization**, **Shared with chosen people** and **Used by default**. An account your organization's app account change affected says "Reconnect needed (organization changed its app account)", with **Remove**.
+
+![Integrations on Android: accounts shared by a teammate, and one that needs reconnecting](images/member/android-apps-whose.png)
+
+### Share an MCP server with chosen people
+
+1. Open **Settings → Integrations → MCP servers** and add a server, or edit one of yours.
+2. Under **Available to**, choose **Just me**, **Chosen people** or your organization's name.
+3. For **Chosen people**, tick names under **People** and, if you want, **Only in these projects**, as for app accounts. Choose **Save**. To make the server yours again, choose **Stop sharing**.
+
+![Add server with Available to set to Chosen people](images/member/mcp-server-chosen-people.png)
+
+![Your server's row: Shared with chosen people](images/member/mcp-server-row-chosen-people.png)
+
+![A server a colleague shared with you: Shared by Aoife Byrne](images/member/mcp-server-row-shared-by.png)
+
+Your server's row says **Shared with chosen people**. People you listed get it automatically, with nothing to turn on. They see it read-only, marked **Shared by** and your name (or **Shared by a teammate**), and their agents see it as the server's name followed by "– shared by" and your name. The server always signs in with your credentials, and your approval rules decide which of its tools need approval. When a listed person's agent asks to use such a tool, the approval card goes to that person, in their own chat, and approves once only: there is no option to always allow it. You never see their prompts. Only you can reconnect the server.
+
+An organization server can be narrowed to chosen people by an admin; it then says **Narrowed to chosen people**.
 
 ## Import an agent
 
@@ -583,6 +609,7 @@ If your organization gives you a personal project, you manage the agents in it y
 - **Public links says "Only organization admins can create public links." or "Your organization has turned off public links."**: your organization's rules don't let you create links. Ask an admin to share the file.
 - **Sign-in on your organization's domain sends you somewhere else**: you are signed in with an account from another organization. Sign in with your work account there.
 - **An agent says "You don't have access to" an app "in this organization"**: the account was shared with chosen people and you aren't on the list, or it is limited to other projects. Ask the person who shared it to add you, or connect your own account.
+- **"Could not save who can use this server"**: the list of people for your MCP server wasn't saved. Check your connection and choose **Save** again.
 - **An app account shows "Reconnect needed (organization changed its app account)"**: your organization moved to its own apps account, so your agents stop using that connection. Open the app from **Connect apps** and connect it again. Nothing was deleted.
 
   ![Reconnect needed on an app's page](images/member/apps-reconnect-needed.png)

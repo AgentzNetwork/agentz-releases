@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1217.4.
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1217.5.
 
 ## Who it's for
 
@@ -424,12 +424,19 @@ On Android, **Vault** has the same **Personal**, **Project** and **Organization*
 1. Choose **Connect apps** at the bottom of the sidebar, pick an app, set **Available to** to your organization, and connect it. Every member's agents can use it; members see it as **Organization** and cannot change or remove it.
 2. To let each member connect their own account instead, open **Settings → Organization → Apps and branding** and turn the app on under **Apps members connect themselves**.
 
-3. Members can also set **Available to** to **Chosen people** and share an account with some colleagues, optionally **Only in these projects** (see the member guide). Listed people can use the account but can't share or change it. MCP servers are always shared with the whole organization.
+3. Members can also set **Available to** to **Chosen people** and share an account with some colleagues, optionally **Only in these projects** (see the member guide). Listed people can use the account but can't share or change it. Members can share their own MCP servers the same way, in **Settings → Integrations → MCP servers**.
+4. To limit one of the organization's MCP servers to some people, edit it in **Settings → Integrations → MCP servers** and set **Available to** to **Chosen people**. Its row then says **Narrowed to chosen people**. **Open to everyone** gives it back to the whole organization.
 
-To see every shared account, open **Settings → Organization → Shared connections** ("App connections people here shared with chosen people, and who can use them."). Each row shows the app, who shared it (**Shared by** and a name), the people, the projects (**Only in:** and their names, or **In every project**) and when it was last used. An organization connection limited this way says **Organization, narrowed to chosen people**.
+To see every shared account, open **Settings → Organization → Shared connections** ("App connections and MCP servers people here shared with chosen people, and who can use them."). MCP servers are marked **MCP server**. Each row shows the app, who shared it (**Shared by** and a name), the people, the projects (**Only in:** and their names, or **In every project**) and when it was last used. An organization connection limited this way says **Organization, narrowed to chosen people**.
 
 1. Choose **Edit people** on a row, change the ticks under **People** or **Only in these projects**, and choose **Save**. The note reads "Organization admins can change the list."
-2. Choose **Remove sharing** to make a member's account theirs only again. Only the member can reconnect or remove the account itself.
+2. Choose **Remove sharing** to make a member's account or server theirs only again. Only the member can reconnect or remove the account or server itself; for an organization's server, an admin can.
+
+If nothing is shared, the page says "No one has shared an app connection or MCP server with chosen people yet."
+
+![Shared connections with an MCP server shared by Aoife Byrne](images/org-admin/shared-connections-mcp-server.png)
+
+![Edit people for a shared MCP server, with Stop sharing, Cancel and Save](images/org-admin/shared-connections-mcp-server-edit.png)
 
 ![Connect Gmail for chosen people, only in the Sales project](images/org-admin/chosen-people-projects.png)
 
