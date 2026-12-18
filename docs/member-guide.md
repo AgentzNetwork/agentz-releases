@@ -751,7 +751,19 @@ Only owners and admins can:
 - Change the shared order of agents in the sidebar. Your own sections and pins are yours to arrange. When you right-click an agent, you see **Mark as Unread**, **Snooze**, **Export chat** and **Delete all my private chats with** and the agent's name.
 - Invite people, change models for the organization, or add knowledge sources outside a workstream.
 
-Ask an admin (or, for agent setup, a Super Admin) for these. In **Settings**, members see **General**, **Projects**, **Models** (read-only: "Organization admins choose the models used here"), **Vault** (your Personal vault, with the Project and Organization vaults read-only), **Computers**, plus **Labs** when the server has optional features to try. Plan limits are for admins. If your organization lets members see usage, **Settings → Usage** also shows requests and tokens by agent, either for your own chats, calls and runs or for every agent in your projects, and cost if your organization shows it. It doesn't show which models were used.
+Ask an admin (or, for agent setup, a Super Admin) for these. In **Settings**, members see **General**, **Projects**, **Models** (read-only: "Organization admins choose the models used here"), **Vault** (your Personal vault, with the Project and Organization vaults read-only), **Computers**, plus **Labs** when the server has optional features to try. Plan limits are for admins.
+
+### See your usage
+
+If your organization's admins share usage with members, **Settings** has **Usage**:
+
+1. Open **Settings → Usage**. The intro says what it covers: "Usage from your own chats, calls and runs, by agent.", or "Usage of every agent in your projects, by agent. Other people's private chats are not included."
+2. Pick a **Date range**: **Today**, **7 days**, **30 days** (the default) or **All time**.
+3. The cards show **Requests** and **Tokens**, and **Cost** if your organization shows it. The table lists each **Agent** with its **Requests**, **Tokens** and **Cost**. Removed agents show as their name with **(deleted)** or **Deleted agent**, and work not tied to an agent shows as **Other work**.
+
+It never shows which models or keys were used. If nothing was used, you see "No usage in this date range." If usage isn't shared, you see "Your organization's admins have not shared usage with members."
+
+On Android, open **Settings → Account → Usage** for the same view.
 
 ![Settings as a member](images/member/settings-member.png)
 
