@@ -30,7 +30,7 @@ In an organization's projects, only owners and admins (and Super Admins) can:
 - Add, move and lock files in a project's Artifacts.
 - Set the organization's domain, its public link rules and branding, and the Archive.
 
-Agents in a member's own personal project are the exception: there the member manages their own agents.
+Agents in a member's own personal project are the exception: there the member manages their own agents, unless you turn off **Members can create agents in their Personal project** (see [Personal projects](#personal-projects)).
 
 On Android, admins also find **Approvals**, **Vault**, **Wallet** and **Spending limit** under **More**.
 
@@ -81,13 +81,23 @@ You can create an account for someone yourself instead of inviting them, and man
 
 **Add user** creates new accounts only. If the email already has an account, you see "An account with that email already exists"; use **Invite** instead. Addresses on a domain your organization's sign-in claims are refused too. Invited people aren't members until they accept, so their rows have none of these actions.
 
-These actions work only for people who belong to your organization alone, who aren't a Super Admin and who don't sign in with your organization's Microsoft or Google sign-in. Admins can't manage the owner or other admins. You can't delete an account, only suspend it; ask your Super Admin to delete one. Every action is recorded in the organization's audit log.
+These actions work only for people who belong to your organization alone, who aren't a Super Admin and who don't sign in with your organization's Microsoft or Google sign-in. Admins can't manage owners or other admins. You can't delete an account, only suspend it; ask your Super Admin to delete one. Every action is recorded in the organization's audit log.
 
 On Android, **Organization → Members** has **Add user** with the same fields ("They sign in with this email and a password, and join this organization."). Long-press a person for **Reset password**, **Set end date…** and **Suspend** or **Reactivate**; each asks you to confirm. The same menu has **Make admin** and **Remove**. A reset signs the person out everywhere. Their status shows **Suspended**, **Access ended** or **Until** with the date.
 
 ![Add user on Android](images/org-admin/android-add-user.png)
 
 ![A member's actions on Android: Reset password, Set end date…, Suspend, Make admin, Remove](images/org-admin/android-member-actions.png)
+
+## Owners
+
+An organization can have several owners, and every owner has the same rights: renaming or deleting the organization, managing admins and owners, and signing in with a password when Microsoft or Google sign-in is required.
+
+1. To make someone an owner, open their role in **Settings → Users** (or **Settings → Organization → Members**) and choose **Owner**. Only owners and Super Admins see **Owner**; admins can't add or remove owners.
+2. To hand the organization over, choose **Transfer ownership**, pick the person who becomes owner and, if you want, step down to admin.
+3. To remove the owner role from someone, change their role to **Admin** or **Member**.
+
+An organization always keeps at least one owner. AgentZ refuses to remove, demote or delete the last owner. Adding, removing and transferring owners is recorded in the audit log.
 
 ## Set up Microsoft Entra sign-in
 
@@ -577,9 +587,22 @@ Workstreams are open to members too. A workstream has its own chat, board, **Kno
 2. **App name**: what members' Android and Windows apps are called once they sign in here.
 3. **App icon**: used for the Windows shortcut and on public pages.
 4. **Brand colour**: a bar in this colour runs along the top of public pages.
-5. **Give members a personal project**: on gives each person a personal project of their own with an assistant; off puts them in the default project, and unused personal projects are removed.
 
 ![Apps and branding: app name, icon, personal projects and member apps](images/org-admin/apps-branding.png)
+
+### Personal projects
+
+A Personal project is a project of a member's own, inside your organization. Choose who gets one:
+
+1. Open **Settings → Organization** and find **Personal projects**.
+2. Choose **Off** (the default for new organizations: members use the organization's shared projects), **Everyone**, or **Chosen people**.
+3. With **Chosen people**, open **Settings → Users** and turn on **Personal project** for each person who should have one.
+
+A new Personal project opens empty, with **New agent**; AgentZ never adds an assistant to it. When you turn Personal projects off for someone, or change the mode, empty Personal projects are removed. One that has content is kept and listed for admins to deal with.
+
+**Members can create agents in their Personal project** is **On** by default: members create and configure their own agents there. Turn it **Off** so that only a Super Admin can add or change agents in Personal projects. Agents already there keep working.
+
+Organizations that had **Give members a personal project** turned on now have **Everyone**; those that had it off have **Off**.
 
 ## Control public links
 

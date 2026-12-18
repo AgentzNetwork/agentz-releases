@@ -135,6 +135,8 @@ Org owners and admins can also add and manage accounts for their own organizatio
 
 An organization holds a company's or department's members, projects, agents, models and sign-in. Anyone who manages settings can create one; the creator becomes its owner. As Super Admin you typically create the organization for a new customer and then hand it over.
 
+A Super Admin never gets a personal organization, Personal project or assistant. On a new server, you create the first organization from **Welcome to AgentZ** with its name, its first project's name and its **Personal projects** setting (see the [install guide](install-new-server.md#sign-in-as-the-first-super-admin)). Later organizations are created the same way, or from the menus below. On a server installed before 26.1218.2, you can remove the personal organization made at your first sign-in with **Remove my empty Personal organization** (see the [install guide](install-new-server.md#servers-installed-before-2612182)).
+
 1. At the bottom left of the sidebar, choose your name to open the account menu.
 2. Point to or choose the organization row (the building icon with the current organization's name). The organization menu opens beside it.
 3. Choose **+ New organization**.
@@ -148,11 +150,13 @@ An organization holds a company's or department's members, projects, agents, mod
 
    ![A new organization's Services with the setup banner](images/super-admin/new-organization-services.png)
 
-6. Open **Settings → Organization → Members** and invite the person who will run it. After they join, open the **…** menu on their row and choose **Make admin**.
+6. Open **Settings → Organization → Members** and invite the person who will run it. After they join, open the **…** menu on their row and choose **Make admin**, or make them an owner and step down with **Transfer ownership** (see [Owners](org-admin-guide.md#owners)).
 
 ![Create organization](images/super-admin/new-organization.png)
 
-A new organization starts with no agents and empty **Services**. New organizations start with personal projects turned off: members join the organization's shared project. The owner can change this under **Settings → Organization → Apps and branding**.
+A new organization starts with no agents and empty **Services**. **Personal projects** start **Off**: members join the organization's shared project. Owners and admins can change this later (see [Personal projects](org-admin-guide.md#personal-projects)). A Personal project never gets an assistant automatically; it opens empty, with **New agent**.
+
+An organization can have several owners. As Super Admin you can make anyone an owner or remove the owner role, but never from the last owner.
 
 ## Create and configure agents
 

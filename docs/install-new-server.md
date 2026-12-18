@@ -39,7 +39,7 @@ The install takes about 10 minutes, most of it downloading.
    6. **Install new releases automatically every night** (at 03:30 server time). You can also update by hand or from Settings at any time.
 6. The installer writes the server settings to `/srv/agentz/.env` (readable by root only), downloads the latest AgentZ release, starts it with HTTPS, and waits up to 7 minutes for it to be ready.
 7. It copies the Android and Windows apps to your server, so people can download them from your web address.
-8. It creates the Super Admin account with a temporary password and schedules a daily database backup at 02:30 to `/srv/backups` (14 days are kept).
+8. It creates the Super Admin account with a temporary password, without an organization, and schedules a daily database backup at 02:30 to `/srv/backups` (14 days are kept).
 9. It prints a summary with the web address, the Super Admin email and the temporary password. The summary is also saved to `/root/agentz-install-summary.txt` (root only).
 
 The installer doesn't ask for a model key. Each organization connects its own models in **Settings → Organization → Services** (see [First steps](#first-steps)); until it does, its agents have no models. A server installed before 26.1217.3 keeps the `OPENROUTER_API_KEY` already in `/srv/agentz/.env` when you update or run the installer again.
@@ -50,19 +50,37 @@ Sign-ups are closed by default: people join through invitations or through their
 
 1. Open your web address in a browser.
 2. Sign in with the Super Admin email and the temporary password from the summary.
-3. Open the account menu (your initial at the bottom of the sidebar) and choose **Settings → General → Security → Change password** to set your own password.
-4. Open `https://<your address>/admin` to reach the Super Admin tools. This page has no link in the menus; only accounts listed as Super Admins can open it. See the [Super Admin guide](super-admin-guide.md).
-AgentZ doesn't ask for a model key when you first sign in. On a new server it opens **Settings → Platform defaults** with "Connect this server's Models, Voice and Memory here." You can connect the server's own connections there for organizations to fall back to, but the usual next step is to create an organization and connect its models (below).
+3. A new server has no organization yet, so AgentZ opens **Welcome to AgentZ**. Choose **Create organization** and enter:
+   1. The organization's name.
+   2. The name of its first project.
+   3. **Personal projects**: **Off** (the default), **Everyone** or **Chosen people** (see [Personal projects](org-admin-guide.md#personal-projects)).
+
+   You become the organization's owner, and AgentZ opens its first project. Until you create one, you can still open the server-wide pages: **Platform defaults**, **Updates**, **App catalog** and **Users**.
+4. Open the account menu (your initial at the bottom of the sidebar) and choose **Settings → General → Security → Change password** to set your own password.
+5. Open `https://<your address>/admin` to reach the Super Admin tools. This page has no link in the menus; only accounts listed as Super Admins can open it. See the [Super Admin guide](super-admin-guide.md).
+AgentZ doesn't ask for a model key when you first sign in. On a new server, **Settings → Platform defaults** shows "Connect this server's Models, Voice and Memory here." You can connect the server's own connections there for organizations to fall back to, but the usual next step is to create an organization and connect its models (below).
 
 ![Platform defaults with Connect this server's Models, Voice and Memory here.](images/install/platform-defaults-setup.png)
 
 ## First steps
 
-The Super Admin account starts with a personal organization of its own. A personal organization cannot use Microsoft or Google sign-in, so for each company or department create an organization and invite its owner.
+The Super Admin account has no organization, Personal project or assistant of its own. Each company or department gets its own organization.
 
-1. Create the organization (see [Create an organization](super-admin-guide.md#create-an-organization)). AgentZ opens its **Settings → Organization → Services**, with "Connect this organization's Models, Voice and Memory here."
+1. Create the organization: the first one from **Welcome to AgentZ**, later ones as in [Create an organization](super-admin-guide.md#create-an-organization). AgentZ opens its **Settings → Organization → Services**, with "Connect this organization's Models, Voice and Memory here."
 2. On the **Models** card choose **Connect**, enter a **Label**, the OpenRouter **API key** and the **Main model**, then save and choose **Test**. Connect **Voice** and **Memory** too if the organization needs them (see [Connect organization services](super-admin-guide.md#connect-organization-services)). To use the server's own models from **Platform defaults** instead, turn on **Allow platform models**; a new organization has it off.
-3. Invite the person who will run the organization and make them an admin.
+3. Invite the person who will run the organization and make them an admin, or an owner (see [Owners](org-admin-guide.md#owners)).
+
+If you sign in to the Android app before any organization exists, it shows **Finish setup on the web**, with a link. Organizations are created on the web.
+
+### Servers installed before 26.1218.2
+
+On older servers, the Super Admin's first sign-in created a personal organization with an assistant called Chief. You can remove it once your real organizations are set up:
+
+1. Make sure you are a member of another organization's project.
+2. In **Settings**, choose **Remove my empty Personal organization** and confirm.
+3. AgentZ makes the other organization's project your default and deletes the personal organization. It refuses if anything besides Chief and departments was made there, and lists what is in the way.
+
+The removal is recorded in the audit log.
 
 ## Turn on Microsoft Entra or Google sign-in for an organization
 
@@ -176,4 +194,6 @@ If the account name is not `agentz-installer`, set `AGENTZ_INSTALL_USER` when ru
 - **Settings → Updates shows a command instead of Update now**: the server was installed before in-app updates existed. Run `sudo bash /srv/agentz/install.sh --update` once.
 - **An update failed**: the page names the backup it took. Check the logs (below), then try again from Settings or run the update command on the server.
 - **A person cannot sign in with Microsoft or Google**: check that a Super Admin has allowed the organization's sign-in in `/admin/organizations`, and see [Troubleshooting](org-admin-guide.md#troubleshooting) in the Organization admin guide.
+- **Someone sees Waiting for access**: they signed in but aren't in an organization yet. Invite them or add them in the organization's **Settings → Organization → Members**. Only a Super Admin gets **Welcome to AgentZ**.
+- **Remove my empty Personal organization is refused**: something besides Chief and departments was made there. The message lists what; move or delete it first.
 - **Logs**: `cd /srv/agentz && docker compose -p agentz-prod logs --tail=80 api`

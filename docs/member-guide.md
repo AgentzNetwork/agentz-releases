@@ -755,7 +755,7 @@ Ask an admin (or, for agent setup, a Super Admin) for these. In **Settings**, me
 
 ![Settings as a member](images/member/settings-member.png)
 
-If your organization gives you a personal project, you manage the agents in it yourself.
+If your organization gives you a Personal project, it starts empty, with **New agent**. Create your own agents there, unless your organization lets only a Super Admin add them; then **New agent** isn't offered and you ask an admin. Agents already in it keep working.
 
 ## Troubleshooting
 
