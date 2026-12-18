@@ -187,7 +187,7 @@ On Android, long-press a private chat under its agent for **Clear chat** and **D
 
 ![The agent profile's … menu on Android, as an admin sees it, with Clear shared chat and Delete all my private chats with Researcher](images/member/android-profile-delete-private-chats.png)
 
-![The agent profile's … menu on Android for an agent in your Personal project, with Delete all my private chats with Researcher and no Clear shared chat](images/member/android-profile-member-menu.png)
+![A member's menu for a shared agent: no Clear shared chat](images/member/android-profile-member-menu.png)
 
 ### Delete your messages
 
