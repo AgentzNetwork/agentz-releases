@@ -205,7 +205,7 @@ Once sign-in is allowed:
 
 ![People synced from Entra, with search, the status filter and last sign-in](images/org-admin/sign-in-people.png)
 
-While people from your directory haven't signed in yet, **Members** and each project's members show a note, for example "136 people from Entra haven't signed in yet." Choose **See Sign-in → People** to open **People** filtered to **Never signed in**. Only owners and admins see the note, and it goes once everyone has signed in.
+While people from your directory haven't signed in yet, **Members** and each project's members show a note, for example "136 people from Entra haven't signed in yet." Choose **See Sign-in → People** to open **People** filtered to **Never signed in**. On Android, the note is in **Organization → Members**; tap it for the same list. Only owners and admins see the note, and it goes once everyone has signed in.
 
 ![Members with the note about people from Entra who haven't signed in yet](images/org-admin/members-directory-note.png)
 
@@ -564,8 +564,7 @@ On Android, **Vault** has the same **Personal**, **Project** and **Organization*
 ## Connect apps for members
 
 1. Choose **Connect apps** at the bottom of the sidebar, pick an app, set **Available to** to your organization, and connect it. Every member's agents can use it; members see it as **Organization** and cannot change or remove it.
-2. To let each member connect their own account instead, open **Settings → Organization → Apps and branding** and turn the app on under **Apps members connect themselves**.
-
+2. To let members connect their own accounts as well, or instead, add the app under **Apps members connect themselves** (see below).
 3. Members can also set **Available to** to **Chosen people** and share an account with some colleagues, optionally **Only in these projects** (see the member guide). Listed people can use the account but can't share or change it. Members can share their own MCP servers the same way, in **Settings → Integrations → MCP servers**.
 4. To limit one of the organization's MCP servers to some people, edit it in **Settings → Integrations → MCP servers** and set **Available to** to **Chosen people**. Its row then says **Narrowed to chosen people**. **Open to everyone** gives it back to the whole organization.
 
@@ -581,6 +580,29 @@ If nothing is shared, the page says "No one has shared an app connection or MCP 
 ![Edit people for a shared MCP server, with Stop sharing, Cancel and Save](images/org-admin/shared-connections-mcp-server-edit.png)
 
 ![Connect Gmail for chosen people, only in the Sales project](images/org-admin/chosen-people-projects.png)
+
+### Apps members connect themselves
+
+Before you start, apps must be set up on the server: the Super Admin enters the Composio key in the app catalog (see the [Super Admin guide](super-admin-guide.md#set-up-the-app-catalog)), and **Settings → Organization → Services → Apps (Composio)** shows your organization's apps account.
+
+1. Open **Settings → Organization → Apps and branding**. **Apps members connect themselves** starts empty: "No apps yet. Search below to add one."
+2. Type in **Search apps, or enter an https:// MCP server address**. Results come live from your apps catalog. Choose **Add** next to the app, or enter an `https://` MCP server address.
+3. Choose the app's mode:
+   - **Organization account only**: members' agents use the account you connected under **Connect apps**.
+   - **Members' own accounts only**: each member connects their own account.
+   - **Both: members' own first, organization's as fallback**: a member's agents use their own account when they have connected one, otherwise the organization's.
+4. To take an app off the list, choose **Remove**.
+
+Only apps that can connect can be added. One that can't is refused with its reason, and an app already on the list that can't connect shows **Needs setup** with the reason:
+
+- **Needs an OAuth client ID**: the app needs its own sign-in setup.
+- **Not in** the provider, for example **Not in Composio**: the apps catalog doesn't offer it.
+- **Connect Apps (Composio) in Services first**: the organization's apps account isn't set up yet.
+- **Blocked by your server administrator**: the Super Admin has left it out of the server's catalog.
+
+Members only see apps that can connect. Apps you had turned on before 26.1218.3 keep working as they did: apps your organization had connected became **Organization account only**, and apps you had turned on for members became **Members' own accounts only**. Any of them that can't connect shows **Needs setup** and is hidden from members.
+
+A member's own account is used only for their own requests, never for anyone else's. **Disconnect** removes only that member's connection.
 
 If the Super Admin gives your organization its own apps account (**Apps (Composio)** in **Settings → Organization → Services**), members' app connections are made in that account and work only in your organization. After a switch, members see "Reconnect needed (organization changed its app account)" on the app's page and connect again. You see the card read-only.
 

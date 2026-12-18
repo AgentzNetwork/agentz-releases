@@ -694,6 +694,17 @@ Your own skills, tool servers, installed tools and their sign-ins, your personal
 4. In an organization shared with others, replies in team chats and knowledge building use the organization's models, not anyone's own key.
 5. In a personal project, a setting that lets members use the project owner's model keys still works. It doesn't apply in an organization's projects.
 
+## Connect your own app accounts
+
+1. Choose **Connect apps** at the bottom of the sidebar. **Connected apps** lists **Installed by your organization**, then **Apps**, with one row per app your organization offers.
+2. Each row shows how the app works for you:
+   - **Organization: Connected (shared)**: your organization's account is connected.
+   - **Your account:** with **Connect**, or your account's name and **Disconnect**.
+   - "Your agents use your account." or "Your agents use the organization's account."
+3. Choose **Connect** and sign in to use your own account. **Disconnect** removes only your connection.
+
+You only see apps that work. If **Apps** is empty ("None yet."), ask your admin to add apps.
+
 ## Share an app account with chosen people
 
 In an organization, you can let chosen colleagues use an app account you connect, such as your Gmail, for apps that support it, or an MCP server you added.
@@ -829,6 +840,7 @@ If your organization lets only a Super Admin set up agents in Personal projects,
 - **Sign-in on your organization's domain sends you somewhere else**: you are signed in with an account from another organization. Sign in with your work account there.
 - **An agent says "You don't have access to" an app "in this organization"**: the account was shared with chosen people and you aren't on the list, or it is limited to other projects. Ask the person who shared it to add you, or connect your own account.
 - **"Could not save who can use this server"**: the list of people for your MCP server wasn't saved. Check your connection and choose **Save** again.
+- **Connecting an app says "Apps aren't set up on this server yet. Ask your Super Admin."**: the server has no apps connection yet. Ask your Super Admin.
 - **An app account shows "Reconnect needed (organization changed its app account)"**: your organization moved to its own apps account, so your agents stop using that connection. Open the app from **Connect apps** and connect it again. Nothing was deleted.
 
   ![Reconnect needed on an app's page](images/member/apps-reconnect-needed.png)
