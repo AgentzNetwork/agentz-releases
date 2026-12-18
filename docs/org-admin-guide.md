@@ -259,7 +259,8 @@ Your organization can have its own web address, for example `ai.contoso.com`. Si
    2. Once the domain shows **Active**, Microsoft and Google sign-in move to it. Setup shows only the URI on your domain, with "People sign in with Microsoft only on" your domain (or "with Google") ". The server's main address sends them there." Google's **Directory redirect URI** stays on the main address.
    If a live domain stops answering, sign-in goes back to the main address until it is live again.
 
-![Entra setup for a live domain: one Redirect URI on ai.acme.example, and the note that people sign in with Microsoft only there](images/org-admin/entra-domain-only.png)
+   ![Entra setup for a live domain: one Redirect URI on ai.acme.example, and the note that people sign in with Microsoft only there](images/org-admin/entra-domain-only.png)
+
 5. Tell members to use the new address in the browser and as the server address in the apps. Members who enter their email on the main address are sent to your domain anyway.
 
 ![Settings, Organization, Custom domain](images/org-admin/custom-domain.png)
