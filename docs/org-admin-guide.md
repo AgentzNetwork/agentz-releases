@@ -432,6 +432,8 @@ Two settings under **Settings → Organization → Services → Agent models** d
 - **Org admins can change agent models**: when your Super Admin turns it on, owners and admins can change an agent's model, fallback models and thinking level in the organization's shared projects. The rest of the agent's setup stays with your Super Admin.
 - **Show agent models to members**: when it is off, members don't see which model or fallback models an agent uses, or the Project's default model, and a reply from a fallback model shows **Fallback reply** without the model's name. You always see the models.
 
+![The Agent models group in Services, both Off by default](images/super-admin/organization-services-agent-models.png)
+
 To change an agent's model when it is allowed:
 
 1. Open the agent's settings. On Android, open the agent's profile and **Chat settings**.

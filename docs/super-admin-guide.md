@@ -308,6 +308,8 @@ Two organization settings control who can change and see agents' models. Both ar
 
 Owners, admins and Super Admins always see every model. If a change can't be saved, you see "Could not change the agent model settings".
 
+![Services: the Agent models group, with Org admins can change agent models and Show agent models to members both Off](images/super-admin/organization-services-agent-models.png)
+
 In a member's own Personal project, these settings don't apply while **Members can create agents in their Personal project** is on: the member sets up their agents there and can pick any model from the organization's **Models** key. That choice is theirs. See [Who sets up agents there](org-admin-guide.md#who-sets-up-agents-there).
 
 Changes to an agent's model are recorded in the audit log, with who changed it, when, and the old and new model.
