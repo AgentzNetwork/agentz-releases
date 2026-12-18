@@ -593,7 +593,15 @@ Before you start, apps must be set up on the server: the Super Admin enters the 
    - **Both: members' own first, organization's as fallback**: a member's agents use their own account when they have connected one, otherwise the organization's.
 4. To take an app off the list, choose **Remove**.
 
-Only apps that can connect can be added. One that can't is refused with its reason, and an app already on the list that can't connect shows **Needs setup** with the reason:
+If the organization's apps account isn't set up, a warning above the list reads **Connect Apps (Composio) in Services first**.
+
+![Apps members connect themselves, empty, with the warning to connect Apps (Composio) first](images/org-admin/member-apps-not-set-up.png)
+
+![Notion in Both mode, postiz marked Needs setup and Not in Composio, and a search for GitHub with Add](images/org-admin/member-apps-search.png)
+
+![The mode menu for an app](images/org-admin/member-apps-modes.png)
+
+Only apps that can connect can be added. One that can't is refused with its reason, and an app already on the list that can't connect shows **Needs setup** with the reason on the line below:
 
 - **Needs an OAuth client ID**: the app needs its own sign-in setup.
 - **Not in** the provider, for example **Not in Composio**: the apps catalog doesn't offer it.

@@ -696,14 +696,16 @@ Your own skills, tool servers, installed tools and their sign-ins, your personal
 
 ## Connect your own app accounts
 
-1. Choose **Connect apps** at the bottom of the sidebar. **Connected apps** lists **Installed by your organization**, then **Apps**, with one row per app your organization offers.
+1. Choose **Connect apps** at the bottom of the sidebar. In an organization project, **Connected apps** notes "Organization admins manage the apps shared in this project. You can connect your own account only for apps they opened to members." It lists any apps **Installed by your organization**, then **Apps**, with one row per app your organization offers.
 2. Each row shows how the app works for you:
    - **Organization: Connected (shared)**: your organization's account is connected.
-   - **Your account:** with **Connect**, or your account's name and **Disconnect**.
+   - **Your account:** with **Connect**, or with your account, for example `ada@northwind.test`, and **Disconnect**.
    - "Your agents use your account." or "Your agents use the organization's account."
 3. Choose **Connect** and sign in to use your own account. **Disconnect** removes only your connection.
 
 You only see apps that work. If **Apps** is empty ("None yet."), ask your admin to add apps.
+
+![Connected apps: GitHub on the organization's account, Linear to connect, Notion on your own account](images/member/connected-apps-rows.png)
 
 ## Share an app account with chosen people
 
