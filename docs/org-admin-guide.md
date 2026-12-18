@@ -600,7 +600,7 @@ Only apps that can connect can be added. One that can't is refused with its reas
 - **Connect Apps (Composio) in Services first**: the organization's apps account isn't set up yet.
 - **Blocked by your server administrator**: the Super Admin has left it out of the server's catalog.
 
-Members only see apps that can connect. Apps you had turned on before 26.1218.3 keep working as they did: apps your organization had connected became **Organization account only**, and apps you had turned on for members became **Members' own accounts only**. Any of them that can't connect shows **Needs setup** and is hidden from members.
+Members only see apps that can connect. Apps you had turned on before 26.1218.3 keep working as they did: apps your organization had connected became **Organization account only** (even if that connection had expired; only a revoked one doesn't count), and apps you had turned on for members became **Members' own accounts only**. Any of them that can't connect shows **Needs setup** and is hidden from members.
 
 A member's own account is used only for their own requests, never for anyone else's. **Disconnect** removes only that member's connection.
 
