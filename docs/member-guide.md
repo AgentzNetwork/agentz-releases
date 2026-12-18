@@ -34,6 +34,14 @@ On first sign-in you land in your organization's project for new people, or the 
 
 If your organization has its own address (for example `https://ai.contoso.com`), use that one. Its sign-in page reads **Sign in to** your organization's name and opens Microsoft or Google sign-in straight away, or offers **Continue with Microsoft**, **Continue with Google** and **Continue with email**. Signing in there doesn't sign you in on the server's main address.
 
+When Microsoft sign-in opens without your email, as it does on your organization's own address, Microsoft asks which account to use. Choose your work account, not a personal or guest one.
+
+If sign-in with Microsoft fails, the sign-in page says why:
+
+- "Your Microsoft account isn't allowed for this organization. Sign in with your work account, or ask your admin.": sign in again with your work account. If that's what you used, ask your admin.
+- "Sign-in with Microsoft isn't set up correctly. Ask your admin to run Test sign-in.": tell your admin.
+- "That sign-in expired. Start again.": start signing in again.
+
 ![Sign-in on an organization's own domain](images/member/org-domain-sign-in.png)
 
 ## Install the Windows and Android apps

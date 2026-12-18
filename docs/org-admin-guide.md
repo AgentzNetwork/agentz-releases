@@ -246,7 +246,7 @@ Your organization can have its own web address, for example `ai.contoso.com`. Si
 
 1. Ask your IT team to point the domain's DNS `A` record at the AgentZ server. HTTPS is issued automatically the first time the domain is opened.
 2. In AgentZ, open **Settings → Organization → Custom domain**.
-3. Enter the **Custom hostname**, for example `ai.contoso.com`, and choose **Apply to Caddy**. The result appears below, for example "ai.contoso.com points to this server and HTTPS is ready." The callback addresses on the **Microsoft 365** page change to the new domain. To stop using the domain, choose **Remove domain**.
+3. Enter the **Custom hostname**, for example `ai.contoso.com`, and choose **Apply to Caddy**. The result appears below, for example "ai.contoso.com points to this server and HTTPS is ready." The callback addresses on the **Microsoft 365** page change to the new domain. The domain opens AgentZ as soon as it is saved; the server needs no change. To stop using the domain, choose **Remove domain**.
 4. In **Settings → Organization → Sign-in**, open each provider's setup and add the extra redirect address it shows (**Redirect URI on** your domain for Entra, **Sign-in redirect URI on** your domain for Google) to your Entra app or Google OAuth client. Without it, the provider refuses sign-in on your domain.
 5. Tell members to use the new address in the browser and as the server address in the Windows and Android apps.
 
@@ -846,12 +846,17 @@ Members never see model or provider names, key or connection names, or other peo
 - **A member's call to an agent's phone number is in External calls, not their private chat**: this is a known limit. Calls to a phone number (DDI) always go to the agent's **External calls**, because members have no phone numbers in AgentZ to match. Teams calls from members follow **Teams and phone calls go to**.
 - **The Sign-in page says a personal organization cannot use organization sign-in**: sign-in works only in an organization created for a company or team. Ask your Super Admin to create one.
 - **People cannot sign in after setup**: check that the Super Admin has allowed it, that their email domain is listed, and, if you limit sign-in to groups, that they are in one of them. Use **Test sign-in**.
+- **Microsoft sign-in shows an error**: the sign-in page says why, without naming the check that failed. Your server's logs record the exact reason.
+  - "Your Microsoft account isn't allowed for this organization. Sign in with your work account, or ask your admin.": they used a guest or personal account, their email domain isn't listed, or Entra has them disabled, removed or outside the allowed groups.
+  - "Sign-in with Microsoft isn't set up correctly. Ask your admin to run Test sign-in.": check the tenant ID, client ID and secret, and the permissions, with **Test sign-in**.
+  - "That sign-in expired. Start again.": they took too long or used an old sign-in page. Ask them to start again.
 - **Sync now says "A sync ran less than a minute ago"**: each provider syncs at most once a minute. Wait a minute and try again. If it says a sync is already running, its result appears on the **Last sync** row when it finishes.
 - **The sync removed nobody, or someone is still listed**: a person is removed only when they are inactive in every provider that links them, and only if the sync added them.
 - **A member says the agent refused to change its setup**: that is expected. Make the change yourself in the agent panel, or make the person an admin.
 - **Auto approval is not available ("Add a model in Settings to use this.")**: choose an organization model as the **Approval model** in **Settings → Models**.
 - **Add or Move to folder is missing in Artifacts**: you are not an admin of that project, or the folder is locked to the Knowledge Agent.
 - **Sign-in fails only on your own domain**: add the provider's **Redirect URI on** your domain to the Entra app or Google OAuth client.
+- **Custom domain says "HTTPS works, but the web app at" your domain "answered" an error**: the server is older than 26.1218.3. Ask your Super Admin to update AgentZ.
 - **Your domain doesn't open, or shows a certificate error**: check the DNS `A` record points at the server, then open the domain again; HTTPS is issued on first use.
 - **Members see "Only organization admins can create public links." or "Your organization has turned off public links."**: check **Who can create public links** under **Apps and branding**.
 - **The Archive test fails while connecting or opening the folder**: check `Sites.Selected` has admin consent and the site was granted to the app with write access.
