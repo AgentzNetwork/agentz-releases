@@ -270,6 +270,9 @@ The **ACS Voice Media WebSocket** URL needs no setup in Azure: AgentZ hands it t
    - **Teams Resource Account / Caller ID**: the ACS phone number (`+…`) from 3.2, or
      `8:orgid:<object-id>` from 3.3
    - **Default Voice Bot**: the bot that answers calls
+   - **Teams and phone calls go to**: **Caller's private chat** (the default) or **Agent's shared chat**,
+     for Teams callers who are members. Callers who aren't members, and for now every call to a phone
+     number, go to the bot's **External calls**, which only admins can see.
 3. **Save**.
 
 ### 3.6 Test
@@ -283,7 +286,7 @@ The **ACS Voice Media WebSocket** URL needs no setup in Azure: AgentZ hands it t
 | Play music or talk quietly near the phone while it speaks                       | It keeps talking                          |
 | Say "Goodbye"                                                                   | It says goodbye and hangs up              |
 | In a bot chat, ask "Call me on Teams" (with your Teams user ID) or "Call +353…" | The call rings                            |
-| Open the voice bot's chat in AgentZ                                             | Each spoken turn is in the transcript     |
+| Open the caller's private chat with the bot, or its **External calls**          | Each spoken turn is in the transcript     |
 
 ## Per-agent accounts
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1217.5.
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1217.6.
 
 ## Who it's for
 
@@ -291,6 +291,24 @@ Every time an admin opens a restricted chat they aren't listed in, the audit log
 
 Agent activity from a restricted chat shows only to the people in it and to admins who can view it. What an agent remembers in a restricted chat stays in that chat unless a member shares it to the project.
 
+### Delete messages and clear chats
+
+Members can delete their own messages in shared and group chats. As an owner or admin you can delete any message there: point at it, choose **More** (**⋯**) and **Delete message**, then confirm **Delete this message?** with **Delete message**. On Android, long-press it and tap **Delete message**. A note "Removed by an admin" replaces it, without your name or the time. Attached files are deleted with it; copies already in the project's Files, artifacts or agent outputs stay. To remove something an agent remembered from it, delete it in the agent's **Memory**.
+
+![Removed by an admin, below a member's own deletion](images/org-admin/message-removed-by-admin.png)
+
+Only owners, admins and Super Admins can clear a whole chat: **Clear shared chat** on an agent's row or its panel's **⋯** menu, or **Clear conversation** on a group chat. Members don't see these.
+
+1. Choose **Clear shared chat** (or **Clear conversation**).
+2. The dialog asks to clear the agent's conversation, for example "Clear Atlas’s conversation?", and says "This permanently removes every message and stops current work. The chat remains available."
+3. Choose **Clear**.
+
+Everyone then sees **Chat cleared by** and your name, with the time. Private chats are not affected; their own menu still has **Clear chat** for their owner.
+
+![Chat cleared by Niamh Byrne](images/org-admin/chat-cleared-marker.png)
+
+The audit log records each deletion and clear: who, when, the chat, the message and any file names, never the message's text. Deleted content isn't kept.
+
 ### Read a member's private chats
 
 **Settings → Organization → Conversations** lets owners and admins read a member's private chats and the restricted group chats they're in. The link shows once someone besides the owner is in the organization.
@@ -311,6 +329,17 @@ Members can tell when this applies: in an organization with an owner or admin wh
 To stop new group chats from being limited to chosen people, open **Settings → Organization → Apps and branding**, and under **Chats** turn off **Let group chats be limited to chosen people**. Chats that are already limited stay that way, and admins can always view them.
 
 ![The Chats setting: Let group chats be limited to chosen people](images/org-admin/organization-restricted-group-chats.png)
+
+## Calls to agents
+
+People choose **Private call** or **Shared call** when they call an agent in AgentZ (see the member guide). For Teams calls and calls to an agent's phone number:
+
+1. A Teams caller AgentZ matches to a member goes to that member's private chat with the agent by default. To send these calls to the agent's shared chat instead, open **Settings → Organization → Microsoft 365**, and under **3. Microsoft Teams Voice Calls** change **Teams and phone calls go to** from **Caller's private chat** to **Agent's shared chat**. ("Callers who aren't members of this organization go to the agent's External calls, which only admins can see.")
+2. Callers who aren't members go to the agent's **External calls**. Calls to an agent's phone number always go there for now, because members don't have phone numbers in AgentZ to match. To read them, open the agent's private chats menu and choose **External calls**. **External calls with** and the agent's name says "Calls from people outside the organization. Only admins can see them."; with none, "No external calls yet." Only owners, admins and Super Admins see it, and each time it is read, the audit log records it. On Android, **External calls** is in the **…** menu of the agent's profile once the agent has any.
+
+![Teams and phone calls go to, in Microsoft 365 settings](images/org-admin/m365-calls-destination.png)
+
+![External calls with Chief, with one phone call](images/org-admin/external-calls.png)
 
 ## Personal keys and tools in your organization
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1217.5.
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1217.6.
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -191,7 +191,7 @@ If the organization has no models, **New agent** and the agent panel warn "This 
 
 When the main model fails and a fallback answers, the reply shows "Answered by fallback:" and the model's name, for example "Answered by fallback: Claude Sonnet 5". The agent then skips the main model for 5 minutes and tries it again; if it fails again, it waits another 5 minutes, until it recovers. The wait applies to that connection and model across all servers, only when the agent has a fallback, and not for errors caused by a single request. The agent's activity shows "Main model skipped (cooling down until" and the time.
 
-Other actions are in the agent's right-click menu in the sidebar: **Pin**, **Move to**, **Mark as Unread**, **Snooze**, **Edit Profile**, **Duplicate**, **Clone…** (copies its setup to another project or section; chats, files and routines stay behind), **Transfer ownership…**, **Export chat**, **Clear shared chat** (previously **Clear conversation**; it empties the agent's shared chat and keeps the chat), **Archive**, **Delete all my private chats with** and the agent's name (only your own private chats), and **Delete agent**. Nobody, including a Super Admin, can delete someone else's private chats.
+Other actions are in the agent's right-click menu in the sidebar: **Pin**, **Move to**, **Mark as Unread**, **Snooze**, **Edit Profile**, **Duplicate**, **Clone…** (copies its setup to another project or section; chats, files and routines stay behind), **Transfer ownership…**, **Export chat**, **Clear shared chat** (previously **Clear conversation**; it empties the agent's shared chat and keeps the chat), **Archive**, **Delete all my private chats with** and the agent's name (only your own private chats), and **Delete agent**. Nobody, including a Super Admin, can delete someone else's private chats. **Clear shared chat** is only for Super Admins and organization owners and admins; members don't see it. Super Admins can also delete any message in shared and group chats, and see each agent's **External calls** chat (see the Org admin guide).
 
 ![An agent's right-click menu with Clear shared chat, Delete all my private chats and Delete agent](images/super-admin/agent-menu.png)
 

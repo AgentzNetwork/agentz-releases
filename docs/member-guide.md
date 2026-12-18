@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1217.5.
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1217.6.
 
 ## Who it's for
 
@@ -81,7 +81,7 @@ The rail on the far left has labelled icons: **Home**, **Chats**, **Streams** (W
 3. At the top of the chat, choose **Shared** or **Private**:
    - **Shared**: everyone in the project sees the chat.
    - **Private**: only you see it. If you leave the project, private chats are kept for you for 30 days.
-4. Right-click an agent for **Mark as Unread**, **Snooze**, **Export chat**, **Clear shared chat** and **Delete all my private chats with** and the agent's name. **Clear shared chat** (previously **Clear conversation**) removes every message from the agent's shared chat and stops current work; the chat stays.
+4. Right-click an agent for **Mark as Unread**, **Snooze**, **Export chat** and **Delete all my private chats with** and the agent's name. Only organization owners, admins and Super Admins can clear an agent's shared chat or a group chat (see [Delete your messages](#delete-your-messages)).
 
 Under the agent's latest reply you may see up to three suggested replies as chips, for example **Draft notice to Northwind**. Choose one to send it as your message. On a touch screen, the message actions (reactions, reply and more) show under the latest reply only; tap another message to show its actions.
 
@@ -106,6 +106,29 @@ The Android app shows the same label under the reply. In an agent's **Chat setti
 ![Answered by fallback under a reply on Android](images/member/android-fallback-reply.png)
 
 ![Fallback models under Model in Chat settings on Android](images/member/android-fallback-models.png)
+
+### Call an agent
+
+1. In the agent's chat, choose the phone icon at the top. On Android, tap the phone icon in the chat header.
+2. **Call** and the agent's name asks "Choose where the call is saved.": **Private call** ("Saved in your private chat with" the agent) or **Shared call** ("Saved in" the agent's shared chat). It starts on the kind of chat you are in; change it if you want.
+3. Choose **Call**, or **Cancel**.
+4. During the call, the call window shows a lock and **Private call**, or a people icon and **Shared call**. If you move away from the call, the bar at the top shows the same label with **Return to call with** and the agent's name.
+
+On Android, the phone icon opens **Call** and the agent's name with **Private call** and **Shared call**; the one for the chat you are in is checked. Tap one to start the call. The call bar shows the agent's name with **Private call** or **Shared call** under it, and the saved call in the chat has the same label.
+
+![Call Chief: Private call or Shared call](images/member/call-audience-prompt.png)
+
+![The call window showing Private call](images/member/call-private-banner.png)
+
+![The bar at the top during a private call, with Return to call with Chief](images/member/call-private-return-bar.png)
+
+![Call Researcher on Android: Private call or Shared call](images/member/android-call-prompt.png)
+
+![A private call on Android: the call bar and the saved call in the private chat](images/member/android-private-call-card.png)
+
+A private call's transcript goes only to your private chat with the agent; it is never written to the shared chat. A shared call's transcript goes to the agent's shared chat. The saved call in the chat carries the same **Private call** or **Shared call** label.
+
+When you call an agent from Teams and AgentZ recognizes you as a member, the call goes to your private chat with that agent, unless your organization sends these calls to the agent's shared chat. Calls to an agent's phone number go to its **External calls**, which only admins can see, because AgentZ can't yet match a phone number to a member.
 
 ### Keep several private chats with an agent
 
@@ -136,21 +159,76 @@ Available from version 26.1217.3. You can always clear or delete your own privat
 3. Choose **Delete chat** to remove the chat itself. The dialog **Delete this chat?** says "This can't be undone. Its messages, files and pages, and what the agent remembers from it, are deleted." Choose **Delete chat**.
 4. To delete all your private chats with one agent, right-click the agent, or open the agent panel's **…** menu, and choose **Delete all my private chats with** and the agent's name. The dialog says "This can't be undone. Only your own private chats are deleted, with everything made in them. The shared chat and other people's private chats stay." Choose **Delete all**.
 
+To delete a single message in your private chat, point at it, choose **More** (**⋯**) and **Delete message**. **Delete this message?** says "This can't be undone. The message and its files are deleted, and the agent no longer reads it." Choose **Delete message**. No note is left in its place.
+
 If you were in the chat you deleted, AgentZ takes you back to the agent's shared chat. Each deletion is recorded in your organization's audit log, without the chat's content.
 
-On Android, long-press a private chat under its agent for **Clear chat** and **Delete chat**. In the agent's profile, the **…** menu (**Agent actions**) has **Clear shared chat** and **Delete all my private chats with** and the agent's name.
+On Android, long-press a private chat under its agent for **Clear chat** and **Delete chat**. In the agent's profile, the **…** menu (**Agent actions**) has **Delete all my private chats with** and the agent's name. To delete one message, long-press it and tap **Delete message**; "Delete message?" says "It's removed from this chat for good."
 
 ![A private chat's menu with Clear chat, Archive and Delete chat](images/member/private-chat-menu-delete.png)
 
 ![Delete this chat?](images/member/private-chat-delete-confirm.png)
 
-![The agent panel's … menu with Clear shared chat and Delete all my private chats with Chief](images/member/agent-panel-menu-delete-all.png)
-
 ![Delete all your private chats with Chief?](images/member/delete-all-private-chats.png)
 
 ![A private chat's sheet on Android with Clear chat and Delete chat](images/member/android-private-chat-clear-delete.png)
 
-![The agent profile's … menu on Android with Delete all my private chats with Researcher](images/member/android-profile-delete-private-chats.png)
+![The agent profile's … menu on Android, as an admin sees it, with Clear shared chat and Delete all my private chats with Researcher](images/member/android-profile-delete-private-chats.png)
+
+### Delete your messages
+
+You can delete your own messages in an agent's shared chat and in group chats, at any time.
+
+1. Point at your message, choose **More** (**⋯**) and choose **Delete message**. On Android, long-press it and tap **Delete message**.
+2. **Delete this message?** says "This can't be undone. The message and its files are deleted for everyone, and the agent no longer reads it. A note shows it was deleted." Choose **Delete message**. On Android, "Delete message?" says "Its text and files are removed for good. Everyone in the chat sees that you deleted a message." Tap **Delete**.
+
+![The More menu on your own message with Delete message](images/member/message-delete-menu.png)
+
+![Delete this message?](images/member/message-delete-confirm.png)
+
+A note replaces the message for everyone: **Message deleted by** and your name, with the time beside it. Attached files are deleted with it. Copies already saved elsewhere, such as files shared to the project, artifacts or agent outputs, stay. The agent's earlier reply stays, but the agent no longer reads the deleted text. Something the agent already remembered from the message stays in its memory until an admin removes it there.
+
+![Message deleted by Aoife Kelly, with the time](images/member/message-deleted-stub.png)
+
+You see **Delete message** only on your own messages. Organization owners, admins and Super Admins can delete anyone's message in shared and group chats; the note then reads "Removed by an admin". Only they can clear a whole shared chat or group chat, so members don't see **Clear shared chat** or **Clear conversation**. After a clear, everyone sees **Chat cleared by** and a name, with the time.
+
+![An agent's right-click menu for a member, without Clear shared chat](images/member/agent-row-menu-member.png)
+
+Each deletion is recorded in your organization's audit log, with the file names but never the message's text.
+
+![A message menu on Android with Delete message](images/member/android-message-menu-delete.png)
+
+![Message deleted by Priya Shah and Removed by an admin on Android](images/member/android-message-deleted-stubs.png)
+
+![Chat cleared by Jordan Lee on Android](images/member/android-chat-cleared.png)
+
+### Share from a private chat
+
+Your private chat stays private, but you can share parts of it. Only you can share from your private chats, each share asks you to confirm, and the original stays in your private chat.
+
+1. To share a message, point at it, choose **More** (**⋯**) and choose **Share to shared chat** or **Save to project**. For a call, use the call's **⋯** menu. To save the whole chat, open the private chat switcher next to **Shared** and **Private** and choose **Save chat to project**.
+2. **Share to the shared chat?** says "A copy goes to" the agent's "shared chat, where everyone in the project can see it, marked as shared from your private chat. Your private chat stays as it is." Choose **Share**. The copy in the shared chat is labelled **Shared from** and your name's **private chat**.
+3. **Save to project** asks to save it to the project and says a document with it goes to the project's Files, where its people and agents can find and use it. Choose **Save**. You see **Saved to** and the project's **Files**.
+
+![A private chat message's More menu with Share to shared chat and Save to project](images/member/private-message-share-menu.png)
+
+![Share to the shared chat?](images/member/private-message-share-confirm.png)
+
+![The copy in the shared chat, labelled Shared from Aoife Byrne's private chat](images/member/shared-chat-copy-label.png)
+
+![The private chat switcher with Save chat to project](images/member/private-chat-save-menu.png)
+
+![Saving the chat to the project](images/member/private-chat-save-confirm.png)
+
+Files in your private chat, uploaded or made by the agent, have a **Share to shared chat** icon that posts a copy of the file in the shared chat. Files you uploaded can also go straight to the project's Files with **Share to** and the project's name.
+
+Each share is recorded in the audit log, without its content.
+
+On Android, long-press a message in your private chat for **Share to shared chat** and **Save to project**, or choose **Select messages** to share several at once. The confirmations are the same; tap **Share** or **Save**.
+
+![A private chat's message menu on Android with Share to shared chat and Save to project](images/member/android-private-message-menu.png)
+
+![Share to the shared chat? on Android](images/member/android-share-to-shared-chat-confirm.png)
 
 ### Open diagrams, tables and files beside the chat
 
@@ -585,7 +663,7 @@ Only owners and admins can:
 
 - Transfer agents to a new owner.
 - Change other organization setup through chat, such as groups, projects, MCP servers, connected apps, skills and email addresses. If you ask, the agent answers "Only your organization's admins can change this agent's setup — ask an admin."
-- Change the shared order of agents in the sidebar. Your own sections and pins are yours to arrange. When you right-click an agent, you see **Mark as Unread**, **Snooze**, **Export chat**, **Clear shared chat** and **Delete all my private chats with** and the agent's name.
+- Change the shared order of agents in the sidebar. Your own sections and pins are yours to arrange. When you right-click an agent, you see **Mark as Unread**, **Snooze**, **Export chat** and **Delete all my private chats with** and the agent's name.
 - Invite people, change models for the organization, or add knowledge sources outside a workstream.
 
 Ask an admin (or, for agent setup, a Super Admin) for these. In **Settings**, members see **General**, **Projects**, **Models** (read-only: "Organization admins choose the models used here"), **Vault** (your Personal vault, with the Project and Organization vaults read-only), **Computers**, plus **Labs** when the server has optional features to try. Usage and plan limits are for admins.
