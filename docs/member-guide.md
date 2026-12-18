@@ -509,6 +509,8 @@ On Android:
 
 ![A project file's More menu on Android with Share to organization](images/member/android-share-to-organization-menu.png)
 
+![Share "Brand guidelines.md" to Northwind Consulting? on Android, with Cancel and Share](images/member/android-share-to-organization-confirm.png)
+
 ![A library file's More menu on Android with Remove from organization](images/member/android-remove-from-organization.png)
 
 ### Submit a file to the Knowledge Agent
