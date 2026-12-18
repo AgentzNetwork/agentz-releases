@@ -633,8 +633,6 @@ Workstreams are open to members too. A workstream has its own chat, board, **Kno
 3. **App icon**: used for the Windows shortcut and on public pages.
 4. **Brand colour**: a bar in this colour runs along the top of public pages.
 
-![Apps and branding: app name, icon, personal projects and member apps](images/org-admin/apps-branding.png)
-
 ### Personal projects
 
 A Personal project is a project of a member's own, inside your organization. Choose who gets one:
@@ -646,6 +644,10 @@ A Personal project is a project of a member's own, inside your organization. Cho
    - **Chosen people**: "Only the people you turn on in Members get one."
 3. If the change means fewer people get one (for example **Everyone** to **Off**), **Change who gets a Personal project?** explains that empty ones are removed and ones with chats, agents or files are kept. Choose **Change**.
 
+![Personal projects in Apps and branding: Who gets a Personal project set to Chosen people](images/org-admin/apps-branding.png)
+
+![Change who gets a Personal project?, with Change and Cancel](images/org-admin/personal-projects-change-confirm.png)
+
 A new Personal project opens empty, with **No agents yet** and **New agent**. AgentZ never adds an assistant to it, in any mode.
 
 #### Choose people
@@ -653,7 +655,11 @@ A new Personal project opens empty, with **No agents yet** and **New agent**. Ag
 With **Chosen people**, open **Settings → Organization → Members**. Each row has a **Personal project** switch. Owners, admins and Super Admins can change it. In the other modes the row says **Everyone has one** or **Off for this organization**.
 
 1. Turn the switch on to create the person's Personal project right away.
-2. Turn it off, and in the confirmation (for example "Turn off Priya Shah's Personal project?") choose **Turn off**. If the project is empty, it is removed; if it has chats, agents or files, it is kept and listed under **Personal projects kept**.
+2. Turn it off, and in the confirmation (for example "Turn off Aoife Byrne's Personal project?") choose **Turn off**. If the project is empty, it is removed; if it has chats, agents or files, it is kept and listed under **Personal projects kept**.
+
+![Members in Chosen people mode, each with a Personal project switch](images/org-admin/members-personal-project.png)
+
+![Turn off Aoife Byrne's Personal project?](images/org-admin/member-personal-project-off-confirm.png)
 
 On Android, open **Organization → Members**. A person who has a Personal project shows **Personal project** under their name, and the footer gives the mode, for example "Personal projects: chosen people. Touch and hold someone to give or take theirs." With **Chosen people**, long-press a person and tick or untick **Personal project**. If it fails, you see "Could not change Personal project".
 
@@ -661,9 +667,13 @@ On Android, open **Organization → Members**. A person who has a Personal proje
 
 **Personal projects kept** lists the people who no longer get a Personal project but whose project has chats, agents or files, with a line such as **1 agent, 3 chats, 0 files**. Only admins see it. Turning that person back on gives them the same project again.
 
+![Personal projects kept: Aoife Byrne, 1 agent, 0 chats, 0 files](images/org-admin/personal-projects-kept.png)
+
 #### Who sets up agents there
 
 **Members can create agents in their Personal project** is **On** by default: "Members add and set up agents in their own Personal project." Turn it **Off** and "Only a Super Admin can add or change agents there. Existing agents keep working." Members then see no **New agent** or agent setup in their Personal project, but their agents keep chatting and running.
+
+![Members can create agents in their Personal project, turned off](images/org-admin/personal-projects-member-agents-off.png)
 
 The **Who gets a Personal project** and **Members can create agents in their Personal project** settings are on the web only.
 
