@@ -14,7 +14,8 @@
 #
 # Variables: AGENTZ_URL, AGENTZ_EXTRA_URLS (comma-separated), AGENTZ_ADMIN_EMAIL,
 # AGENTZ_INSTALL_KEY, AGENTZ_INSTALL_USER (default agentz-installer),
-# AGENTZ_TIMEZONE, AGENTZ_AUTO_UPDATE (yes/no), AGENTZ_VERSION (pin a release, e.g. v26.1210.1),
+# AGENTZ_TIMEZONE, AGENTZ_AUTO_UPDATE (yes/no), AGENTZ_VERSION (pin a release, e.g. v26.1210.1, or
+# a release candidate, e.g. v26.1218.2-rc1; updates without it only follow Latest releases),
 # AGENTZ_DIR (default /srv/agentz), AGENTZ_SKIP_DNS_CHECK=1.
 
 set -Eeuo pipefail
@@ -33,6 +34,7 @@ readonly MIN_DISK_GB="${AGENTZ_MIN_DISK_GB:-20}"
 MODE=install
 ASSUME_YES=false
 DRY_RUN=false
+STAY_ON_CURRENT=false
 for arg in "$@"; do
   case "$arg" in
     --update) MODE=update ;;
@@ -117,9 +119,33 @@ host_of() {
   echo "${host%%/*}"
 }
 
-# v26.1210.1 is shown as 26.1210.01.
+# v26.1210.1 is shown as 26.1210.01, and the release candidate v26.1218.2-rc1 as 26.1218.02-rc1.
 display_version() {
-  echo "${1#v}" | awk -F. 'NF==3 && $1>=26 {printf "%s.%04d.%02d", $1, $2, $3; next} {print}'
+  local base="${1#v}" suffix=""
+  if [[ "$base" == *-* ]]; then suffix="-${base#*-}" base="${base%%-*}"; fi
+  printf '%s%s\n' "$(echo "$base" | awk -F. 'NF==3 && $1>=26 {printf "%s.%04d.%02d", $1, $2, $3; next} {print}')" "$suffix"
+}
+
+# newer_release A B: whether release tag A is newer than B. A release candidate comes after the
+# release before it and before its own release: v26.1218.1 < v26.1218.2-rc1 < v26.1218.2-rc2 <
+# v26.1218.2.
+newer_release() {
+  local a="${1#v}" b="${2#v}" rank_a rank_b
+  if [[ "${a%%-*}" != "${b%%-*}" ]]; then
+    [[ "$(printf '%s\n' "${a%%-*}" "${b%%-*}" | sort -V | tail -n1)" == "${a%%-*}" ]]
+    return
+  fi
+  rank_a="$(release_rank "$a")" rank_b="$(release_rank "$b")"
+  ((rank_a > rank_b))
+}
+release_rank() { # a release outranks its candidates, which rank by number
+  if [[ "$1" =~ -rc([0-9]{1,3})$ ]]; then
+    echo "$((10#${BASH_REMATCH[1]}))"
+  elif [[ "$1" == *-* ]]; then
+    echo 0
+  else
+    echo 1000
+  fi
 }
 
 gen_hex() { openssl rand -hex "$1"; }
@@ -342,6 +368,8 @@ fetch_bundle() {
   step "Downloading the AgentZ server files"
   local url tmp
   if [[ -n "${AGENTZ_VERSION:-}" ]]; then
+    [[ "$AGENTZ_VERSION" =~ ^v[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}(-rc[1-9][0-9]{0,2})?$ ]] ||
+      fail "AGENTZ_VERSION must name a release such as v26.1210.1 or v26.1218.2-rc1, not '${AGENTZ_VERSION}'."
     url="https://github.com/${RELEASES_REPO}/releases/download/${AGENTZ_VERSION}/agentz-server.tar.gz"
   else
     url="https://github.com/${RELEASES_REPO}/releases/latest/download/agentz-server.tar.gz"
@@ -357,6 +385,16 @@ fetch_bundle() {
   RELEASE_TAG="$(sed -nE 's/^tag=(.*)$/\1/p' "${tmp}/agentz-server/VERSION")"
   RELEASE_COMMIT="$(sed -nE 's/^commit=(.*)$/\1/p' "${tmp}/agentz-server/VERSION")"
   [[ -n "$RELEASE_TAG" ]] || fail "the server bundle has no version."
+  # An update that names no release follows Latest, which is never a release candidate. A server
+  # already on something newer, such as a candidate, keeps it and its files until Latest passes it.
+  local current
+  current="$(env_value AGENTZ_IMAGE_TAG)"
+  if [[ "$MODE" == update && -z "${AGENTZ_VERSION:-}" && -n "$current" ]] && newer_release "$current" "$RELEASE_TAG"; then
+    rm -rf "$tmp"
+    STAY_ON_CURRENT=true
+    ok "AgentZ $(display_version "$current") is newer than the latest release ($(display_version "$RELEASE_TAG")); nothing to update"
+    return 0
+  fi
   check_images "$RELEASE_TAG"
   mkdir -p "$COMPOSE_DIR/downloads"
   cp -f "${tmp}"/agentz-server/infra/compose/* "$COMPOSE_DIR/" 2>/dev/null || true
@@ -441,6 +479,10 @@ download_apps() {
   local name tmp
   if [[ "$DRY_RUN" == true ]]; then
     ok "skipped (dry run)"
+    return 0
+  fi
+  if [[ "$RELEASE_TAG" == *-rc* ]]; then
+    ok "skipped: release candidates ship no apps, so the ones already here stay"
     return 0
   fi
   for name in agentz.apk AgentZ-Setup.exe latest.yml; do
@@ -575,6 +617,7 @@ update_server() {
   fetch_bundle
   # Before the early exit, so a server picks the host updater up on its next update run.
   install_host_updater
+  [[ "$STAY_ON_CURRENT" == true ]] && exit 0
   if [[ "$RELEASE_TAG" == "$previous" && "${AGENTZ_FORCE:-}" != 1 ]]; then
     ok "already on the latest release ($(display_version "$RELEASE_TAG"))"
     exit 0
