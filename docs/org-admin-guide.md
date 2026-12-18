@@ -417,6 +417,14 @@ On Android, the agent's settings show the same banner. **Notifications** and **C
 
 In your personal project, nothing changes: you create, import and configure your own agents there.
 
+### Agent models
+
+If your Super Admin turns on **Org admins can change agent models**, owners and admins can change an agent's model and fallback models in the organization's shared projects. Open the agent's settings and pick from the searchable lists, after **Organization default**. The rest of the agent's setup stays with your Super Admin. It is **Off** by default.
+
+**Show agent models to members** is **Off** by default: members don't see which model or fallback models an agent uses, and a reply from a fallback model shows **Fallback reply** without the model's name. Turn it on to show them. You always see the models.
+
+Changes to an agent's model are recorded in the organization's audit log.
+
 ## Transfer ownership of an agent
 
 Available from version 26.1214.5. Every agent has an owner, shown as **Owner:** and their name, under the agent's name in the agent panel. An agent acts for its owner: it uses the owner's computer, phone and calendar.

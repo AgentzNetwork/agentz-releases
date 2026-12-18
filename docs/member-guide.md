@@ -97,7 +97,7 @@ If an agent can't do something in a **Shared** chat, for example read your inbox
 
 ### When a reply comes from a fallback model
 
-If an agent's main model is unavailable, a backup model may answer. That reply shows "Answered by fallback:" and the model's name, for example "Answered by fallback: Claude Sonnet 5". Other replies show nothing extra. Hover over the label to see why, for example "Grok 4.3 was unavailable", "Grok 4.3 was unavailable; trying it again after" a time, or "Grok 4.3 couldn't take this request".
+If an agent's main model is unavailable, a backup model may answer. That reply shows "Answered by fallback:" and the model's name, for example "Answered by fallback: Claude Sonnet 5". Other replies show nothing extra. If your organization doesn't show agent models to members, the label says only **Fallback reply**, and the agent's settings don't show its models. Hover over the label to see why, for example "Grok 4.3 was unavailable", "Grok 4.3 was unavailable; trying it again after" a time, or "Grok 4.3 couldn't take this request".
 
 ![Answered by fallback: Claude Sonnet 5, with the reason in a tooltip](images/member/reply-fallback-badge-tooltip.png)
 

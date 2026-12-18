@@ -274,6 +274,15 @@ Under **Members' own keys**, turn on **Members may use their own keys** ("Lets m
 
 A member's own model key is used only for their own requests and for schedules and routines they created, never for someone else's request or in group chats. In an organization shared with others, replies in team chats and knowledge building always use the organization's models. See "Your personal keys and tools" in the [Member guide](member-guide.md#your-personal-keys-and-tools).
 
+### Agent models for org admins and members
+
+Two organization settings control who can change and see agents' models. Both are **Off** by default.
+
+- **Org admins can change agent models**: only a Super Admin can set it. When it is on, the organization's owners and admins can change an agent's model and fallback models in the organization's shared projects, using the same searchable lists. Everything else in the agent's setup, including its instructions, tools and voice, and creating agents, stays with Super Admins.
+- **Show agent models to members**: when it is off, members don't see an agent's model or fallback models, the agent panel has no model section for them, and a reply from a fallback model shows only **Fallback reply**, without a model name. Owners, admins and Super Admins still see every model.
+
+Changes to an agent's model are recorded in the audit log, with who changed it, when, and the old and new model.
+
 ### How agents pick a connection
 
 For each service, agents use the first of these that applies:
