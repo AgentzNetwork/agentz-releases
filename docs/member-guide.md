@@ -755,7 +755,11 @@ Ask an admin (or, for agent setup, a Super Admin) for these. In **Settings**, me
 
 ![Settings as a member](images/member/settings-member.png)
 
-If your organization gives you a Personal project, it starts empty, with **New agent**. Create your own agents there, unless your organization lets only a Super Admin add them; then **New agent** isn't offered and you ask an admin. Agents already in it keep working.
+### Your Personal project
+
+If your organization gives you a Personal project, it starts empty: **No agents yet** ("An agent works for you in chat, on routines and on your computer. Start from a template or describe the one you need.") with **New agent**. Create your own agents there.
+
+If your organization lets only a Super Admin set up agents in Personal projects, **New agent** and agent setup aren't offered there; ask a Super Admin. Agents already in it keep chatting and running.
 
 ## Troubleshooting
 

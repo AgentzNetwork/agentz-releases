@@ -93,11 +93,46 @@ On Android, **Organization → Members** has **Add user** with the same fields (
 
 An organization can have several owners, and every owner has the same rights: renaming or deleting the organization, managing admins and owners, and signing in with a password when Microsoft or Google sign-in is required.
 
-1. To make someone an owner, open their role in **Settings → Users** (or **Settings → Organization → Members**) and choose **Owner**. Only owners and Super Admins see **Owner**; admins can't add or remove owners.
-2. To hand the organization over, choose **Transfer ownership**, pick the person who becomes owner and, if you want, step down to admin.
-3. To remove the owner role from someone, change their role to **Admin** or **Member**.
+Owners have an **Owner** badge in **Settings → Organization → Members**, and admins an **Admin** badge.
 
-An organization always keeps at least one owner. AgentZ refuses to remove, demote or delete the last owner. Adding, removing and transferring owners is recorded in the audit log.
+### Change someone's role
+
+1. Open **Settings → Organization → Members**.
+2. Open the **…** menu on the person's row. It lists the roles they don't have yet:
+   - **Make owner**: "Manages the organization and its owners". Only owners and Super Admins see it.
+   - **Make admin**: "Invites and manages members"
+   - **Make member**: "Uses the organization's Projects"
+3. To remove the owner role from someone, choose **Make admin** or **Make member** on their row.
+
+Admins see no menu on an owner's row.
+
+![A member's … menu with Make owner, Make admin and Transfer ownership…](images/org-admin/owners-role-menu.png)
+
+### Transfer ownership
+
+1. As an owner, open the **…** menu on the row of someone who isn't an owner yet and choose **Transfer ownership…**.
+2. **Make** and their name **an owner?** says "They'll manage the organization with you, including its owners."
+3. To step down at the same time, tick **Change me to admin** ("You'll no longer be an owner."). It is unticked to start with.
+4. Choose **Transfer ownership**. The message says, for example, **Priya Shah is now an owner**.
+
+![Make Priya Shah an owner?, with Change me to admin ticked](images/org-admin/owners-transfer-dialog.png)
+
+### The last owner
+
+An organization always keeps at least one owner. The last owner's row has no **Remove** or role options. If the last owner's role is changed or they are removed anyway, AgentZ says "An organization needs at least one owner. Make someone else an owner first."
+
+If you are the only owner and try to delete your account in **Settings → General → Delete account** while others are still in the organization, you see "An organization needs at least one owner. Make someone else an owner, or remove its other members, before deleting your account."
+
+![Delete account refused for the last owner](images/org-admin/owners-last-owner.png)
+
+Adding, removing and transferring owners is recorded in the audit log.
+
+### Owners on Android
+
+On Android, open **Organization → Members** and long-press a person:
+
+- **Change role…** opens **Role for** and their name, with **Owner** ("Manages the organization and its owners", only for owners and Super Admins), **Admin** ("Invites and manages members") and **Member** ("Uses the organization's Projects"). Their current role is ticked.
+- **Transfer ownership…** shows only to owners, on people who aren't owners. **Make** and their name **an owner?** has **Cancel**, **Change me to admin** and **Transfer ownership**. To step down, choose **Change me to admin**.
 
 ## Set up Microsoft Entra sign-in
 
@@ -596,13 +631,33 @@ Workstreams are open to members too. A workstream has its own chat, board, **Kno
 
 A Personal project is a project of a member's own, inside your organization. Choose who gets one:
 
-1. Open **Settings → Organization** and find **Personal projects**.
-2. Choose **Off** (the default for new organizations: members use the organization's shared projects), **Everyone**, or **Chosen people**.
-3. With **Chosen people**, open **Settings → Users** and turn on **Personal project** for each person who should have one.
+1. Open **Settings → Organization → Apps and branding** and find **Personal projects**. It replaces **Give members a personal project**.
+2. Under **Who gets a Personal project**, choose:
+   - **Off** (the default for new organizations): "Nobody has one. Everyone works in the organization's projects."
+   - **Everyone**: "Each member gets their own Personal project when they join." Members who are already in the organization get an empty one.
+   - **Chosen people**: "Only the people you turn on in Members get one."
+3. If the change means fewer people get one (for example **Everyone** to **Off**), **Change who gets a Personal project?** explains that empty ones are removed and ones with chats, agents or files are kept. Choose **Change**.
 
-A new Personal project opens empty, with **New agent**; AgentZ never adds an assistant to it. When you turn Personal projects off for someone, or change the mode, empty Personal projects are removed. One that has content is kept and listed for admins to deal with.
+A new Personal project opens empty, with **No agents yet** and **New agent**. AgentZ never adds an assistant to it, in any mode.
 
-**Members can create agents in their Personal project** is **On** by default: members create and configure their own agents there. Turn it **Off** so that only a Super Admin can add or change agents in Personal projects. Agents already there keep working.
+#### Choose people
+
+With **Chosen people**, open **Settings → Organization → Members**. Each row has a **Personal project** switch. Owners, admins and Super Admins can change it. In the other modes the row says **Everyone has one** or **Off for this organization**.
+
+1. Turn the switch on to create the person's Personal project right away.
+2. Turn it off, and in the confirmation (for example "Turn off Priya Shah's Personal project?") choose **Turn off**. If the project is empty, it is removed; if it has chats, agents or files, it is kept and listed under **Personal projects kept**.
+
+On Android, the same switch is on the person's row in **Organization → Members**.
+
+#### Personal projects kept
+
+**Personal projects kept** lists the people who no longer get a Personal project but whose project has chats, agents or files, with a line such as **1 agent, 3 chats, 0 files**. Only admins see it. Turning that person back on gives them the same project again.
+
+#### Who sets up agents there
+
+**Members can create agents in their Personal project** is **On** by default: "Members add and set up agents in their own Personal project." Turn it **Off** and "Only a Super Admin can add or change agents there. Existing agents keep working." Members then see no **New agent** or agent setup in their Personal project, but their agents keep chatting and running.
+
+The **Who gets a Personal project** and **Members can create agents in their Personal project** settings are on the web only.
 
 Organizations that had **Give members a personal project** turned on now have **Everyone**; those that had it off have **Off**.
 

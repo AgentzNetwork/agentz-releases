@@ -50,14 +50,17 @@ Sign-ups are closed by default: people join through invitations or through their
 
 1. Open your web address in a browser.
 2. Sign in with the Super Admin email and the temporary password from the summary.
-3. A new server has no organization yet, so AgentZ opens **Welcome to AgentZ**. Choose **Create organization** and enter:
-   1. The organization's name.
-   2. The name of its first project.
-   3. **Personal projects**: **Off** (the default), **Everyone** or **Chosen people** (see [Personal projects](org-admin-guide.md#personal-projects)).
+3. A new server has no organization yet, so AgentZ opens **Welcome to AgentZ** ("Create your first organization to start adding people and agents."). Enter:
+   1. **Organization name**.
+   2. **First project name**.
+   3. Under **Personal projects**, choose **Off** (the default: "Everyone works in the organization's Projects."), **Everyone** ("Each person who joins gets their own Personal project.") or **Chosen people** (see [Personal projects](org-admin-guide.md#personal-projects)).
 
-   You become the organization's owner, and AgentZ opens its first project. Until you create one, you can still open the server-wide pages: **Platform defaults**, **Updates**, **App catalog** and **Users**.
+   Choose **Create organization**. You become the organization's owner, and AgentZ opens its first project. If it fails, you see "Could not create the organization".
+
+   Below the form, **Server settings** ("These server settings work before any organization exists.") links to **Users**, **Platform defaults**, **App catalog** and **Updates**. Other `/admin` pages show **Create an organization first** ("This page belongs to an organization. Server settings are on the setup page.") with a **Create organization** button.
 4. Open the account menu (your initial at the bottom of the sidebar) and choose **Settings → General → Security → Change password** to set your own password.
 5. Open `https://<your address>/admin` to reach the Super Admin tools. This page has no link in the menus; only accounts listed as Super Admins can open it. See the [Super Admin guide](super-admin-guide.md).
+
 AgentZ doesn't ask for a model key when you first sign in. On a new server, **Settings → Platform defaults** shows "Connect this server's Models, Voice and Memory here." You can connect the server's own connections there for organizations to fall back to, but the usual next step is to create an organization and connect its models (below).
 
 ![Platform defaults with Connect this server's Models, Voice and Memory here.](images/install/platform-defaults-setup.png)
@@ -76,9 +79,12 @@ If you sign in to the Android app before any organization exists, it shows **Fin
 
 On older servers, the Super Admin's first sign-in created a personal organization with an assistant called Chief. You can remove it once your real organizations are set up:
 
-1. Make sure you are a member of another organization's project.
-2. In **Settings**, choose **Remove my empty Personal organization** and confirm.
-3. AgentZ makes the other organization's project your default and deletes the personal organization. It refuses if anything besides Chief and departments was made there, and lists what is in the way.
+1. Create another organization first, if you haven't (see [First steps](#first-steps)).
+2. Open **Settings → Users**. Under **Organizations**, find **Remove my empty Personal organization** ("The organization made when you signed up. Your default becomes another organization's Project.") and choose **Remove**.
+3. **Remove your Personal organization?** says "Nothing was made there besides Chief and departments. They are deleted with it. This can't be undone." Choose **Remove organization**.
+4. You see "Your Personal organization was removed." and your default becomes another organization's project.
+
+If the organization can't be removed, the row says **It stays because:** and the reason, for example "Create another organization first, so you have somewhere to go.", "You chatted there." or "It has agents besides Chief."
 
 The removal is recorded in the audit log.
 
@@ -194,6 +200,6 @@ If the account name is not `agentz-installer`, set `AGENTZ_INSTALL_USER` when ru
 - **Settings → Updates shows a command instead of Update now**: the server was installed before in-app updates existed. Run `sudo bash /srv/agentz/install.sh --update` once.
 - **An update failed**: the page names the backup it took. Check the logs (below), then try again from Settings or run the update command on the server.
 - **A person cannot sign in with Microsoft or Google**: check that a Super Admin has allowed the organization's sign-in in `/admin/organizations`, and see [Troubleshooting](org-admin-guide.md#troubleshooting) in the Organization admin guide.
-- **Someone sees Waiting for access**: they signed in but aren't in an organization yet. Invite them or add them in the organization's **Settings → Organization → Members**. Only a Super Admin gets **Welcome to AgentZ**.
-- **Remove my empty Personal organization is refused**: something besides Chief and departments was made there. The message lists what; move or delete it first.
+- **Someone signs in but isn't in an organization yet**: only a Super Admin can create organizations. Invite them, or add them in the organization's **Settings → Organization → Members**. Only a Super Admin gets **Welcome to AgentZ**.
+- **Remove my empty Personal organization is refused**: the row says **It stays because:** and why, for example "Other people belong to it." or "It has files." Create another organization first, or move or delete what is listed. If removing fails for another reason, you see "Could not remove your Personal organization".
 - **Logs**: `cd /srv/agentz && docker compose -p agentz-prod logs --tail=80 api`
