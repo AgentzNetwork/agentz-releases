@@ -174,8 +174,8 @@ In an organization's projects, only a Super Admin creates, imports, duplicates, 
    ![An agent's title under its name on Android](images/super-admin/android-agent-title.png)
 
 5. Under **Settings**, set:
-   - **Model** and **Thinking** level. **Model** shows the organization's model, for example "Organization default (Grok 4.3)", unless you pick another.
-   - **Fallback models**: the models the agent uses when its main model is unavailable. By default it follows the organization's list, shown read-only, for example "Organization default (Claude Sonnet 5)". Choose **Customize** to set the agent's own list: up to 5 models from the same provider as the main model. Use **Add a fallback model**, reorder with **Move up** and **Move down**, and **Remove** a model. **Use organization default** goes back to the organization's list. Only a Super Admin sees **Customize**. Personal projects are unchanged.
+   - **Model** and **Thinking** level. **Model** shows the organization's model, for example "Organization default (Grok 4.3)", unless you pick another. **Organization default** is first; below it are every model the organization's key can use, with search, and **Enter model ID** for one that isn't listed.
+   - **Fallback models**: the models the agent uses when its main model is unavailable. By default it follows the organization's list, shown read-only, for example "Organization default (Claude Sonnet 5)". Choose **Customize** to set the agent's own list: up to 5 models from the same provider as the main model. Use **Add a fallback model**, which searches the same list of the key's models, reorder with **Move up** and **Move down**, and **Remove** a model. **Use organization default** goes back to the organization's list. Only a Super Admin sees **Customize**. Personal projects are unchanged.
    - **Notifications** for when it finishes or needs input.
    - **Own computer**: off uses the project's Team computer; on gives the agent a private computer.
    - **Instructions**: what the agent does and how. **Instruction history** lets you restore an earlier version.
@@ -215,7 +215,11 @@ Each organization has its own connections for **Memory**, **Voice**, **Models** 
 ### Connect a service
 
 1. Open **Settings → Organization** for the organization and choose **Services**. There is one card per service.
-2. On a card, choose **Connect**. Enter a **Label** and the **API key**. For models, also enter the **Main model** and the **Fallback models** (model IDs in order, separated by commas). The Models form names its **Provider**, OpenRouter, with the hint "Use an OpenRouter API key (sk-or-…) and OpenRouter model IDs, for example x-ai/grok-4.3." Then save.
+2. On a card, choose **Connect**. Enter a **Label** and the **API key**. The Models form names its **Provider**, OpenRouter, with the hint "Use an OpenRouter API key (sk-or-…) and OpenRouter model IDs, for example x-ai/grok-4.3." Then save.
+   - For models, pick the **Main model** from the list of models the key can use. Type to search; each model shows its provider, context length and price per million tokens. **Refresh** reloads the list, which is otherwise kept for an hour.
+   - **Fallback models**: add models from the same list, in the order they are tried, and reorder them.
+   - **Image** and **Video** models: the lists show only models that make images or video.
+   - If a model isn't listed, choose **Enter model ID** and type it.
    - For voice, after you enter an ElevenLabs API key, choose **Find voices** and pick one under **Voice** ("Choose a voice") instead of copying a **Voice ID**. The key is sent to the server for that one search. If it finds none, you see "This key has no voices. Enter a Voice ID instead."
 3. Choose **Test**. **Status** shows **Working**, **Failing** or **Not tested yet**, with when it was last tested.
 

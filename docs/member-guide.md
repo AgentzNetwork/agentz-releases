@@ -101,7 +101,7 @@ If an agent's main model is unavailable, a backup model may answer. That reply s
 
 ![Answered by fallback: Claude Sonnet 5, with the reason in a tooltip](images/member/reply-fallback-badge-tooltip.png)
 
-The Android app shows the same label under the reply. In an agent's **Chat settings**, under **Advanced**, **Fallback models** shows the agent's list read-only, for example "Organization default (Claude Sonnet 4.5)".
+The Android app shows the same label under the reply. In an agent's **Chat settings**, under **Advanced**, **Fallback models** shows the agent's list read-only, for example "Organization default (Claude Sonnet 4.5)". Where you can change an agent's model, such as in your Personal project, the Android model and fallback pickers list every model your organization's key can use, with search, after **Organization default**.
 
 ![Answered by fallback under a reply on Android](images/member/android-fallback-reply.png)
 
