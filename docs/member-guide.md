@@ -751,7 +751,7 @@ Only owners and admins can:
 - Change the shared order of agents in the sidebar. Your own sections and pins are yours to arrange. When you right-click an agent, you see **Mark as Unread**, **Snooze**, **Export chat** and **Delete all my private chats with** and the agent's name.
 - Invite people, change models for the organization, or add knowledge sources outside a workstream.
 
-Ask an admin (or, for agent setup, a Super Admin) for these. In **Settings**, members see **General**, **Projects**, **Models** (read-only: "Organization admins choose the models used here"), **Vault** (your Personal vault, with the Project and Organization vaults read-only), **Computers**, plus **Labs** when the server has optional features to try. Usage and plan limits are for admins.
+Ask an admin (or, for agent setup, a Super Admin) for these. In **Settings**, members see **General**, **Projects**, **Models** (read-only: "Organization admins choose the models used here"), **Vault** (your Personal vault, with the Project and Organization vaults read-only), **Computers**, plus **Labs** when the server has optional features to try. Plan limits are for admins. If your organization lets members see usage, **Settings → Usage** also shows requests and tokens by agent, either for your own chats, calls and runs or for every agent in your projects, and cost if your organization shows it. It doesn't show which models were used.
 
 ![Settings as a member](images/member/settings-member.png)
 

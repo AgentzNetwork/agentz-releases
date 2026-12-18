@@ -775,7 +775,7 @@ When something needs you, a notice appears at the top of **Archive**: files remo
 
 ## Review usage
 
-**Settings → Usage** shows runs, tokens and cost for everyone in your organization. Only owners, admins and Super Admins see it; members don't.
+**Settings → Usage** shows runs, tokens and cost for everyone in your organization. Owners, admins and Super Admins see the full breakdown. Members see only what you allow (see [Let members see usage](#let-members-see-usage)).
 
 1. Open **Settings → Usage**. Filter by **Project**, agent and **Model**, and pick a **Date range** (**Today**, **7 days**, **30 days** or **All time**).
 2. **Type** splits calls and cost into **Chat models**, **Images**, **Videos** and **Voice**. Voice counts each speech request, live transcription and phone call on your own voice key. Its cost shows as **—**: "Voice providers don't report cost, so totals exclude voice.", and the **Cost** total says **Excludes voice**.
@@ -784,6 +784,18 @@ When something needs you, a notice appears at the top of **Archive**: files remo
 ![Usage: totals, Type and Billed to](images/org-admin/usage.png)
 
 On Android, **Settings** shows a **Usage** summary. For the full breakdown, type `/` at the start of a message in an agent's chat and choose **Settings: Usage**, or use the web or Windows app.
+
+### Let members see usage
+
+Two organization settings decide what members see in **Settings → Usage**:
+
+- **Members can see usage**:
+  - **Off** (the default): members don't see usage.
+  - **Their own**: each member sees the usage of their own chats, calls and runs, by agent.
+  - **All agents**: members see totals for every agent in the projects they belong to. Totals never include other people's private chats.
+- **Show costs to members**: **Off** by default. Turn it on to add cost to what members see.
+
+Members see agent names, requests and tokens, and cost if it is shown, for a date range. They never see model or provider names, connection names or other people's names. Your own view doesn't change.
 
 ## Troubleshooting
 

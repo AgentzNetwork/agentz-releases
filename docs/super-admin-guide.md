@@ -370,7 +370,7 @@ The Knowledge Agent reads the documents and websites an organization adds as kno
 2. Under **Settings**:
    1. **Knowledge Agent on** turns it on or off for the whole server.
    2. Turn **Microsoft 365**, **Website** and **Google Drive** on or off to choose which kinds of source organizations can add.
-3. **Model**: enter a model as `provider/model`, or leave it empty to use this server's default model.
+3. **Model**: choose a model from the searchable list, as for an organization's **Models**, or leave it empty to use this server's default model.
 4. **Instructions**: text added to the Knowledge Agent's built-in instructions for every build, for example your house style for summaries.
 5. **Tools agents get**: choose which knowledge tools the organizations' agents receive, such as **Search knowledge** and **Open an item**.
 6. **Limits**: the ceilings for files, MB per file and tokens per build on this server, and **Defaults for new sources**.
