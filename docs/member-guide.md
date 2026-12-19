@@ -671,9 +671,9 @@ The bar above the tickets narrows what you see. Combine as many filters as you l
 - **Status**, **Priority** and **Type**.
 - Dates: **Any time**, **Today**, **Last 7 days**, **Last 30 days** or **Custom** (with **From** and **To**). Once you pick a range, choose **Created** or **Updated** next to it.
 
-A filter with one value reads, for example, **Type: Bug**; with more, it shows how many. The count at the right says how many tickets match, for example **3 tickets**. **Clear filters** removes them all; with no matches you see "No matching tickets" and a **Clear filters** button.
+A filter with one value reads, for example, **Type: Bug**; with more, it shows how many, such as **Workstream** 2. The count at the right says how many tickets match, for example **3 tickets**. **Clear filters** removes them all; with no matches you see "No matching tickets" and a **Clear filters** button.
 
-![Filters on the Board: Assigned agent: Planner, Type: Bug and Last 7 days](images/member/board-filters.png)
+![The Board in Table view filtered by two workstreams and two types, with the Workstream column](images/member/board-filters.png)
 
 AgentZ remembers your filters for each organization, and a workstream's board keeps its own. The filters are also in the page's link, so you can send a colleague a filtered view.
 
@@ -681,7 +681,13 @@ On a narrow window, the filters fold behind **Filters**, which shows how many ar
 
 ![The filters open on a narrow window, Filters (2)](images/member/board-filters-narrow.png)
 
-Tickets in a private workstream you're not a member of don't appear on the Board at all, and aren't counted. If you join the workstream, you see its tickets, including earlier ones. If you leave or are removed, you no longer see them, even those you opened. Organization owners, admins and Super Admins see every ticket.
+Tickets in a private workstream you're not a member of don't appear anywhere: not on the Board, in search or in the counts, and your agents don't see them either. If you join the workstream, you see its tickets, including earlier ones. If you leave or are removed, you no longer see them, even those you opened. Organization owners, admins and Super Admins see every ticket.
+
+### A workstream's board
+
+A workstream's **Board** tab shows only that workstream's tickets, with the same filters except **Workstream**. Add a ticket from the row at the top: type it in **Add a task to this workstream…**, pick one of your agents and choose **Add task**. **Kanban** or **Table** sits in the same row, and the table has the same batch archive. **Open full Board** opens the project's main Board, already filtered to this workstream.
+
+![A workstream's board in Table view, with one ticket selected](images/member/workstream-board.png)
 
 ### Archive tickets
 
@@ -696,7 +702,7 @@ To archive several at once:
 3. In the bar that shows, for example, **3 selected**, choose **Archive** (**Unarchive** in **Archived**). **Clear** drops the selection.
 4. Confirm with **Archive** in **Archive 3 tickets?** ("Archived tickets leave the board. You can restore them from Archived.").
 
-![Three tickets selected in the table, with Archive and Clear](images/member/board-batch-selected.png)
+![Four tickets selected in the table, with Archive and Clear](images/member/board-batch-selected.png)
 
 ![Archive 3 tickets?](images/member/board-batch-archive-confirm.png)
 
