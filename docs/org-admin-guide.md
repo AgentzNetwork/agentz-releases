@@ -654,6 +654,16 @@ Each project has an Artifacts library (the files icon in the left rail). Only ad
 
 ![Manage folders](images/org-admin/artifact-folders.png)
 
+### Assign artifacts to agents
+
+**Assigned Artifacts & Resources** at the top of **Artifacts** lists links and files your agents should use, with the count in its heading, for example **Assigned Artifacts & Resources (8)**.
+
+1. Choose **Add artifact**, or **Change who it's assigned to** on an existing one.
+2. Under **Assign to**, choose **Entire organization**, **Department**, **Project**, **Group chat** or **Specific bot** (an agent).
+3. For **Department**, pick one of the project's departments under **Department**. They are the ones in **Settings → Departments**. Agents in that department use the artifact. With none set, it says "No departments exist in this project yet."
+
+On a narrow screen or a small Windows window, the whole page scrolls, and you can fold **Assigned Artifacts & Resources** behind its heading. AgentZ remembers your choice.
+
 ### The organization library
 
 The organization library ("Shared with every Project in" your organization's name) is open to members of every project, from **Organization** in the account menu. Its files show in search marked **Organization**, and every agent in the organization can read them. It is never visible to another organization.

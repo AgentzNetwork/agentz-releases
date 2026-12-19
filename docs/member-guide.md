@@ -711,9 +711,9 @@ You only see apps that work. If **Apps** is empty ("None yet."), ask your admin 
 
 ![The Connect apps picker with Built-in and Composio badges](images/member/connect-apps-source-badges.png)
 
-On Android, open **More → Integrations**. Apps your organization installed are under **Installed by your organization**. Under **Apps**, each app has the same lines, with **Connect** or **Disconnect**. With no apps, it shows **No apps yet**.
+On Android, open **More → Integrations**. Apps your organization installed are under **Installed by your organization**. Under **Apps**, each app has the same lines, with **Connect** or **Disconnect**. With no apps, it shows **No apps yet**. Each app has the same source badge as on the web.
 
-![Integrations on Android: Issue tracker on the organization's account with Connect, and Team wiki on your own account with Disconnect](images/member/android-member-apps.png)
+![Aoife's Integrations on Android in the Sales project: the organization's Issue tracker and her own Team wiki, each marked MCP server](images/member/android-member-apps.png)
 
 ## Share an app account with chosen people
 
