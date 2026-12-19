@@ -128,6 +128,10 @@ Each time you open a restricted chat you aren't listed in, the audit log records
 
 Super Admins have the same page as organization admins at **Admin → Conversations**, with an extra organization filter: pick an organization and a member, then filter by **Agent**, **From** and **To**. Chats open read-only, and each one you open is recorded in the audit log. See "Read a member's private chats" in the [Organization admin guide](org-admin-guide.md).
 
+## Boards
+
+On any organization's project Boards you can do what its owners and admins do: you see every ticket, including those in private workstreams, you can archive and restore any ticket, and you can set a project's ticket prefix before its first ticket. You can also change the organization's **Who can archive tickets** setting in **Settings → Organization**. See [Board](org-admin-guide.md#board) in the Org admin guide.
+
 ## Manage users
 
 1. Open **Settings → Users** ("Every account on this server."). It shows the same list as **/admin → Users**.

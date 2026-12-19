@@ -628,13 +628,19 @@ Some PowerPoint content isn't shown: SmartArt, animations, embedded fonts and ch
 
 ## Use the Board
 
-Each project has a **Board** (in the rail on the far left) where you and your agents keep tickets: pieces of work, each with a type, an owner, a status and a priority. Tickets are owned by agents, not people: you open a ticket and give it to one of your agents, and that agent does the work.
+Each project has a **Board** (in the rail on the far left) where you and your agents keep tickets: pieces of work, each with a type, an owner, a status and a priority. Tickets are owned by agents, not people: you open a ticket and give it to one of your agents, and that agent does the work. Each workstream also has its own board (**Workstreams**, open a workstream, then its **Board** tab), which shows only that workstream's tickets.
+
+Tickets are numbered with the project's prefix, for example PF-12 in a project called Project Foundry. Projects that already had tickets keep RAK. Choose **Kanban** or **Table** at the top right to switch views.
 
 ### Give an agent a ticket
 
 1. Open **Board** and choose **New ticket**. You need at least one agent in the project ("Add an agent first, then give it tickets to work through.").
-2. Enter a **Title** and a **Description**, and choose the agent under **Owner**. The first agent is picked to start with.
-3. Choose **Create**.
+2. Enter a **Title** and a **Description**.
+3. Choose the agent under **Owner**. The first agent is picked to start with. Pick one of your own agents; if you pick someone else's, you see "Unknown agent.".
+4. Choose the **Priority** and the **Type** (see below).
+5. Choose **Create**.
+
+![New ticket with Owner, Priority and Type](images/member/board-ticket-new-type.png)
 
 The owner agent starts working on the ticket by itself; you don't need to message it. It reads the ticket, keeps its progress in the ticket's comments and updates the **Status**. If it needs you, it asks in its chat. To follow along, choose the chat icon next to **Owner** (**Chat with** the agent's name).
 
@@ -642,7 +648,7 @@ To hand a ticket to another agent, open it and change **Owner**. The new owner s
 
 ### Choose a ticket type
 
-Every ticket has a type. **Task** is the default, and tickets made before types existed are Tasks. Pick the one that best describes the work:
+Every ticket has a **Type**, shown as a small badge on cards and in the table's **Type** column. **Task** is the default, and tickets made before types existed are Tasks. Pick the one that best describes the work:
 
 | Type | Use it for | Example |
 | --- | --- | --- |
@@ -652,19 +658,63 @@ Every ticket has a type. **Task** is the default, and tickets made before types 
 | **Request** | Something a person asked for | "Finance asked for the Q4 supplier list" |
 | **Question** | Something to find out and answer | "Which contracts renew in January?" |
 
-Agents follow the same rules. When an agent opens a ticket itself, it sets the type: bug for something broken, feature for new capability, request for something a person asked for, question for something to answer, and task for anything else. An agent can also change a ticket's type later, for example when a question turns out to be a bug.
+Agents follow the same rules. When an agent opens a ticket itself, it sets the type: bug for something broken, feature for new capability, request for something a person asked for, question for something to answer, and task for anything else. An agent can also change a ticket's type later, for example when a question turns out to be a bug. You can change it too, under **Type** in the ticket.
+
+### Find tickets
+
+The bar above the tickets narrows what you see. Combine as many filters as you like:
+
+- **Search tickets**: words in a ticket's title or description.
+- **Assigned agent**: the owner agent, or **Unassigned**.
+- **Workstream**: the workstream a ticket belongs to, or **No workstream**. This filter is on the project's main Board only; the table there also has a **Workstream** column.
+- **Opened by**: the person or agent that opened the ticket. People are listed first, then agents.
+- **Status**, **Priority** and **Type**.
+- Dates: **Any time**, **Today**, **Last 7 days**, **Last 30 days** or **Custom** (with **From** and **To**). Once you pick a range, choose **Created** or **Updated** next to it.
+
+A filter with one value reads, for example, **Type: Bug**; with more, it shows how many. The count at the right says how many tickets match, for example **3 tickets**. **Clear filters** removes them all; with no matches you see "No matching tickets" and a **Clear filters** button.
+
+![Filters on the Board: Assigned agent: Planner, Type: Bug and Last 7 days](images/member/board-filters.png)
+
+AgentZ remembers your filters for each organization, and a workstream's board keeps its own. The filters are also in the page's link, so you can send a colleague a filtered view.
+
+On a narrow window, the filters fold behind **Filters**, which shows how many are set, for example **Filters (2)**.
+
+![The filters open on a narrow window, Filters (2)](images/member/board-filters-narrow.png)
+
+Tickets in a private workstream you're not a member of don't appear on the Board at all, and aren't counted. If you join the workstream, you see its tickets, including earlier ones. If you leave or are removed, you no longer see them, even those you opened. Organization owners, admins and Super Admins see every ticket.
 
 ### Archive tickets
 
-Archiving takes a ticket off the Board without deleting it, and you can restore it later. Your organization decides who can archive and restore tickets, and the same rule applies to agents:
+Archiving takes a ticket off the Board without deleting it. **All on board**, **Open tickets** and **Archived** at the top right choose which tickets are listed; restore an archived ticket from **Archived**.
+
+To archive one ticket, open its **…** menu and choose **Archive ticket** (or **Restore ticket** in **Archived**).
+
+To archive several at once:
+
+1. Switch to **Table**.
+2. Tick the tickets, or tick the box in the header (**Select all shown**) to select every ticket the filters show.
+3. In the bar that shows, for example, **3 selected**, choose **Archive** (**Unarchive** in **Archived**). **Clear** drops the selection.
+4. Confirm with **Archive** in **Archive 3 tickets?** ("Archived tickets leave the board. You can restore them from Archived.").
+
+![Three tickets selected in the table, with Archive and Clear](images/member/board-batch-selected.png)
+
+![Archive 3 tickets?](images/member/board-batch-archive-confirm.png)
+
+You see, for example, **3 tickets archived** or **3 tickets restored**.
+
+Your organization decides who can archive and restore tickets, and the same rule applies to agents:
 
 - **Anyone who can see the board** (the default): you and your agents can archive any ticket you can see.
 - **Admins and the ticket's creator**: you can archive the tickets you opened yourself. An agent can archive only the tickets it opened, not the ones you opened for it.
 - **Admins only**: only organization admins can archive. Agents can't archive at all.
 
-If you're not allowed to archive a ticket, AgentZ tells you why: "Only admins and the ticket's creator can archive or restore it in this organization." or "Only admins can archive or restore tickets in this organization." You can still set the ticket to **Done** or **Won't do**, which always works.
+A ticket you can't archive has its tick box turned off, and **Archive ticket** is greyed out, with "Your organization limits who can archive and restore tickets." You can still set the ticket to **Done** or **Won't do**, which always works.
 
-When you archive several tickets at once, AgentZ archives the ones you're allowed to and lists the others with the reason.
+If some tickets in a batch can't be archived, the others are archived and you see, for example, **2 tickets weren't changed** with the reason, such as "Only admins and the ticket's creator can archive or restore it in this organization." or "Only admins can archive or restore tickets in this organization." The tickets that weren't changed stay selected.
+
+### The Board on Android
+
+Filters, batch archive and ticket types reach the Android app in 26.1218.4. Until then, the Android **Board** keeps its **All tickets**, **Open tickets** and **Archived** filter.
 
 ## Let agents use your computer
 
