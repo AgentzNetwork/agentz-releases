@@ -284,6 +284,7 @@ Which address people sign in on depends on whether your organization's custom do
 | Passwords and passkeys | On the main address | Still on the main address. Passkeys work only there. |
 | Members in a browser | The main address | Your domain |
 | Windows app | Server address: the main address | Your domain. If someone enters their email on the main address, the app adds your domain as a saved server and signs in there. |
+| Android app | Server address: the main address | Microsoft or Google sign-in opens on your domain, whichever address the app uses. |
 
 Add the domain's redirect URI to your Entra app or Google OAuth client while the domain is still being set up, so sign-in keeps working when it goes live. Owners and Super Admins with a password can always sign in on the main address.
 

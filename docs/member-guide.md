@@ -59,7 +59,7 @@ Your admin shares download links, usually `https://<your address>/downloads/Agen
 
 1. Download **agentz.apk** on your phone and open it. Allow installing from this source if Android asks.
 2. On the sign-in screen, tap **Use a custom server** and enter your organization's address (its own domain, if it has one).
-3. Sign in as on the web.
+3. Sign in as on the web. If your organization's own domain is live, Microsoft or Google sign-in opens on that domain, even if you entered the main address; the app stays on the address you entered.
 
 The bar at the bottom of the Android app has **Home**, **Chats**, **Artifacts**, **Board** and **More**. The badge on **Home** counts what needs you. Your agents are rows in **Chats**. **More** holds your profile, **Workstreams**, **Board**, **Integrations**, **Skills**, **Artifacts** and Pages shared with you, then settings such as **General** and **Models**, **Computers**, **This phone** and the organization switcher.
 
@@ -706,6 +706,10 @@ Your own skills, tool servers, installed tools and their sign-ins, your personal
 You only see apps that work. If **Apps** is empty ("None yet."), ask your admin to add apps.
 
 ![Connected apps: GitHub on the organization's account, Linear to connect, Notion on your own account](images/member/connected-apps-rows.png)
+
+On Android, open **More → Integrations**. Under **Installed by your organization** and **Apps**, each app has the same lines, with **Connect** or **Disconnect**. With no apps, it shows **No apps yet**.
+
+![Integrations on Android: Issue tracker on the organization's account with Connect, and Team wiki on your own account with Disconnect](images/member/android-member-apps.png)
 
 ## Share an app account with chosen people
 
