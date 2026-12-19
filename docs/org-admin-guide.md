@@ -744,9 +744,9 @@ For people who aren't allowed, the ticket's tick box is turned off and **Archive
 
 ### Set a project's ticket prefix
 
-Each project's Board numbers its tickets with a prefix taken from the project's name: Project Foundry gets PF, so its tickets are PF-1, PF-2 and so on, and Sales gets SAL. If the organization already uses that prefix, the next number is added, for example PF2. Projects that already had tickets keep RAK.
+Each new project's Board numbers its tickets with a prefix taken from the project's name. A name of several words takes the initials (Customer Support gets CS, so its tickets are CS-1, CS-2 and so on), and a single word takes its first three letters (Marketing gets MAR). If the organization already uses that prefix, 2, 3 and so on are added, for example CS2. Projects that already had tickets keep their prefix, for example RAK.
 
-To change it, open the project's **Board**, choose the gear button (**Board settings**) at the right of the header, edit **Ticket prefix** ("2 to 6 letters or digits, starting with a letter.") and choose **Save**. Only owners and admins can change it, and only before the board's first ticket. After that it shows "The prefix can't change once tickets exist."; members on an empty board see "Only admins can change the prefix."
+To change it, open the project's **Board**, choose the gear button (**Board settings**) at the right of the header, edit **Ticket prefix** ("2 to 6 letters or digits, starting with a letter.") and choose **Save**. Only owners, admins and Super Admins can change it, and only before the board's first ticket. After that it shows "The prefix can't change once tickets exist."; members on an empty board see "Only admins can change the prefix."
 
 ## Workstreams
 
