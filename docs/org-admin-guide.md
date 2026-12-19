@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1218.2.
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1218.3.
 
 ## Who it's for
 
@@ -155,12 +155,11 @@ People sign in with their Microsoft 365 account, and AgentZ keeps the member lis
 
 ### Register the app in Entra
 
-1. In AgentZ, open **Settings → Organization → Sign-in** and choose **Set up** next to **Microsoft Entra ID**. Copy the **Redirect URI** shown at the top (it ends in `/api/auth/callback/entra`).
+1. In AgentZ, open **Settings → Organization → Sign-in** and choose **Set up** next to **Microsoft Entra ID**. Copy the **Redirect URI** shown at the top (it ends in `/api/auth/callback/entra`). If your organization's custom domain is live, it is on that domain; see [Custom domain or the server's main address](#custom-domain-or-the-servers-main-address).
 2. Sign in to the [Microsoft Entra admin center](https://entra.microsoft.com) as an admin.
 3. Open **Identity → Applications → App registrations** and choose **New registration**.
 4. Enter a name, for example `AgentZ`. Under **Supported account types**, choose **Accounts in this organizational directory only**.
 5. Under **Redirect URI**, choose **Web** and paste the redirect URI from step 1. Choose **Register**. The web app, the Windows app and the Android app all use this one address.
-   If your organization has its own domain (see [Use your organization's own domain](#use-your-organizations-own-domain)), AgentZ also shows **Redirect URI on** your domain ("People who open your domain sign in through this one."). In the app's **Authentication** page, add it as a second **Web** redirect URI.
 6. Open **API permissions → Add a permission → Microsoft Graph → Application permissions** and add **User.Read.All**. If you will limit sign-in to groups or map groups to projects, also add **GroupMember.Read.All**. Choose **Grant admin consent** and confirm.
 7. Open **Token configuration → Add optional claim**, choose **ID**, tick **email** and **xms_edov**, and choose **Add**.
 8. Open **Certificates & secrets → Client secrets → New client secret**, choose an expiry and **Add**. Copy the secret's **Value** now; Entra shows it only once.
@@ -183,10 +182,10 @@ If you later change the tenant ID, client ID or email domains, the approval ends
 
 ## Set up Google Workspace sign-in
 
-1. In AgentZ, open **Settings → Organization → Sign-in** and choose **Set up** next to **Google Workspace**. Copy the **Sign-in redirect URI** and the **Directory redirect URI**. With your own domain, also copy **Sign-in redirect URI on** your domain.
+1. In AgentZ, open **Settings → Organization → Sign-in** and choose **Set up** next to **Google Workspace**. Copy the **Sign-in redirect URI** and the **Directory redirect URI**. With a live custom domain, the **Sign-in redirect URI** is on your domain and the **Directory redirect URI** stays on the server's main address.
 2. In the [Google Cloud console](https://console.cloud.google.com), pick or create a project, open **APIs & Services → Library** and enable **Admin SDK API**.
 3. Open **OAuth consent screen**, choose **Internal**, and fill in the app name and support email.
-4. Open **Credentials → Create credentials → OAuth client ID**, choose **Web application**, and add the redirect URIs under **Authorized redirect URIs** (two, or three with your own domain). Choose **Create** and copy the **Client ID** and **Client secret**. Use a new client for this, not one used for Google Drive.
+4. Open **Credentials → Create credentials → OAuth client ID**, choose **Web application**, and add the redirect URIs under **Authorized redirect URIs** (two, or three while a custom domain is saved but not live yet). Choose **Create** and copy the **Client ID** and **Client secret**. Use a new client for this, not one used for Google Drive.
 5. In the [Google Admin console](https://admin.google.com), open **Account → Account settings** and copy the **Customer ID**.
 6. In AgentZ, enter the **Customer ID**, **Client ID**, **Client secret** and **Email domains**. Optionally list group email addresses under **Only these groups can sign in**, choose the **Project for new people**, and map groups under **Groups that choose a project**. Choose **Save**.
 7. Choose **Connect directory** and sign in as a Workspace admin. AgentZ asks only for read-only access to users, group members and domains.
@@ -198,13 +197,21 @@ Once sign-in is allowed:
 
 1. Open **Settings → Organization → Sign-in**. Each provider (**Microsoft Entra ID**, **Google Workspace**) has its own heading, starting with its **Sign-in** row. It shows **Last sync**, with its result (for example "2 added, 1 updated, 1 disabled, 1 removed", or **Not synced yet**), and **Next sync**. The sync runs once a day.
 2. To sync at once, choose **Sync now** on the **Last sync** row. It reads **Syncing** while it runs, and **Sync finished** shows the result when it is done. One sync runs at a time, at most once a minute per provider.
-3. Under **People**, see everyone the providers manage. Each person shows their email, when they were synced, and **Last signed in** with the date and time, or **Never signed in**. The status reads **Active**, **Pending** (not signed in yet), **Disabled** or **Removed**; the source (Entra or Google) is added only when the list mixes both.
+3. Under **People**, see everyone the providers manage. Each person shows their email, when they were synced, and **Last signed in** with the date and time, or **Never signed in**. The status reads **Active**, **Pending** (allowed but not signed in yet), **Disabled** or **Removed**. While **Need approval** is on, someone not allowed yet reads **Waiting**, and someone turned away reads **Denied**, whatever the provider says. The source (Entra or Google) is added only when the list mixes both.
 4. To find someone, type a name, email, status or group ID in **Search people**, or choose a filter: **Everyone**, **Active**, **Disabled**, **Removed** or **Never signed in**. A row matched by group shows **Group** and the group's name. If nothing matches, choose **Clear filters**.
 5. Optional: turn on **Require Microsoft sign-in for** your domain (or Google) so people on that domain cannot use a password. The owner and Super Admins can still use their password.
 
 ![Sign-in: Last sync with Sync now, Next sync and Require Microsoft sign-in](images/org-admin/sign-in-configured.png)
 
 ![People synced from Entra, with search, the status filter and last sign-in](images/org-admin/sign-in-people.png)
+
+While people from your directory haven't signed in yet, **Members** and each project's members show a note, for example "136 people from Entra haven't signed in yet." Choose **See Sign-in → People** to open **People** filtered to **Never signed in**. On Android, the note is in **Organization → Members**; tap it for the same list. Only owners and admins see the note, and it goes once everyone has signed in.
+
+![Members with the note about people from Entra who haven't signed in yet](images/org-admin/members-directory-note.png)
+
+![A project's members with the same note](images/org-admin/project-members-directory-note.png)
+
+![People filtered to Never signed in](images/org-admin/sign-in-people-never.png)
 
 A person who is removed or disabled in Entra or Google is removed from the organization through the normal removal process. Only people the sync added are removed by it.
 
@@ -242,17 +249,21 @@ On Android, **Organization → Sign-in** has the same **When someone new joins**
 
 ## Use your organization's own domain
 
-Your organization can have its own web address, for example `ai.contoso.com`. Sign-in, invitations, notifications, public links and the apps then use it. The server's main address keeps working for everyone, so existing links don't break.
+Your organization can have its own web address, for example `ai.contoso.com`. Sign-in, invitations, notifications, public links and the apps then use it. Microsoft and Google sign-in then work only on your domain. The server's main address keeps working for links, passwords and passkeys, so existing links don't break.
 
 1. Ask your IT team to point the domain's DNS `A` record at the AgentZ server. HTTPS is issued automatically the first time the domain is opened.
 2. In AgentZ, open **Settings → Organization → Custom domain**.
-3. Enter the **Custom hostname**, for example `ai.contoso.com`, and choose **Apply to Caddy**. The result appears below, for example "ai.contoso.com points to this server and HTTPS is ready." The callback addresses on the **Microsoft 365** page change to the new domain. To stop using the domain, choose **Remove domain**.
-4. In **Settings → Organization → Sign-in**, open each provider's setup and add the extra redirect address it shows (**Redirect URI on** your domain for Entra, **Sign-in redirect URI on** your domain for Google) to your Entra app or Google OAuth client. Without it, the provider refuses sign-in on your domain.
-5. Tell members to use the new address in the browser and as the server address in the Windows and Android apps.
+3. Enter the **Custom hostname**, for example `ai.contoso.com`, and choose **Apply to Caddy**. The result appears below. Once DNS, HTTPS and the page all work, it reads "Active: https://ai.contoso.com is live with automatic HTTPS via Caddy." The callback addresses on the **Microsoft 365** page change to the new domain. The domain opens AgentZ as soon as it is saved; the server needs no change. To stop using the domain, choose **Remove domain**.
+4. In **Settings → Organization → Sign-in**, open each provider's setup and add your domain's redirect URI to your Entra app or Google OAuth client, before the domain is live:
+   1. While the domain is saved but not live yet, sign-in stays on the server's main address. Setup shows the main address's URI plus **Redirect URI on** your domain (Entra: "Add both as Web redirect URIs in the Entra app registration.") or **Sign-in redirect URI on** your domain (Google: "Add all three as Authorized redirect URIs of the OAuth client in Google Cloud."), and the note "Sign-in moves to" your domain "once it's live." Add them all.
+   2. Once the domain shows **Active**, Microsoft and Google sign-in move to it. Setup shows only the URI on your domain, with "People sign in with Microsoft only on" your domain (or "with Google") ". The server's main address sends them there." Google's **Directory redirect URI** stays on the main address.
+   If a live domain stops answering, sign-in goes back to the main address until it is live again.
+
+   ![Entra setup for a live domain: one Redirect URI on ai.acme.example, and the note that people sign in with Microsoft only there](images/org-admin/entra-domain-only.png)
+
+5. Tell members to use the new address in the browser and as the server address in the apps. Members who enter their email on the main address are sent to your domain anyway.
 
 ![Settings, Organization, Custom domain](images/org-admin/custom-domain.png)
-
-![Entra setup with the extra redirect URI for the organization's domain](images/org-admin/entra-domain-redirect.png)
 
 On your domain:
 
@@ -260,6 +271,22 @@ On your domain:
 - Only your organization's links and sign-in open. A link from another organization shows **This link isn't available**, and people from another organization are sent to their own address.
 - Invitations, notification and push links, and emails for your organization use your domain.
 - Signing in on your domain doesn't sign people in on the server's main address, and the other way round.
+
+## Custom domain or the server's main address
+
+Which address people sign in on depends on whether your organization's custom domain is live: **Settings → Organization → Custom domain** shows **Active**. A domain that is saved but not live yet counts as no custom domain here.
+
+| | No live custom domain | Live custom domain (**Active**) |
+|---|---|---|
+| Microsoft or Google sign-in | On the server's main address | Only on your domain. On the main address, entering a work email and choosing **Continue** opens your domain's sign-in with the email filled in, then Microsoft or Google. |
+| Redirect URI for Entra | **Redirect URI** on the main address | **Redirect URI** on your domain |
+| Redirect URIs for Google | **Sign-in redirect URI** and **Directory redirect URI**, both on the main address | **Sign-in redirect URI** on your domain; **Directory redirect URI** still on the main address |
+| Passwords and passkeys | On the main address | Still on the main address. Passkeys work only there. |
+| Members in a browser | The main address | Your domain |
+| Windows app | Server address: the main address | Your domain. If someone enters their email on the main address, the app adds your domain as a saved server and signs in there. |
+| Android app | Server address: the main address | Microsoft or Google sign-in opens on your domain, whichever address the app uses. |
+
+Add the domain's redirect URI to your Entra app or Google OAuth client while the domain is still being set up, so sign-in keeps working when it goes live. Owners and Super Admins with a password can always sign in on the main address.
 
 Limits: passkeys work only on the server's main address, and after a domain is changed or removed the old one can keep working for up to a minute. To remove the domain, choose **Remove domain** on the same page.
 
@@ -541,23 +568,55 @@ On Android, **Vault** has the same **Personal**, **Project** and **Organization*
 ## Connect apps for members
 
 1. Choose **Connect apps** at the bottom of the sidebar, pick an app, set **Available to** to your organization, and connect it. Every member's agents can use it; members see it as **Organization** and cannot change or remove it.
-2. To let each member connect their own account instead, open **Settings → Organization → Apps and branding** and turn the app on under **Apps members connect themselves**.
-
+2. To let members connect their own accounts as well, or instead, add the app under **Apps members connect themselves** (see below).
 3. Members can also set **Available to** to **Chosen people** and share an account with some colleagues, optionally **Only in these projects** (see the member guide). Listed people can use the account but can't share or change it. Members can share their own MCP servers the same way, in **Settings → Integrations → MCP servers**.
 4. To limit one of the organization's MCP servers to some people, edit it in **Settings → Integrations → MCP servers** and set **Available to** to **Chosen people**. Its row then says **Narrowed to chosen people**. **Open to everyone** gives it back to the whole organization.
 
-To see every shared account, open **Settings → Organization → Shared connections** ("App connections and MCP servers people here shared with chosen people, and who can use them."). MCP servers are marked **MCP server**. Each row shows the app, who shared it (**Shared by** and a name), the people, the projects (**Only in:** and their names, or **In every project**) and when it was last used. An organization connection limited this way says **Organization, narrowed to chosen people**.
+To see every shared account, open **Settings → Organization → Shared connections** ("App connections and MCP servers people here shared with chosen people, and who can use them."). Each row has the same source badge: the apps catalog's name, **Built-in** or **MCP server**. Each row shows the app, who shared it (**Shared by** and a name), the people, the projects (**Only in:** and their names, or **In every project**) and when it was last used. An organization connection limited this way says **Organization, narrowed to chosen people**.
 
 1. Choose **Edit people** on a row, change the ticks under **People** or **Only in these projects**, and choose **Save**. The note reads "Organization admins can change the list."
 2. Choose **Remove sharing** to make a member's account or server theirs only again. Only the member can reconnect or remove the account or server itself; for an organization's server, an admin can.
 
 If nothing is shared, the page says "No one has shared an app connection or MCP server with chosen people yet."
 
+![Shared connections with Composio, Built-in and MCP server badges](images/org-admin/shared-connections-source-badges.png)
+
 ![Shared connections with an MCP server shared by Aoife Byrne](images/org-admin/shared-connections-mcp-server.png)
 
 ![Edit people for a shared MCP server, with Stop sharing, Cancel and Save](images/org-admin/shared-connections-mcp-server-edit.png)
 
 ![Connect Gmail for chosen people, only in the Sales project](images/org-admin/chosen-people-projects.png)
+
+### Apps members connect themselves
+
+Before you start, apps must be set up on the server: the Super Admin enters the Composio key in the app catalog (see the [Super Admin guide](super-admin-guide.md#set-up-the-app-catalog)), and **Settings → Organization → Services → Apps (Composio)** shows your organization's apps account.
+
+1. Open **Settings → Organization → Apps and branding**. **Apps members connect themselves** starts empty: "No apps yet. Search below to add one."
+2. Type in **Search apps, or enter an https:// MCP server address**. Results come live from your apps catalog. Choose **Add** next to the app, or enter an `https://` MCP server address. Each app, in the list and in the results, has a badge for where it comes from: the apps catalog's name (for example **Composio**), **Built-in** for an AgentZ integration, or **MCP server** next to the server's address.
+3. Choose the app's mode:
+   - **Organization account only**: members' agents use the account you connected under **Connect apps**.
+   - **Members' own accounts only**: each member connects their own account.
+   - **Both: members' own first, organization's as fallback**: a member's agents use their own account when they have connected one, otherwise the organization's.
+4. To take an app off the list, choose **Remove**.
+
+If the organization's apps account isn't set up, a warning above the list reads **Connect Apps (Composio) in Services first**.
+
+![Apps members connect themselves, empty, with the warning to connect Apps (Composio) first](images/org-admin/member-apps-not-set-up.png)
+
+![Notion in Both mode, postiz marked Needs setup and Not in Composio, and a search for GitHub with Add, each with its source badge](images/org-admin/member-apps-search.png)
+
+![The mode menu for an app](images/org-admin/member-apps-modes.png)
+
+Only apps that can connect can be added. One that can't is refused with its reason, and an app already on the list that can't connect shows **Needs setup** with the reason on the line below:
+
+- **Needs an OAuth client ID**: the app needs its own sign-in setup.
+- **Not in** the provider, for example **Not in Composio**: the apps catalog doesn't offer it.
+- **Connect Apps (Composio) in Services first**: the organization's apps account isn't set up yet.
+- **Blocked by your server administrator**: the Super Admin has left it out of the server's catalog.
+
+Members only see apps that can connect. Apps you had turned on before 26.1218.3 keep working as they did: apps your organization had connected became **Organization account only** (even if that connection had expired; only a revoked one doesn't count), and apps you had turned on for members became **Members' own accounts only**. Any of them that can't connect shows **Needs setup** and is hidden from members.
+
+A member's own account is used only for their own requests, never for anyone else's. **Disconnect** removes only that member's connection.
 
 If the Super Admin gives your organization its own apps account (**Apps (Composio)** in **Settings → Organization → Services**), members' app connections are made in that account and work only in your organization. After a switch, members see "Reconnect needed (organization changed its app account)" on the app's page and connect again. You see the card read-only.
 
@@ -594,6 +653,16 @@ Each project has an Artifacts library (the files icon in the left rail). Only ad
 5. Use **Filter by folder** to show one folder.
 
 ![Manage folders](images/org-admin/artifact-folders.png)
+
+### Assign artifacts to agents
+
+**Assigned Artifacts & Resources** at the top of **Artifacts** lists links and files your agents should use, with the count in its heading, for example **Assigned Artifacts & Resources (8)**.
+
+1. Choose **Add artifact**, or **Change who it's assigned to** on an existing one.
+2. Under **Assign to**, choose **Entire organization**, **Department**, **Project**, **Group chat** or **Specific bot** (an agent).
+3. For **Department**, pick one of the project's departments under **Department**. They are the ones in **Settings → Departments**. Agents in that department use the artifact. With none set, it says "No departments exist in this project yet."
+
+On a narrow screen or a small Windows window, the whole page scrolls, and you can fold **Assigned Artifacts & Resources** behind its heading. AgentZ remembers your choice.
 
 ### The organization library
 
@@ -846,12 +915,18 @@ Members never see model or provider names, key or connection names, or other peo
 - **A member's call to an agent's phone number is in External calls, not their private chat**: this is a known limit. Calls to a phone number (DDI) always go to the agent's **External calls**, because members have no phone numbers in AgentZ to match. Teams calls from members follow **Teams and phone calls go to**.
 - **The Sign-in page says a personal organization cannot use organization sign-in**: sign-in works only in an organization created for a company or team. Ask your Super Admin to create one.
 - **People cannot sign in after setup**: check that the Super Admin has allowed it, that their email domain is listed, and, if you limit sign-in to groups, that they are in one of them. Use **Test sign-in**.
+- **Microsoft sign-in shows an error**: the sign-in page says why, without naming the check that failed. Your server's logs record the exact reason.
+  - "Your Microsoft account isn't allowed for this organization. Sign in with your work account, or ask your admin.": they used a guest or personal account, their email domain isn't listed, or Entra has them disabled, removed or outside the allowed groups.
+  - "Sign-in with Microsoft isn't set up correctly. Ask your admin to run Test sign-in.": check the tenant ID, client ID and secret, and the permissions, with **Test sign-in**.
+  - "That sign-in expired. Start again.": they took too long or used an old sign-in page. Ask them to start again.
 - **Sync now says "A sync ran less than a minute ago"**: each provider syncs at most once a minute. Wait a minute and try again. If it says a sync is already running, its result appears on the **Last sync** row when it finishes.
 - **The sync removed nobody, or someone is still listed**: a person is removed only when they are inactive in every provider that links them, and only if the sync added them.
 - **A member says the agent refused to change its setup**: that is expected. Make the change yourself in the agent panel, or make the person an admin.
 - **Auto approval is not available ("Add a model in Settings to use this.")**: choose an organization model as the **Approval model** in **Settings → Models**.
 - **Add or Move to folder is missing in Artifacts**: you are not an admin of that project, or the folder is locked to the Knowledge Agent.
-- **Sign-in fails only on your own domain**: add the provider's **Redirect URI on** your domain to the Entra app or Google OAuth client.
+- **Sign-in fails once your custom domain shows Active**: add the **Redirect URI** (Entra) or **Sign-in redirect URI** (Google) on your domain, as **Sign-in** shows it, to the Entra app or Google OAuth client.
+- **Someone sees "Your organization signs in with Microsoft or Google on its own address. Enter your email to continue there."**: they started Microsoft or Google sign-in on the main address. Ask them to enter their email and choose **Continue**, or to open your domain.
+- **Custom domain says "HTTPS works, but the web app at" your domain "answered" an error**: the server is older than 26.1218.3. Ask your Super Admin to update AgentZ.
 - **Your domain doesn't open, or shows a certificate error**: check the DNS `A` record points at the server, then open the domain again; HTTPS is issued on first use.
 - **Members see "Only organization admins can create public links." or "Your organization has turned off public links."**: check **Who can create public links** under **Apps and branding**.
 - **The Archive test fails while connecting or opening the folder**: check `Sites.Selected` has admin consent and the site was granted to the app with write access.

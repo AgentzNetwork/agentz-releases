@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1218.2.
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files and workstreams, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1218.3.
 
 ## Who it's for
 
@@ -32,7 +32,15 @@ After you accept an invite, the **Join** page can show the same notice with "You
 
 On first sign-in you land in your organization's project for new people, or the project your group belongs to.
 
-If your organization has its own address (for example `https://ai.contoso.com`), use that one. Its sign-in page reads **Sign in to** your organization's name and opens Microsoft or Google sign-in straight away, or offers **Continue with Microsoft**, **Continue with Google** and **Continue with email**. Signing in there doesn't sign you in on the server's main address.
+If your organization has its own address (for example `https://ai.contoso.com`), use that one. Once it is live, Microsoft and Google sign-in work only there: if you enter your email on the server's main address, AgentZ takes you to your organization's address with your email filled in. Passwords and passkeys still work on the main address. Its sign-in page reads **Sign in to** your organization's name and opens Microsoft or Google sign-in straight away, or offers **Continue with Microsoft**, **Continue with Google** and **Continue with email**. Signing in there doesn't sign you in on the server's main address.
+
+When Microsoft sign-in opens without your email, for example when your organization's address opens Microsoft sign-in straight away, Microsoft asks which account to use. Choose your work account, not a personal or guest one.
+
+If sign-in with Microsoft fails, the sign-in page says why:
+
+- "Your Microsoft account isn't allowed for this organization. Sign in with your work account, or ask your admin.": sign in again with your work account. If that's what you used, ask your admin.
+- "Sign-in with Microsoft isn't set up correctly. Ask your admin to run Test sign-in.": tell your admin.
+- "That sign-in expired. Start again.": start signing in again.
 
 ![Sign-in on an organization's own domain](images/member/org-domain-sign-in.png)
 
@@ -45,13 +53,13 @@ Your admin shares download links, usually `https://<your address>/downloads/Agen
 1. Download and run **AgentZ-Setup.exe**.
 2. When the app asks which server to use, choose **Existing instance**.
 3. Enter your organization's address in **Server address** (its own domain, if it has one) and choose **Check connection**.
-4. Sign in as on the web.
+4. Sign in as on the web. If you entered the main address and your organization's own domain is live, the app adds that domain as a saved server and continues signing in there.
 
 ### Android
 
 1. Download **agentz.apk** on your phone and open it. Allow installing from this source if Android asks.
 2. On the sign-in screen, tap **Use a custom server** and enter your organization's address (its own domain, if it has one).
-3. Sign in as on the web.
+3. Sign in as on the web. If your organization's own domain is live, Microsoft or Google sign-in opens on that domain, even if you entered the main address; the app stays on the address you entered.
 
 The bar at the bottom of the Android app has **Home**, **Chats**, **Artifacts**, **Board** and **More**. The badge on **Home** counts what needs you. Your agents are rows in **Chats**. **More** holds your profile, **Workstreams**, **Board**, **Integrations**, **Skills**, **Artifacts** and Pages shared with you, then settings such as **General** and **Models**, **Computers**, **This phone** and the organization switcher.
 
@@ -686,6 +694,27 @@ Your own skills, tool servers, installed tools and their sign-ins, your personal
 4. In an organization shared with others, replies in team chats and knowledge building use the organization's models, not anyone's own key.
 5. In a personal project, a setting that lets members use the project owner's model keys still works. It doesn't apply in an organization's projects.
 
+## Connect your own app accounts
+
+1. Choose **Connect apps** at the bottom of the sidebar. In an organization project, **Connected apps** notes "Organization admins manage the apps shared in this project. You can connect your own account only for apps they opened to members." It lists any apps **Installed by your organization**, then **Apps**, with one row per app your organization offers.
+2. Each row shows how the app works for you:
+   - **Organization: Connected (shared)**: your organization's account is connected.
+   - **Your account:** with **Connect**, or with your account, for example `ada@northwind.test`, and **Disconnect**.
+   - "Your agents use your account." or "Your agents use the organization's account."
+3. Choose **Connect** and sign in to use your own account. **Disconnect** removes only your connection.
+
+Each app row has a small badge for where it comes from: the apps catalog's name (for example **Composio**), **Built-in** for an AgentZ integration, or **MCP server**. The **Connect apps** picker shows the same badges on apps whose source it knows.
+
+You only see apps that work. If **Apps** is empty ("None yet."), ask your admin to add apps.
+
+![Connected apps: GitHub (Composio) on the organization's account, Linear (MCP server) to connect, Notion (Built-in) on your own account](images/member/connected-apps-rows.png)
+
+![The Connect apps picker with Built-in and Composio badges](images/member/connect-apps-source-badges.png)
+
+On Android, open **More → Integrations**. Apps your organization installed are under **Installed by your organization**. Under **Apps**, each app has the same lines, with **Connect** or **Disconnect**. With no apps, it shows **No apps yet**. Each app has the same source badge as on the web.
+
+![Aoife's Integrations on Android in the Sales project: the organization's Issue tracker and her own Team wiki, each marked MCP server](images/member/android-member-apps.png)
+
 ## Share an app account with chosen people
 
 In an organization, you can let chosen colleagues use an app account you connect, such as your Gmail, for apps that support it, or an MCP server you added.
@@ -821,6 +850,7 @@ If your organization lets only a Super Admin set up agents in Personal projects,
 - **Sign-in on your organization's domain sends you somewhere else**: you are signed in with an account from another organization. Sign in with your work account there.
 - **An agent says "You don't have access to" an app "in this organization"**: the account was shared with chosen people and you aren't on the list, or it is limited to other projects. Ask the person who shared it to add you, or connect your own account.
 - **"Could not save who can use this server"**: the list of people for your MCP server wasn't saved. Check your connection and choose **Save** again.
+- **Connecting an app says "Apps aren't set up on this server yet. Ask your Super Admin."**: the server has no apps connection yet. Ask your Super Admin.
 - **An app account shows "Reconnect needed (organization changed its app account)"**: your organization moved to its own apps account, so your agents stop using that connection. Open the app from **Connect apps** and connect it again. Nothing was deleted.
 
   ![Reconnect needed on an app's page](images/member/apps-reconnect-needed.png)
