@@ -63,9 +63,7 @@ Your admin shares download links, usually `https://<your address>/downloads/Agen
 
 The bar at the bottom of the Android app has **Home**, **Chats**, **Artifacts**, **Board** and **More**. The badge on **Home** counts what needs you. Your agents are rows in **Chats**. **More** holds your profile, **Workstreams**, **Board**, **Integrations**, **Skills**, **Artifacts** and Pages shared with you, then settings such as **General** and **Models**, **Computers**, **This phone** and the organization switcher.
 
-On the Android **Board** tab, the chip at the top right filters the tickets: **All tickets**, **Open tickets** or **Archived**. An empty board says "No tickets yet"; with a filter on, "No matching tickets". Pull down to refresh.
-
-![The Board tab on Android with its filter open](images/member/android-board-filter.png)
+The Android **Board** tab has the same filters, ticket types and batch archive as the web; see [The Board on Android](#the-board-on-android).
 
 Both apps update themselves. The app may show your organization's own name and icon.
 
@@ -726,7 +724,25 @@ If some tickets in a batch can't be archived, the others are archived and you se
 
 ### The Board on Android
 
-Filters, batch archive and ticket types reach the Android app in 26.1218.4. Until then, the Android **Board** keeps its **All tickets**, **Open tickets** and **Archived** filter.
+From 26.1218.4, the Android **Board** tab works like the web Board:
+
+1. The chip at the top right chooses **All on board**, **Open tickets** or **Archived**. Pull down to refresh.
+2. Type in **Search tickets** to search titles and descriptions. The count under the toolbar shows how many tickets match, for example **6 tickets**.
+3. Tap **Filters** to open the filters sheet. It has the same groups as the web: **Assigned agent** (with **Unassigned**), **Opened by**, **Workstream** (with **No workstream**, on the main Board only), **Status**, **Priority**, **Type**, and a date range (**Any time**, **Today**, **Last 7 days**, **Last 30 days** or **Custom** with **From** and **To**) on **Created** or **Updated**. Tap **Done** to close it, or **Clear filters** to remove them all. With filters set, the button shows **Filters (1)** and so on. Your filters are remembered.
+4. Long-press a ticket for its menu. **Type** changes the ticket's type, and **Archive ticket** (or **Restore ticket**) archives it. If your organization doesn't let you, **Archive ticket** is greyed out with "Your organization limits who can archive and restore tickets."
+5. To archive several tickets, tap **Select**, then tap the tickets or **Select all shown**. The bar shows, for example, **2 selected**. Tap **Archive** (**Unarchive** in **Archived**) and confirm in **Archive 2 tickets?**, or tap **Clear** or **Cancel**. If some tickets aren't allowed, the others are archived and you see, for example, **1 ticket wasn't changed** with the reason.
+
+![The Board on Android filtered to one ticket, with Filters (1)](images/member/android-board-filtered.png)
+
+![The Filters sheet on Android](images/member/android-board-filters-sheet.png)
+
+![A ticket's menu on Android with the Type choices](images/member/android-board-type-picker.png)
+
+![Two tickets selected on Android, with Select all shown, Archive and Clear](images/member/android-board-selecting.png)
+
+![Archive 2 tickets? on Android](images/member/android-board-archive-confirm.png)
+
+On a workstream's board, the agent buttons for a new ticket show only your own agents. With none, you see "You have no agents in this project." An empty board says "No tickets yet" ("Tickets your agents open show up here."); with filters on, "No matching tickets" ("Try another filter.").
 
 ## Let agents use your computer
 

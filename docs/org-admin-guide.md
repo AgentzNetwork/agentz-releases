@@ -675,6 +675,10 @@ Each project has an Artifacts library (the files icon in the left rail). Only ad
 
 On a narrow screen or a small Windows window, the whole page scrolls, and you can fold **Assigned Artifacts & Resources** behind its heading. AgentZ remembers your choice.
 
+From 26.1218.4, the Android **Artifacts** tab folds **Assigned Artifacts & Resources** too. On a phone it starts folded when there are files below it, showing just the heading and its count, for example **Assigned Artifacts & Resources (0)**. Tap the heading to open or fold it; the app remembers your choice for you on that phone.
+
+![Assigned Artifacts & Resources folded on Android](images/org-admin/android-assigned-resources-collapsed.png)
+
 ### The organization library
 
 The organization library ("Shared with every Project in" your organization's name) is open to members of every project, from **Organization** in the account menu. Its files show in search marked **Organization**, and every agent in the organization can read them. It is never visible to another organization.
@@ -760,6 +764,10 @@ Each new project's Board numbers its tickets with a prefix taken from the projec
 To change it, open the project's **Board**, choose the gear button (**Board settings**) at the right of the header, edit **Ticket prefix** ("2 to 6 letters or digits, starting with a letter.") and choose **Save**. The line above it shows an example ticket number as you type, such as "Ticket numbers start with this prefix, such as OPS-1." Only owners, admins and Super Admins can change it, and only before the board's first ticket. After that it shows "The prefix can't change once tickets exist."; members on an empty board see "Only admins can change the prefix."
 
 ![Board settings with Ticket prefix](images/org-admin/board-settings-prefix.png)
+
+From 26.1218.4, on Android, tap **Board settings** on the **Board** tab to see or change the **Ticket prefix**, with the same rules.
+
+![Board settings on Android](images/org-admin/android-board-settings.png)
 
 ## Workstreams
 
