@@ -603,7 +603,7 @@ If the organization's apps account isn't set up, a warning above the list reads 
 
 ![Apps members connect themselves, empty, with the warning to connect Apps (Composio) first](images/org-admin/member-apps-not-set-up.png)
 
-![Notion in Both mode, postiz marked Needs setup and Not in Composio, and a search for GitHub with Add, each with a Composio badge](images/org-admin/member-apps-search.png)
+![Notion in Both mode, postiz marked Needs setup and Not in Composio, and a search for GitHub with Add, each with its source badge](images/org-admin/member-apps-search.png)
 
 ![The mode menu for an app](images/org-admin/member-apps-modes.png)
 
