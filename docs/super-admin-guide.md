@@ -458,6 +458,13 @@ Account export carries your agents with their titles, departments (recreated by 
 
 ![Your data with Export and Import, and the Imported message](images/super-admin/account-import.png)
 
+## Security checks people can see
+
+Some security checks change what people see:
+
+- **Custom domain checks**: when an organization adds its own domain, the domain must answer directly. A domain that redirects somewhere else fails verification, so point its DNS straight at this server instead of forwarding it.
+- **MCP servers with international names**: an MCP server address that uses non-Latin characters is shown in its punycode form (beginning `xn--`), so look-alike addresses can't pass for familiar ones.
+
 ## Troubleshooting
 
 - **/admin sends me back to the app**: your email is not in `AGENTZ_ADMIN_EMAILS`, or your account has not verified it. Check `/srv/agentz/.env` and that you signed in with the exact address.

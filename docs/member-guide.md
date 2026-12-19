@@ -604,6 +604,10 @@ A public link to a PowerPoint file opens straight into Present. Visitors can dow
 
 ![What a visitor sees: the file with the organization's branding](images/member/public-link-page.png)
 
+## Pages shared with you
+
+**Pages shared with you** lists the Pages other people have shared with you directly. Pages that belong to a project aren't listed there: open the project and look in its Pages. The list points you there when it's relevant.
+
 ## Present a presentation or Page
 
 1. On a PowerPoint (.pptx) file card in a chat, or on the file in **Artifacts**, choose **Present**.
@@ -827,6 +831,8 @@ On Android, open **More**. Under **Your usage by agent** (or **Usage by agent** 
 ### Your Personal project
 
 If your organization gives you a Personal project, it starts empty: **No agents yet** ("An agent works for you in chat, on routines and on your computer. Start from a template or describe the one you need.") with **New agent**. Create your own agents there. You choose their models yourself, from any model your organization's key offers, and you see those models even if your organization hides models elsewhere.
+
+You can also give an agent in your Personal project a title, such as "Research assistant". Open the agent's panel, choose **Add a title** under its name, type the title and press Enter. The title shows under the agent's name in the sidebar and the chat header. Choose it again to change it.
 
 ![An empty Personal project: No agents yet, with New agent](images/member/personal-project-empty.png)
 

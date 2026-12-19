@@ -642,6 +642,10 @@ The Knowledge Agent reads your documents and websites and builds knowledge your 
 
 Each source shows its versions, last and next check, and **Refresh now**, **Pause** and **Remove**. Workstream members can add sources to their workstream; the workstream's owners review them.
 
+### Choose the Knowledge Agent's model
+
+On the organization's **Knowledge** page (**Settings → Organization → Knowledge**), owners and admins can choose which model the Knowledge Agent uses for your sources, and which fallback models it tries if that model fails. Both start on your organization's own model and fallback models, and stay that way unless you change them. If your organization hasn't set a model, the Super Admin's server default applies.
+
 ## Organize Artifacts in folders
 
 Each project has an Artifacts library (the files icon in the left rail). Only admins add, link or move files in a project's library; members use the files and keep their own in workstreams.
