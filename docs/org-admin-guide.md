@@ -579,6 +579,8 @@ To see every shared account, open **Settings → Organization → Shared connect
 
 If nothing is shared, the page says "No one has shared an app connection or MCP server with chosen people yet."
 
+![Shared connections with Composio, Built-in and MCP server badges](images/org-admin/shared-connections-source-badges.png)
+
 ![Shared connections with an MCP server shared by Aoife Byrne](images/org-admin/shared-connections-mcp-server.png)
 
 ![Edit people for a shared MCP server, with Stop sharing, Cancel and Save](images/org-admin/shared-connections-mcp-server-edit.png)
@@ -601,7 +603,7 @@ If the organization's apps account isn't set up, a warning above the list reads 
 
 ![Apps members connect themselves, empty, with the warning to connect Apps (Composio) first](images/org-admin/member-apps-not-set-up.png)
 
-![Notion in Both mode, postiz marked Needs setup and Not in Composio, and a search for GitHub with Add](images/org-admin/member-apps-search.png)
+![Notion in Both mode, postiz marked Needs setup and Not in Composio, and a search for GitHub with Add, each with a Composio badge](images/org-admin/member-apps-search.png)
 
 ![The mode menu for an app](images/org-admin/member-apps-modes.png)
 
