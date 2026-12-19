@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1218.3.
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1218.4.
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -410,7 +410,7 @@ The Knowledge Agent reads the documents and websites an organization adds as kno
 2. Under **Settings**:
    1. **Knowledge Agent on** turns it on or off for the whole server.
    2. Turn **Microsoft 365**, **Website** and **Google Drive** on or off to choose which kinds of source organizations can add.
-3. **Model** ("Choose from the models this server's key can use, or enter one as provider/model."): **Server default** is first, then the models of the server's own **Models** connection in **Platform defaults**, with search, **Refresh** and **Enter model ID**. The model is saved as `provider/model`. Without a server key the list says "Couldn't load the models: That service isn't connected.", but **Server default** and **Enter model ID** still work. In an **Organization exception**, the list comes from that organization's **Models** connection (or the server's, if it has none), and **As above** follows the server setting.
+3. **Model** ("Choose from the models this server's key can use, or enter one as provider/model."): **Server default** is first, then the models of the server's own **Models** connection in **Platform defaults**, with search, **Refresh** and **Enter model ID**. The model is saved as `provider/model`. Without a server key the list says "Couldn't load the models: That service isn't connected.", but **Server default** and **Enter model ID** still work. In an **Organization exception**, the list comes from that organization's **Models** connection (or the server's, if it has none), and **As above** follows the server setting. From 26.1218.4, an organization's owners and admins can choose their own **Knowledge Agent model** and **Fallback model** from their **Models** connection; until they do, it follows the organization's default models. Your Knowledge model applies to organizations without a **Models** connection (see the Org admin guide).
 4. **Instructions**: text added to the Knowledge Agent's built-in instructions for every build, for example your house style for summaries.
 5. **Tools agents get**: choose which knowledge tools the organizations' agents receive, such as **Search knowledge** and **Open an item**.
 6. **Limits**: the ceilings for files, MB per file and tokens per build on this server, and **Defaults for new sources**.
@@ -461,6 +461,14 @@ Account export carries your agents with their titles, departments (recreated by 
 ![Confirm it's you before Export, in Settings → General](images/super-admin/account-export-confirm.png)
 
 ![Your data with Export and Import, and the Imported message](images/super-admin/account-import.png)
+
+## Security checks people can see
+
+From 26.1218.4, some security checks change what people see:
+
+- **Custom domains that redirect**: a domain is only verified when it answers directly. If it redirects anywhere, the check says, for example, "https://agents.example.com redirects to another address, so it can't be verified. Point agents.example.com straight at this server, without a redirect." Point the domain's DNS straight at this server instead of forwarding it.
+- **Too many domain checks**: each domain can be checked 5 times a minute, and each organization 10 times. Past that, saving the domain says "Too many domain checks. Try again in a minute." and the domain keeps its last status.
+- **MCP servers with international names**: an MCP server address with non-Latin characters, such as `bücher.example`, is stored, matched and shown in its punycode form, such as `xn--bcher-kva.example`. Use that form when you allow or look for the server.
 
 ## Troubleshooting
 

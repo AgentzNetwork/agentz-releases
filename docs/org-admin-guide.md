@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1218.3.
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1218.4.
 
 ## Who it's for
 
@@ -253,7 +253,7 @@ Your organization can have its own web address, for example `ai.contoso.com`. Si
 
 1. Ask your IT team to point the domain's DNS `A` record at the AgentZ server. HTTPS is issued automatically the first time the domain is opened.
 2. In AgentZ, open **Settings → Organization → Custom domain**.
-3. Enter the **Custom hostname**, for example `ai.contoso.com`, and choose **Apply to Caddy**. The result appears below. Once DNS, HTTPS and the page all work, it reads "Active: https://ai.contoso.com is live with automatic HTTPS via Caddy." The callback addresses on the **Microsoft 365** page change to the new domain. The domain opens AgentZ as soon as it is saved; the server needs no change. To stop using the domain, choose **Remove domain**.
+3. Enter the **Custom hostname**, for example `ai.contoso.com`, and choose **Apply to Caddy**. The result appears below. Once DNS, HTTPS and the page all work, it reads "Active: https://ai.contoso.com is live with automatic HTTPS via Caddy." From 26.1218.4, a domain that redirects elsewhere isn't verified: you see that it "redirects to another address, so it can't be verified", and your IT team should point it straight at the server. Checking too often shows "Too many domain checks. Try again in a minute." The callback addresses on the **Microsoft 365** page change to the new domain. The domain opens AgentZ as soon as it is saved; the server needs no change. To stop using the domain, choose **Remove domain**.
 4. In **Settings → Organization → Sign-in**, open each provider's setup and add your domain's redirect URI to your Entra app or Google OAuth client, before the domain is live:
    1. While the domain is saved but not live yet, sign-in stays on the server's main address. Setup shows the main address's URI plus **Redirect URI on** your domain (Entra: "Add both as Web redirect URIs in the Entra app registration.") or **Sign-in redirect URI on** your domain (Google: "Add all three as Authorized redirect URIs of the OAuth client in Google Cloud."), and the note "Sign-in moves to" your domain "once it's live." Add them all.
    2. Once the domain shows **Active**, Microsoft and Google sign-in move to it. Setup shows only the URI on your domain, with "People sign in with Microsoft only on" your domain (or "with Google") ". The server's main address sends them there." Google's **Directory redirect URI** stays on the main address.
@@ -626,7 +626,7 @@ If an app is missing or marked **Blocked by your server administrator**, the Sup
 
 ## Add knowledge sources
 
-The Knowledge Agent reads your documents and websites and builds knowledge your agents can search. You add the sources; the Super Admin configures the Knowledge Agent itself. Nothing reaches Artifacts until an admin approves it.
+The Knowledge Agent reads your documents and websites and builds knowledge your agents can search. You add the sources and can choose its model (see [Choose the Knowledge Agent's model](#choose-the-knowledge-agents-model)); the Super Admin configures the rest of the Knowledge Agent. Nothing reaches Artifacts until an admin approves it.
 
 1. Open **Settings → Organization → Knowledge** and choose **Add source**.
 2. Choose what to read: **Microsoft 365** (a SharePoint site, library, folder or OneDrive folder), **Website** (a public site from a start page) or **Google Drive**. Microsoft 365 and Google Drive need the organization's connection first (**Connect Microsoft 365**, **Connect Google Workspace**).
@@ -641,6 +641,17 @@ The Knowledge Agent reads your documents and websites and builds knowledge your 
 ![Add a knowledge source: Microsoft 365, website or Google Drive](images/org-admin/knowledge-add.png)
 
 Each source shows its versions, last and next check, and **Refresh now**, **Pause** and **Remove**. Workstream members can add sources to their workstream; the workstream's owners review them.
+
+### Choose the Knowledge Agent's model
+
+From 26.1218.4, owners, admins and Super Admins can choose the models the Knowledge Agent builds your organization's knowledge with.
+
+1. Open **Settings → Organization → Knowledge**. Under **Knowledge Agent model** ("The models the Knowledge Agent builds knowledge with. It uses the fallback model when the main one fails."):
+   1. Choose the **Model**.
+   2. Choose the **Fallback model**.
+2. Choose **Save**. You see "Knowledge Agent model saved".
+
+Both lists offer only the models of your organization's **Models** connection. Until you pick one, each follows your organization's default model and fallback, shown for example as **Organization default (GPT-5)**, or **Organization default (none)** when there's no fallback. If your organization has no **Models** connection, the Super Admin's Knowledge model applies, shown as **Platform default** with its name. If a model you picked is no longer on your connection, the Knowledge Agent goes back to the default. When the connection offers nothing, you see "Your organization's Models connection has no models to choose from."
 
 ## Organize Artifacts in folders
 

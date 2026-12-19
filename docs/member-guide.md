@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1218.3.
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1218.4.
 
 ## Who it's for
 
@@ -604,6 +604,12 @@ A public link to a PowerPoint file opens straight into Present. Visitors can dow
 
 ![What a visitor sees: the file with the organization's branding](images/member/public-link-page.png)
 
+## Pages shared with you
+
+Open the account menu (your initial at the bottom of the sidebar) and choose **Pages shared with you** to see the Pages other people have shared with you directly.
+
+From 26.1218.4, the list explains that Pages made in a project aren't listed there: "Pages created inside a project live in that project's Pages. This list shows only pages shared with you directly." Choose **Go to your projects** to open a project and find its Pages. With nothing shared yet, you see "No pages shared with you yet."
+
 ## Present a presentation or Page
 
 1. On a PowerPoint (.pptx) file card in a chat, or on the file in **Artifacts**, choose **Present**.
@@ -923,6 +929,8 @@ On Android, open **More**. Under **Your usage by agent** (or **Usage by agent** 
 ### Your Personal project
 
 If your organization gives you a Personal project, it starts empty: **No agents yet** ("An agent works for you in chat, on routines and on your computer. Start from a template or describe the one you need.") with **New agent**. Create your own agents there. You choose their models yourself, from any model your organization's key offers, and you see those models even if your organization hides models elsewhere.
+
+You can also give an agent in your Personal project a title, such as "Research assistant". Open the agent's panel, choose **Add a title** under its name, type the title and press Enter. The title shows under the agent's name in the sidebar and the chat header. Choose it again to change it. You can do this wherever you can set the agent up, so not when only a Super Admin sets up agents in Personal projects.
 
 ![An empty Personal project: No agents yet, with New agent](images/member/personal-project-empty.png)
 
