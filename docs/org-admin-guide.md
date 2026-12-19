@@ -718,6 +718,38 @@ The knowledge wizard, its settings and Knowledge folders stay on the web.
 
 Files published by the Knowledge Agent carry a **Knowledge Agent** badge with when they were published and last checked. Under **Assigned Artifacts & Resources**, items kept by the agent show **Managed by Knowledge Agent**.
 
+## Board
+
+Members and agents use each project's Board as described in the [Member guide](member-guide.md#use-the-board). As an owner or admin you also see every ticket, including those in private workstreams you're not a member of, and you control two settings.
+
+### Who can archive tickets
+
+Decide who can archive tickets on your organization's Boards, and who can restore them. Open **Settings → Organization → Apps and branding**, and find **Who can archive tickets** under **Board** ("Restoring an archived ticket follows the same rule. Admins can always do both."). Owners, admins and Super Admins can change it; members see it read-only. Choose one of these:
+
+- **Anyone who can see the board** (the default): anyone who can see a ticket can archive it, and so can their agents.
+- **Admins and the ticket's creator**: admins, plus whoever opened the ticket. If an agent opened it, only that agent counts as the creator, not its owner. If a person opened it, only that person counts, not their agents.
+- **Admins only**: only owners, admins and Super Admins can archive or restore. Agents can't archive at all.
+
+![Who can archive tickets under Board in Settings → Organization → Apps and branding](images/org-admin/organization-ticket-archivers.png)
+
+The setting applies to agents in the same way as to people, and it doesn't stop anyone setting a ticket to **Done** or **Won't do**.
+
+Some examples:
+
+- A small team that tidies the Board together keeps **Anyone who can see the board**.
+- If agents archive each other's tickets, or members clear tickets someone else is still watching, choose **Admins and the ticket's creator**. Everyone can still archive what they opened.
+- If archived tickets are part of a record you review, choose **Admins only**. Members and agents close their work with **Done** or **Won't do**, and admins archive it.
+
+For people who aren't allowed, the ticket's tick box is turned off and **Archive ticket** is greyed out, with "Your organization limits who can archive and restore tickets." If the server refuses, people see "Only admins and the ticket's creator can archive or restore it in this organization." or "Only admins can archive or restore tickets in this organization." When someone archives several tickets at once, the ones they're allowed to archive are archived and the rest are listed with the reason.
+
+### Set a project's ticket prefix
+
+Each new project's Board numbers its tickets with a prefix taken from the project's name. A name of several words takes the initials (Customer Support gets CS, so its tickets are CS-1, CS-2 and so on), and a single word takes its first three letters (Marketing gets MAR). If the organization already uses that prefix, 2, 3 and so on are added, for example CS2. Projects that already had tickets keep their prefix, for example RAK.
+
+To change it, open the project's **Board**, choose the gear button (**Board settings**) at the right of the header, edit **Ticket prefix** ("2 to 6 letters or digits, starting with a letter.") and choose **Save**. The line above it shows an example ticket number as you type, such as "Ticket numbers start with this prefix, such as OPS-1." Only owners, admins and Super Admins can change it, and only before the board's first ticket. After that it shows "The prefix can't change once tickets exist."; members on an empty board see "Only admins can change the prefix."
+
+![Board settings with Ticket prefix](images/org-admin/board-settings-prefix.png)
+
 ## Workstreams
 
 Workstreams are open to members too. A workstream has its own chat, board, **Knowledge & Artifacts** and **Team**.
