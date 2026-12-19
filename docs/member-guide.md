@@ -703,11 +703,13 @@ Your own skills, tool servers, installed tools and their sign-ins, your personal
    - "Your agents use your account." or "Your agents use the organization's account."
 3. Choose **Connect** and sign in to use your own account. **Disconnect** removes only your connection.
 
+Each app row has a small badge for where it comes from: the apps catalog's name (for example **Composio**), **Built-in** for an AgentZ integration, or **MCP server**. The **Connect apps** picker shows the same badges.
+
 You only see apps that work. If **Apps** is empty ("None yet."), ask your admin to add apps.
 
 ![Connected apps: GitHub on the organization's account, Linear to connect, Notion on your own account](images/member/connected-apps-rows.png)
 
-On Android, open **More → Integrations**. Under **Installed by your organization** and **Apps**, each app has the same lines, with **Connect** or **Disconnect**. With no apps, it shows **No apps yet**.
+On Android, open **More → Integrations**. Apps your organization installed are under **Installed by your organization**. Under **Apps**, each app has the same lines, with **Connect** or **Disconnect**. With no apps, it shows **No apps yet**.
 
 ![Integrations on Android: Issue tracker on the organization's account with Connect, and Team wiki on your own account with Disconnect](images/member/android-member-apps.png)
 

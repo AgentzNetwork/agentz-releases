@@ -572,7 +572,7 @@ On Android, **Vault** has the same **Personal**, **Project** and **Organization*
 3. Members can also set **Available to** to **Chosen people** and share an account with some colleagues, optionally **Only in these projects** (see the member guide). Listed people can use the account but can't share or change it. Members can share their own MCP servers the same way, in **Settings → Integrations → MCP servers**.
 4. To limit one of the organization's MCP servers to some people, edit it in **Settings → Integrations → MCP servers** and set **Available to** to **Chosen people**. Its row then says **Narrowed to chosen people**. **Open to everyone** gives it back to the whole organization.
 
-To see every shared account, open **Settings → Organization → Shared connections** ("App connections and MCP servers people here shared with chosen people, and who can use them."). MCP servers are marked **MCP server**. Each row shows the app, who shared it (**Shared by** and a name), the people, the projects (**Only in:** and their names, or **In every project**) and when it was last used. An organization connection limited this way says **Organization, narrowed to chosen people**.
+To see every shared account, open **Settings → Organization → Shared connections** ("App connections and MCP servers people here shared with chosen people, and who can use them."). Each row has the same source badge: the apps catalog's name, **Built-in** or **MCP server**. Each row shows the app, who shared it (**Shared by** and a name), the people, the projects (**Only in:** and their names, or **In every project**) and when it was last used. An organization connection limited this way says **Organization, narrowed to chosen people**.
 
 1. Choose **Edit people** on a row, change the ticks under **People** or **Only in these projects**, and choose **Save**. The note reads "Organization admins can change the list."
 2. Choose **Remove sharing** to make a member's account or server theirs only again. Only the member can reconnect or remove the account or server itself; for an organization's server, an admin can.
@@ -590,7 +590,7 @@ If nothing is shared, the page says "No one has shared an app connection or MCP 
 Before you start, apps must be set up on the server: the Super Admin enters the Composio key in the app catalog (see the [Super Admin guide](super-admin-guide.md#set-up-the-app-catalog)), and **Settings → Organization → Services → Apps (Composio)** shows your organization's apps account.
 
 1. Open **Settings → Organization → Apps and branding**. **Apps members connect themselves** starts empty: "No apps yet. Search below to add one."
-2. Type in **Search apps, or enter an https:// MCP server address**. Results come live from your apps catalog. Choose **Add** next to the app, or enter an `https://` MCP server address.
+2. Type in **Search apps, or enter an https:// MCP server address**. Results come live from your apps catalog. Choose **Add** next to the app, or enter an `https://` MCP server address. Each app, in the list and in the results, has a badge for where it comes from: the apps catalog's name (for example **Composio**), **Built-in** for an AgentZ integration, or **MCP server** next to the server's address.
 3. Choose the app's mode:
    - **Organization account only**: members' agents use the account you connected under **Connect apps**.
    - **Members' own accounts only**: each member connects their own account.
