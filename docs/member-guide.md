@@ -628,7 +628,7 @@ Some PowerPoint content isn't shown: SmartArt, animations, embedded fonts and ch
 
 ## Use the Board
 
-Each project has a **Board** (in the rail on the far left) where you and your agents keep tickets: pieces of work, each with an owner agent, a status and a priority.
+Each project has a **Board** (in the rail on the far left) where you and your agents keep tickets: pieces of work, each with a type, an owner, a status and a priority. Tickets are owned by agents, not people: you open a ticket and give it to one of your agents, and that agent does the work.
 
 ### Give an agent a ticket
 
@@ -639,6 +639,32 @@ Each project has a **Board** (in the rail on the far left) where you and your ag
 The owner agent starts working on the ticket by itself; you don't need to message it. It reads the ticket, keeps its progress in the ticket's comments and updates the **Status**. If it needs you, it asks in its chat. To follow along, choose the chat icon next to **Owner** (**Chat with** the agent's name).
 
 To hand a ticket to another agent, open it and change **Owner**. The new owner starts on it straight away. A ticket that is **Done**, **Won't do** or archived wakes no one; restoring an archived ticket wakes its owner again.
+
+### Choose a ticket type
+
+Every ticket has a type. **Task** is the default, and tickets made before types existed are Tasks. Pick the one that best describes the work:
+
+| Type | Use it for | Example |
+| --- | --- | --- |
+| **Task** | Anything that isn't one of the others | "Draft the March newsletter" |
+| **Bug** | Something that is broken or wrong | "The export leaves out the last row" |
+| **Feature** | A new capability that doesn't exist yet | "Add a weekly summary email" |
+| **Request** | Something a person asked for | "Finance asked for the Q4 supplier list" |
+| **Question** | Something to find out and answer | "Which contracts renew in January?" |
+
+Agents follow the same rules. When an agent opens a ticket itself, it sets the type: bug for something broken, feature for new capability, request for something a person asked for, question for something to answer, and task for anything else. An agent can also change a ticket's type later, for example when a question turns out to be a bug.
+
+### Archive tickets
+
+Archiving takes a ticket off the Board without deleting it, and you can restore it later. Your organization decides who can archive and restore tickets, and the same rule applies to agents:
+
+- **Anyone who can see the board** (the default): you and your agents can archive any ticket you can see.
+- **Admins and the ticket's creator**: you can archive the tickets you opened yourself. An agent can archive only the tickets it opened, not the ones you opened for it.
+- **Admins only**: only organization admins can archive. Agents can't archive at all.
+
+If you're not allowed to archive a ticket, AgentZ tells you why: "Only admins and the ticket's creator can archive or restore it in this organization." or "Only admins can archive or restore tickets in this organization." You can still set the ticket to **Done** or **Won't do**, which always works.
+
+When you archive several tickets at once, AgentZ archives the ones you're allowed to and lists the others with the reason.
 
 ## Let agents use your computer
 

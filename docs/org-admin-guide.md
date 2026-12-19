@@ -718,6 +718,24 @@ The knowledge wizard, its settings and Knowledge folders stay on the web.
 
 Files published by the Knowledge Agent carry a **Knowledge Agent** badge with when they were published and last checked. Under **Assigned Artifacts & Resources**, items kept by the agent show **Managed by Knowledge Agent**.
 
+## Who can archive tickets
+
+Decide who can archive tickets on your organization's Boards, and who can restore them. Owners, admins and Super Admins can change it under **Settings → Organization**, in **Who can archive tickets**:
+
+- **Anyone who can see the board** (the default): anyone who can see a ticket can archive it, and so can their agents.
+- **Admins and the ticket's creator**: admins, plus whoever opened the ticket. If an agent opened it, only that agent counts as the creator, not its owner. If a person opened it, only that person counts, not their agents.
+- **Admins only**: only owners, admins and Super Admins can archive or restore. Agents can't archive at all.
+
+The setting applies to agents in the same way as to people, and it doesn't stop anyone setting a ticket to **Done** or **Won't do**.
+
+Some examples:
+
+- A small team that tidies the Board together keeps **Anyone who can see the board**.
+- If agents archive each other's tickets, or members clear tickets someone else is still watching, choose **Admins and the ticket's creator**. Everyone can still archive what they opened.
+- If archived tickets are part of a record you review, choose **Admins only**. Members and agents close their work with **Done** or **Won't do**, and admins archive it.
+
+People who aren't allowed see "Only admins and the ticket's creator can archive or restore it in this organization." or "Only admins can archive or restore tickets in this organization." When someone archives several tickets at once, the ones they're allowed to archive are archived and the rest are listed with the reason.
+
 ## Workstreams
 
 Workstreams are open to members too. A workstream has its own chat, board, **Knowledge & Artifacts** and **Team**.
