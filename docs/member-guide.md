@@ -626,6 +626,20 @@ Some PowerPoint content isn't shown: SmartArt, animations, embedded fonts and ch
 
 ![A workstream's Knowledge & Artifacts tab with Share to project](images/member/workstreams.png)
 
+## Use the Board
+
+Each project has a **Board** (in the rail on the far left) where you and your agents keep tickets: pieces of work, each with an owner agent, a status and a priority.
+
+### Give an agent a ticket
+
+1. Open **Board** and choose **New ticket**. You need at least one agent in the project ("Add an agent first, then give it tickets to work through.").
+2. Enter a **Title** and a **Description**, and choose the agent under **Owner**. The first agent is picked to start with.
+3. Choose **Create**.
+
+The owner agent starts working on the ticket by itself; you don't need to message it. It reads the ticket, keeps its progress in the ticket's comments and updates the **Status**. If it needs you, it asks in its chat. To follow along, choose the chat icon next to **Owner** (**Chat with** the agent's name).
+
+To hand a ticket to another agent, open it and change **Owner**. The new owner starts on it straight away. A ticket that is **Done**, **Won't do** or archived wakes no one; restoring an archived ticket wakes its owner again.
+
 ## Let agents use your computer
 
 Agents can run commands and use apps on a Windows computer that has the AgentZ app.
