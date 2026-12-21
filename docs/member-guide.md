@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1218.5-rc1 (server; the Windows and Android apps stay at 26.1218.4).
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1218.5-rc2 (server; the Windows and Android apps stay at 26.1218.4).
 
 ## Who it's for
 
@@ -152,7 +152,7 @@ On Android, the phone icon opens **Call** and the agent's name with **Private ca
 
 A private call's transcript goes only to your private chat with the agent; it is never written to the shared chat. A shared call's transcript goes to the agent's shared chat. The saved call in the chat carries the same **Private call** or **Shared call** label.
 
-From 26.1218.5, when you message an agent 1:1 in Teams, the message goes to your private chat with it and the agent works with your access. In Teams group chats and channels it gives answers only, from knowledge your organization shares with external people, even to members.
+From 26.1218.5, when you message an agent 1:1 in Teams, the message goes to your private chat with it and the agent works with your access. In a Teams group chat or channel where everyone is a member of the agent's project, it works with your access when you write, and keeps the conversation in your own private chat titled "Teams:" and the chat's name. If anyone else is in it, such as a guest or someone from another organization, it gives answers only, from knowledge your organization shares with external people, even to members.
 
 When you call an agent from Teams and AgentZ recognizes you as a member, the call goes to your private chat with that agent, unless your organization sends these calls to the agent's shared chat. Calls to an agent's phone number go to its **External calls**, which only admins can see, because AgentZ can't yet match a phone number to a member.
 
@@ -165,7 +165,7 @@ From 26.1218.5, your organization can give agents live voice. You call the same 
 
 During a live call the call window shows **Listening**, **Thinking** or **Speaking**, and the caption shows the agent's words. When the agent needs its tools or knowledge, for example to check something or send something, it says "One moment." and the caption shows "One moment…" until the answer comes back.
 
-If the agent needs a code, password or API key during a live call, your microphone turns off and the caption says "Type it in the chat, not out loud. Your microphone is off until you do." Type it in the secure card in the chat, which asks for a **Code**, **Password** or **API key** (or **Username** and **Password** to sign in), and choose **Continue** or **Save**. The card shows **Sent** or **Saved**, and your microphone comes back on, unless you had muted it yourself before. You can't turn the microphone back on while the card is waiting. While it waits, nothing you say is sent to the voice service or kept, and the agent doesn't speak by itself.
+If the agent needs a code, password or API key during a live call, your microphone turns off and the caption says "Type it in the chat, not out loud. Your microphone is off until you do." Type it in the secure card in the chat, which asks for a **Code**, **Password** or **API key** (or **Username** and **Password** to sign in), and choose **Continue** or **Save**. The card shows **Sent** or **Saved**, and your microphone comes back on, unless you had muted it yourself before. You can't turn the microphone back on while the card is waiting. While it waits, nothing you say is sent to the voice service or kept, and the agent doesn't speak by itself or use any tools.
 
 Live calls have no time limit. If live voice isn't available, or stops during the call, the call stays open and carries on as a standard call, with a caption such as "Live voice isn't available. Carrying on as a standard call." or "Live voice stopped. Carrying on as a standard call."
 
@@ -177,14 +177,75 @@ The transcript is saved in the chat as the **Phone call** card, as for any call.
 
 ![A live call carrying on as a standard call](images/member/live-call-fallback.png)
 
+### Call a group chat
+
+From 26.1218.5-rc2, you can hold a voice call in a group chat with the people in it and the chat's agents.
+
+1. Open the group chat and choose **Call** at the top. Anyone who can post in the chat can start one. If a call is already on, the button says **Join call**. If you're on another call, it says **You're already on a call**.
+2. The **Group call** window lists **People** and **Agents**. You show as your name with "(you)". Each row shows **Speaking**, **In the call** or **Left**; an agent can also show **Joining…**, **Left after a quiet spell**, **Removed from the group** or **Unavailable**. A **Voice** badge means the agent listens through speech-to-text and replies with a voice.
+3. Other people in the chat join from their own device. You hear everyone but yourself. Captions show who is speaking above their words.
+
+The chat's agents with live voice join the call. When you talk to them:
+
+- Say an agent's name ("Ada, …") to get its answer. You can follow up shortly after it replies without naming it again.
+- Only one agent speaks at a time. Talking over an agent stops it for everyone.
+- An agent acts only when exactly one person spoke. If two people talk at once, it asks you to repeat. A line it can't credit to one person is written to the chat as "Unattributed:" with the words, and no agent acts on it.
+- If you ask an agent that is still working on something in the chat, it says "The agent is still working in this chat. Ask again when it has finished."
+- A request runs as the person who asked, and uses only what the group shares: never one person's connections, memory, chats, files or browser. Each agent works with the access of the person who brought it onto the call; if they lose access, the agent leaves and the call goes on.
+- To take an agent off the call, choose **Leave** on its row, or say, for example, "Ada, you can go". If an agent's voice fails, it shows **Unavailable**; anyone can choose **Reconnect**, and the call goes on.
+- Lines from the call are written to the chat as each person's own.
+
+Leaving and ending:
+
+- **Mute** and **Unmute** your microphone. **Leave call** takes only you off; you can rejoin while the call is on. The call ends when the last person leaves.
+- **End call for everyone** is shown only to whoever started the call and to the project's admins. Everyone else then sees "The call was ended for everyone."
+- If the call drops for everyone, you see "The call dropped for everyone." with **Start again** and **Close**.
+- If you open the call somewhere else, it closes here: "You joined this call somewhere else, so it closed here." If you lose access to the chat, you see "You no longer have access to this chat, so the call closed."
+- Guests and people outside the organization can't join group calls.
+
+![A group call while Ada speaks, seen by the person who started it](images/member/group-call.png)
+
+![The same call for someone who joined](images/member/group-call-joined.png)
+
+![An agent shown as Unavailable, with Reconnect](images/member/group-call-agent-unavailable.png)
+
+![The call was ended for everyone](images/member/group-call-ended.png)
+
 ### Invite an agent to a meeting
 
 From 26.1218.5, you can invite an agent to a Teams meeting the way you invite a colleague: add the agent's email address to the invite in Outlook or Teams. This works for agents with their own Microsoft 365 user and mailbox (see [Microsoft 365 setup](microsoft-365-setup.md)).
 
 - Within about 5 minutes the agent accepts. It follows the meeting if it moves, its link changes or it is cancelled.
-- It accepts automatically only when the invite comes from a member of the agent's project, from inside your organization. Invites from anyone else are declined.
+- It accepts automatically only when the invite comes from a member of the agent's project, from inside your organization. Invites from anyone else follow your organization's rule, which declines them by default (see [Meeting invites](org-admin-guide.md#meeting-invites) in the Organization admin guide).
 - When the meeting starts, the agent joins and says "Hi, I'm" and its name, then "Say my name if you need me.", followed by the notice that an AI is listening.
 - It stays for the whole meeting. Meetings are no longer cut off after 2 hours.
+
+After the meeting, once its transcript is ready, the agent posts one message in the chat with a **Meeting recap** (a summary and action items) and the **Transcript**. A long transcript is cut short, with a pointer to **Meetings** for the full text. The message goes to the agent's shared chat if the transcript was shared with the project, otherwise to your private chat. Changing who the transcript is shared with later doesn't move a recap that was already posted. Deleting the transcript removes the recap too.
+
+In **Usage**, a meeting's speech-to-text shows on your own key (or a key lent to you) only for what was said to the agent: when it was named, a follow-up to it, or a named request to leave. Listening to the rest isn't counted there. Your speech provider may still bill for everything the agent heard, so its bill can be higher than **Usage** shows.
+
+Good to know:
+
+- In a meeting, the agent answers when you say its name, or when you follow up within about 20 seconds of its reply.
+- In meetings, agents give answers only. They don't act for the person speaking or for the person who invited them; that comes in a later release.
+- The agent stays for the whole meeting as long as its owner still has access, which is checked every 5 minutes.
+- Several agents from your organization in one meeting take turns.
+- To cut it off, say "stop" or just start talking. A short word such as "stop" or "no" only stops it; it won't act on it.
+- To send it away, say, for example, "Atlas, you can leave", or "everyone, you can go" for all agents.
+- The agent hears the meeting as one mixed sound, without speakers' names. A very short reply said while an agent is talking may be missed, so repeat it once the agent stops.
+- Agents from different organizations in the same meeting don't take turns with each other, so they can talk over each other.
+
+To see the meetings you invited the agent to, or take it off one:
+
+1. In the agent's chat, choose **Meetings** (the camera icon at the top).
+2. Under **Invited meetings**, each upcoming meeting you invited it to shows its subject, time and organizer.
+3. Choose **Remove**, then confirm **Remove from this meeting?** ("The agent declines the invite and won't join, including any later occurrences.") with **Remove**. You see "Removed from the meeting".
+
+To make the agent leave a meeting it is already in, use **Leave meeting** in the same dialog.
+
+![Invited meetings in the agent's Meetings dialog](images/member/invited-meetings.png)
+
+![Remove from this meeting?](images/member/invited-meeting-remove.png)
 
 ### Keep several private chats with an agent
 

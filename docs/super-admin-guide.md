@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1218.5-rc1 (server; the Windows and Android apps stay at 26.1218.4).
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1218.5-rc2 (server; the Windows and Android apps stay at 26.1218.4).
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -63,6 +63,8 @@ If the server is several releases behind, a notice at the top of this page says 
 ![Platform Updates: server version, Update now, and the Windows and Android downloads](images/super-admin/platform-updates.png)
 
 The same page has **Download APK** and **Download Windows (.exe)** for the apps. If the page shows **Run this on the server to update it:** instead of **Update now**, the server needs one update from the command line first; see [Update](install-new-server.md#update).
+
+If a server on 26.1218.4 or 26.1218.5-rc1 says "Release … is not published" when the release is published, choose **Retry**. If it still fails, update once from the command line (see [Update](install-new-server.md#update)). From 26.1218.5-rc2 the updater is fixed, and later updates from **Settings → Updates** work.
 
 ### Release candidates
 

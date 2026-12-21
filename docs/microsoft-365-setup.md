@@ -180,7 +180,7 @@ its reply is posted back in the same chat.
 | Add the app to a team, then in a channel send "@AgentZ summarise this channel's purpose" | A reply in the channel thread                                  |
 | In AgentZ, open your private chat with the default bot                                   | Your 1:1 Teams message shows, labelled `[Microsoft Teams: <name>]` |
 
-From 26.1218.5, group chat and channel messages are answered only, from knowledge shared with external people, and are written to the agent's External messages (see the [Organization admin guide](org-admin-guide.md#teams-messages-to-agents)).
+From 26.1218.5, group chat and channel messages are answered only, from knowledge shared with external people, and are written to the agent's External messages. From 26.1218.5-rc2, when everyone in the chat is a member of the agent's project, the agent works as the person who wrote (see the [Organization admin guide](org-admin-guide.md#teams-messages-to-agents)).
 
 No reply? See [Troubleshooting](#troubleshooting).
 

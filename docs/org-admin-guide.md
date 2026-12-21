@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1218.5-rc1 (server; the Windows and Android apps stay at 26.1218.4).
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1218.5-rc2 (server; the Windows and Android apps stay at 26.1218.4).
 
 ## Who it's for
 
@@ -484,19 +484,38 @@ A call with more than one person on it, whether a Teams group call or a member's
 - The agent speaks only when someone names it, or to follow up within about 20 seconds of its last reply. It doesn't use anyone's private access or memory.
 - It leaves the call 15 seconds after the last person leaves.
 
-For actions in a group conversation, use a meeting, where each speaker is known. A member's call also ends if they lose access to the agent during it.
+For actions in a group conversation, use a group call in a group chat in AgentZ (from 26.1218.5-rc2; see "Call a group chat" in the [Member guide](member-guide.md#call-a-group-chat)), where each speaker is known. In Teams meetings, agents give answers only for now. A member's call also ends if they lose access to the agent during it.
 
 ![External calls with Chief, with one phone call](images/org-admin/external-calls.png)
+
+## Meeting invites
+
+From 26.1218.5, agents with their own Microsoft 365 mailbox accept Teams meeting invites from members of their project automatically (see "Invite an agent to a meeting" in the [Member guide](member-guide.md)). You decide what happens with invites from anyone else.
+
+1. Open **Settings → Organization → Meeting invites**. Only owners and admins see it.
+2. Under **Meeting invites from outside the organization** ("An agent with its own Microsoft 365 mailbox accepts invites from members of its Project and joins at the start. This is what it does with invites from anyone else."), choose:
+   - **Decline** (the default): the agent declines them.
+   - **Ask an admin**: owners and admins get an alert, for example "Liam Chen invited Ada to "Supplier pricing review". Accept or decline it in Settings." The alert opens this page with the invite highlighted.
+   - **Accept**: the agent accepts them like members' invites.
+3. You see "Meeting invite rule saved".
+
+**Invites** lists the agents' invites: the subject (or "Untitled meeting"), "For" the agent and "from" the organizer, the time, and **From outside** for outside invites. With none it says "No meeting invites yet."
+
+- A waiting invite has **Decline** and **Accept**. Accepting shows, for example, "Ada will join the meeting"; declining shows "Invite declined".
+- Other invites show **Accepted**, **Declined** or **Cancelled**. An accepted one also has **Remove**: confirm **Remove from this meeting?** with **Remove**, and the agent declines it for every occurrence.
+
+![Meeting invites: the rule for outside invites and an outside invite waiting](images/org-admin/meeting-invites.png)
 
 ## Teams messages to agents
 
 From 26.1218.5, AgentZ decides by who sent a Teams message where it is written and whose access the agent uses:
 
 - **A member writing to the agent 1:1**: the message goes to that member's private chat with the agent, and the agent works with the member's own access. A member here is someone in the agent's project, signed in with your organization's Microsoft account, who is not a guest.
-- **Group chats and channels**: answers only, for everyone, members included, because guests and people from other organizations can read the replies there.
+- **Group chats and channels where everyone is a member of the agent's project** (no guests, nobody from another organization): from 26.1218.5-rc2, the agent works as the person who wrote, with their access. The conversation is kept in that person's own private chat for it, titled "Teams:" and the chat's name (or "Teams group chat" or "Teams channel").
+- **Other group chats and channels**: answers only, for everyone, members included, because guests and people from other organizations can read the replies there. When someone joins or leaves, the change applies within about a minute.
 - **Guests, people outside the organization, and senders AgentZ can't identify**: answers only, written to the agent's **External messages**.
 
-Group chats and channels are written to **External messages** too. Each Teams conversation there is kept separate from the others. **External messages** is one chat per agent, like **External calls**. Only owners, admins and Super Admins can read it, and nobody can post in it.
+Answers-only group chats and channels are written to **External messages** too. Each Teams conversation there is kept separate from the others. **External messages** is one chat per agent, like **External calls**. Only owners, admins and Super Admins can read it, and nobody can post in it.
 
 To read it:
 
@@ -739,6 +758,18 @@ The Knowledge Agent reads your documents and websites and builds knowledge your 
 7. When a draft is ready, **Knowledge** shows **Waiting for review (N)**. Choose **Review**, then **Approve and publish**, **Request changes** (with what should change) or **Reject**.
 
 ![Add a knowledge source: Microsoft 365, website or Google Drive](images/org-admin/knowledge-add.png)
+
+From 26.1218.5-rc2, you can also decide straight from the list. Under **Waiting for review**, each draft has **Review**, **Approve** and **Reject**. Only people who can review it see them.
+
+- **Approve** asks, for example, "Approve and publish "Demo Handbook Site"?", with the draft version and how many items are new, changed or removed. Choose **Approve and publish** to publish it to Artifacts. If the source's folder isn't set yet, choose the folder and lock here, as in **Review**.
+- **Reject** asks for a reason under **Why are you rejecting it?** Choose **Reject draft** to confirm. The draft doesn't reach Artifacts, and your reason is kept with it.
+- **Cancel** or Escape changes nothing. If the draft changed after the list loaded, you see "This draft has changed since the list loaded. Open Review to see it." and can't confirm.
+
+![Waiting for review with Review, Approve and Reject](images/org-admin/knowledge-quick-decisions.png)
+
+![Approve and publish a draft from the list](images/org-admin/knowledge-quick-approve.png)
+
+![Reject a draft with a reason](images/org-admin/knowledge-quick-reject.png)
 
 Each source shows its versions, last and next check, and **Refresh now**, **Pause** and **Remove**. Workstream members can add sources to their workstream; the workstream's owners review them.
 
@@ -1051,6 +1082,8 @@ When something needs you, a notice appears at the top of **Archive**: files remo
 From 26.1218.5, the **Live voice minutes** card shows the total live call minutes for the period (for example "1 min") and an **Agent** and **Minutes** table. With no live calls it says "No live voice calls in this period.", and **All time** covers the past year ("Covers the past year."). Only owners, admins and Super Admins see it.
 
 ![Live voice minutes in Usage](images/org-admin/usage-live-voice-minutes.png)
+
+From 26.1218.5-rc2, meeting speech-to-text on a member's own key, or a key lent to them, shows in **Usage** only for turns said to the agent (named, a follow-up, or a named request to leave). The speech provider still bills for every turn the agent heard, so if you lend a key you'll see fewer calls in **Usage** than on the provider's bill. Speech on the server's or organization's key is still counted for every heard turn, and the daily meeting allowance is unchanged.
 
 On Android, **Settings** shows a **Usage** summary. For the full breakdown, type `/` at the start of a message in an agent's chat and choose **Settings: Usage**, or use the web or Windows app.
 
