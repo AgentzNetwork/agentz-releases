@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1218.4.
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1218.5-rc1 (server; the Windows and Android apps stay at 26.1218.4).
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -282,7 +282,9 @@ Good to know:
 
 ### Change or remove a connection
 
-- **Edit**: change the label or models. Leave **API key** blank to keep the current key.
+- **Edit**: change the label or settings. The form opens with the saved settings.
+  - **Memory** (Hindsight): from 26.1218.5, leave **API key** blank to keep the current key. You must enter the key again if you change the server (cloud or self-hosted), the self-hosted address or the recall banks. Before 26.1218.5, a blank key was refused and the edit form opened with the default settings.
+  - **Models**, **Image and video** and **Voice**: from 26.1218.5, leave **API key** blank to keep the current key, as long as the provider stays the same. If a choice moves to another provider, enter that key. A **Voice** edit also keeps its saved speech model. Before 26.1218.5, a blank key on these cards removed the stored key (Models, Image and video) or was refused (Voice).
 - **Rotate key**: enter the **New API key**. The provider and settings stay the same.
 - **Disconnect**: remove the connection. The feature is off for the organization unless a fallback applies (see below).
 

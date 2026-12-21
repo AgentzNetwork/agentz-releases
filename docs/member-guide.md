@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1218.4.
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1218.5-rc1 (server; the Windows and Android apps stay at 26.1218.4).
 
 ## Who it's for
 
@@ -152,7 +152,39 @@ On Android, the phone icon opens **Call** and the agent's name with **Private ca
 
 A private call's transcript goes only to your private chat with the agent; it is never written to the shared chat. A shared call's transcript goes to the agent's shared chat. The saved call in the chat carries the same **Private call** or **Shared call** label.
 
+From 26.1218.5, when you message an agent 1:1 in Teams, the message goes to your private chat with it and the agent works with your access. In Teams group chats and channels it gives answers only, from knowledge your organization shares with external people, even to members.
+
 When you call an agent from Teams and AgentZ recognizes you as a member, the call goes to your private chat with that agent, unless your organization sends these calls to the agent's shared chat. Calls to an agent's phone number go to its **External calls**, which only admins can see, because AgentZ can't yet match a phone number to a member.
+
+### Live calls
+
+From 26.1218.5, your organization can give agents live voice. You call the same way; the agent's call mode decides how it talks:
+
+- **Live**, or a voice provider's mode such as **ElevenLabs voice**: the agent says "Hi, it's" and its name, then listens. It answers as soon as you finish, and you can talk over it to stop it and say something else.
+- **Standard**: you take turns: the agent listens, replies, then speaks.
+
+During a live call the call window shows **Listening**, **Thinking** or **Speaking**, and the caption shows the agent's words. When the agent needs its tools or knowledge, for example to check something or send something, it says "One moment." and the caption shows "One moment…" until the answer comes back.
+
+If the agent needs a code, password or API key during a live call, your microphone turns off and the caption says "Type it in the chat, not out loud. Your microphone is off until you do." Type it in the secure card in the chat, which asks for a **Code**, **Password** or **API key** (or **Username** and **Password** to sign in), and choose **Continue** or **Save**. The card shows **Sent** or **Saved**, and your microphone comes back on, unless you had muted it yourself before. You can't turn the microphone back on while the card is waiting. While it waits, nothing you say is sent to the voice service or kept, and the agent doesn't speak by itself.
+
+Live calls have no time limit. If live voice isn't available, or stops during the call, the call stays open and carries on as a standard call, with a caption such as "Live voice isn't available. Carrying on as a standard call." or "Live voice stopped. Carrying on as a standard call."
+
+The transcript is saved in the chat as the **Phone call** card, as for any call. Expand it to see both sides.
+
+![A live call while the agent speaks](images/member/live-call-speaking.png)
+
+![One moment while the agent works](images/member/live-call-one-moment.png)
+
+![A live call carrying on as a standard call](images/member/live-call-fallback.png)
+
+### Invite an agent to a meeting
+
+From 26.1218.5, you can invite an agent to a Teams meeting the way you invite a colleague: add the agent's email address to the invite in Outlook or Teams. This works for agents with their own Microsoft 365 user and mailbox (see [Microsoft 365 setup](microsoft-365-setup.md)).
+
+- Within about 5 minutes the agent accepts. It follows the meeting if it moves, its link changes or it is cancelled.
+- It accepts automatically only when the invite comes from a member of the agent's project, from inside your organization. Invites from anyone else are declined.
+- When the meeting starts, the agent joins and says "Hi, I'm" and its name, then "Say my name if you need me.", followed by the notice that an AI is listening.
+- It stays for the whole meeting. Meetings are no longer cut off after 2 hours.
 
 ### Keep several private chats with an agent
 

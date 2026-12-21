@@ -178,7 +178,9 @@ its reply is posted back in the same chat.
 | Open **Apps**, find the AgentZ app, **Add**, and send "hello"                            | The default bot replies in the chat within a few seconds       |
 | Add the app to a group chat and send "@AgentZ what can you do?"                          | A reply in the group chat                                      |
 | Add the app to a team, then in a channel send "@AgentZ summarise this channel's purpose" | A reply in the channel thread                                  |
-| In AgentZ, open the default bot's chat                                                   | Each Teams message shows, labelled `[Microsoft Teams: <name>]` |
+| In AgentZ, open your private chat with the default bot                                   | Your 1:1 Teams message shows, labelled `[Microsoft Teams: <name>]` |
+
+From 26.1218.5, group chat and channel messages are answered only, from knowledge shared with external people, and are written to the agent's External messages (see the [Organization admin guide](org-admin-guide.md#teams-messages-to-agents)).
 
 No reply? See [Troubleshooting](#troubleshooting).
 

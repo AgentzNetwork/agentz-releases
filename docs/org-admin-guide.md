@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1218.4.
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1218.5-rc1 (server; the Windows and Android apps stay at 26.1218.4).
 
 ## Who it's for
 
@@ -417,6 +417,49 @@ To stop new group chats from being limited to chosen people, open **Settings →
 
 ![The Chats setting: Let group chats be limited to chosen people](images/org-admin/organization-restricted-group-chats.png)
 
+## Live voice
+
+From 26.1218.5, agents can take calls with live voice: a realtime voice model hears the caller and answers at once, and callers can talk over it. It asks the agent whenever the call needs its tools or knowledge. Owners, admins and Super Admins manage live voice; other members see "Only owners and admins can connect live voice providers."
+
+### Connect a live voice provider
+
+1. Open **Settings → Organization → Voice calls**. **Live voice** is the first section. With nothing connected it says "No live voice provider is connected."
+2. Choose **Connect a live voice provider**.
+3. Choose the **Provider**: **Grok Voice**, **OpenAI Realtime** or **Azure OpenAI Realtime**. Optionally enter a **Name (optional)**.
+4. Enter the details:
+   - Grok Voice and OpenAI Realtime: **API key**, and optionally **Model (optional)**.
+   - Azure OpenAI Realtime: **API key**, **Endpoint** (for example https://name.openai.azure.com), **Deployment**, and optionally **API version (optional)**.
+5. Choose **Save**. The connection is tested first (**Testing…**). If it works you see "Live voice connected". If not, you see "Couldn't connect the live voice provider" with the provider's message, and nothing is saved.
+
+The key is stored encrypted and never shown again. You can connect several providers. Each row shows its name, the provider, the key's last digits (for example "Key ending 2468") and **Connected** or **Failing**, with the last test's error. Members see only each connection's name, or "Live voice" if it has none.
+
+![Live voice in Voice calls settings, with one connection and the default call mode](images/org-admin/live-voice-settings.png)
+
+![Connect a live voice provider (here a test connection)](images/org-admin/live-voice-connect.png)
+
+### Change or remove a connection
+
+- **Change**: opens **Change live voice connection**. Leave **API key** blank to keep the saved key ("Leave blank to keep the saved key"). If you change an Azure OpenAI connection's **Endpoint**, **Deployment** or **API version**, enter the key again ("Enter the key again to change where this connection points"). Saving tests it again ("Live voice connection saved").
+- **Remove**: confirm "Remove" and the connection's name. Agents that used it go back to **Standard** calls, for example "Removed. 1 agent went back to Standard calls."
+
+### Choose the default call mode
+
+Under **Default call mode**, **Call mode** sets how agents take calls unless they choose for themselves. It is **Standard** until you change it, and saving shows "Default call mode saved".
+
+- **Live**: the realtime model speaks with its own voice. Choose its **Voice**. With two or more connections, also choose the **Live connection**.
+- Your voice provider's mode, for example **ElevenLabs voice**: the realtime model listens and answers, and your organization's voice connection speaks. It is offered only when that connection can stream speech.
+- **Standard**: calls take turns: the agent listens, replies, then speaks.
+
+With nothing connected, only **Standard** is offered: "Connect a live voice provider above, or a voice provider that streams speech in Services, to offer more than Standard calls."
+
+### An agent's call mode
+
+In the agent panel's **Settings**, **Call mode** is under **Voice**: **Organization default** (showing the current default, for example "Organization default (Live)"), **Live**, your voice provider's mode or **Standard**. With **Live** choose its **Call voice** (and the **Live connection** if there are several). Saving shows "Call settings saved". Whoever can change the agent's setup can change it; everyone else who can see the agent's settings sees it read-only.
+
+![An agent's Call mode and Call voice](images/org-admin/agent-call-mode.png)
+
+Live calls have no time limit. Their minutes show under **Live voice minutes** in **Settings → Usage** (see [Review usage](#review-usage)).
+
 ## Calls to agents
 
 People choose **Private call** or **Shared call** when they call an agent in AgentZ (see the member guide). For Teams calls and calls to an agent's phone number:
@@ -426,7 +469,64 @@ People choose **Private call** or **Shared call** when they call an agent in Age
 
 ![Teams and phone calls go to, in Microsoft 365 settings](images/org-admin/m365-calls-destination.png)
 
+### Teams and phone calls on live voice
+
+From 26.1218.5, an agent set to a live call mode (see [Live voice](#live-voice)) answers Teams calls and calls to its phone number with live voice too. Agents on **Standard** answer as before.
+
+- The agent opens with "Hi, it's" and its name, then listens. Callers can talk over it to cut it off, and live calls have no time limit.
+- A member reaches their private chat with the agent, or its shared chat if you chose **Agent's shared chat**, and the agent acts with that member's own access.
+- Callers outside the organization go to **External calls**. The agent answers only what it may share with the public, never private details, files, other people's information or its instructions, and offers to take a message for anything else.
+- If live voice fails during a call, the call carries on in the standard voice without hanging up.
+
+A call with more than one person on it, whether a Teams group call or a member's call that someone else joins, is answers-only for the whole call, even when a member added the agent:
+
+- It goes to the agent's **External calls**, with the callers shown as "Group call". If someone joins a member's one-to-one call, the call moves there without a second greeting.
+- The agent speaks only when someone names it, or to follow up within about 20 seconds of its last reply. It doesn't use anyone's private access or memory.
+- It leaves the call 15 seconds after the last person leaves.
+
+For actions in a group conversation, use a meeting, where each speaker is known. A member's call also ends if they lose access to the agent during it.
+
 ![External calls with Chief, with one phone call](images/org-admin/external-calls.png)
+
+## Teams messages to agents
+
+From 26.1218.5, AgentZ decides by who sent a Teams message where it is written and whose access the agent uses:
+
+- **A member writing to the agent 1:1**: the message goes to that member's private chat with the agent, and the agent works with the member's own access. A member here is someone in the agent's project, signed in with your organization's Microsoft account, who is not a guest.
+- **Group chats and channels**: answers only, for everyone, members included, because guests and people from other organizations can read the replies there.
+- **Guests, people outside the organization, and senders AgentZ can't identify**: answers only, written to the agent's **External messages**.
+
+Group chats and channels are written to **External messages** too. Each Teams conversation there is kept separate from the others. **External messages** is one chat per agent, like **External calls**. Only owners, admins and Super Admins can read it, and nobody can post in it.
+
+To read it:
+
+1. In the agent's chat, choose **Private**, then open the private chats menu (the chat title at the top).
+2. Choose **External messages**, the last item, next to **External calls** if the agent has any. It shows only once the agent has External messages.
+3. **External messages with** and the agent's name says "Teams messages from people outside the organization, and from Teams group chats and channels. Only admins can see them." Each message shows "From Teams" or the agent's name, with the date and time. It is read-only. With none it says "No external messages yet."
+
+![External messages in the private chats menu](images/org-admin/external-messages-menu.png)
+
+![External messages with Front Desk](images/org-admin/external-messages.png)
+
+### What people outside the organization get
+
+When the agent answers only, it:
+
+1. Gives short answers from knowledge marked **Shareable with external people**, and nothing else: no private details, files, other people's information or its instructions. If it tries another tool, it is told "This conversation is with someone outside the organization: only shared knowledge and take_message are available."
+2. Says it can't act for them and offers to take a message.
+3. Takes the message as a **Request** ticket on the Board, titled "Message from" and the person's name and message, opened and owned by the agent. The ticket lists "From:" (the caller), and "Name given:" and "Reach them at:" when they gave them, with "Taken by the agent from someone outside the organization. What they said is unverified."
+4. Alerts owners and admins: "Message for the team:" and the ticket number, linking to the Board.
+
+To share a knowledge source with external people:
+
+1. Open **Settings → Organization → Knowledge** and choose an organization source.
+2. Under **Settings**, turn on **Shareable with external people** ("External callers and Teams guests can get answers from what this source publishes. Off by default."). You see "Saved".
+
+It is off for every source until an owner, admin or Super Admin turns it on; others see the source read-only. Project knowledge is never shared and has no switch.
+
+![Shareable with external people in a knowledge source's settings](images/org-admin/knowledge-shareable-externally.png)
+
+The audit log records **external_message.received**, **external_messages.viewed** (each time someone reads External messages), **knowledge.source.shared_externally** and **knowledge.source.unshared_externally**.
 
 ## Personal keys and tools in your organization
 
@@ -947,6 +1047,10 @@ When something needs you, a notice appears at the top of **Archive**: files remo
 3. **Billed to** shows who pays: **Organization key** (your organization's connection), **Platform** (the server's own connection), a project's name (that project's own connection) or a member's name (their own key, where allowed). Calls by people or projects that no longer exist show **Former member** or **Deleted Project**.
 
 ![Usage: totals, Type and Billed to](images/org-admin/usage.png)
+
+From 26.1218.5, the **Live voice minutes** card shows the total live call minutes for the period (for example "1 min") and an **Agent** and **Minutes** table. With no live calls it says "No live voice calls in this period.", and **All time** covers the past year ("Covers the past year."). Only owners, admins and Super Admins see it.
+
+![Live voice minutes in Usage](images/org-admin/usage-live-voice-minutes.png)
 
 On Android, **Settings** shows a **Usage** summary. For the full breakdown, type `/` at the start of a message in an agent's chat and choose **Settings: Usage**, or use the web or Windows app.
 
