@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1218.5-rc2 (server; the Windows and Android apps stay at 26.1218.4).
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1218.6 (server and Windows; the Android app stays at 26.1218.4).
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -187,6 +187,8 @@ An organization can have several owners. As Super Admin you can make anyone an o
 ## Create and configure agents
 
 In an organization's projects, only a Super Admin creates, imports, duplicates, clones, archives and deletes agents, and changes their setup. Org admins can transfer agents and edit their **Call instructions**. In personal projects, people manage their own agents as before.
+
+From 26.1218.6, you and the organization's owners and admins with a seat in a project can also create a project's agents from a spreadsheet in **Settings → Organization → Agent roster**, and export them. See the org-admin guide's [Import agents from a roster](org-admin-guide.md#import-agents-from-a-roster).
 
 1. Choose **+** at the top of the sidebar and **New agent**. Choose a name and, if offered, a template.
 2. Under **Owner**, choose who the agent acts for. It defaults to your name with **(you)** and lists the project's members (guests can't own agents). The person you choose is notified, and the audit log records it as for a transfer. **Owner** also appears in **Agent templates** (above the sample) and in **Import an agent** (under **Name**). It is hidden in personal projects and isn't in the Android app yet. Anyone else who tries to choose an owner sees "Only your platform administrator can choose who owns a new agent."

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1218.5-rc2 (server; the Windows and Android apps stay at 26.1218.4).
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1218.6 (server and Windows; the Android app stays at 26.1218.4).
 
 ## Who it's for
 
@@ -25,6 +25,7 @@ In an organization's projects, only owners and admins (and Super Admins) can:
 - Transfer an agent to a new owner, and edit an agent's **Call instructions**. Creating, configuring, cloning, archiving and deleting agents is for Super Admins (see [Agents in your organization](#agents-in-your-organization)).
 - Change organization setup through chat: groups, projects, MCP servers, connected apps, skills and email addresses. When a member asks an agent for these, the agent refuses with "Only your organization's admins can change this agent's setup — ask an admin.", and a member cannot approve such a change. Agent setup itself (creating, archiving or updating agents, their instructions or models) is for Super Admins: asked by a member or an Org admin, the agent answers "Only your platform administrator can change an agent's setup in this organization. Organization admins can change its call instructions in the agent's settings."
 - Invite and remove members, and change roles.
+- Import a project's agents from a roster spreadsheet and export them (from 26.1218.6; see [Import agents from a roster](#import-agents-from-a-roster)), and keep people's profiles up to date (see [People profiles](#people-profiles)).
 - Create projects, and set the shared order of agents in the sidebar. Sections and pins are personal: each person arranges their own.
 - Add apps and knowledge sources, and choose the approval model. Memory, voice, models and image and video connections are managed by your Super Admin.
 - Add, move and lock files in a project's Artifacts.
@@ -216,6 +217,21 @@ While people from your directory haven't signed in yet, **Members** and each pro
 A person who is removed or disabled in Entra or Google is removed from the organization through the normal removal process. Only people the sync added are removed by it.
 
 **Disabled** means the account is turned off in the directory. **Removed** means it was deleted there or is no longer in the allowed groups. The audit log records each **Sync now** under the admin who chose it, and the daily sync under the system.
+
+## People profiles
+
+From 26.1218.6. Each member has a profile that agents read, so they address people correctly and send a topic to whoever owns it: a job title, departments (one primary, each with a lead flag) and a manager. Owners, admins and Super Admins manage profiles. Profiles are context only: a title, department or lead flag grants no permission or approval.
+
+1. Open **Settings → Organization → Members**, open the **⋯** menu on the member's row and choose **Profile…**.
+2. Set the **Job title** and **Manager** (or **No manager**).
+3. Under **Departments**, choose **Add a department** from your organization's projects, then **Make primary** and **Lead** as needed, and choose **Save departments**.
+4. Choose **Save**.
+
+![A member's profile](images/org-admin/person-profile.png)
+
+With Microsoft Entra or Google sign-in, the title, department and manager (Entra only) come from the directory and show **From** the directory's name. A value you change shows **Set by an admin** and holds across syncs. If the directory later changes an overridden field, the member's row shows a profile change ("The directory changed fields that were overridden here.") with **Keep override** or **Accept directory**. **Reset to directory** goes back to the directory's value. Every change is in the audit log.
+
+The member writes their own **Preferred name** and **Brief** under **How agents see me** in their account menu. You see the brief read-only ("Only they can change it, under How agents see me in their account menu."). Agents see profiles only in your organization's chats, not for guests or people outside the organization. With Entra, a manager may arrive only after the next full sync.
 
 ## Approve new people
 
@@ -460,6 +476,12 @@ In the agent panel's **Settings**, **Call mode** is under **Voice**: **Organizat
 
 Live calls have no time limit. Their minutes show under **Live voice minutes** in **Settings → Usage** (see [Review usage](#review-usage)).
 
+### An agent's own call voices
+
+From 26.1218.6. Under the **Call mode**, an agent can also have its own **Live call voice** and **Voice call voice**, for example from a roster import. Each is saved with the connection it was chosen on and is used only on that connection; **Organisation default** clears it. A saved voice that the current connection doesn't offer shows "Not available on the current connection. Choose another voice to use it." While a **Call voice** is set above, it takes precedence ("The call voice above takes precedence while it is set.").
+
+![An agent's Live call voice and Voice call voice](images/org-admin/agent-call-voices.png)
+
 ## Calls to agents
 
 People choose **Private call** or **Shared call** when they call an agent in AgentZ (see the member guide). For Teams calls and calls to an agent's phone number:
@@ -573,6 +595,74 @@ On Android, the agent's settings show the same banner. **Notifications** and **C
 ![Agent settings on Android for an Org admin: the banner, Notifications editable, the rest shown as plain values](images/org-admin/android-agent-settings.png)
 
 In your personal project, nothing changes: you create, import and configure your own agents there.
+
+### Import agents from a roster
+
+From 26.1218.6. You can set up a whole project of agents from one Excel spreadsheet, and export a project's agents to the same layout. Only Super Admins and the organization's owners and admins with a non-guest seat in the project can do this. Anyone else sees "You can't import agents here. Only Super Admins and organisation owners or admins with a seat in a Project can."
+
+1. Open **Settings → Organization → Agent roster** ("Add many agents at once from a spreadsheet.").
+2. Choose the **Organisation** and the **Project**. If you manage only one organization, it's already chosen. Changing either clears any check you've run.
+3. Choose **Download template** to get agent-roster-template.xlsx, and fill in one row per agent (up to 500 rows, 3 MB). Keep the header row exactly as it is.
+4. Choose **Import roster** and pick the file. AgentZ checks every row ("Checking every row…") and writes nothing yet.
+5. If there are problems, fix them in the file (see below) and choose **Check again**, or **Import roster** to pick the fixed file.
+6. When the file is clean, review the preview, then choose **Create** with the number of agents (for example **Create 4 agents**).
+7. **Create these agents?** names the organisation and project ("4 agents will be added. Nothing already there is changed."). Choose **Create agents**.
+
+The result reads, for example, "Created 4 agents. Added 3 new departments." Choose **Import another roster** to start again. New agents don't start work until someone asks them to.
+
+![Agent roster with Organisation and Project](images/org-admin/agent-roster.png)
+
+#### The template's columns
+
+| Column | What to enter |
+| --- | --- |
+| Agent ID | Optional. Your own id for the agent, such as TPF-01 (up to 40 characters). It must be unique in the file and in the project. |
+| Tier | A label for people reading the roster (up to 60 characters). It grants nothing. |
+| Department | The agent's department. If the project already has the department, the agent joins it; otherwise the department is created. Spell each new department the same way on every row. |
+| Agent Name | Unique in the file and in the project. |
+| Agent Job Title | The agent's title. |
+| Reports To | Another agent's exact name or job title, from the file or the project, or "Human Leadership Team" for an agent at the top. |
+| Primary LLM (OpenRouter) | A model id exactly as your organization's OpenRouter connection lists it, such as provider/model. |
+| Fallback LLM (OpenRouter) | Optional. A different model id from the same list. |
+| Thinking Level (Main & Fallback) | Optional. One level for both models, which each model must support. Blank uses the model default. |
+| Call Voice (xAI Grok) | Optional. A voice from your organization's own xAI Grok connection, by its id or full name, such as Ara. |
+| Voice (ElevenLabs) | Optional. A voice from your organization's own voice service, by its id or full name, such as "Aoife - Irish Professional". |
+| Core Role & System Instructions (Copy-Paste Ready) | The agent's instructions. |
+| How Other Agents See It (Directory Bio) | The short bio other agents see. |
+
+Sheets in the older 10-column layout, without Agent ID and the two voice columns, still import.
+
+#### Voices
+
+Voices are looked up only in the organization you chose, never in another organization. Each agent gets both voices; the call mode decides which one a call uses. A blank voice cell keeps the agent on **Organisation default**. If your organization has more than one xAI Grok connection, choose one under **Call voices from** (**Choose an xAI Grok connection**) and check the file again. You can change an imported agent's voices later in its settings (see [An agent's own call voices](#an-agents-own-call-voices)).
+
+#### Fix problems
+
+Problems are listed under **Problems to fix** by **Row**, **Column**, **Value**, **Problem** and **How to fix it**, and nothing is imported until the whole file is clean. Choose **Download error report** to get them as agent-roster-problems.xlsx. Common ones:
+
+- **Reports To matches more than one agent:** "Use the agent's name, which is unique, instead."
+- **Reports To not found or in a circle:** use an agent's exact name or job title, or "Human Leadership Team".
+- **Model not offered:** "Use a model id exactly as your OpenRouter connection lists it, such as provider/model."
+- **Voice not found:** "Use a voice's id or its full name, such as:" followed by some of your organization's voices.
+- **Voice matches several voices:** "Use the voice's id instead:" followed by the matching ids.
+- **No voice connection:** "Connect Grok in the organization's call settings, or leave the cell blank." For the ElevenLabs column: "Connect the voice service in the organization's services, or leave the cell blank."
+- **Name already in the project:** the import only adds new agents. Give the agent another name.
+
+![Problems to fix, with How to fix it](images/org-admin/agent-roster-errors.png)
+
+#### The preview
+
+The preview shows the destination, the new and existing departments, the reporting lines (top-level agents under **Human leadership team**), and each agent's **Agent ID**, **Primary model**, **Fallback model**, **Thinking** level and both voices (**Organisation default** when blank).
+
+![The roster preview](images/org-admin/agent-roster-preview.png)
+
+![Create these agents?](images/org-admin/agent-roster-confirm.png)
+
+#### Good to know
+
+- The import is create-only and all-or-nothing. Agents and departments already in the project are left as they are.
+- Access is checked again when you choose **Create agents**. If the file or your access changed after the check, you see "The check is out of date, so nothing was imported. Check the file again before you import it."
+- **Export roster** downloads agent-roster.xlsx with the project's agents, including their instructions, and writes voices as ids. It holds no keys. Share it only with people who may see the agents' setup.
 
 ### Agent models
 
@@ -867,6 +957,8 @@ Files published by the Knowledge Agent carry a **Knowledge Agent** badge with wh
 ## Board
 
 Members and agents use each project's Board as described in the [Member guide](member-guide.md#use-the-board). As an owner or admin you also see every ticket, including those in private workstreams you're not a member of, and you control two settings.
+
+Managers can follow delegated work in the Board's **Progress** view, which shows each ticket's agent status and next step without showing the chat it came from. See the member guide's [Follow an agent's progress](member-guide.md#follow-an-agents-progress).
 
 ### Who can archive tickets
 

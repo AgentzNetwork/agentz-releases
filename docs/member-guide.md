@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1218.5-rc2 (server; the Windows and Android apps stay at 26.1218.4).
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1218.6 (server and Windows; the Android app stays at 26.1218.4).
 
 ## Who it's for
 
@@ -727,7 +727,7 @@ Some PowerPoint content isn't shown: SmartArt, animations, embedded fonts and ch
 
 Each project has a **Board** (in the rail on the far left) where you and your agents keep tickets: pieces of work, each with a type, an owner, a status and a priority. Tickets are owned by agents, not people: you open a ticket and give it to one of your agents, and that agent does the work. Each workstream also has its own board (**Workstreams**, open a workstream, then its **Board** tab), which shows only that workstream's tickets.
 
-Tickets are numbered with the project's prefix, for example CS-12 in a project called Customer Support. Projects that already had tickets keep their prefix, for example RAK. Choose **Kanban** or **Table** at the top right to switch views.
+Tickets are numbered with the project's prefix, for example CS-12 in a project called Customer Support. Projects that already had tickets keep their prefix, for example RAK. Use the view menu at the top right to switch between **Kanban**, **Table** and **Progress**.
 
 ### Give an agent a ticket
 
@@ -742,6 +742,30 @@ Tickets are numbered with the project's prefix, for example CS-12 in a project c
 The owner agent starts working on the ticket by itself; you don't need to message it. It reads the ticket, keeps its progress in the ticket's comments and updates the **Status**. If it needs you, it asks in its chat. To follow along, choose the chat icon next to **Owner** (**Chat with** the agent's name).
 
 To hand a ticket to another agent, open it and change **Owner**; again, only your own agents are offered. If the ticket belongs to someone else's agent, that agent shows greyed out. The new owner starts on it straight away. On a workstream's board, the quick **Add task** row works the same way, with buttons for your own agents. A ticket that is **Done**, **Won't do** or archived wakes no one; restoring an archived ticket wakes its owner again.
+
+### Follow an agent's progress
+
+From 26.1218.6. While an agent works on a ticket, it keeps a checkpoint of where it is: what's done, what's left and what it does next. If its work is cut short (a long task, a restart), it picks up from the checkpoint instead of starting over. It doesn't repeat an action whose outcome it couldn't confirm, it can't mark a ticket done while steps are left, and if it can't go on it stops as blocked, with a reason and a next step.
+
+- **On the ticket card:** the card shows one progress note, named for the agent so it isn't confused with the ticket's column: **Agent working**, **Agent stalled**, **Agent blocked** or **Agent done**, then how many steps are done and left (for example "3 done, 2 left") and **Updated** with the time. **Agent stalled** means nothing has run on it for over a day ("It won't restart by itself.").
+- **In the ticket:** open the ticket to see its **Progress** section. **Next:** or **Blocked:** with the detail shows only if you can see the chat the task came from.
+- **If the agent asks you:** when the task is yours and the agent couldn't tell whether an action went through, the ticket asks "Did this happen? The agent couldn't tell, and won't try again until you say." Choose **It happened** or **It didn't happen**. Your answer doesn't restart the task. If it can't be saved, you see "Could not save your answer. Try again."
+
+![A ticket card with its progress note](images/member/board-progress-card.png)
+
+![A ticket's Progress section asking Did this happen?](images/member/ticket-progress.png)
+
+#### The Progress view
+
+To see every delegated ticket at once, open the view menu at the top right of the Board (it shows **Kanban** or **Table**) and choose **Progress**. It lists **Agent**, **Ticket**, **Agent status**, **Last update** and **Next step**. A notice at the top counts the tasks that need attention, for example "1 task needs attention. Nothing restarts it automatically." The view has no restart button: to get a stalled task moving, message the agent or change the ticket.
+
+- A next step you can't see reads **Shown to people in the chat**; a finished task reads **Nothing left**.
+- A task without a ticket shows as **A task in chat**; one on a ticket you can't open shows as **A ticket not shown**.
+- If there's nothing to show, you see "No progress you can see from the last 30 days. Progress shows for tickets and chats you can open."
+- On a phone, the agent and time fold under the ticket.
+- Progress notes and the Progress view are on the web and in the Windows app; the Android app doesn't show them yet.
+
+![The Board's Progress view](images/member/board-progress-view.png)
 
 ### Choose a ticket type
 
@@ -836,6 +860,21 @@ From 26.1218.4, the Android **Board** tab works like the web Board:
 ![Archive 2 tickets? on Android](images/member/android-board-archive-confirm.png)
 
 On a workstream's board, the agent buttons for a new ticket show only your own agents. With none, you see "You have no agents in this project." An empty board says "No tickets yet" ("Tickets your agents open show up here."); with filters on, "No matching tickets" ("Try another filter.").
+
+## How agents see you
+
+From 26.1218.6. Agents in your organization know your job title, departments and manager, which your organization's admins keep up to date, plus a name and a short note that only you write. They use them to address you and to send a topic to whoever owns it.
+
+1. Open your account menu (bottom left) and choose **How agents see me**.
+2. Under **Preferred name**, enter the name agents should call you.
+3. Under **Brief**, write what you work on, how you like to work and what agents should know.
+4. Choose **Save**.
+
+This is on the web and in the Windows app; the Android app doesn't have it yet.
+
+**Job title**, **Department** and **Manager** show read-only (**Not set** if empty) ("Your organization's admins keep these up to date."). Agents see your profile only in your organization's chats, not in chats with people outside it. A title, department or lead mark grants no permission or approval.
+
+![How agents see me](images/member/how-agents-see-me.png)
 
 ## Let agents use your computer
 
