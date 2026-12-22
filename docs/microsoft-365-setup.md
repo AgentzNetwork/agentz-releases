@@ -201,9 +201,11 @@ There are two ways in. Do 3.1, then 3.2 **or** 3.3 (or both), then 3.4 to 3.6.
    - **Settings → Keys → Primary connection string**
    - **Overview → JSON View → `immutableResourceId`** (a GUID). Teams calling needs it.
 
-### 3.2 Option A: a phone number on ACS
+### 3.2 Option A: a phone number on ACS (existing ACS customers only)
 
-The simplest path: people dial a number that rings the bot.
+> **Microsoft is retiring this option.** Only customers with a Communication Services resource created before 23 October 2026 can still get ACS phone numbers, and the service ends on 30 September 2028. Everyone else uses option B. See Microsoft's [retirement guide](https://learn.microsoft.com/en-us/azure/communication-services/acs-retirement-and-breaking-changes-guide).
+
+People dial a number that rings the bot.
 
 1. In the ACS resource, **Telephony and SMS → Phone numbers → Get**.
 2. Choose a country, **Toll-free** or **Geographic**, and **Inbound and outbound calling**. Which numbers
