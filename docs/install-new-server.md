@@ -19,15 +19,15 @@ The person who runs the server: an IT administrator or AgentZ partner with root 
 
 The install takes about 10 minutes, most of it downloading.
 
-## Clean install of 26.1218.7
+## Quick install
 
 The short version, for a new server. Each step is explained in the sections below.
 
 1. Point your web address's DNS **A record** at the server, and open ports 80 and 443.
-2. On the server, run the installer pinned to this release:
+2. On the server, run the installer. It installs the latest release:
 
    ```bash
-   curl -fsSL https://raw.githubusercontent.com/AgentzNetwork/agentz-releases/main/install.sh | sudo AGENTZ_VERSION=v26.1218.7 bash
+   curl -fsSL https://raw.githubusercontent.com/AgentzNetwork/agentz-releases/main/install.sh | sudo bash
    ```
 
 3. Answer its questions: **Web address**, **Other organization web addresses** (optional), **Super Admin email**, **Install key**, **Timezone** and nightly updates.
@@ -142,7 +142,7 @@ The installer copies the latest apps to your server. Share these links with your
 
 The same files are always available from the [latest release](https://github.com/AgentzNetwork/agentz-releases/releases/latest): [AgentZ-Setup.exe](https://github.com/AgentzNetwork/agentz-releases/releases/latest/download/AgentZ-Setup.exe) and [agentz.apk](https://github.com/AgentzNetwork/agentz-releases/releases/latest/download/agentz.apk). Super Admins also find both under **Settings → Updates**.
 
-When the app asks for a server, people enter your web address, or their organization's own domain if it has one (Windows: **Existing instance**; Android: **Use a custom server** on the sign-in screen). Installed apps update themselves from GitHub, not from your server. The 26.1218.7 Android app is also at [releases/download/v26.1218.7/agentz.apk](https://github.com/AgentzNetwork/agentz-releases/releases/download/v26.1218.7/agentz.apk); it's needed for live voice and group calls on Android, which a Super Admin can turn off with `LIVE_VOICE_ANDROID=0` (see [Live voice on Android](super-admin-guide.md#live-voice-on-android)). Step-by-step instructions for users are in the [Member guide](member-guide.md#install-the-windows-and-android-apps).
+When the app asks for a server, people enter your web address, or their organization's own domain if it has one (Windows: **Existing instance**; Android: **Use a custom server** on the sign-in screen). Installed apps update themselves from GitHub, not from your server. Live voice and group calls on Android need the app from 26.1218.7 or later. A Super Admin can turn them off with `LIVE_VOICE_ANDROID=0` (see [Live voice on Android](super-admin-guide.md#live-voice-on-android)). Step-by-step instructions for users are in the [Member guide](member-guide.md#install-the-windows-and-android-apps).
 
 ## Update
 

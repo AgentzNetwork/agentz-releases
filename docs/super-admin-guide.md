@@ -68,10 +68,10 @@ If a server on 26.1218.4 or 26.1218.5-rc1 says "Release … is not published" wh
 
 ### Live voice on Android
 
-From 26.1218.7, the Android app places live voice calls and joins group calls. Live voice on Android is on by default and needs the 26.1218.7 app; older app versions place standard calls. To turn it off for Android only:
+From 26.1218.7, the Android app places live voice calls and joins group calls. Live voice on Android is on by default and needs the app from 26.1218.7 or later; older app versions place standard calls. To turn it off for Android only:
 
 1. On the server, add exactly `LIVE_VOICE_ANDROID=0` to `/srv/agentz/.env`. Other values, such as `false` or `off`, don't turn it off.
-2. Run `sudo AGENTZ_VERSION=v26.1218.7 bash /srv/agentz/install.sh --update`.
+2. Run `sudo AGENTZ_FORCE=1 bash /srv/agentz/install.sh --update`. It backs up the database, installs the latest release and restarts AgentZ with the new setting. Without `AGENTZ_FORCE=1`, a server already on the latest release stops at "already on the latest release" and the setting isn't applied.
 
 While it's off, Android calls are standard calls, and joining a group call on Android says "Group calls aren't available in this app yet." The web and Windows apps aren't affected. To turn it back on, remove the line and run the same command.
 
