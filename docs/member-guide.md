@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1218.6 (server and Windows; the Android app stays at 26.1218.4).
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1218.7 (server, Windows and Android).
 
 ## Who it's for
 
@@ -171,6 +171,12 @@ Live calls have no time limit. If live voice isn't available, or stops during th
 
 The transcript is saved in the chat as the **Phone call** card, as for any call. Expand it to see both sides.
 
+From 26.1218.7, the Android app places live calls too, with the 26.1218.7 app (older versions place standard calls). The call card reads **Private live call** or **Shared live call**. You can talk over the agent, and it says "One moment." while it works. If live voice isn't available or stops, the call carries on as a standard call with a caption such as "Live voice isn't available. Carrying on as a standard call." or "Live voice stopped. Carrying on as a standard call."
+
+![A live call on Android](images/member/android-live-call.png)
+
+![An Android live call carrying on as a standard call](images/member/android-call-fallback.png)
+
 ![A live call while the agent speaks](images/member/live-call-speaking.png)
 
 ![One moment while the agent works](images/member/live-call-one-moment.png)
@@ -211,6 +217,10 @@ Leaving and ending:
 
 ![The call was ended for everyone](images/member/group-call-ended.png)
 
+From 26.1218.7, on Android, a group chat with a call on shows **Call in progress** with who is on it; tap **Join**. The **Group call** card has **Mute** and **Leave**. If your server has turned off live voice for Android, joining says "Group calls aren't available in this app yet."
+
+![Join a group call on Android, and the Group call card with Leave](images/member/android-group-call.png)
+
 ### Invite an agent to a meeting
 
 From 26.1218.5, you can invite an agent to a Teams meeting the way you invite a colleague: add the agent's email address to the invite in Outlook or Teams. This works for agents with their own Microsoft 365 user and mailbox (see [Microsoft 365 setup](microsoft-365-setup.md)).
@@ -242,6 +252,8 @@ To see the meetings you invited the agent to, or take it off one:
 3. Choose **Remove**, then confirm **Remove from this meeting?** ("The agent declines the invite and won't join, including any later occurrences.") with **Remove**. You see "Removed from the meeting".
 
 To make the agent leave a meeting it is already in, use **Leave meeting** in the same dialog.
+
+From 26.1218.7, on Android, open the agent's profile and tap **Meetings**. **Invited meetings** lists the same meetings; tap **Remove** and confirm **Remove from this meeting?**.
 
 ![Invited meetings in the agent's Meetings dialog](images/member/invited-meetings.png)
 
@@ -763,9 +775,13 @@ To see every delegated ticket at once, open the view menu at the top right of th
 - A task without a ticket shows as **A task in chat**; one on a ticket you can't open shows as **A ticket not shown**.
 - If there's nothing to show, you see "No progress you can see from the last 30 days. Progress shows for tickets and chats you can open."
 - On a phone, the agent and time fold under the ticket.
-- Progress notes and the Progress view are on the web and in the Windows app; the Android app doesn't show them yet.
+- From 26.1218.7, the Android app shows the same note under each ticket on the **Board** tab. Tap **Progress** in the Board's toolbar for the **Progress** screen, with the same notice and **Blocked:** or **Next:** lines; tap a task to answer **Did this happen?** with **It happened** or **It didn't happen**.
 
 ![The Board's Progress view](images/member/board-progress-view.png)
+
+![Progress notes on the Android Board](images/member/android-board-progress.png)
+
+![The Progress screen on Android](images/member/android-progress-view.png)
 
 ### Choose a ticket type
 
@@ -870,11 +886,13 @@ From 26.1218.6. Agents in your organization know your job title, departments and
 3. Under **Brief**, write what you work on, how you like to work and what agents should know.
 4. Choose **Save**.
 
-This is on the web and in the Windows app; the Android app doesn't have it yet.
+From 26.1218.7, on Android, open the account menu and tap **How agents see me**. Edit **Preferred name** and **Brief**, then tap **Save**.
 
 **Job title**, **Department** and **Manager** show read-only (**Not set** if empty) ("Your organization's admins keep these up to date."). Agents see your profile only in your organization's chats, not in chats with people outside it. A title, department or lead mark grants no permission or approval.
 
 ![How agents see me](images/member/how-agents-see-me.png)
+
+![How agents see me on Android](images/member/android-how-agents-see-me.png)
 
 ## Let agents use your computer
 

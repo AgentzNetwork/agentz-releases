@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1218.6 (server and Windows; the Android app stays at 26.1218.4).
+Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1218.7 (server, Windows and Android).
 
 ## Who it's for
 
@@ -18,6 +18,24 @@ The person who runs the server: an IT administrator or AgentZ partner with root 
 - The email address of the first Super Admin.
 
 The install takes about 10 minutes, most of it downloading.
+
+## Clean install of 26.1218.7
+
+The short version, for a new server. Each step is explained in the sections below.
+
+1. Point your web address's DNS **A record** at the server, and open ports 80 and 443.
+2. On the server, run the installer pinned to this release:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/AgentzNetwork/agentz-releases/main/install.sh | sudo AGENTZ_VERSION=v26.1218.7 bash
+   ```
+
+3. Answer its questions: **Web address**, **Other organization web addresses** (optional), **Super Admin email**, **Install key**, **Timezone** and nightly updates.
+4. When it finishes, open your web address and sign in with the Super Admin email and the temporary password from the summary (see [Sign in as the first Super Admin](#sign-in-as-the-first-super-admin)).
+5. Create the first organization and connect its models (see [First steps](#first-steps)), then turn on Microsoft or Google sign-in for it.
+6. Set up the apps (see [Apps for Windows and Android](#apps-for-windows-and-android)):
+   - **Windows:** people download `https://<your address>/downloads/AgentZ-Setup.exe`, run it, choose **Existing instance** and enter your web address.
+   - **Android:** people download `https://<your address>/downloads/agentz.apk` on their phone, install it, tap **Use a custom server** on the sign-in screen and enter your web address.
 
 ## Install
 
@@ -124,7 +142,7 @@ The installer copies the latest apps to your server. Share these links with your
 
 The same files are always available from the [latest release](https://github.com/AgentzNetwork/agentz-releases/releases/latest): [AgentZ-Setup.exe](https://github.com/AgentzNetwork/agentz-releases/releases/latest/download/AgentZ-Setup.exe) and [agentz.apk](https://github.com/AgentzNetwork/agentz-releases/releases/latest/download/agentz.apk). Super Admins also find both under **Settings → Updates**.
 
-When the app asks for a server, people enter your web address, or their organization's own domain if it has one (Windows: **Existing instance**; Android: **Use a custom server** on the sign-in screen). Installed apps update themselves from GitHub, not from your server. Step-by-step instructions for users are in the [Member guide](member-guide.md#install-the-windows-and-android-apps).
+When the app asks for a server, people enter your web address, or their organization's own domain if it has one (Windows: **Existing instance**; Android: **Use a custom server** on the sign-in screen). Installed apps update themselves from GitHub, not from your server. The 26.1218.7 Android app is also at [releases/download/v26.1218.7/agentz.apk](https://github.com/AgentzNetwork/agentz-releases/releases/download/v26.1218.7/agentz.apk); it's needed for live voice and group calls on Android, which a Super Admin can turn off with `LIVE_VOICE_ANDROID=0` (see [Live voice on Android](super-admin-guide.md#live-voice-on-android)). Step-by-step instructions for users are in the [Member guide](member-guide.md#install-the-windows-and-android-apps).
 
 ## Update
 

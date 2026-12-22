@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1218.6 (server and Windows; the Android app stays at 26.1218.4).
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1218.7 (server, Windows and Android).
 
 ## Who it's for
 
@@ -231,7 +231,7 @@ From 26.1218.6. Each member has a profile that agents read, so they address peop
 
 With Microsoft Entra or Google sign-in, the title, department and manager (Entra only) come from the directory and show **From** the directory's name. A value you change shows **Set by an admin** and holds across syncs. If the directory later changes an overridden field, the member's row shows a profile change ("The directory changed fields that were overridden here.") with **Keep override** or **Accept directory**. **Reset to directory** goes back to the directory's value. Every change is in the audit log.
 
-The member writes their own **Preferred name** and **Brief** under **How agents see me** in their account menu. You see the brief read-only ("Only they can change it, under How agents see me in their account menu."). Agents see profiles only in your organization's chats, not for guests or people outside the organization. With Entra, a manager may arrive only after the next full sync.
+The member writes their own **Preferred name** and **Brief** under **How agents see me** in their account menu. You see the brief read-only ("Only they can change it, under How agents see me in their account menu."). Agents see profiles only in your organization's chats, not for guests or people outside the organization. With Entra, a manager may arrive only after the next full sync. From 26.1218.7, when a project moves to another organization, a manager who isn't a member of that organization is cleared from the profile.
 
 ## Approve new people
 
@@ -478,7 +478,7 @@ Live calls have no time limit. Their minutes show under **Live voice minutes** i
 
 ### An agent's own call voices
 
-From 26.1218.6. Under the **Call mode**, an agent can also have its own **Live call voice** and **Voice call voice**, for example from a roster import. Each is saved with the connection it was chosen on and is used only on that connection; **Organisation default** clears it. A saved voice that the current connection doesn't offer shows "Not available on the current connection. Choose another voice to use it." While a **Call voice** is set above, it takes precedence ("The call voice above takes precedence while it is set.").
+From 26.1218.6. Under the **Call mode**, an agent can also have its own **Live call voice** and **Voice call voice**, for example from a roster import. Each is saved with the connection it was chosen on and is used only on that connection; **Organisation default** clears it. A saved voice that the current connection doesn't offer shows "Not available on the current connection. Choose another voice to use it." While a **Call voice** is set above, it takes precedence ("The call voice above takes precedence while it is set."). From 26.1218.7, a **Voice call voice** that your voice service doesn't list is refused: "That voice isn't one of the voice service's voices."
 
 ![An agent's Live call voice and Voice call voice](images/org-admin/agent-call-voices.png)
 
@@ -527,6 +527,10 @@ From 26.1218.5, agents with their own Microsoft 365 mailbox accept Teams meeting
 - Other invites show **Accepted**, **Declined** or **Cancelled**. An accepted one also has **Remove**: confirm **Remove from this meeting?** with **Remove**, and the agent declines it for every occurrence.
 
 ![Meeting invites: the rule for outside invites and an outside invite waiting](images/org-admin/meeting-invites.png)
+
+From 26.1218.7, on Android, open the organization settings and tap **Meeting invites** for the same rule (**Decline**, **Ask an admin** or **Accept**) and each project's invites, with **Decline**, **Accept** and **Remove**. With none, it says "No meeting invites yet."
+
+![Meeting invites on Android](images/org-admin/android-meeting-invites.png)
 
 ## Teams messages to agents
 
@@ -621,7 +625,7 @@ The result reads, for example, "Created 4 agents. Added 3 new departments." Choo
 | Department | The agent's department. If the project already has the department, the agent joins it; otherwise the department is created. Spell each new department the same way on every row. |
 | Agent Name | Unique in the file and in the project. |
 | Agent Job Title | The agent's title. |
-| Reports To | Another agent's exact name or job title, from the file or the project, or "Human Leadership Team" for an agent at the top. |
+| Reports To | Another agent's exact name, job title or Agent ID (from 26.1218.7), from the file or the project, or "Human Leadership Team" for an agent at the top. Reporting lines stay within one project. |
 | Primary LLM (OpenRouter) | A model id exactly as your organization's OpenRouter connection lists it, such as provider/model. |
 | Fallback LLM (OpenRouter) | Optional. A different model id from the same list. |
 | Thinking Level (Main & Fallback) | Optional. One level for both models, which each model must support. Blank uses the model default. |
@@ -641,7 +645,7 @@ Voices are looked up only in the organization you chose, never in another organi
 Problems are listed under **Problems to fix** by **Row**, **Column**, **Value**, **Problem** and **How to fix it**, and nothing is imported until the whole file is clean. Choose **Download error report** to get them as agent-roster-problems.xlsx. Common ones:
 
 - **Reports To matches more than one agent:** "Use the agent's name, which is unique, instead."
-- **Reports To not found or in a circle:** use an agent's exact name or job title, or "Human Leadership Team".
+- **Reports To not found or in a circle:** use an agent's exact name, job title or Agent ID, or "Human Leadership Team".
 - **Model not offered:** "Use a model id exactly as your OpenRouter connection lists it, such as provider/model."
 - **Voice not found:** "Use a voice's id or its full name, such as:" followed by some of your organization's voices.
 - **Voice matches several voices:** "Use the voice's id instead:" followed by the matching ids.
@@ -662,7 +666,7 @@ The preview shows the destination, the new and existing departments, the reporti
 
 - The import is create-only and all-or-nothing. Agents and departments already in the project are left as they are.
 - Access is checked again when you choose **Create agents**. If the file or your access changed after the check, you see "The check is out of date, so nothing was imported. Check the file again before you import it."
-- **Export roster** downloads agent-roster.xlsx with the project's agents, including their instructions, and writes voices as ids. It holds no keys. Share it only with people who may see the agents' setup.
+- **Export roster** downloads agent-roster.xlsx with the project's agents, including their instructions, and writes voices by name (from 26.1218.7; by id when a name is shared or the voice isn't listed). Import accepts either. It holds no keys. Share it only with people who may see the agents' setup.
 
 ### Agent models
 
@@ -860,6 +864,10 @@ From 26.1218.5-rc2, you can also decide straight from the list. Under **Waiting 
 ![Approve and publish a draft from the list](images/org-admin/knowledge-quick-approve.png)
 
 ![Reject a draft with a reason](images/org-admin/knowledge-quick-reject.png)
+
+From 26.1218.7, on Android, the **Artifacts** tab's review group shows a **Knowledge sources** row with a count while drafts wait for you. Each draft shows **Waiting for review**, where it publishes and who added it. Tap **Approve** to confirm **Approve and publish**, or **Reject**, which asks "Why are you rejecting it?" and has a red **Reject** button. If the draft changed since the list loaded, you see "This draft has changed since the list loaded. Open Review to see it." and nothing is decided.
+
+![Knowledge sources with Approve and Reject on Android](images/org-admin/android-knowledge-sources.png)
 
 Each source shows its versions, last and next check, and **Refresh now**, **Pause** and **Remove**. Workstream members can add sources to their workstream; the workstream's owners review them.
 
