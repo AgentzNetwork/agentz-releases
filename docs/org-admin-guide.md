@@ -1,8 +1,10 @@
+<img src="images/agentz-icon.png" alt="AgentZ" width="64" height="64">
+
 # Organization admin guide
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1218.7 (server, Windows and Android).
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1223.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -297,7 +299,7 @@ Which address people sign in on depends on whether your organization's custom do
 | Microsoft or Google sign-in | On the server's main address | Only on your domain. On the main address, entering a work email and choosing **Continue** opens your domain's sign-in with the email filled in, then Microsoft or Google. |
 | Redirect URI for Entra | **Redirect URI** on the main address | **Redirect URI** on your domain |
 | Redirect URIs for Google | **Sign-in redirect URI** and **Directory redirect URI**, both on the main address | **Sign-in redirect URI** on your domain; **Directory redirect URI** still on the main address |
-| Passwords and passkeys | On the main address | Still on the main address. Passkeys work only there. |
+| Passwords and passkeys | On the main address | Still on the main address. Passkeys work only there. On Android, passkeys work only on `platform.agentz.network` in this version. |
 | Members in a browser | The main address | Your domain |
 | Windows app | Server address: the main address | Your domain. If someone enters their email on the main address, the app adds your domain as a saved server and signs in there. |
 | Android app | Server address: the main address | Microsoft or Google sign-in opens on your domain, whichever address the app uses. |
@@ -476,6 +478,8 @@ In the agent panel's **Settings**, **Call mode** is under **Voice**: **Organizat
 
 Live calls have no time limit. Their minutes show under **Live voice minutes** in **Settings → Usage** (see [Review usage](#review-usage)).
 
+From 26.1223.1, when live voice in meetings is on in **Settings → Organization → Meetings**, an agent on **Live** (or on the **Default call mode** when that is **Live**) also answers in Teams meetings with live voice. It still speaks only when named, and falls back to **Standard** if live voice fails. Its live session stays open for the whole meeting and is billed per minute, about $5.55 an hour per agent with Recall.ai (an estimate from public prices at [xAI](https://docs.x.ai/developers/pricing) and [Recall.ai](https://www.recall.ai/pricing); see [Live voice in meetings](microsoft-365-setup.md#live-voice-in-meetings) for the breakdown and pricing links).
+
 ### An agent's own call voices
 
 From 26.1218.6. Under the **Call mode**, an agent can also have its own **Live call voice** and **Voice call voice**, for example from a roster import. Each is saved with the connection it was chosen on and is used only on that connection; **Organisation default** clears it. A saved voice that the current connection doesn't offer shows "Not available on the current connection. Choose another voice to use it." While a **Call voice** is set above, it takes precedence ("The call voice above takes precedence while it is set."). From 26.1218.7, a **Voice call voice** that your voice service doesn't list is refused: "That voice isn't one of the voice service's voices."
@@ -506,9 +510,25 @@ A call with more than one person on it, whether a Teams group call or a member's
 - The agent speaks only when someone names it, or to follow up within about 20 seconds of its last reply. It doesn't use anyone's private access or memory.
 - It leaves the call 15 seconds after the last person leaves.
 
+From 26.1223.1, a Teams meeting or group call can also add an agent by dialling its phone number. List your organization's **Conference bridge numbers**, or turn on **Accept Teams meeting join prompts**, under **3. Microsoft Teams Voice Calls**, and the agent follows these group rules from the start, with no greeting, and hangs up after 10 minutes with no voice. Calling an agent by name from Teams doesn't reach it; people call its phone number. An experimental switch, **Call an agent by name in Teams**, passes such calls on to the agent's number, at the cost of two paid phone calls each. See [Calls](microsoft-365-setup.md#49-calls) and [3.7](microsoft-365-setup.md#37-call-an-agent-by-name-in-teams-experimental) in the Microsoft 365 setup playbook.
+
 For actions in a group conversation, use a group call in a group chat in AgentZ (from 26.1218.5-rc2; see "Call a group chat" in the [Member guide](member-guide.md#call-a-group-chat)), where each speaker is known. In Teams meetings, agents give answers only for now. A member's call also ends if they lose access to the agent during it.
 
-![External calls with Chief, with one phone call](images/org-admin/external-calls.png)
+![External calls with one phone call](images/org-admin/external-calls.png)
+
+## Meetings
+
+From 26.1223.1, agents join meetings through your organization's own Recall.ai account. Open **Settings → Organization → Meetings** (owners and admins):
+
+1. Choose the **Region**, paste the **API key**, add a webhook in Recall with the **Webhook address** and **Events to select** shown, and paste its **Webhook signing secret**.
+2. Choose **Test connection**, then **Save**.
+3. Use the **Meetings** switch to turn meetings on or off for the whole organization, and **Live voice in meetings** to let agents on **Live** answer aloud.
+
+**Approximate cost** shows the estimate: about $0.75 an hour for each agent in a meeting, plus about $4.80 an hour for live voice, billed by Recall and xAI, not by AgentZ. **Remove the Recall account** makes agents in a meeting leave within about 5 minutes. For the full steps, see [Meetings](microsoft-365-setup.md#411-meetings) in the Microsoft 365 setup playbook.
+
+![Settings → Organization → Meetings](images/org-admin/org-meetings-settings.png)
+
+From 26.1223.1, members can also send an agent a meeting link and ask it to join, and an agent with its own mailbox picks up a late invite within about a minute. See "Invite an agent to a meeting" in the [Member guide](member-guide.md#invite-an-agent-to-a-meeting).
 
 ## Meeting invites
 
@@ -532,6 +552,18 @@ From 26.1218.7, on Android, open the organization settings and tap **Meeting inv
 
 ![Meeting invites on Android](images/org-admin/android-meeting-invites.png)
 
+### Join Teams meetings when added
+
+From 26.1223.1. Under the outside-invite rule, **Join Teams meetings when added** lets a member of an agent's project add the agent to a Teams meeting by name. It's off by default. It needs the agent's own Microsoft 365 account, Recall set up for meetings, and a server reachable from the internet, and only people in the same Microsoft 365 organization count as members.
+
+- The agent joins at once if the meeting is running, otherwise when its call starts. One add covers one meeting: the call running then, or the first one within 24 hours. **Meet now** meetings work; plain group calls don't.
+- It doesn't answer the ring. Microsoft doesn't charge for this; Recall and live voice cost as usual.
+- Each agent shows **Listening** or **Not listening** with the reason. **Microsoft refused this: payment or limit** means Microsoft turned the agent's chat subscription down for licensing, billing or a limit; it stops until you save the switch again.
+
+See [Join when added to a Teams meeting](microsoft-365-setup.md#join-when-added-to-a-teams-meeting) for details and a test.
+
+![Join Teams meetings when added](images/org-admin/meeting-invites-teams-added.png)
+
 ## Teams messages to agents
 
 From 26.1218.5, AgentZ decides by who sent a Teams message where it is written and whose access the agent uses:
@@ -552,6 +584,10 @@ To read it:
 ![External messages in the private chats menu](images/org-admin/external-messages-menu.png)
 
 ![External messages with Front Desk](images/org-admin/external-messages.png)
+
+### Teams messages to an agent's own account
+
+From 26.1223.1, people can also message an agent's own Teams account directly. In the agent's **Microsoft 365** settings, turn on **Answer Teams messages to its own account**. It's off by default and covers 1:1 and group chats, not channels. In group chats the agent answers only when @mentioned or named. If anyone outside the organization is in the chat, every reply waits for approval. The Teams app still answers outsiders by itself, but only from knowledge marked shareable. See [4.6](microsoft-365-setup.md#46-teams-messages-to-the-agents-own-account) in the Microsoft 365 setup playbook.
 
 ### What people outside the organization get
 
@@ -628,7 +664,7 @@ The result reads, for example, "Created 4 agents. Added 3 new departments." Choo
 | Reports To | Another agent's exact name, job title or Agent ID (from 26.1218.7), from the file or the project, or "Human Leadership Team" for an agent at the top. Reporting lines stay within one project. |
 | Primary LLM (OpenRouter) | A model id exactly as your organization's OpenRouter connection lists it, such as provider/model. |
 | Fallback LLM (OpenRouter) | Optional. A different model id from the same list. |
-| Thinking Level (Main & Fallback) | Optional. One level for both models, which each model must support. Blank uses the model default. |
+| Thinking Level (Main & Fallback) | Optional. One level for both models, which each model must support. Blank uses the model default. From 26.1223.1, the check uses the levels OpenRouter publishes for each model, then AgentZ's catalog; a model that doesn't reason allows only Off. |
 | Call Voice (xAI Grok) | Optional. A voice from your organization's own xAI Grok connection, by its id or full name, such as Ara. |
 | Voice (ElevenLabs) | Optional. A voice from your organization's own voice service, by its id or full name, such as "Aoife - Irish Professional". |
 | Core Role & System Instructions (Copy-Paste Ready) | The agent's instructions. |
@@ -662,11 +698,29 @@ The preview shows the destination, the new and existing departments, the reporti
 
 ![Create these agents?](images/org-admin/agent-roster-confirm.png)
 
+From 26.1223.1, for a reasoning model that publishes no thinking levels, the level is kept as written and the preview shows a note, for example "Row 3: mistralai/mistral-5-flash doesn't publish its thinking levels, so Max is kept as written." The note doesn't block the import. A level a model doesn't support still fails with the allowed levels, for example "Use one of: Off, Minimal, High."
+
+![A thinking-level note in the roster preview](images/org-admin/agent-roster-thinking-note.png)
+
 #### Good to know
 
 - The import is create-only and all-or-nothing. Agents and departments already in the project are left as they are.
 - Access is checked again when you choose **Create agents**. If the file or your access changed after the check, you see "The check is out of date, so nothing was imported. Check the file again before you import it."
 - **Export roster** downloads agent-roster.xlsx with the project's agents, including their instructions, and writes voices by name (from 26.1218.7; by id when a name is shared or the voice isn't listed). Import accepts either. It holds no keys. Share it only with people who may see the agents' setup.
+
+### An agent as a Microsoft 365 colleague
+
+From 26.1223.1, an agent connected to its own Microsoft 365 account works like a colleague. In the agent's settings, under **Microsoft 365**, choose **Check setup** to see each thing it can do (**Account sign-in**, **Email**, **Calendar**, **Teams messages through the app**, **Teams messages to own account**, **Files**, **Meetings**, **Phone number and calls**) as **Ready**, **Needs setup**, **Off** or **Not tested**, with a read-only **Test** for each and a link to the setting that fixes it. For every step, see [Set up an agent as a Microsoft 365 colleague](microsoft-365-setup.md#set-up-an-agent-as-a-microsoft-365-colleague).
+
+![Check setup for an agent](images/org-admin/m365-agent-setup.png)
+
+#### Email replies
+
+Set **Email replies** to **Off** (the default), **Draft for approval** or **Reply automatically**, and **Mail from outside the organization** (**Draft for approval** by default). Outside senders get answers from shareable knowledge only, and their requests become Board tickets. The agent can reply to the sender, reply all or forward, and attach files. Forwards and files need approval whenever outside mail is involved, whatever the setting. Drafts for outside senders wait under **Needs you** for the admin who keeps the agent's **External messages**, and expire after 72 hours. See [Email](microsoft-365-setup.md#45-email).
+
+#### Files
+
+The agent edits Excel workbooks live; a change to a range is refused only if those cells changed after it was prepared, and rows added to a table go through regardless. In Word and PowerPoint it makes exact text replacements, saved as a new version of the same file; it doesn't type alongside others, and an edit is refused if someone has the file locked. It can't create new Office files or add comments. Deleting, anonymous links, outside invites and copies to a wider audience always ask. See [Files](microsoft-365-setup.md#48-files-in-sharepoint-and-onedrive).
 
 ### Agent models
 
@@ -683,6 +737,10 @@ To change an agent's model when it is allowed:
 2. Choose **Model**. **Organization default** is first, then every model the organization's key can use, each with its ID, context and price.
 3. Type in the search box to narrow the list. If a model isn't listed, choose **Enter model ID**. On Android, type it under **Model ID** and tap **Use**. On Android, **Refresh** reloads the list ("The list comes from the key and refreshes every hour.").
 4. Choose **Fallback models** to set the models tried, in order, when the main model fails. On Android, tap one to move or remove it.
+
+From 26.1223.1, for an OpenRouter model that isn't in AgentZ's built-in catalog, **Thinking** offers the levels OpenRouter publishes for that model, for example Low, High and Max for mistralai/mistral-5-flash, and the agent runs at the level you saved, for its main model and its fallback models. Models in the catalog keep their own levels. If the model list can't be read, the saved level is left as it is.
+
+![Thinking for an OpenRouter model outside the catalog, with Low, High and Max](images/org-admin/agent-thinking-openrouter.png)
 
 ![Model, Thinking and Fallback models in an agent's Chat settings on Android](images/org-admin/android-agent-model-section.png)
 
@@ -1008,6 +1066,16 @@ Workstreams are open to members too. A workstream has its own chat, board, **Kno
 2. On **Team**, add members. Every owner has the same rights; choose **Make owner** or **Make member** on a row. The last owner cannot leave until someone else is an owner.
 3. On **Knowledge & Artifacts**, members add files and knowledge sources for the workstream. Choose **Share to project** to share a file with the whole project.
 
+From 26.1223.1, a private workstream is for its members only, admins included:
+
+- Its chat, alerts and unread counts reach only its members. Admins who aren't members can read its chat, but can't post, call or approve its cards, and get no alerts.
+- Its chat's people always match the workstream's members; change them on **Team**. On upgrade, existing private workstream chats are reset to their members.
+- Anything its work sends outside it asks a workstream member every time, in every approval mode, including **Always allow**, Auto review and routines. The agent's computer, shell, web fetches and browsing aren't covered.
+- Its tickets, routines and assignment runs stay with its team, and its knowledge reaches only agents on its team, labelled **Workstream:** and its name.
+- One piece of work reaching more than five agents asks a person first, in every approval mode.
+
+See [Private workstreams](member-guide.md#private-workstreams) in the Member guide.
+
 ## Branding and personal projects
 
 1. Open **Settings → Organization → Apps and branding**.
@@ -1179,9 +1247,11 @@ When something needs you, a notice appears at the top of **Archive**: files remo
 
 ![Usage: totals, Type and Billed to](images/org-admin/usage.png)
 
-From 26.1218.5, the **Live voice minutes** card shows the total live call minutes for the period (for example "1 min") and an **Agent** and **Minutes** table. With no live calls it says "No live voice calls in this period.", and **All time** covers the past year ("Covers the past year."). Only owners, admins and Super Admins see it.
+From 26.1218.5, the **Live voice minutes** card shows the total live call minutes for the period (for example "1 min") and an **Agent** and **Minutes** table. With no live calls it says "No live voice calls in this period.", and **All time** covers the past year ("Covers the past year."). Only owners, admins and Super Admins see it. From 26.1223.1, a line under the total, for example "Includes 12 min in meetings.", shows how many of those minutes were in meetings.
 
 ![Live voice minutes in Usage](images/org-admin/usage-live-voice-minutes.png)
+
+![Live voice minutes, including minutes in meetings](images/org-admin/usage-live-voice-meetings.png)
 
 From 26.1218.5-rc2, meeting speech-to-text on a member's own key, or a key lent to them, shows in **Usage** only for turns said to the agent (named, a follow-up, or a named request to leave). The speech provider still bills for every turn the agent heard, so if you lend a key you'll see fewer calls in **Usage** than on the provider's bill. Speech on the server's or organization's key is still counted for every heard turn, and the daily meeting allowance is unchanged.
 

@@ -1,8 +1,10 @@
+<img src="images/agentz-icon.png" alt="AgentZ" width="64" height="64">
+
 # Member guide
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1218.7 (server, Windows and Android).
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1223.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -10,7 +12,7 @@ Members of an organization on an AgentZ server. Admins also need the [Organizati
 
 ## Prerequisites
 
-- Your organization's AgentZ web address, for example `https://app.agentz.network`.
+- Your organization's AgentZ web address, for example `https://platform.agentz.network`.
 - An invitation from an admin, or a work email on a domain your organization signs in with through Microsoft or Google.
 
 ## Sign in
@@ -48,24 +50,43 @@ If sign-in with Microsoft fails, the sign-in page says why:
 
 Your admin shares download links, usually `https://<your address>/downloads/AgentZ-Setup.exe` (Windows) and `https://<your address>/downloads/agentz.apk` (Android).
 
+Which choice to make depends on where your organization's AgentZ runs:
+
+- On AgentZ Cloud (`platform.agentz.network`): choose **AgentZ Cloud** on Windows. On Android, sign in on the first screen.
+- On your organization's own server: choose **Existing instance** on Windows, or tap **Use a custom server** on Android, and enter your organization's address.
+
+Both apps remember your choice, so you make it only once.
+
 ### Windows
 
 1. Download and run **AgentZ-Setup.exe**.
-2. When the app asks which server to use, choose **Existing instance**.
-3. Enter your organization's address in **Server address** (its own domain, if it has one) and choose **Check connection**.
-4. Sign in as on the web. If you entered the main address and your organization's own domain is live, the app adds that domain as a saved server and continues signing in there.
+2. A new install always opens **Welcome to AgentZ** with two choices:
+   - **AgentZ Cloud**: AgentZ at `platform.agentz.network`. Choose it if your organization uses AgentZ Cloud.
+   - **Existing instance**: your organization's own address. Choose it if your organization runs its own server, enter the address in **Server address** (its own domain, if it has one) and choose **Check connection**.
+3. Choose **Continue** and sign in as on the web. If you entered the main address and your organization's own domain is live, the app adds that domain as a saved server and continues signing in there.
+
+If your organization runs its own server and you signed in on the AgentZ Cloud page by mistake, choose **Change server** in the app menu (Ctrl+Shift+K), choose **Existing instance** and enter your organization's address.
 
 ### Android
 
 1. Download **agentz.apk** on your phone and open it. Allow installing from this source if Android asks.
-2. On the sign-in screen, tap **Use a custom server** and enter your organization's address (its own domain, if it has one).
+2. The app opens on the AgentZ Cloud sign-in screen (`platform.agentz.network`).
+   - If your organization uses AgentZ Cloud, sign in there.
+   - If your organization runs its own server, tap **Use a custom server** at the bottom, enter your organization's address (its own domain, if it has one) and tap **Save**.
 3. Sign in as on the web. If your organization's own domain is live, Microsoft or Google sign-in opens on that domain, even if you entered the main address; the app stays on the address you entered.
+
+If your organization runs its own server and you're on the AgentZ Cloud sign-in screen, tap **Use a custom server** and enter your organization's address. On Android, passkeys work only on `platform.agentz.network` in this version; on your organization's own server, sign in another way.
 
 The bar at the bottom of the Android app has **Home**, **Chats**, **Artifacts**, **Board** and **More**. The badge on **Home** counts what needs you. Your agents are rows in **Chats**. **More** holds your profile, **Workstreams**, **Board**, **Integrations**, **Skills**, **Artifacts** and Pages shared with you, then settings such as **General** and **Models**, **Computers**, **This phone** and the organization switcher.
 
 The Android **Board** tab has the same filters, ticket types and batch archive as the web; see [The Board on Android](#the-board-on-android).
 
 Both apps update themselves. The app may show your organization's own name and icon.
+
+From 26.1223.1, on Android:
+
+- While an agent is working in a chat, **Stop** appears next to the message box. Tap it to stop the agent.
+- When you sign out, sign out of all accounts or delete your account, the app deletes your unsent drafts, half-answered question cards and cached files from the phone. Switching account, server or organization keeps them.
 
 ## Chat with agents
 
@@ -223,12 +244,13 @@ From 26.1218.7, on Android, a group chat with a call on shows **Call in progress
 
 ### Invite an agent to a meeting
 
-From 26.1218.5, you can invite an agent to a Teams meeting the way you invite a colleague: add the agent's email address to the invite in Outlook or Teams. This works for agents with their own Microsoft 365 user and mailbox (see [Microsoft 365 setup](microsoft-365-setup.md)).
+From 26.1218.5, you can invite an agent to a Teams meeting the way you invite a colleague: add the agent's email address to the invite in Outlook or Teams. This works for agents with their own Microsoft 365 user and mailbox, in an organization with a meeting service (Recall.ai) set up; without it, the agent can accept invites but can't join. From 26.1223.1, an owner or admin sets it up in **Settings → Organization → Meetings** (see [Meetings](microsoft-365-setup.md#411-meetings) in the Microsoft 365 setup playbook).
 
 - Within about 5 minutes the agent accepts. It follows the meeting if it moves, its link changes or it is cancelled.
 - It accepts automatically only when the invite comes from a member of the agent's project, from inside your organization. Invites from anyone else follow your organization's rule, which declines them by default (see [Meeting invites](org-admin-guide.md#meeting-invites) in the Organization admin guide).
-- When the meeting starts, the agent joins and says "Hi, I'm" and its name, then "Say my name if you need me.", followed by the notice that an AI is listening.
+- When the meeting starts, the agent joins without speaking and posts one short note in the meeting chat: "Hi, I'm" and its name, "Say my name if you need me. AgentZ is capturing audio to create a meeting transcript." If your organization turned on live voice in meetings, the note adds that it processes speech in real time with AI services and may reply aloud when addressed by name.
 - It stays for the whole meeting. Meetings are no longer cut off after 2 hours.
+- Admit it from the lobby within 3 minutes, or it leaves. It leaves about 15 seconds after everyone else leaves, or after 3 minutes if nobody joins.
 
 After the meeting, once its transcript is ready, the agent posts one message in the chat with a **Meeting recap** (a summary and action items) and the **Transcript**. A long transcript is cut short, with a pointer to **Meetings** for the full text. The message goes to the agent's shared chat if the transcript was shared with the project, otherwise to your private chat. Changing who the transcript is shared with later doesn't move a recap that was already posted. Deleting the transcript removes the recap too.
 
@@ -240,8 +262,21 @@ Good to know:
 - In meetings, agents give answers only. They don't act for the person speaking or for the person who invited them; that comes in a later release.
 - The agent stays for the whole meeting as long as its owner still has access, which is checked every 5 minutes.
 - Several agents from your organization in one meeting take turns.
+- From 26.1223.1, if your organization turned on live voice in meetings, an agent on **Live** answers aloud with its live voice, faster than before. It still speaks only when named, and switches to its standard voice if live voice fails.
 - To cut it off, say "stop" or just start talking. A short word such as "stop" or "no" only stops it; it won't act on it.
 - To send it away, say, for example, "Atlas, you can leave", or "everyone, you can go" for all agents.
+
+#### Ask an agent to join a meeting now
+
+From 26.1223.1, you don't have to plan ahead:
+
+1. **Send it the link.** Paste the meeting link in a message to the agent, in AgentZ or in a Teams chat, and ask it to join. It joins in about a minute. The link must be in your own message; the agent never joins a link it found in a page, file or email. Only members can ask, not guests.
+2. **Invite it late.** Add the agent's address to a meeting that's already running, or starts within 10 minutes. It picks up the invite in about a minute. This needs an agent with its own Microsoft 365 mailbox.
+3. **Add it in Teams.** If your organization turned on **Join Teams meetings when added**, add the agent to the meeting from Teams, as you would a colleague. It joins once the meeting's call is live. This works for meetings started with **Meet now** too, but not for a plain group call; for that, add the agent's phone number to the call.
+
+If the agent left a meeting or was removed, it won't rejoin it for 2 hours. If a join failed, you can ask again.
+
+Calling an agent by name from Teams doesn't reach it unless your organization set that up; call its phone number instead.
 - The agent hears the meeting as one mixed sound, without speakers' names. A very short reply said while an agent is talking may be missed, so repeat it once the agent stops.
 - Agents from different organizations in the same meeting don't take turns with each other, so they can talk over each other.
 
@@ -487,11 +522,35 @@ A chat limited to chosen people shows **Admins can view this chat** in its heade
 
 ![A restricted group chat: Admins can view this chat](images/member/restricted-group-header.png)
 
+### Mention people
+
+From 26.1223.1, you can @mention people, not only agents, in group chats and in Board ticket comments.
+
+1. Type **@**. The list shows agents, and people as **Member**, with their job title where you may see it.
+2. Choose a person. They show as a chip in your message, and get one alert and a row under **Needs you** on Home until they open the chat or ticket, or dismiss it.
+3. Mentioning only people starts no agent. Mentioning people and agents starts only the agents you named.
+
+Only people who can open the chat or ticket are offered. **@everyone** still reaches the agents only. Where **@everyone, including people** ("Alerts everyone who can open this chat") is also listed, **@everyone** reads "Every agent in this group"; otherwise, for example in a workstream's chat, it reads "Everyone in this group". **@everyone, including people** also alerts every person who can open it, once per message, up to 3 times an hour per person and 5 times an hour per chat. With more than 10 people, you're asked first, for example **Alert 14 people?**, with **Alert everyone**.
+
+Agents can mention people too, when a named person in the chat must act or answer. A person is alerted only when the name matches exactly one person who can open the chat, at most 3 people per reply. Agents can't alert anyone from routines, email or outside messages, or after reading outside content.
+
+To let a routine alert people, its owner adds them under **Who this routine may mention** in the routine's settings ("The agent can alert only these people, once per run."), up to 10. With nobody added, it shows **Nobody**. Agents can't change this list.
+
+On Android, the @ list, chips, **@everyone, including people**, the routine field and Home mentions work the same way. Ticket comments open from the Board or from a mention on Home.
+
+![Mentioning people in a group chat](images/member/mention-people-picker.png)
+
+![Alert 14 people?](images/member/mention-everyone-confirm.png)
+
+![Mentions under Needs you on Home](images/member/home-mentions.png)
+
+![Who this routine may mention](images/member/routine-mention-people.png)
+
 ## Answer questions and approvals
 
 Agents ask with cards in the chat.
 
-1. **Question cards** offer choices (A, B, C…). Choose one, or type your own answer. Choose **×** to dismiss.
+1. **Question cards** offer choices (A, B, C…). Choose one, or type your own answer. Choose **×** to dismiss. From 26.1223.1, an agent can ask up to 6 related questions on one card (see below).
 2. **Approval cards** show the agent, **Needs you**, and what it wants to do, with details such as the recipient and subject as labelled rows. Tags show the risk: **Sends externally**, **Deletes**, **Uses your PC** or **Spends money**.
 3. Pick how far the allow reaches, then choose the main button, which takes the choice's name:
    - **Allow once** (**Only this time**): just this action.
@@ -503,6 +562,33 @@ Agents ask with cards in the chat.
 ![A question card](images/member/question-card.png)
 
 ![An approval card with risk tags and scope choices](images/member/approval-card.png)
+
+### Several questions on one card
+
+From 26.1223.1, when an agent needs several answers at once, it asks them on one card, for example **1 of 3**.
+
+1. Choose an option, and the card moves to the next question. Or use **Or type your own** and type your answer.
+2. Use **Back** and **Next** to move between questions. **Skip** appears only for optional questions.
+3. At the end, **Check your answers** lists them all. Choose **Change answer to question 2**, for example, to change one.
+4. Choose **Send**. The agent carries on once, with all your answers, and the card folds to the questions and answers. It keeps waiting until every question is answered, even if someone answers from an older version of the app, one question at a time.
+
+If you reply in the message box or on a call instead, your reply answers the open question and the rest show **Not answered**. Unsent answers are kept on your device until you send them or the card closes. On Android the card works the same way. Older apps answer one question at a time.
+
+![A question card with several questions](images/member/ask-stack-card.png)
+
+![Check your answers before you send](images/member/ask-stack-review.png)
+
+### What approval cards show
+
+From 26.1223.1, approval cards show only what the tool will really use:
+
+- **Not recognised by** and a tool's name, for example "Not recognised by Slack, but sent to it as written:", lists details the agent added that the tool doesn't define. They are still sent, so check them before you allow.
+- **Contents not shown** marks a file whose contents the card can't display, such as a Drive file or a file on the agent's computer. The card names the file as its drive names it, never as the agent wrote it, and gives no link.
+- A long message for a private workstream (see [Work in workstreams](#work-in-workstreams)) shows **Show everything**. It opens **Everything this sends**, with the full text and each file. Scroll to the end ("Scroll to the end to approve. Page Down and End work too.") and choose **Open** on each file; **Allow once** stays off until you have. Files on the agent's computer and Drive files show **Contents not shown**, with no link. If the content changes before you allow, you're asked to read it again. A message over 100,000 characters is refused rather than shown. On Android, **Show everything** works the same way, scrolling only. **Deny** is always available.
+
+![An approval card with details the tool doesn't recognise](images/member/approval-not-recognised.png)
+
+![Everything this sends, for the private Northwind workstream](images/member/approval-full-view.png)
 
 ### Review all waiting approvals
 
@@ -735,6 +821,36 @@ Some PowerPoint content isn't shown: SmartArt, animations, embedded fonts and ch
 
 ![A workstream's Knowledge & Artifacts tab with Share to project](images/member/workstreams.png)
 
+### A workstream's chat
+
+From 26.1223.1, a workstream's **Chat** tab works like any chat: type **@** to pick one of the team's agents, answer cards in place, and choose **Stop** to stop an agent that's working. **Open full chat view** opens the same chat full size for the workstream's members. Tickets agents create in a workstream's chat belong to that workstream's board. If one piece of work would reach more than five agents, you're asked first, for example "Let Nora reach more than 5 agents?". Approving lets the rest of that work reach more agents without asking again.
+
+![A workstream's Chat tab with the team's agents](images/member/workstream-chat-tab.png)
+
+![Nora working in a workstream's chat, with Stop](images/member/workstream-chat-running.png)
+
+![Let Nora reach more than 5 agents?](images/member/approval-agent-reach.png)
+
+![A ticket created from a workstream's chat](images/member/workstream-ticket.png)
+
+### Private workstreams
+
+From 26.1223.1, a private workstream is for its members only:
+
+- Only its members see its chat, alerts and unread counts. Admins who aren't members can read it, but can't post, call or approve.
+- You can't add people to the chat itself; change the workstream's members on **Team** instead.
+- To switch, an owner chooses **Make private** or **Make public** on **Team** and confirms. Making it private: "Only its members will see it from now on. Anything already saved or copied elsewhere stays where it is." Making it public: "Everyone in the Project will be able to read this workstream's whole chat history."
+- Anything its work sends outside the workstream, such as an email, a message or a shared file, waits for a card that only a workstream member can allow, every time, whatever the approval settings. The card says "These cards cover what the agent sends with its email, chat, posting, file sharing, form and connector tools. They don't cover its computer, shell, web fetches or browsing."
+- Its tickets, routines and helper conversations stay with its team.
+
+![Send outside the private Launch workstream? A card only the workstream's members can allow](images/member/approval-outbound-card.png)
+
+![Make Launch private?](images/member/workstream-make-private.png)
+
+### Where agents' answers come from
+
+From 26.1223.1, agents say where knowledge comes from: **Organization**, **Project** or **Workstream:** and the workstream's name. In a workstream's chat, its own knowledge comes first. A private workstream's knowledge is used and named only in its own chat and its tickets, for agents on its team. Elsewhere, an agent that finds nothing may say "If this belongs to a private workstream, ask me in that workstream's chat."
+
 ## Use the Board
 
 Each project has a **Board** (in the rail on the far left) where you and your agents keep tickets: pieces of work, each with a type, an owner, a status and a priority. Tickets are owned by agents, not people: you open a ticket and give it to one of your agents, and that agent does the work. Each workstream also has its own board (**Workstreams**, open a workstream, then its **Board** tab), which shows only that workstream's tickets.
@@ -754,6 +870,8 @@ Tickets are numbered with the project's prefix, for example CS-12 in a project c
 The owner agent starts working on the ticket by itself; you don't need to message it. It reads the ticket, keeps its progress in the ticket's comments and updates the **Status**. If it needs you, it asks in its chat. To follow along, choose the chat icon next to **Owner** (**Chat with** the agent's name).
 
 To hand a ticket to another agent, open it and change **Owner**; again, only your own agents are offered. If the ticket belongs to someone else's agent, that agent shows greyed out. The new owner starts on it straight away. On a workstream's board, the quick **Add task** row works the same way, with buttons for your own agents. A ticket that is **Done**, **Won't do** or archived wakes no one; restoring an archived ticket wakes its owner again.
+
+From 26.1223.1, an agent working a ticket can ask a teammate agent for help. The question and the reply are posted as ticket comments, and the reply wakes the ticket's owner to carry on, without anything landing in anyone's main chat. Your own comment on a ticket wakes its owner agent if it's yours and not already working. Each ticket allows up to 6 such requests and 8 wake-ups.
 
 ### Follow an agent's progress
 
@@ -811,6 +929,8 @@ The bar above the tickets narrows what you see. Combine as many filters as you l
 A filter with one value reads, for example, **Type: Bug**; with more, it shows how many, such as **Workstream** 2. The count at the right says how many tickets match, for example **3 tickets**. **Clear filters** removes them all; with no matches you see "No matching tickets" and a **Clear filters** button.
 
 ![The Board in Table view filtered by two workstreams and two types, with the Workstream column](images/member/board-filters.png)
+
+![The Board filtered by Created dates with Custom, From and To](images/member/board-custom-dates.png)
 
 AgentZ remembers your filters for each organization, and a workstream's board keeps its own. The filters are also in the page's link, so you can send a colleague a filtered view.
 
@@ -1107,6 +1227,7 @@ If your organization lets only a Super Admin set up agents in Personal projects,
 ## Troubleshooting
 
 - **Sign-in sends me to Microsoft or Google and fails**: your account may not be in an allowed group, or your organization's sign-in is not allowed yet. Ask an admin.
+- **The app signed me in to AgentZ Cloud instead of my organization's server**: on Windows, choose **Change server** (Ctrl+Shift+K), then **Existing instance**, and enter your organization's address. On Android, tap **Use a custom server** on the sign-in screen.
 - **The Windows app cannot connect**: check the address starts with `https://` and choose **Check connection** again. Plain HTTP does not pair a computer.
 - **"Not paired" under Your devices**: make sure you are signed in to the app on that computer, then turn **Let agents use this computer** off and on, or choose **Retry**.
 - **My computer shows Offline**: open the AgentZ app on it and keep it signed in.

@@ -1,8 +1,10 @@
+<img src="images/agentz-icon.png" alt="AgentZ" width="64" height="64">
+
 # Super Admin guide
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1218.7 (server, Windows and Android).
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1223.1 (server, Windows and Android).
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -13,6 +15,7 @@ The people who run the server, usually the IT administrator who installed it. Th
 ## Prerequisites
 
 - A server installed with the [installer](install-new-server.md).
+- From 26.1223.1, an Intel or AMD (x86_64) server; ARM servers aren't supported. `uname -m` on the server must show `x86_64`.
 - Your email address listed as a Super Admin in `AGENTZ_ADMIN_EMAILS` in `/srv/agentz/.env` on the server. The installer's **Super Admin email** question sets it to one address.
   - To replace the Super Admin, run `sudo bash /srv/agentz/install.sh` again and enter the new address.
   - To have more than one, edit the line to a comma-separated list (for example `AGENTZ_ADMIN_EMAILS=it@contoso.example,ops@contoso.example`), then run `sudo AGENTZ_FORCE=1 bash /srv/agentz/install.sh --update` to restart the server on the same release. Running the full installer again resets the list to the single address you enter.
@@ -55,9 +58,11 @@ If the server is several releases behind, a notice at the top of this page says 
 
 ## Update the platform
 
+From 26.1223.1, updates run only on an Intel or AMD (x86_64) server; ARM servers aren't supported. Check with `uname -m`, which must show `x86_64` (see [Update](install-new-server.md#update)).
+
 1. Open the account menu (your initial at the bottom of the sidebar) and choose **Settings → Updates**.
 2. Under **Platform Updates**, choose **Check for updates**.
-3. When **Release … is available** appears, choose **Update now**.
+3. When **Release … is available** appears, choose **Update now**. The update starts straight away; there is no confirmation step.
 4. Wait while the page shows **Backing up the database...**, **Downloading the new release...** and **Restarting onto the new release...**. The page reloads onto the new release when it is done.
 
 ![Platform Updates: server version, Update now, and the Windows and Android downloads](images/super-admin/platform-updates.png)
@@ -74,6 +79,24 @@ From 26.1218.7, the Android app places live voice calls and joins group calls. L
 2. Run `sudo AGENTZ_FORCE=1 bash /srv/agentz/install.sh --update`. It backs up the database, installs the latest release and restarts AgentZ with the new setting. Without `AGENTZ_FORCE=1`, a server already on the latest release stops at "already on the latest release" and the setting isn't applied.
 
 While it's off, Android calls are standard calls, and joining a group call on Android says "Group calls aren't available in this app yet." The web and Windows apps aren't affected. To turn it back on, remove the line and run the same command.
+
+<a id="live-voice-in-meetings"></a>
+
+### Meetings on the server
+
+From 26.1223.1, each organization connects its own Recall.ai account, and turns meetings and live voice in meetings on or off, in **Settings → Organization → Meetings**. Owners, admins and Super Admins can change it. Each organization's recordings and transcripts are billed to its own Recall account. See [Meetings](microsoft-365-setup.md#411-meetings) in the Microsoft 365 setup playbook.
+
+Server-wide fallback: the server's own Recall account in `/srv/agentz/.env` still serves organizations that haven't saved their own, for the Spaces it covers:
+
+- `MEETING_PROVIDER=recall`, with `MEETING_API_KEY`, `MEETING_WEBHOOK_SECRET` and `MEETING_REGION`.
+- `MEETING_SPACE_IDS`: the Space IDs it covers, separated by commas, or `*` for all.
+- `MEETING_LIVE_VOICE=true` (exactly `true`) turns on live voice in meetings for the server's account. An organization's own account uses its own switch instead.
+
+Apply a change with `sudo AGENTZ_FORCE=1 bash /srv/agentz/install.sh --update`. Once an organization saves its own account, or turns **Meetings** off, the server's account and its calendar connection stop serving it.
+
+Saved Recall keys are encrypted with `ENCRYPTION_KEY`. If you change `ENCRYPTION_KEY`, every organization's saved Recall key stops working and must be saved again, and, unless `MEETING_SIGNING_KEY` is set, open meeting camera links and calendar sign-ins stop working too.
+
+Each agent's live session stays open for the whole meeting and is billed per minute, about $5.55 an hour per agent with Recall.ai (an estimate from public prices at [xAI](https://docs.x.ai/developers/pricing) and [Recall.ai](https://www.recall.ai/pricing); see [Live voice in meetings](microsoft-365-setup.md#live-voice-in-meetings)).
 
 ### Release candidates
 
@@ -211,7 +234,7 @@ From 26.1218.6, you and the organization's owners and admins with a seat in a pr
    ![An agent's title under its name on Android](images/super-admin/android-agent-title.png)
 
 5. Under **Settings**, set:
-   - **Model** and **Thinking** level. **Model** shows the organization's model, for example "Organization default (Grok 4.3)", unless you pick another. **Organization default** is first; below it are every model the organization's key can use, with **Search by name or ID**, and **Enter model ID** for one that isn't listed. The agent's **Voice** has the same search and **Enter Voice ID**. On Android, **Chat settings → Model** and **Fallback models** show the same list with **Search**, each model's context and price, **Enter model ID** and **Refresh** ("The list comes from the key and refreshes every hour."). On Android, a Super Admin's **Voice** picker lists **Organization default** and the key's voices, with **Enter Voice ID** and **Search ElevenLabs library**. The library search takes a name or description, an accent, a language and a **Gender**; tap **Add** on a voice to copy it into the organization's ElevenLabs account and pick it. In the organization's shared projects, only Super Admins see the voice picker and the library.
+   - **Model** and **Thinking** level. From 26.1223.1, for an OpenRouter model that isn't in AgentZ's built-in catalog, **Thinking** offers the levels OpenRouter publishes for that model, for example Low, High and Max for mistralai/mistral-5-flash, and the agent runs at the level you saved, for its main model and its fallback models. Models in the catalog keep their own levels. If the model list can't be read, the saved level is left as it is. **Model** shows the organization's model, for example "Organization default (Grok 4.3)", unless you pick another. **Organization default** is first; below it are every model the organization's key can use, with **Search by name or ID**, and **Enter model ID** for one that isn't listed. The agent's **Voice** has the same search and **Enter Voice ID**. On Android, **Chat settings → Model** and **Fallback models** show the same list with **Search**, each model's context and price, **Enter model ID** and **Refresh** ("The list comes from the key and refreshes every hour."). On Android, a Super Admin's **Voice** picker lists **Organization default** and the key's voices, with **Enter Voice ID** and **Search ElevenLabs library**. The library search takes a name or description, an accent, a language and a **Gender**; tap **Add** on a voice to copy it into the organization's ElevenLabs account and pick it. In the organization's shared projects, only Super Admins see the voice picker and the library.
 
 ![An agent's Voice picker on Android, with Enter Voice ID and Search ElevenLabs library](images/super-admin/android-voice-picker.png)
 
