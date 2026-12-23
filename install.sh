@@ -175,8 +175,8 @@ preflight() {
   ok "${PRETTY_NAME:-$ID}"
 
   case "$(uname -m)" in
-    x86_64 | amd64 | aarch64 | arm64) ok "CPU architecture $(uname -m)" ;;
-    *) fail "CPU architecture $(uname -m) is not supported (amd64 or arm64 only)." ;;
+    x86_64 | amd64) ok "CPU architecture $(uname -m)" ;;
+    *) fail "AgentZ needs an Intel or AMD (x86_64) server; this one is $(uname -m)." ;;
   esac
 
   local cpus ram_mb disk_gb
@@ -378,7 +378,7 @@ fetch_bundle() {
   if [[ -n "${AGENTZ_BUNDLE_FILE:-}" ]]; then
     cp "$AGENTZ_BUNDLE_FILE" "${tmp}/agentz-server.tar.gz"
   else
-    curl -fsSL "$url" -o "${tmp}/agentz-server.tar.gz" || fail "could not download ${url}."
+    download_bundle "$url" "${tmp}/agentz-server.tar.gz" || fail "could not download ${url}."
   fi
   tar -xzf "${tmp}/agentz-server.tar.gz" -C "$tmp"
   [[ -f "${tmp}/agentz-server/VERSION" ]] || fail "the server bundle is incomplete."
@@ -566,6 +566,29 @@ EOF
     rm -f /etc/cron.d/agentz-update
     ok "updates are manual: sudo bash ${INSTALL_DIR}/install.sh --update"
   fi
+}
+
+# download_bundle URL FILE: fetches the server bundle, trying again every 3 s for up to 75 s
+# (AGENTZ_NETWORK_RETRY_SECONDS, which tests shorten) when the network blips: could not resolve the
+# proxy or host, connect, finish HTTP/2 or the transfer, timed out, failed the TLS handshake, or got
+# an empty, unsent or cut-off reply (curl exit 5 6 7 16 18 28 35 52 55 56 92). Any HTTP error, such
+# as 404 for a release that is not published, fails at once. A loop rather than --retry-all-errors,
+# which needs curl 7.71 or newer.
+download_bundle() {
+  local limit=75 deadline status
+  [[ "${AGENTZ_NETWORK_RETRY_SECONDS:-}" =~ ^[0-9]{1,4}$ ]] && limit="$AGENTZ_NETWORK_RETRY_SECONDS"
+  deadline=$((SECONDS + limit))
+  while :; do
+    status=0
+    curl -fsSL --max-time 60 "$1" -o "$2" || status=$?
+    case "$status" in
+      5 | 6 | 7 | 16 | 18 | 28 | 35 | 52 | 55 | 56 | 92) ;;
+      *) return "$status" ;;
+    esac
+    ((SECONDS + 4 <= deadline)) || return "$status"
+    warn "could not reach GitHub (curl exit ${status}); trying again"
+    sleep 3
+  done
 }
 
 # Lets a Super Admin start updates from Settings; see infra/compose/host-updater.sh.
