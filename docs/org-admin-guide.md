@@ -194,6 +194,52 @@ If you later change the tenant ID, client ID or email domains, the approval ends
 7. Choose **Connect directory** and sign in as a Workspace admin. AgentZ asks only for read-only access to users, group members and domains.
 8. Ask your Super Admin to allow the organization's sign-in.
 
+## Send your organization's email
+
+From 26.1224.1, choose where your organization's email comes from in **Settings → Organization → Email**. Owners, admins and Super Admins can change it.
+
+- It covers invitations, access requests and retention notices.
+- Password resets, sign-in codes and address verification always come from the platform, so your mail server or mailbox never sees a reset link or a code.
+- If the page says "The platform has no email set up, so password resets and sign-in codes are off for everyone, here too. Ask your Super Admin.", ask your Super Admin to [set up platform email](super-admin-guide.md#set-up-platform-email).
+
+1. Under **Send email from**, choose one:
+   - **Platform default**: the platform's mail server. You can set a **From name** and **Reply-to**. A **From address** of your own works only on a domain your organization confirmed under **Sign-in**; leave it blank to use the platform's.
+   - **Own SMTP server**: your organization's mail relay. Enter **SMTP server**, **Port**, **Encryption** (**STARTTLS (usually port 587)** or **TLS (usually port 465)**), **Username**, **Password** and **From address**. The server must be reachable from the internet and use TLS with a valid certificate.
+   - **Microsoft 365** or **Google Workspace**: a mailbox, such as a shared IT address, signs in and AgentZ sends as it. See below.
+2. Choose **Save**.
+3. Choose **Send test email**. It goes to your own address and tests what's saved.
+
+![Organization email settings](images/org-admin/org-email-settings.png)
+
+For **Own SMTP server**, set up SPF and DKIM for the From domain at your relay, so mail isn't marked as spam. With **Platform default** and your own From address, ask your Super Admin which SPF and DKIM records your domain needs for the platform's server.
+
+If sending fails, admins see one alert, "This organization's email is failing:" with the reason, and **Open email settings**. Nothing is resent from the platform.
+
+### Send from a Microsoft 365 mailbox
+
+You need the organization's Entra app from [Set up Microsoft Entra sign-in](#set-up-microsoft-entra-sign-in). Without it, the page says "Set up this organization's Microsoft 365 app under Organization → Sign-in first."
+
+1. In **Send email from**, choose **Microsoft 365**. Under **Add to your app**, copy the redirect URL. It's always the platform's address, even if you use your own domain. It ends in `/api/oauth/microsoft/email-callback`, for example `https://platform.agentz.network/api/oauth/microsoft/email-callback`.
+2. In the [Microsoft Entra admin center](https://entra.microsoft.com), open **Identity → Applications → App registrations** and choose your AgentZ app.
+3. Open **Authentication**. Under the **Web** platform, choose **Add URI**, paste the redirect URL and choose **Save** ([Microsoft: add a redirect URI](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-redirect-uri)).
+4. Open **API permissions → Add a permission → Microsoft Graph → Delegated permissions**. Add **Mail.Send**, **offline_access**, **openid**, **profile** and **email**, then choose **Add permissions** ([Microsoft: configure API permissions](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-configure-app-access-web-apis)). No application permission and no mailbox reading are needed. If your tenant requires it, choose **Grant admin consent**.
+5. Back in AgentZ, choose **Sign in with the mailbox** and sign in as the mailbox mail should come from. It must be in your organization's own tenant. AgentZ sends with Microsoft Graph's [sendMail](https://learn.microsoft.com/en-us/graph/api/user-sendmail), so a copy is kept in the mailbox's **Sent Items**.
+6. The page shows "Signed in as" and the mailbox. Leave **From address** blank to send as the mailbox. Another address, such as a shared alias, is kept only if Microsoft 365 sends a test as it when you save.
+7. Choose **Save**, then **Send test email**.
+
+### Send from a Google Workspace mailbox
+
+You need the organization's Google OAuth client from [Set up Google Workspace sign-in](#set-up-google-workspace-sign-in). Without it, the page says "Set up this organization's Google Workspace app under Organization → Sign-in first."
+
+1. In **Send email from**, choose **Google Workspace**. Under **Add to your app**, copy the redirect URL. It's always the platform's address, even if you use your own domain. It ends in `/api/oauth/google/email-callback`.
+2. In the [Google Cloud console](https://console.cloud.google.com), in the same project, open **APIs & Services → Library** and enable **Gmail API** ([Google: enable Google Workspace APIs](https://developers.google.com/workspace/guides/enable-apis)).
+3. On the **OAuth consent screen** (**Internal**), add the scopes `https://www.googleapis.com/auth/gmail.send`, `openid` and `email` ([Google: configure the consent screen and scopes](https://developers.google.com/workspace/guides/configure-oauth-consent), [Gmail API scopes](https://developers.google.com/workspace/gmail/api/auth/scopes)). Keep the consent screen on **Internal**, so Google verification isn't needed ([Google: when verification is not needed](https://support.google.com/cloud/answer/13464323)).
+4. Open **Credentials**, choose your OAuth client and add the redirect URL under **Authorized redirect URIs**. Choose **Save** ([Google: redirect URIs](https://developers.google.com/identity/protocols/oauth2/web-server#creatingcred)). No domain-wide delegation is needed.
+5. Back in AgentZ, choose **Sign in with the mailbox** and sign in as the mailbox. Mail always comes from that address.
+6. Choose **Save**, then **Send test email**.
+
+If the mailbox's permission is removed or expires, the page says the mailbox "must sign in again". Choose **Sign in again**.
+
 ## Keep users in sync
 
 Once sign-in is allowed:
@@ -299,7 +345,7 @@ Which address people sign in on depends on whether your organization's custom do
 | Microsoft or Google sign-in | On the server's main address | Only on your domain. On the main address, entering a work email and choosing **Continue** opens your domain's sign-in with the email filled in, then Microsoft or Google. |
 | Redirect URI for Entra | **Redirect URI** on the main address | **Redirect URI** on your domain |
 | Redirect URIs for Google | **Sign-in redirect URI** and **Directory redirect URI**, both on the main address | **Sign-in redirect URI** on your domain; **Directory redirect URI** still on the main address |
-| Passwords and passkeys | On the main address | Still on the main address. Passkeys work only there. On Android, passkeys work only on `platform.agentz.network` in this version. |
+| Passwords and passkeys | On the main address | Still on the main address. Passkeys work only there. |
 | Members in a browser | The main address | Your domain |
 | Windows app | Server address: the main address | Your domain. If someone enters their email on the main address, the app adds your domain as a saved server and signs in there. |
 | Android app | Server address: the main address | Microsoft or Google sign-in opens on your domain, whichever address the app uses. |

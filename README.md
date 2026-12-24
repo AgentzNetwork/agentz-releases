@@ -7,7 +7,7 @@ Installers and the auto-update feed for the AgentZ apps. This repo holds release
 - Android: [agentz.apk](https://github.com/AgentzNetwork/agentz-releases/releases/latest/download/agentz.apk)
 - Windows: [AgentZ-Setup.exe](https://github.com/AgentzNetwork/agentz-releases/releases/latest/download/AgentZ-Setup.exe)
 
-On Windows, choose **AgentZ Cloud** (`platform.agentz.network`) or **Existing instance** (your organization's own address) on **Welcome to AgentZ**. Android opens on the AgentZ Cloud sign-in; for your organization's own server, tap **Use a custom server**, enter the address and tap **Save**. Both apps remember the choice. See [Install the Windows and Android apps](docs/member-guide.md#install-the-windows-and-android-apps).
+On **Welcome to AgentZ**, choose **AgentZ platform** (`platform.agentz.network`) or **Your own server** (your organization's own address). Both apps remember the choice. See [Install the Windows and Android apps](docs/member-guide.md#install-the-windows-and-android-apps).
 
 ## Install a server
 

@@ -38,6 +38,15 @@ If your organization has its own address (for example `https://ai.contoso.com`),
 
 When Microsoft sign-in opens without your email, for example when your organization's address opens Microsoft sign-in straight away, Microsoft asks which account to use. Choose your work account, not a personal or guest one.
 
+### Sign-in limits
+
+From 26.1224.1, wrong passwords and email codes are limited, so nobody can keep guessing:
+
+- After 5 wrong tries from one place, you wait 30 seconds, then longer after each further miss, up to 15 minutes. After 50 wrong tries from anywhere, the account waits 1 to 15 minutes.
+- The message says how long, for example "Too many attempts. Try again in 30 seconds."
+- Signing in successfully or resetting your password clears the count. Passkeys, Microsoft and Google sign-in and password resets aren't counted.
+- About 200 people behind one office internet address can sign in at the same time.
+
 If sign-in with Microsoft fails, the sign-in page says why:
 
 - "Your Microsoft account isn't allowed for this organization. Sign in with your work account, or ask your admin.": sign in again with your work account. If that's what you used, ask your admin.
@@ -50,32 +59,27 @@ If sign-in with Microsoft fails, the sign-in page says why:
 
 Your admin shares download links, usually `https://<your address>/downloads/AgentZ-Setup.exe` (Windows) and `https://<your address>/downloads/agentz.apk` (Android).
 
-Which choice to make depends on where your organization's AgentZ runs:
+Both apps ask where to sign in the first time they open, and remember your choice:
 
-- On AgentZ Cloud (`platform.agentz.network`): choose **AgentZ Cloud** on Windows. On Android, sign in on the first screen.
-- On your organization's own server: choose **Existing instance** on Windows, or tap **Use a custom server** on Android, and enter your organization's address.
-
-Both apps remember your choice, so you make it only once.
+- **AgentZ platform**: your organization uses AgentZ at `platform.agentz.network`.
+- **Your own server**: your organization runs its own server. Enter its address (its own domain, if it has one).
 
 ### Windows
 
 1. Download and run **AgentZ-Setup.exe**.
-2. A new install always opens **Welcome to AgentZ** with two choices:
-   - **AgentZ Cloud**: AgentZ at `platform.agentz.network`. Choose it if your organization uses AgentZ Cloud.
-   - **Existing instance**: your organization's own address. Choose it if your organization runs its own server, enter the address in **Server address** (its own domain, if it has one) and choose **Check connection**.
-3. Choose **Continue** and sign in as on the web. If you entered the main address and your organization's own domain is live, the app adds that domain as a saved server and continues signing in there.
+2. On **Welcome to AgentZ** ("Choose where to sign in."), choose **AgentZ platform** or **Your own server**. Nothing is chosen for you.
+3. For **Your own server**, enter the address in **Server address** and choose **Check connection**.
+4. Choose **Continue** and sign in as on the web. If you entered the main address and your organization's own domain is live, the app adds that domain as a saved server and signs in there.
 
-If your organization runs its own server and you signed in on the AgentZ Cloud page by mistake, choose **Change server** in the app menu (Ctrl+Shift+K), choose **Existing instance** and enter your organization's address.
+Picked the wrong one? Choose **Change server** under the sign-in page, or **Change AgentZ Server…** in the app menu (Ctrl+Shift+K). Once you've used more than one server, the menu shows **Switch Server**, with each server and **Add Server…**.
 
 ### Android
 
 1. Download **agentz.apk** on your phone and open it. Allow installing from this source if Android asks.
-2. The app opens on the AgentZ Cloud sign-in screen (`platform.agentz.network`).
-   - If your organization uses AgentZ Cloud, sign in there.
-   - If your organization runs its own server, tap **Use a custom server** at the bottom, enter your organization's address (its own domain, if it has one) and tap **Save**.
+2. On **Welcome to AgentZ**, choose **AgentZ platform** or **Your own server**, enter the address for your own server, and tap **Continue**. An app that already has a server keeps it and skips this screen.
 3. Sign in as on the web. If your organization's own domain is live, Microsoft or Google sign-in opens on that domain, even if you entered the main address; the app stays on the address you entered.
 
-If your organization runs its own server and you're on the AgentZ Cloud sign-in screen, tap **Use a custom server** and enter your organization's address. On Android, passkeys work only on `platform.agentz.network` in this version; on your organization's own server, sign in another way.
+Picked the wrong one? Tap **Use your own server** on the sign-in screen and enter your organization's address.
 
 The bar at the bottom of the Android app has **Home**, **Chats**, **Artifacts**, **Board** and **More**. The badge on **Home** counts what needs you. Your agents are rows in **Chats**. **More** holds your profile, **Workstreams**, **Board**, **Integrations**, **Skills**, **Artifacts** and Pages shared with you, then settings such as **General** and **Models**, **Computers**, **This phone** and the organization switcher.
 
@@ -635,7 +639,7 @@ On Android, tap **Home** in the bottom bar. It shows **Needs you**, where you an
 
 ## Find anything with the command menu
 
-1. Press Ctrl+K (Cmd+K on macOS), or choose **Search** at the top of the sidebar. In the folded rail, choose the search icon.
+1. Press Ctrl+K, or choose **Search** at the top of the sidebar. In the folded rail, choose the search icon.
 2. Type to search. Results are grouped under **Needs you**, **Recent**, **Agents**, **Chats** (including messages), **Pages**, **Files**, **Workstreams**, **People**, **Present**, **Actions** and **Settings**.
 3. To narrow the search, choose a chip: **All**, **Agents**, **Chats**, **Files**, **Workstreams**, **People** or **Actions**. If nothing matches, choose **Search all instead**. To switch to another project, type its name or "project" and choose **Switch to** and its name.
 4. Use the arrow keys to move and Enter to open. On a **Needs you** row, Enter opens it for review.
@@ -1227,7 +1231,8 @@ If your organization lets only a Super Admin set up agents in Personal projects,
 ## Troubleshooting
 
 - **Sign-in sends me to Microsoft or Google and fails**: your account may not be in an allowed group, or your organization's sign-in is not allowed yet. Ask an admin.
-- **The app signed me in to AgentZ Cloud instead of my organization's server**: on Windows, choose **Change server** (Ctrl+Shift+K), then **Existing instance**, and enter your organization's address. On Android, tap **Use a custom server** on the sign-in screen.
+- **The app is signed in to the wrong server**: on Windows, choose **Change server** on the sign-in page or **Change AgentZ Server…** (Ctrl+Shift+K), then **Your own server**, and enter your organization's address. On Android, tap **Use your own server** on the sign-in screen.
+- **"Too many attempts"**: see [Sign-in limits](#sign-in-limits).
 - **The Windows app cannot connect**: check the address starts with `https://` and choose **Check connection** again. Plain HTTP does not pair a computer.
 - **"Not paired" under Your devices**: make sure you are signed in to the app on that computer, then turn **Let agents use this computer** off and on, or choose **Retry**.
 - **My computer shows Offline**: open the AgentZ app on it and keep it signed in.
