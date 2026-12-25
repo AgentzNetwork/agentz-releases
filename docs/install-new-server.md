@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1223.1 (server, Windows and Android).
+Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1224.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -27,7 +27,7 @@ The install takes about 10 minutes, most of it downloading.
 The short version, for a new server. Each step is explained in the sections below.
 
 1. Point your web address's DNS **A record** at the server, and open ports 80 and 443.
-2. On the server, run the installer. It installs the latest release:
+2. On the server, run the installer. It installs the latest version:
 
    ```bash
    curl -fsSL https://raw.githubusercontent.com/AgentzNetwork/agentz-releases/main/install.sh | sudo bash
@@ -161,7 +161,7 @@ A Super Admin can update the server from AgentZ itself.
 4. The page shows each step as it happens: **Backing up the database...**, **Downloading the new release...**, **Restarting onto the new release...**. It reloads onto the new release when it is done.
 5. If the update fails, the page shows why. The database backup it took first stays on the server, at the path the page names.
 
-![Settings, Updates: server version 26.1214.4 with Update now](images/install/platform-updates.png)
+![Settings, Updates: server version 26.1223.1, Release 26.1224.1 is available and Update now](images/install/platform-updates.png)
 
 Servers installed before this feature need one more `sudo bash /srv/agentz/install.sh --update` to set it up. Until then the page shows **Run this on the server to update it:** with that command and a **Copy** button instead of **Update now**.
 
@@ -174,7 +174,7 @@ Servers installed before this feature need one more `sudo bash /srv/agentz/insta
    sudo bash /srv/agentz/install.sh --update
    ```
 
-It backs up the database to `/srv/backups/agentz-pre-<release>.dump` first, then installs the latest release. It refuses to start if the new release's images are not published yet, so the running server is never left half-updated. If you turned on nightly updates, the same command runs at 03:30.
+It backs up the database to `/srv/backups/agentz-pre-<release>.dump` first, then installs the latest version. It refuses to start if the new release's images are not published yet, so the running server is never left half-updated. If you turned on nightly updates, the same command runs at 03:30.
 
 ## Install a release candidate
 

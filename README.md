@@ -23,7 +23,7 @@ Releases are published automatically from the AgentZ release workflows. Installe
 
 ## Guides
 
-The guides match AgentZ 26.1223.1 (server, Windows and Android).
+The guides match AgentZ 26.1224.1 (server, Windows and Android).
 
 - [Install AgentZ on a new server](docs/install-new-server.md): the one-command installer, the first Super Admin, Microsoft or Google sign-in, the Windows and Android apps, updates, and install keys.
 - [Super Admin guide](docs/super-admin-guide.md): server-wide tasks: platform updates, all accounts, organizations and their sign-in, the Knowledge Agent, and server defaults.

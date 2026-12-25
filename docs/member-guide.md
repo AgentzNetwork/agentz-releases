@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1223.1 (server, Windows and Android).
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1224.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -22,7 +22,7 @@ Members of an organization on an AgentZ server. Admins also need the [Organizati
 3. If your organization uses Microsoft or Google sign-in, AgentZ sends you to that sign-in page. Sign in there as usual. Otherwise enter your **Password**.
 4. If you were invited by email, choose the **Join** button (it shows your organization's name) in the invitation email first.
 
-![Sign in to AgentZ](images/member/sign-in.png)
+![Sign in to AgentZ with Email, Password and Forgot password?](images/member/sign-in.png)
 
 If your organization approves new people first, you see "Your access is waiting for approval by your organization's admin." and "You can sign in once an admin allows you. If it's taking a while, ask them." Sign in again once an admin has allowed you.
 
@@ -37,6 +37,17 @@ On first sign-in you land in your organization's project for new people, or the 
 If your organization has its own address (for example `https://ai.contoso.com`), use that one. Once it is live, Microsoft and Google sign-in work only there: if you enter your email on the server's main address, AgentZ takes you to your organization's address with your email filled in. Passwords and passkeys still work on the main address. Its sign-in page reads **Sign in to** your organization's name and opens Microsoft or Google sign-in straight away, or offers **Continue with Microsoft**, **Continue with Google** and **Continue with email**. Signing in there doesn't sign you in on the server's main address.
 
 When Microsoft sign-in opens without your email, for example when your organization's address opens Microsoft sign-in straight away, Microsoft asks which account to use. Choose your work account, not a personal or guest one.
+
+### Forgot your password
+
+1. On the sign-in page, choose **Forgot password?** under **Password**.
+2. On **Reset your password**, check your **Email** and choose **Send reset link**. The page shows **Check your email**.
+3. Open the email "Reset your AgentZ password" and choose **Reset password**.
+4. On **Choose a new password**, enter **New password** and **Confirm password**, and choose **Reset password**. Once you see **Password updated**, choose **Sign in**.
+
+![Reset your password with Send reset link](images/member/forgot-password.png)
+
+**Forgot password?** shows only when the platform has email set up. If you sign in with Microsoft or Google, reset your password there instead.
 
 ### Sign-in limits
 
@@ -70,6 +81,8 @@ Both apps ask where to sign in the first time they open, and remember your choic
 2. On **Welcome to AgentZ** ("Choose where to sign in."), choose **AgentZ platform** or **Your own server**. Nothing is chosen for you.
 3. For **Your own server**, enter the address in **Server address** and choose **Check connection**.
 4. Choose **Continue** and sign in as on the web. If you entered the main address and your organization's own domain is live, the app adds that domain as a saved server and signs in there.
+
+![Welcome to AgentZ on Windows, with Your own server chosen and Server address showing](images/member/windows-welcome.png)
 
 Picked the wrong one? Choose **Change server** under the sign-in page, or **Change AgentZ Server…** in the app menu (Ctrl+Shift+K). Once you've used more than one server, the menu shows **Switch Server**, with each server and **Add Server…**.
 
@@ -248,7 +261,7 @@ From 26.1218.7, on Android, a group chat with a call on shows **Call in progress
 
 ### Invite an agent to a meeting
 
-From 26.1218.5, you can invite an agent to a Teams meeting the way you invite a colleague: add the agent's email address to the invite in Outlook or Teams. This works for agents with their own Microsoft 365 user and mailbox, in an organization with a meeting service (Recall.ai) set up; without it, the agent can accept invites but can't join. From 26.1223.1, an owner or admin sets it up in **Settings → Organization → Meetings** (see [Meetings](microsoft-365-setup.md#411-meetings) in the Microsoft 365 setup playbook).
+From 26.1218.5, you can invite an agent to a Teams meeting the way you invite a colleague: add the agent's email address to the invite in Outlook or Teams. This works for agents with their own Microsoft 365 user and mailbox, in an organization with a meeting service (Recall.ai) set up; without it, the agent can accept invites but can't join. From 26.1223.1, an owner or admin sets it up in **Settings → Organization → Services → Meetings** (see [Meetings](microsoft-365-setup.md#411-meetings) in the Microsoft 365 setup playbook).
 
 - Within about 5 minutes the agent accepts. It follows the meeting if it moves, its link changes or it is cancelled.
 - It accepts automatically only when the invite comes from a member of the agent's project, from inside your organization. Invites from anyone else follow your organization's rule, which declines them by default (see [Meeting invites](org-admin-guide.md#meeting-invites) in the Organization admin guide).
