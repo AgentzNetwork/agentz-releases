@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1223.1 (server, Windows and Android).
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1224.1 (server, Windows and Android).
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -15,7 +15,7 @@ The people who run the server, usually the IT administrator who installed it. Th
 ## Prerequisites
 
 - A server installed with the [installer](install-new-server.md).
-- From 26.1223.1, an Intel or AMD (x86_64) server; ARM servers aren't supported. `uname -m` on the server must show `x86_64`.
+- From 26.1223.1, an Intel or AMD (x86_64) server. `uname -m` on the server must show `x86_64`.
 - Your email address listed as a Super Admin in `AGENTZ_ADMIN_EMAILS` in `/srv/agentz/.env` on the server. The installer's **Super Admin email** question sets it to one address.
   - To replace the Super Admin, run `sudo bash /srv/agentz/install.sh` again and enter the new address.
   - To have more than one, edit the line to a comma-separated list (for example `AGENTZ_ADMIN_EMAILS=it@contoso.example,ops@contoso.example`), then run `sudo AGENTZ_FORCE=1 bash /srv/agentz/install.sh --update` to restart the server on the same release. Running the full installer again resets the list to the single address you enter.
@@ -58,7 +58,7 @@ If the server is several releases behind, a notice at the top of this page says 
 
 ## Update the platform
 
-From 26.1223.1, updates run only on an Intel or AMD (x86_64) server; ARM servers aren't supported. Check with `uname -m`, which must show `x86_64` (see [Update](install-new-server.md#update)).
+From 26.1223.1, updates run only on an Intel or AMD (x86_64) server. Check with `uname -m`, which must show `x86_64` (see [Update](install-new-server.md#update)).
 
 1. Open the account menu (your initial at the bottom of the sidebar) and choose **Settings → Updates**.
 2. Under **Platform Updates**, choose **Check for updates**.
@@ -76,7 +76,7 @@ If a server on 26.1218.4 or 26.1218.5-rc1 says "Release … is not published" wh
 From 26.1218.7, the Android app places live voice calls and joins group calls. Live voice on Android is on by default and needs the app from 26.1218.7 or later; older app versions place standard calls. To turn it off for Android only:
 
 1. On the server, add exactly `LIVE_VOICE_ANDROID=0` to `/srv/agentz/.env`. Other values, such as `false` or `off`, don't turn it off.
-2. Run `sudo AGENTZ_FORCE=1 bash /srv/agentz/install.sh --update`. It backs up the database, installs the latest release and restarts AgentZ with the new setting. Without `AGENTZ_FORCE=1`, a server already on the latest release stops at "already on the latest release" and the setting isn't applied.
+2. Run `sudo AGENTZ_FORCE=1 bash /srv/agentz/install.sh --update`. It backs up the database, installs the latest version and restarts AgentZ with the new setting. Without `AGENTZ_FORCE=1`, a server already on the latest release stops at "already on the latest release" and the setting isn't applied.
 
 While it's off, Android calls are standard calls, and joining a group call on Android says "Group calls aren't available in this app yet." The web and Windows apps aren't affected. To turn it back on, remove the line and run the same command.
 
@@ -84,7 +84,7 @@ While it's off, Android calls are standard calls, and joining a group call on An
 
 ### Meetings on the server
 
-From 26.1223.1, each organization connects its own Recall.ai account, and turns meetings and live voice in meetings on or off, in **Settings → Organization → Meetings**. Owners, admins and Super Admins can change it. Each organization's recordings and transcripts are billed to its own Recall account. See [Meetings](microsoft-365-setup.md#411-meetings) in the Microsoft 365 setup playbook.
+From 26.1223.1, each organization connects its own Recall.ai account, and turns meetings and live voice in meetings on or off, in **Settings → Organization → Services → Meetings**. Owners, admins and Super Admins can change it. Each organization's recordings and transcripts are billed to its own Recall account. See [Meetings](microsoft-365-setup.md#411-meetings) in the Microsoft 365 setup playbook.
 
 Server-wide fallback: the server's own Recall account in `/srv/agentz/.env` still serves organizations that haven't saved their own, for the Spaces it covers:
 
@@ -107,7 +107,7 @@ A release candidate is a server-only build of the next release, for example `26.
 3. Choose **Check for updates**. Each published candidate newer than both your server and the latest release is listed, labelled **Release candidate**, with its date and **Release notes**.
 4. Choose **Install** and the version, for example **Install 26.1218.02-rc1**. The update runs as usual: database backup, health check, and rollback if it fails.
 
-![Settings, Updates: Release channel set to Include release candidates, with 26.1218.02-rc1 listed](images/super-admin/release-channel.png)
+![Settings, Updates: Release channel set to Include release candidates, with 26.1225.1-rc1 listed](images/super-admin/release-channel.png)
 
 Good to know:
 
@@ -378,6 +378,24 @@ Personal projects outside an organization work as before: the person's own key, 
 After updating to 26.1216.3, members' own keys stop applying in an organization's projects until you turn on **Members may use their own keys** for that organization. If an organization's agents ran on a Super Admin's own Hindsight memory and ElevenLabs voice, the update copies them into that organization's **Memory** and **Voice** connections. Check **Services** for each organization after updating.
 
 That copy runs once, in the background, and only for organizations that existed before the server first ran it. A new organization starts with empty **Services** and never receives your own keys; connect its services yourself or turn on **Allow platform**. If you own or administer several organizations, none of them get your own keys copied in.
+
+## Set up platform email
+
+From 26.1224.1, set the platform's mail server in **Settings → Email**. Forgot password, sign-in codes and email address checks need it, for every address, including organizations' own domains. Organizations without their own sender also use it.
+
+1. Enter the **SMTP server** and **Port**.
+2. Choose **Encryption**: **STARTTLS (usually port 587)** or **TLS (usually port 465)**. Mail is never sent unencrypted, and the server's certificate is checked. The mail server may be on a private network.
+3. Enter **Username** and **Password**. The password is never shown again; leave it blank to keep it.
+4. Enter the **From address**, and optionally a **From name** and **Reply-to**.
+5. Choose **Save**, then **Send test email**. The test email goes to your own address.
+
+![Platform email: the settings file and the SMTP server settings](images/super-admin/platform-email.png)
+
+Mail set in the server's settings file (`EMAIL_PROVIDER`, `SMTP_URL`, `EMAIL_FROM` and `EMAIL_REPLY_TO` in `/srv/agentz/.env`) shows read-only under **Set in the server's settings file**. Settings saved on the page take its place with no restart.
+
+**Remove** asks "Remove the email settings?". Platform mail then goes back to the settings file; with nothing there, platform mail stops, and password reset and sign-in codes turn off.
+
+Set up SPF and DKIM for the From domain at your mail provider. If organizations send from their own domain through the platform, their domains need the same records. Access requests and retention notices to Super Admins always come from the platform. For organizations' own senders, see [Send your organization's email](org-admin-guide.md#send-your-organizations-email). For sign-in limits, see [Sign-in limits](member-guide.md#sign-in-limits).
 
 ## Set platform defaults
 

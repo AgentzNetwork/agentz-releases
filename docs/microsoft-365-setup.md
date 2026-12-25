@@ -2,7 +2,7 @@
 
 # Microsoft 365, Teams and voice setup playbook
 
-This playbook connects one AgentZ organization to Microsoft 365. Work through it top to bottom. It matches AgentZ 26.1223.1 (server, Windows and Android).
+This playbook connects one AgentZ organization to Microsoft 365. Work through it top to bottom. It matches AgentZ 26.1224.1 (server, Windows and Android).
 Each part ends with tests, so you know it works before you move on. The features new in 26.1223.1 haven't been tested against real Microsoft 365 services yet; [4.12](#412-test-with-real-microsoft-365-services) lists the tests to run.
 
 | Part                                                                                | What it turns on                                                                    | Needs                                                             |
@@ -342,7 +342,7 @@ An agent can have its own Microsoft 365 user, so it works like a colleague: its 
 2. Give it access to the mailboxes, SharePoint sites and Teams it should use, and nothing else.
 3. Sign in once as that user in a private browser window to set its password and MFA.
 4. For the agent's own phone number (4.9), you also need another ACS number from part 3 (3.2) or another Teams resource account (3.3).
-5. For meetings (4.11), the organization needs a Recall.ai account in **Settings → Organization → Meetings**.
+5. For meetings (4.11), the organization needs a Recall.ai account in **Settings → Organization → Services → Meetings**.
 
 **Test:** the user can sign in to Outlook on the web and Teams.
 
@@ -398,7 +398,7 @@ From 26.1223.1. In the agent's **Microsoft 365** section, choose **Check setup**
 | **Meetings** | Checks the agent can see its meeting invites. Joins no meeting. |
 | **Phone number and calls** | Looks up the number with the calling service. Places no call and costs nothing. |
 
-Each row shows **Ready**, **Needs setup**, **Off** or **Not tested**, one sentence saying what's missing, when it was last checked (**Checked …**), a **Test** button and a link to the setting that fixes it (**Agent setting**, **Organization setting** or **Meeting invites**). Rows only come from the server, so a server without a feature shows no row for it; with none at all, it shows **Nothing to set up**.
+Each row shows **Ready**, **Needs setup**, **Off** or **Not tested**, one sentence saying what's missing, when it was last checked (**Checked …**), a **Test** button and a link to the setting that fixes it (**Agent setting**, **Organization setting** or **Meetings setting**). Rows only come from the server, so a server without a feature shows no row for it; with none at all, it shows **Nothing to set up**.
 
 - **Ready** only comes from a real check. Changing a setting the row depends on, or reconnecting the account, puts it back to **Not tested**.
 - Every test is read-only: nothing is sent, no meeting is joined and no call is placed.
@@ -558,11 +558,11 @@ Any other call is an ordinary call: with the list empty and the switch off, call
 
 ### 4.10 Meeting invites
 
-With its own mailbox, the agent accepts Teams meeting invites from members of its project within about 5 minutes. Invites from outside the organization follow the organization's rule under **Settings → Organization → Meeting invites** (**Decline** by default). See [Meeting invites](org-admin-guide.md#meeting-invites).
+With its own mailbox, the agent accepts Teams meeting invites from members of its project within about 5 minutes. Invites from outside the organization follow the organization's rule under **Settings → Organization → Services → Meetings** (**Decline** by default). See [Meeting invites](org-admin-guide.md#meeting-invites).
 
 #### Join when added to a Teams meeting
 
-From 26.1223.1. On the **Meeting invites** settings page, under the rule for outside invites, **Join Teams meetings when added** lets a member add the agent to a Teams meeting by name, as they would a colleague. It's off by default and set per organization.
+From 26.1223.1. On the **Meetings** page under **Services**, under the rule for outside invites, **Join Teams meetings when added** lets a member add the agent to a Teams meeting by name, as they would a colleague. It's off by default and set per organization.
 
 - It needs the agent's own Microsoft 365 account, Recall set up for meetings (4.11), and a server reachable from the internet over https.
 - Only people in the same Microsoft 365 organization count as members. Someone outside follows the outside-invite rule, and the agent joins only when the meeting is shown to be running; **Ask an admin** counts as declining here.
@@ -574,7 +574,7 @@ From 26.1223.1. On the **Meeting invites** settings page, under the rule for out
 
 The page lists each agent's status: **Listening**, **Starting**, **Off**, or **Not listening** with the reason, for example "Not listening: no Microsoft 365 account of its own", "Not listening: meetings are off or Recall isn't set up" or "Not listening: this server isn't reachable from the internet". **Microsoft refused this: payment or limit** means Microsoft turned down the agent's chat subscription, for a licence, billing or limit reason. Admins are alerted once, and the agent stops listening until the switch is saved again.
 
-![Join Teams meetings when added, with each agent's status](images/org-admin/meeting-invites-teams-added.png)
+![Join Teams meetings when added, under Joining](images/org-admin/meeting-invites-teams-added.png)
 
 **Test:** from a member's Outlook, invite the agent's address to a Teams meeting. Within about 5 minutes the invite shows as accepted, and the meeting is listed under **Invited meetings** in the agent's **Meetings**.
 
@@ -584,7 +584,7 @@ The agent joins Zoom, Google Meet and Teams meetings through the organization's 
 
 #### Connect the organization's Recall account
 
-From 26.1223.1. An owner or admin sets this up in **Settings → Organization → Meetings**:
+From 26.1223.1. An owner or admin sets this up in **Settings → Organization → Services → Meetings**:
 
 1. In Recall, create an API key in the region you'll use.
 2. Under **Recall account**, choose the **Region**: **US East (us-east-1)**, **US West (us-west-2)** or **EU (eu-central-1)**. Choose EU to keep meeting data in the EU. The **Approximate cost** shown is an estimate from Recall's public prices and is the same for every region; check [Recall.ai pricing](https://www.recall.ai/pricing) for current rates.
@@ -610,7 +610,7 @@ Good to know:
 
 Server-wide fallback: a Super Admin can set a server Recall account in `/srv/agentz/.env` for organizations that haven't added their own. See the [Super Admin guide](super-admin-guide.md#meetings-on-the-server).
 
-![Settings → Organization → Meetings with a Recall account saved](images/org-admin/org-meetings-settings.png)
+![Settings → Organization → Services → Meetings: Joining and In the meeting](images/org-admin/org-meetings-settings.png)
 
 ![The Recall webhook address, events and approximate cost](images/org-admin/org-meetings-webhook.png)
 
@@ -633,7 +633,7 @@ A meeting the agent joined and left, or was removed from, isn't rejoined for 2 h
 
 #### Live voice in meetings
 
-From 26.1223.1. When **Live voice in meetings** is on, an agent whose call mode is **Live** (or the organization's **Default call mode** under **Settings → Organization → Voice calls**) answers aloud with the same live voice it uses on calls, through a live voice (xAI Grok) connection. Agents on **Standard** answer as before.
+From 26.1223.1. When **Live voice in meetings** is on, an agent whose call mode is **Live** (or the organization's **Default call mode** under **Settings → Organization → Services → Voice calls**) answers aloud with the same live voice it uses on calls, through a live voice (xAI Grok) connection. Agents on **Standard** answer as before.
 
 - It still speaks only when named and holds the floor, and agents don't talk over or trigger each other.
 - If live voice fails mid-meeting, the agent switches to **Standard**, which speaks through the organization's voice service such as ElevenLabs, and answers the last question if it was still unanswered.

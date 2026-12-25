@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1223.1 (server, Windows and Android).
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1224.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -18,7 +18,7 @@ Owners and admins of an organization on an AgentZ server. Members only need the 
 
 Most steps start in **Settings**: open the account menu (your initial at the bottom of the sidebar) and choose **Settings**, then **Organization**.
 
-![Settings, Organization: members, services, sign-in, Microsoft 365, custom domain, knowledge and branding](images/org-admin/org-settings.png)
+![Settings, Organization: members, services, email, sign-in, Microsoft 365, custom domain, knowledge and branding](images/org-admin/org-settings.png)
 
 ## What admins can do that members cannot
 
@@ -299,7 +299,7 @@ Which address people sign in on depends on whether your organization's custom do
 | Microsoft or Google sign-in | On the server's main address | Only on your domain. On the main address, entering a work email and choosing **Continue** opens your domain's sign-in with the email filled in, then Microsoft or Google. |
 | Redirect URI for Entra | **Redirect URI** on the main address | **Redirect URI** on your domain |
 | Redirect URIs for Google | **Sign-in redirect URI** and **Directory redirect URI**, both on the main address | **Sign-in redirect URI** on your domain; **Directory redirect URI** still on the main address |
-| Passwords and passkeys | On the main address | Still on the main address. Passkeys work only there. On Android, passkeys work only on `platform.agentz.network` in this version. |
+| Passwords and passkeys | On the main address | Still on the main address. Passkeys work only there. |
 | Members in a browser | The main address | Your domain |
 | Windows app | Server address: the main address | Your domain. If someone enters their email on the main address, the app adds your domain as a saved server and signs in there. |
 | Android app | Server address: the main address | Microsoft or Google sign-in opens on your domain, whichever address the app uses. |
@@ -307,6 +307,54 @@ Which address people sign in on depends on whether your organization's custom do
 Add the domain's redirect URI to your Entra app or Google OAuth client while the domain is still being set up, so sign-in keeps working when it goes live. Owners and Super Admins with a password can always sign in on the main address.
 
 Limits: passkeys work only on the server's main address, and after a domain is changed or removed the old one can keep working for up to a minute. To remove the domain, choose **Remove domain** on the same page.
+
+## Send your organization's email
+
+From 26.1224.1, choose where your organization's email comes from in **Settings → Organization → Email**. Owners, admins and Super Admins can change it.
+
+- It covers invitations, access requests and retention notices.
+- Password resets, sign-in codes and address verification always come from the platform, so your mail server or mailbox never sees a reset link or a code.
+- If the page says "The platform has no email set up, so password resets and sign-in codes are off for everyone, here too. Ask your Super Admin.", ask your Super Admin to [set up platform email](super-admin-guide.md#set-up-platform-email).
+
+1. Under **Send email from**, choose one:
+   - **Platform default**: the platform's mail server. You can set a **From name** and **Reply-to**. A **From address** of your own works only on a domain your organization confirmed under **Sign-in**; leave it blank to use the platform's.
+   - **Own SMTP server**: your organization's mail relay. Enter **SMTP server**, **Port**, **Encryption** (**STARTTLS (usually port 587)** or **TLS (usually port 465)**), **Username**, **Password** and **From address**. The server must be reachable from the internet and use TLS with a valid certificate.
+   - **Microsoft 365** or **Google Workspace**: a mailbox, such as a shared IT address, signs in and AgentZ sends as it. See below.
+2. Choose **Save**.
+3. Choose **Send test email**. It goes to your own address and tests what's saved.
+
+![Organization email from Microsoft 365: Redirect URL with its copy button, permissions and Sign in with the mailbox](images/org-admin/org-email-settings.png)
+
+For **Own SMTP server**, set up SPF and DKIM for the From domain at your relay, so mail isn't marked as spam. With **Platform default** and your own From address, ask your Super Admin which SPF and DKIM records your domain needs for the platform's server.
+
+If sending fails, admins see one alert, "This organization's email is failing:" with the reason, and **Open email settings**. Nothing is resent from the platform.
+
+### Send from a Microsoft 365 mailbox
+
+You need the organization's Entra app on its **Microsoft 365** page (see [Part 1: Entra ID app](microsoft-365-setup.md#part-1-entra-id-app-sharepoint-onedrive-outlook-and-teams-chats)). Without it, the page says "Set up this organization's Microsoft 365 app on the Microsoft 365 page first." Choose **Open Microsoft 365** to go there.
+
+1. In **Send email from**, choose **Microsoft 365**. Under **Add to your app**, copy the **Redirect URL** with its copy button. It ends in `/api/oauth/microsoft/email-callback`, for example `https://platform.agentz.network/api/oauth/microsoft/email-callback`.
+2. In the [Microsoft Entra admin center](https://entra.microsoft.com), open **Identity → Applications → App registrations** and choose the app from your **Microsoft 365** page.
+3. Open **Authentication**. Under the **Web** platform, choose **Add URI**, paste the redirect URL and choose **Save** ([Microsoft: add a redirect URI](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-redirect-uri)).
+4. Open **API permissions → Add a permission → Microsoft Graph → Delegated permissions**. Add **Mail.Send**, **offline_access**, **openid**, **profile** and **email**, then choose **Add permissions** ([Microsoft: configure API permissions](https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-configure-app-access-web-apis)). No application permission and no mailbox reading are needed. If your tenant requires it, choose **Grant admin consent**.
+5. Back in AgentZ, choose **Sign in with the mailbox** and sign in as the mailbox mail should come from. It must be in your organization's own tenant. AgentZ sends with Microsoft Graph's [sendMail](https://learn.microsoft.com/en-us/graph/api/user-sendmail), so a copy is kept in the mailbox's **Sent Items**.
+6. The page shows "Signed in as" and the mailbox. Leave **From address** blank to send as the mailbox. Another address, such as a shared alias, is kept only if Microsoft 365 sends a test as it when you save.
+7. Choose **Save**, then **Send test email**.
+
+### Send from a Google Workspace mailbox
+
+You need the organization's OAuth client on its **Google Workspace** page (**Settings → Organization → Google Workspace**). Without it, the page says "Set up this organization's Google Workspace app on the Google Workspace page first." Choose **Open Google Workspace** to go there.
+
+1. In **Send email from**, choose **Google Workspace**. Under **Add to your app**, copy the **Redirect URL** with its copy button. It ends in `/api/oauth/google/email-callback`.
+2. In the [Google Cloud console](https://console.cloud.google.com), in the same project, open **APIs & Services → Library** and enable **Gmail API** ([Google: enable Google Workspace APIs](https://developers.google.com/workspace/guides/enable-apis)).
+3. On the **OAuth consent screen** (**Internal**), add the scopes `https://www.googleapis.com/auth/gmail.send`, `openid` and `email` ([Google: configure the consent screen and scopes](https://developers.google.com/workspace/guides/configure-oauth-consent), [Gmail API scopes](https://developers.google.com/workspace/gmail/api/auth/scopes)). Keep the consent screen on **Internal**, so Google verification isn't needed ([Google: when verification is not needed](https://support.google.com/cloud/answer/13464323)).
+4. Open **Credentials**, choose your OAuth client and add the redirect URL under **Authorized redirect URIs**. Choose **Save** ([Google: redirect URIs](https://developers.google.com/identity/protocols/oauth2/web-server#creatingcred)). No domain-wide delegation is needed.
+5. Back in AgentZ, choose **Sign in with the mailbox** and sign in as the mailbox. Mail always comes from that address.
+6. Choose **Save**, then **Send test email**.
+
+The **Redirect URL** is on your organization's own domain while it's live, and on the platform's address otherwise. When the domain goes live or stops answering, the URL changes: add the new one to the app.
+
+If the mailbox's permission is removed or expires, the page says the mailbox "must sign in again". Choose **Sign in again**.
 
 ## Organize projects and sections
 
@@ -441,7 +489,7 @@ From 26.1218.5, agents can take calls with live voice: a realtime voice model he
 
 ### Connect a live voice provider
 
-1. Open **Settings → Organization → Voice calls**. **Live voice** is the first section. With nothing connected it says "No live voice provider is connected."
+1. Open **Settings → Organization → Services → Voice calls** (on the **Voice** card, "Live voice and call settings"). From 26.1224.1, Voice calls is under Services. **Live voice** is the first section. With nothing connected it says "No live voice provider is connected."
 2. Choose **Connect a live voice provider**.
 3. Choose the **Provider**: **Grok Voice**, **OpenAI Realtime** or **Azure OpenAI Realtime**. Optionally enter a **Name (optional)**.
 4. Enter the details:
@@ -451,12 +499,13 @@ From 26.1218.5, agents can take calls with live voice: a realtime voice model he
 
 The key is stored encrypted and never shown again. You can connect several providers. Each row shows its name, the provider, the key's last digits (for example "Key ending 2468") and **Connected** or **Failing**, with the last test's error. Members see only each connection's name, or "Live voice" if it has none.
 
-![Live voice in Voice calls settings, with one connection and the default call mode](images/org-admin/live-voice-settings.png)
+![Voice calls: one live voice connection with Test and Last tested, and the default call mode](images/org-admin/live-voice-settings.png)
 
 ![Connect a live voice provider (here a test connection)](images/org-admin/live-voice-connect.png)
 
 ### Change or remove a connection
 
+- **Test**: from 26.1224.1, checks the connection again, for example "Contoso live is working" or "Contoso live failed its test". The row then shows **Last tested** with the time.
 - **Change**: opens **Change live voice connection**. Leave **API key** blank to keep the saved key ("Leave blank to keep the saved key"). If you change an Azure OpenAI connection's **Endpoint**, **Deployment** or **API version**, enter the key again ("Enter the key again to change where this connection points"). Saving tests it again ("Live voice connection saved").
 - **Remove**: confirm "Remove" and the connection's name. Agents that used it go back to **Standard** calls, for example "Removed. 1 agent went back to Standard calls."
 
@@ -478,7 +527,7 @@ In the agent panel's **Settings**, **Call mode** is under **Voice**: **Organizat
 
 Live calls have no time limit. Their minutes show under **Live voice minutes** in **Settings → Usage** (see [Review usage](#review-usage)).
 
-From 26.1223.1, when live voice in meetings is on in **Settings → Organization → Meetings**, an agent on **Live** (or on the **Default call mode** when that is **Live**) also answers in Teams meetings with live voice. It still speaks only when named, and falls back to **Standard** if live voice fails. Its live session stays open for the whole meeting and is billed per minute, about $5.55 an hour per agent with Recall.ai (an estimate from public prices at [xAI](https://docs.x.ai/developers/pricing) and [Recall.ai](https://www.recall.ai/pricing); see [Live voice in meetings](microsoft-365-setup.md#live-voice-in-meetings) for the breakdown and pricing links).
+From 26.1223.1, when live voice in meetings is on in **Settings → Organization → Services → Meetings**, an agent on **Live** (or on the **Default call mode** when that is **Live**) also answers in Teams meetings with live voice. It still speaks only when named, and falls back to **Standard** if live voice fails. Its live session stays open for the whole meeting and is billed per minute, about $5.55 an hour per agent with Recall.ai (an estimate from public prices at [xAI](https://docs.x.ai/developers/pricing) and [Recall.ai](https://www.recall.ai/pricing); see [Live voice in meetings](microsoft-365-setup.md#live-voice-in-meetings) for the breakdown and pricing links).
 
 ### An agent's own call voices
 
@@ -518,7 +567,7 @@ For actions in a group conversation, use a group call in a group chat in AgentZ 
 
 ## Meetings
 
-From 26.1223.1, agents join meetings through your organization's own Recall.ai account. Open **Settings → Organization → Meetings** (owners and admins):
+From 26.1223.1, agents join meetings through your organization's own Recall.ai account. Open **Settings → Organization → Services → Meetings** (owners and admins). From 26.1224.1, Meetings is under Services, below the service cards ("Joining, Recall account and invites"), with the sections **Joining**, **In the meeting**, the Recall account, **Approximate cost** and **Invites received**:
 
 1. Choose the **Region**, paste the **API key**, add a webhook in Recall with the **Webhook address** and **Events to select** shown, and paste its **Webhook signing secret**.
 2. Choose **Test connection**, then **Save**.
@@ -526,7 +575,7 @@ From 26.1223.1, agents join meetings through your organization's own Recall.ai a
 
 **Approximate cost** shows the estimate: about $0.75 an hour for each agent in a meeting, plus about $4.80 an hour for live voice, billed by Recall and xAI, not by AgentZ. **Remove the Recall account** makes agents in a meeting leave within about 5 minutes. For the full steps, see [Meetings](microsoft-365-setup.md#411-meetings) in the Microsoft 365 setup playbook.
 
-![Settings → Organization → Meetings](images/org-admin/org-meetings-settings.png)
+![Settings → Organization → Services → Meetings](images/org-admin/org-meetings-settings.png)
 
 From 26.1223.1, members can also send an agent a meeting link and ask it to join, and an agent with its own mailbox picks up a late invite within about a minute. See "Invite an agent to a meeting" in the [Member guide](member-guide.md#invite-an-agent-to-a-meeting).
 
@@ -534,21 +583,21 @@ From 26.1223.1, members can also send an agent a meeting link and ask it to join
 
 From 26.1218.5, agents with their own Microsoft 365 mailbox accept Teams meeting invites from members of their project automatically (see "Invite an agent to a meeting" in the [Member guide](member-guide.md)). You decide what happens with invites from anyone else.
 
-1. Open **Settings → Organization → Meeting invites**. Only owners and admins see it.
+1. Open **Settings → Organization → Services → Meetings**. From 26.1224.1, meeting invites are part of the Meetings page: the rule is under **Joining** and the invites are in the last section, **Invites received**. Only owners and admins see it.
 2. Under **Meeting invites from outside the organization** ("An agent with its own Microsoft 365 mailbox accepts invites from members of its Project and joins at the start. This is what it does with invites from anyone else."), choose:
    - **Decline** (the default): the agent declines them.
    - **Ask an admin**: owners and admins get an alert, for example "Liam Chen invited Ada to "Supplier pricing review". Accept or decline it in Settings." The alert opens this page with the invite highlighted.
    - **Accept**: the agent accepts them like members' invites.
 3. You see "Meeting invite rule saved".
 
-**Invites** lists the agents' invites: the subject (or "Untitled meeting"), "For" the agent and "from" the organizer, the time, and **From outside** for outside invites. With none it says "No meeting invites yet."
+**Invites received** lists the agents' invites: the subject (or "Untitled meeting"), "For" the agent and "from" the organizer, the time, and **From outside** for outside invites. With none it says "No meeting invites yet."
 
 - A waiting invite has **Decline** and **Accept**. Accepting shows, for example, "Ada will join the meeting"; declining shows "Invite declined".
 - Other invites show **Accepted**, **Declined** or **Cancelled**. An accepted one also has **Remove**: confirm **Remove from this meeting?** with **Remove**, and the agent declines it for every occurrence.
 
-![Meeting invites: the rule for outside invites and an outside invite waiting](images/org-admin/meeting-invites.png)
+![Meetings, Joining: Meeting invites from outside the organization set to Decline](images/org-admin/meeting-invites.png)
 
-From 26.1218.7, on Android, open the organization settings and tap **Meeting invites** for the same rule (**Decline**, **Ask an admin** or **Accept**) and each project's invites, with **Decline**, **Accept** and **Remove**. With none, it says "No meeting invites yet."
+From 26.1218.7, on Android, open the organization settings and tap **Services → Meetings** (from 26.1224.1) for the same rule (**Decline**, **Ask an admin** or **Accept**) and each project's invites, with **Decline**, **Accept** and **Remove**. With none, it says "No meeting invites yet."
 
 ![Meeting invites on Android](images/org-admin/android-meeting-invites.png)
 
@@ -562,7 +611,7 @@ From 26.1223.1. Under the outside-invite rule, **Join Teams meetings when added*
 
 See [Join when added to a Teams meeting](microsoft-365-setup.md#join-when-added-to-a-teams-meeting) for details and a test.
 
-![Join Teams meetings when added](images/org-admin/meeting-invites-teams-added.png)
+![Join Teams meetings when added, under Joining](images/org-admin/meeting-invites-teams-added.png)
 
 ## Teams messages to agents
 
@@ -622,7 +671,7 @@ In the organization's projects, only a Super Admin creates, imports, duplicates,
 3. Edit **Call instructions**: how the agent behaves on voice calls, added after the organization's call instructions. Changes save as you make them.
 4. Turn **Notifications** on or off for yourself.
 
-If you try to change anything else, AgentZ answers "Only your platform administrator can change this agent's setup. Organization admins can change its call instructions." You can also ask an agent in chat to update its call instructions. Asking it to change anything else gets "Only your platform administrator can change an agent's setup in this organization. Organization admins can change its call instructions in the agent's settings." The organization-wide call instructions under **Settings → Organization → Voice calls** stay yours to edit.
+If you try to change anything else, AgentZ answers "Only your platform administrator can change this agent's setup. Organization admins can change its call instructions." You can also ask an agent in chat to update its call instructions. Asking it to change anything else gets "Only your platform administrator can change an agent's setup in this organization. Organization admins can change its call instructions in the agent's settings." The organization-wide call instructions under **Settings → Organization → Services → Voice calls** stay yours to edit.
 
 The panel's **Activity** section lists the agent's latest runs; **See all** opens the full list with filters. See "See an agent's activity" in the [Member guide](member-guide.md).
 
@@ -783,14 +832,15 @@ Your organization's **Memory**, **Voice**, **Models** and **Image and video** co
 1. Open **Settings → Organization** and choose **Services**. The page shows "Managed by a Super Admin."
 2. Each card shows the provider, its label, the last four characters of the key, its status (**Working**, **Failing** or **Not tested yet**) and when it was last tested. Switches such as **Allow platform voice** and **Members may use their own keys** show as **On** or **Off**.
 3. Choose **See usage** to see what the services cost (see [Review usage](#review-usage)).
+4. From 26.1224.1, Services also has **Voice calls** on the **Voice** card ("Live voice and call settings") and **Meetings** below the cards ("Joining, Recall account and invites"). Owners and admins can change both; see [Live voice](#live-voice) and [Meetings](#meetings).
 
 When a Super Admin connects **Models**, the main, fallback, image and video models are chosen from the list of models the organization's key can use. The same list, with search, appears wherever an agent's model or fallback models are picked, after **Organization default**. You see it on an agent only if your Super Admin turns on **Org admins can change agent models** (see [Agent models](#agent-models)).
 
 A project can also have its own voice or models, set by a Super Admin in its **Settings for this project** (see [Organize projects and sections](#organize-projects-and-sections)). You can see it but not change it, unless **Members may use their own keys** is on.
 
-![Services, read-only for Org admins](images/org-admin/services.png)
+![Services, read-only for Org admins: Managed by a Super Admin](images/org-admin/services.png)
 
-On Android, open **Settings → Organization → Services** to see the same cards read-only. A service without a connection shows **Not connected** ("Off until a Super Admin connects it."), and **Members' own keys** shows whether members may use their own keys, for example **Not allowed**. **Models** lists the **Main model** and **Fallback models**, and **Apps (Composio)** shows the organization's apps account and **Allow platform apps**.
+On Android, open **Settings → Organization → Services** to see the same cards read-only. From 26.1224.1, it also opens **Voice calls** and **Meetings**, including the rule for meeting invites and the invites waiting. Connect, test or remove live voice and the Recall account on the web. A service without a connection shows **Not connected** ("Off until a Super Admin connects it."), and **Members' own keys** shows whether members may use their own keys, for example **Not allowed**. **Models** lists the **Main model** and **Fallback models**, and **Apps (Composio)** shows the organization's apps account and **Allow platform apps**.
 
 ![Services on Android](images/org-admin/android-services.png)
 
