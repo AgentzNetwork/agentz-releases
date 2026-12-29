@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1224.1 (server, Windows and Android).
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1228.1 (server, Windows and Android).
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -100,12 +100,12 @@ Each agent's live session stays open for the whole meeting and is billed per min
 
 ### Release candidates
 
-A release candidate is a server-only build of the next release, for example `26.1218.02-rc1`, for testing on chosen servers before the release itself is published. It has no Android or Windows app builds, so the apps stay on the official release.
+A release candidate is a server-only build of the next release, for example `26.1228.1-rc1`, for testing on chosen servers before the release itself is published. It has no Android or Windows app builds, so the apps stay on the official release.
 
 1. Open **Settings → Updates**.
 2. Under **Release channel**, change **Official only** (the default) to **Include release candidates**. The page says "Release candidates are server-only builds for testing a release before it is published. They have no app builds, so the Android and Windows apps stay on the official release. Nightly updates always install official releases."
 3. Choose **Check for updates**. Each published candidate newer than both your server and the latest release is listed, labelled **Release candidate**, with its date and **Release notes**.
-4. Choose **Install** and the version, for example **Install 26.1218.02-rc1**. The update runs as usual: database backup, health check, and rollback if it fails.
+4. Choose **Install** and the version, for example **Install 26.1228.1-rc1**. The update runs as usual: database backup, health check, and rollback if it fails.
 
 ![Settings, Updates: Release channel set to Include release candidates, with 26.1225.1-rc1 listed](images/super-admin/release-channel.png)
 
@@ -113,7 +113,7 @@ Good to know:
 
 - The release channel is server-wide, and each change is recorded in the security audit log.
 - Nightly updates and `install.sh --update` never install a candidate on their own. A server on a candidate stays on it until a newer official release is out, then moves to it with its next update.
-- Setting the channel back to **Official only** stops the list. It doesn't move the server off a candidate.
+- When you've finished testing, set the channel back to **Official only**. This stops the list. It doesn't move the server off a candidate.
 - To go back to the previous release, restore the database backup taken before the candidate, then install the previous release with `AGENTZ_VERSION`. A candidate's database changes are already applied, so there is no direct downgrade.
 - While the server runs a candidate, the Updates page says so, and the app downloads it serves stay on the release installed before it.
 - Only servers set up with the installer can install a candidate from Settings. To install one from the command line, see [Install a release candidate](install-new-server.md#install-a-release-candidate).
