@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1224.1 (server, Windows and Android).
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1228.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -398,6 +398,8 @@ Available from version 26.1217.4. Departments group a project's agents in the si
 In the sidebar, everyone in the project sees the departments, in this order and with their colours, under the project's name and before their own sections. Empty departments aren't shown. Members can fold a department but not rename it, drag it or drop chats onto it. A member who pins an agent or files it in a section of their own sees it there instead; everyone else still sees it under its department.
 
 Two departments in a project can't share a name: "This project already has a department with that name." Members who open the page with none set see "No departments yet" and "Your organization's owners and admins add them."
+
+From 26.1228.1, departments also set the areas in **Office**, where members see the agents they can open at their desks (see [See who is working in the Office](member-guide.md#see-who-is-working-in-the-office)). Agents without a department sit under **No department**. A new agent in an organization with no **Models** connection shows a red ring there, because its runs fail.
 
 ![Settings, Departments: two departments, and each agent's department](images/org-admin/project-departments.png)
 

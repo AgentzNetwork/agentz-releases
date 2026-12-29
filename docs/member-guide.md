@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1224.1 (server, Windows and Android).
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1228.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -683,6 +683,47 @@ On Android, open **Chats**, tap the agent's chat, tap its name in the header to 
 ![An agent's panel with Activity](images/member/bot-activity-panel.png)
 
 ![The full Activity list](images/member/bot-activity-log.png)
+
+## See who is working in the Office
+
+From 26.1228.1, **Office** shows the project's agents you can open at their desks, grouped by department, with what each one is doing right now.
+
+1. Choose **Office** in the left rail, on the web or in the Windows app. The Android app doesn't have it, but your phone's browser can open it.
+2. Each agent has an icon for what it is doing: **Thinking**, **Reading**, **Writing**, **Researching**, **Using a computer**, **Emailing**, **On a call**, **In a video meeting** or **Working** (anything else). The key is under the map.
+3. An amber ring means the agent needs you. A red ring means its last run failed. The list beside the map shows the same agents under **Needs attention**, **Working now** and **Idle**.
+4. Choose an agent, on the map or in the list, to open its chat.
+
+![Office: agents at their desks in four departments, with the list beside the map](images/member/office-whole.png)
+
+### Find a department, room or agent
+
+Choose **Whole office** at the top and type in **Find a department, room or agent**. Choose a meeting room, a department or one agent to see only that. The view follows an agent from its desk to a meeting room and back. Choose **Whole office** again to see everyone.
+
+![The Whole office search, with Meeting rooms and Departments](images/member/office-filter.png)
+
+### Move around the map
+
+- Zoom with the mouse wheel. Once you've zoomed in, drag to move the map.
+- Drag with the right mouse button to turn and tilt it.
+- On a touch screen, pinch to zoom, drag with one finger to move, and twist two fingers to turn.
+- The five buttons on the map are **Zoom in**, **Zoom out**, **Turn left**, **Turn right** and **Show everything**, which brings the whole floor back.
+
+In a large office the map shows only the icons. Names appear as you zoom in.
+
+![Office zoomed in and turned](images/member/office-zoomed.png)
+
+![A large office: icons only until you zoom in](images/member/office-large.png)
+
+### Meeting rooms
+
+When one agent asks another for help, or several work in the same group chat, they walk to a meeting room named for their departments or names, for example **Penny + Bill**. **Standing by** means the agent is waiting for a colleague. They go back to their desks when the work ends.
+
+![The Penny + Bill meeting room, with Bill Standing by](images/member/office-meeting-room.png)
+
+### What others can see
+
+- You see an agent's steps only from chats you can open. Work in a chat you can't open shows as **Working** at the agent's desk, never as a meeting.
+- A phone call or video meeting shows only to the person who sent the agent to it.
 
 ## Use Artifacts and folders
 
