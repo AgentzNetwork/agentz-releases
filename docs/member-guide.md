@@ -686,7 +686,7 @@ On Android, open **Chats**, tap the agent's chat, tap its name in the header to 
 
 ## See who is working in the Office
 
-From 26.1228.1, **Office** shows your project's agents at their desks, grouped by department, with what each one is doing right now.
+From 26.1228.1, **Office** shows the project's agents you can open at their desks, grouped by department, with what each one is doing right now.
 
 1. Choose **Office** in the left rail, on the web or in the Windows app. The Android app doesn't have it, but your phone's browser can open it.
 2. Each agent has an icon for what it is doing: **Thinking**, **Reading**, **Writing**, **Researching**, **Using a computer**, **Emailing**, **On a call**, **In a video meeting** or **Working** (anything else). The key is under the map.

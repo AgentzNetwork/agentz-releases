@@ -100,12 +100,12 @@ Each agent's live session stays open for the whole meeting and is billed per min
 
 ### Release candidates
 
-A release candidate is a server-only build of the next release, for example `26.1228.1-rc1`, for testing on chosen servers before the release itself is published. It has no Android or Windows app builds, so the apps stay on the official release.
+A release candidate is a server-only build of the next release, for example `26.1228.01-rc1`, for testing on chosen servers before the release itself is published. It has no Android or Windows app builds, so the apps stay on the official release.
 
 1. Open **Settings → Updates**.
 2. Under **Release channel**, change **Official only** (the default) to **Include release candidates**. The page says "Release candidates are server-only builds for testing a release before it is published. They have no app builds, so the Android and Windows apps stay on the official release. Nightly updates always install official releases."
 3. Choose **Check for updates**. Each published candidate newer than both your server and the latest release is listed, labelled **Release candidate**, with its date and **Release notes**.
-4. Choose **Install** and the version, for example **Install 26.1228.1-rc1**. The update runs as usual: database backup, health check, and rollback if it fails.
+4. Choose **Install** and the version, for example **Install 26.1228.01-rc1**. The update runs as usual: database backup, health check, and rollback if it fails.
 
 ![Settings, Updates: Release channel set to Include release candidates, with 26.1225.1-rc1 listed](images/super-admin/release-channel.png)
 

@@ -399,7 +399,7 @@ In the sidebar, everyone in the project sees the departments, in this order and 
 
 Two departments in a project can't share a name: "This project already has a department with that name." Members who open the page with none set see "No departments yet" and "Your organization's owners and admins add them."
 
-From 26.1228.1, departments also set the areas in **Office**, where every member sees the project's agents at their desks (see [See who is working in the Office](member-guide.md#see-who-is-working-in-the-office)). Agents without a department sit under **No department**. A new agent in an organization with no **Models** connection shows a red ring there, because its runs fail.
+From 26.1228.1, departments also set the areas in **Office**, where members see the agents they can open at their desks (see [See who is working in the Office](member-guide.md#see-who-is-working-in-the-office)). Agents without a department sit under **No department**. A new agent in an organization with no **Models** connection shows a red ring there, because its runs fail.
 
 ![Settings, Departments: two departments, and each agent's department](images/org-admin/project-departments.png)
 
