@@ -2,7 +2,7 @@
 
 # Microsoft 365, Teams and voice setup playbook
 
-This playbook connects one AgentZ organization to Microsoft 365. Work through it top to bottom. It matches AgentZ 26.1228.1 (server, Windows and Android).
+This playbook connects one AgentZ organization to Microsoft 365. Work through it top to bottom. It matches AgentZ 26.1229.1 (server, Windows and Android).
 Each part ends with tests, so you know it works before you move on. The features new in 26.1223.1 haven't been tested against real Microsoft 365 services yet; [4.12](#412-test-with-real-microsoft-365-services) lists the tests to run.
 
 | Part                                                                                | What it turns on                                                                    | Needs                                                             |

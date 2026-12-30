@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, and set up the Archive. It matches AgentZ 26.1228.1 (server, Windows and Android).
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, set up the Archive, and see what agents remember and who uses what. It matches AgentZ 26.1229.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -29,7 +29,8 @@ In an organization's projects, only owners and admins (and Super Admins) can:
 - Invite and remove members, and change roles.
 - Import a project's agents from a roster spreadsheet and export them (from 26.1218.6; see [Import agents from a roster](#import-agents-from-a-roster)), and keep people's profiles up to date (see [People profiles](#people-profiles)).
 - Create projects, and set the shared order of agents in the sidebar. Sections and pins are personal: each person arranges their own.
-- Add apps and knowledge sources, and choose the approval model. Memory, voice, models and image and video connections are managed by your Super Admin.
+- Add apps and knowledge sources, and choose the approval model. Memory, voice, models and image and video connections are managed by your Super Admin. From 26.1229.1, you choose whether agents share memory (see [Choose whether agents share memory](#choose-whether-agents-share-memory)).
+- From 26.1229.1, open the **Memory** map (see [See what agents remember](#see-what-agents-remember)) and **Usage → People** (see [Usage by person](#usage-by-person)).
 - Add, move and lock files in a project's Artifacts.
 - Set the organization's domain, its public link rules and branding, and the Archive.
 
@@ -829,7 +830,7 @@ Only owners, admins and Super Admins can transfer agents. Guests cannot own agen
 
 ## See your organization's services
 
-Your organization's **Memory**, **Voice**, **Models** and **Image and video** connections are managed by the Super Admin. You can see them but not change them. Sign-in (Microsoft Entra, Google Workspace) and Microsoft 365 stay with you.
+Your organization's **Memory**, **Voice**, **Models** and **Image and video** connections are managed by the Super Admin. You can see them but not change them, except **Memory between agents** (see [Choose whether agents share memory](#choose-whether-agents-share-memory)). Sign-in (Microsoft Entra, Google Workspace) and Microsoft 365 stay with you.
 
 1. Open **Settings → Organization** and choose **Services**. The page shows "Managed by a Super Admin."
 2. Each card shows the provider, its label, the last four characters of the key, its status (**Working**, **Failing** or **Not tested yet**) and when it was last tested. Switches such as **Allow platform voice** and **Members may use their own keys** show as **On** or **Off**.
@@ -847,6 +848,43 @@ On Android, open **Settings → Organization → Services** to see the same card
 ![Services on Android](images/org-admin/android-services.png)
 
 If a service has no connection, the feature is off and members see a message such as "This organization has no voice set up. Ask a Super Admin." A member's own key doesn't change this. Ask your Super Admin to connect it, to allow the platform connection, or to turn on **Members may use their own keys**.
+
+### Choose whether agents share memory
+
+From 26.1229.1, owners, admins and Super Admins choose whether each agent keeps its own memory or the agents in a project share theirs. This works also when the memory service is the platform's.
+
+1. Open **Settings → Organization**, choose **Services** and find **Memory between agents** on the **Memory** card.
+2. Choose **Isolated** ("Each agent uses only its own memory.") or **Shared** ("Agents also use what the others in their project learn.").
+3. **Shared** asks first: **Share memory between agents?** Choose **Share memory**. You see "Agents now share memory in each project".
+
+![Memory between agents on the Memory card](images/org-admin/memory-scope.png)
+
+![Share memory between agents?](images/org-admin/memory-scope-confirm.png)
+
+- What agents learned before isn't copied over.
+- Private chats and private workstreams stay out, except a note someone approves for sharing. Projects stay separate: nothing is shared between them.
+- Switching back to **Isolated** stops agents using the shared memory from their next look at memory, also in a run already going. Nothing is deleted.
+- An agent can never turn sharing on, for itself or another agent. It can turn it off.
+- An agent's own memory scope comes first, then a project's own memory connection, then this choice, then the memory connection's default. A project with its own memory connection keeps its own setting.
+- Each change is recorded in the audit log.
+
+The memory service doesn't learn from private chats or group chats limited to chosen people. Only a note someone approves for saving reaches it.
+
+### See what agents remember
+
+From 26.1229.1, when Hindsight is the project's memory provider, owners and admins have **Memory** below **Office** in the left rail, on the web and in the Windows app. Members, guests and Super Admins who aren't an owner or admin of the organization can't open it. The Android app doesn't have it.
+
+1. Choose **Memory**. Each dot is one thing the agents remember, larger and brighter the more it is linked to. With **All agents**, each agent has its own colour; with one agent or **Shared memory**, the colour shows how recent each memory is (**Last 7 days**, **Last 30 days** or **Older**). Lines join related memories: **Similar meaning**, **Around the same time**, **Same person or thing** or **Cause and effect**.
+2. Point at a dot to light up its links. Click it to read the memory, its type and date. Click it again, or empty space, to close it.
+3. The pause button (**Pause motion**) holds the map still. Where your system asks for less motion, the map starts paused.
+4. Choose **All agents**, one agent or **Shared memory**, and **World Facts**, **Experience** or **Observations**. The map shows up to 300 of the newest; **Search memories** looks through all of them.
+5. The slim bar under the map, or at its side on a wide screen, says how many memories there are. Click it to open the list. The list starts closed and stays closed when you open a memory on the map.
+
+![The Memory map for All agents, with one memory open](images/org-admin/memory-map.png)
+
+![One agent's memory, coloured by how recent each one is](images/org-admin/memory-one-agent.png)
+
+The map only reads: it changes nothing and makes no model calls. It holds what agents learned in their own chats and open group chats, plus notes someone approved, never the rest of a private chat. If too many maps load at once, you see **Memory is busy**; try again in a moment.
 
 ### Choose the approval model
 
@@ -995,6 +1033,10 @@ Both lists offer only the models of your organization's **Models** connection. U
 ## Organize Artifacts in folders
 
 Each project has an Artifacts library (the files icon in the left rail). Only admins add, link or move files in a project's library; members use the files and keep their own in workstreams.
+
+From 26.1229.1, choose **Add** at the top of **Artifacts** for **Add artifact** (it was called **Upload file**), **Add via Knowledge Agent** and **Add link**. **Add via Knowledge Agent** uploads a file and submits it to the Knowledge Agent in one step, with an optional note for the reviewer; it is published once a reviewer approves it. It shows only while the Knowledge Agent is on.
+
+![The Add menu with Add via Knowledge Agent](images/org-admin/artifacts-add-menu.png)
 
 1. Open **Artifacts** and choose **Manage folders**.
 2. Enter a **New folder** name, choose where it goes (top level or inside another folder; one level of subfolders), and choose **Create folder**.
@@ -1308,6 +1350,24 @@ From 26.1218.5, the **Live voice minutes** card shows the total live call minute
 From 26.1218.5-rc2, meeting speech-to-text on a member's own key, or a key lent to them, shows in **Usage** only for turns said to the agent (named, a follow-up, or a named request to leave). The speech provider still bills for every turn the agent heard, so if you lend a key you'll see fewer calls in **Usage** than on the provider's bill. Speech on the server's or organization's key is still counted for every heard turn, and the daily meeting allowance is unchanged.
 
 On Android, **Settings** shows a **Usage** summary. For the full breakdown, type `/` at the start of a message in an agent's chat and choose **Settings: Usage**, or use the web or Windows app.
+
+### Usage by person
+
+From 26.1229.1, owners, admins and Super Admins can open **Settings → Usage → People**, on the web and in the Windows app. It lists everyone in the organization, guests included, for the project and dates you pick, even when usage is shared with members. The Android app doesn't have it.
+
+1. Open **Settings → Usage** and choose **People**. The most tokens come first. Choose a column to sort by it, or type in **Search by name or email**.
+2. The columns are **Last sign-in**, **Last active** (their last message in this organization), **Messages**, **Agents**, **Workstreams**, **Tokens** and **Cost**.
+3. **Never** means they haven't signed in. **Not recorded** means the records don't go back far enough. A sign-in belongs to the account, so it may have been for another organization they are in.
+4. Choose a person to see their tokens, calls and cost by agent and by model, and their workstreams. **How it started** splits their usage into **Asked for directly** and **Automatic work** ("Their routines, webhooks, emails and tickets").
+5. **Removed people** adds up people who left, and **Other** Super Admins who aren't members, so the total matches **Overview**.
+
+![Usage → People](images/org-admin/usage-people.png)
+
+![One person's usage](images/org-admin/usage-person.png)
+
+People shows counts and dates only: no messages, chat titles, IP addresses or devices. Private chats count in the totals but are never listed. Opening someone's usage is recorded in the audit log.
+
+From 26.1229.1, a cost is no longer blank because one call has none: totals, models, agents and days show the known cost and how many calls it leaves out, for example "4 calls not priced". A cost nobody reported still shows a dash, never zero. The agent table is ordered by cost, then calls, and owners and admins also see usage by agent on Android.
 
 ### Let members see usage
 

@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, work with files, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1228.1 (server, Windows and Android).
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, see who is working in the Office, pop out a view into its own window, work with files and Pages, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1229.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -451,7 +451,7 @@ The timeline is on by default. To hide it, turn off **Show tool activity** in **
 
 In a private chat, or a group chat limited to chosen people, anything the agent saves when you ask it to remember something is kept for that chat only, and recalled only there.
 
-1. Once something is saved, a **Chat memory** button appears in the chat header. Choose it to see the entries, for example "Things Chief remembers from this private chat. Only this chat uses them unless you share one."
+1. Once something is saved, a **Chat memory** button appears in the chat header. Choose it to see the entries, for example "Things Ledger remembers from this private chat. Only this chat uses them unless you share one."
 2. To let the agent use an entry in every chat in the project, choose the share button beside it (its tooltip names the project, for example **Share to Harbour Labs**). The confirmation, **Share to Harbour Labs?**, explains that the agent can use it in every chat in the project and that you can edit or remove it in the agent's **Knowledge**. Choose **Share**.
 3. You see "Shared to Harbour Labs", and the entry shows **Shared** instead of the button. "Already shared to Harbour Labs" means it was there already. "Could not share to Harbour Labs" means nothing was shared; try again.
 
@@ -622,8 +622,9 @@ When the queue is empty, it shows **Nothing is waiting for you.** and **Back to 
 ## See what needs you
 
 1. An amber dot and a bell on an agent's row mean it is waiting on you. A bell with a number on a section heading shows how many chats in it are waiting, and the badge on **Home** in the rail counts them all.
-2. The bell at the top of the sidebar opens **Activity**; its amber dot means something is waiting on you. **Needs attention** lists every chat with an open question or approval. Choose one to go to it.
-3. To fold the sidebar, right-click any section heading and choose **Collapse all sections**. Choose **Expand all sections** to open every section again. A folded section still shows its bell.
+2. From 26.1229.1, the number on **Home** also counts messages and ticket comments that mention you.
+3. The bell at the top of the sidebar opens **Activity**; its amber dot means something is waiting on you. **Needs attention** lists every chat with an open question or approval. Choose one to go to it.
+4. To fold the sidebar, right-click any section heading and choose **Collapse all sections**. Choose **Expand all sections** to open every section again. A folded section still shows its bell.
 
 ## Use Home
 
@@ -631,10 +632,11 @@ Home gives you one view of everything that needs you or is running. It is on the
 
 1. Choose **Home** in the rail. The header shows the date and a summary, for example "2 things need you, 3 agents working, and 2 Pages updated today".
 2. Under **Needs you**, each item shows the agent, its kind (**Approval**, **Question** or **Sign-in**) and when it was asked. Answer it in place, for example **Allow once** or **Deny**, or pick an option. Choose **Open chat** to see the whole conversation.
-3. **Working now** lists agents that are running and the step they are on, such as **Reading…** or **Writing…**. An agent showing **Waiting for you** is paused on a question or approval; choose it to jump to its card under **Needs you**.
-4. **Recent Pages** shows the latest Pages with the agent and when each was updated. Choose **All Pages** to see the rest.
-5. **Routines today** lists today's scheduled runs as **Done**, **Running**, **Next** or **Later**. **Computers** shows whether your computers are **Online** or **Offline**.
-6. Use **Search or run a command** (Ctrl+K) or **New task** at the top to start something new.
+3. From 26.1229.1, a message or ticket comment that mentions you also shows under **Needs you**, marked **Mention** or **Ticket mention**. Choose **Open chat** or **Open ticket** to go straight to that message or comment.
+4. **Working now** lists agents that are running and the step they are on, such as **Reading…** or **Writing…**. An agent showing **Waiting for you** is paused on a question or approval; choose it to jump to its card under **Needs you**.
+5. **Recent Pages** shows the latest Pages with the agent and when each was updated. From 26.1229.1, Pages shared with you are marked **Shared**. Choose **All Pages** to see the rest (see [Find your Pages](#find-your-pages)).
+6. **Routines today** lists today's scheduled runs as **Done**, **Running**, **Next** or **Later**. **Computers** shows whether your computers are **Online** or **Offline**.
+7. Use **Search or run a command** (Ctrl+K) or **New task** at the top to start something new.
 
 When you are new, **Get started** at the top of Home lists five first steps, for example **Meet your agents**, **Connect an app**, **Try an approval** (**Try it**) and **Try a Page** (**Ask for a Page**), with a count such as **3 of 5 done**. Each step has one button. Done steps fold into a **Done:** row; choose it to open them, and **Hide done steps** to fold them again. Choose **×** (**Hide Get started**) to hide the list. To bring it back, turn on **Show Get started** in **Settings > General**. On Android the list is at the top of the **Chats** tab; turn it on or off under **More > General**.
 
@@ -645,6 +647,8 @@ When nothing is waiting or running, Home shows **All caught up.** with shortcuts
 To choose what AgentZ opens on, go to **Settings** > **Account** > **Start page** and pick **Home** or **Chats**.
 
 ![Home](images/member/home.png)
+
+![A mention under Needs you on Home, with Open chat](images/member/home-mention.png)
 
 On Android, tap **Home** in the bottom bar. It shows **Needs you**, where you answer approvals in place (for example **Allow once** or **Deny**), and **Working now**. The search icon at the top opens search, and **+** opens the same create menu as **Chats**.
 
@@ -691,7 +695,7 @@ From 26.1228.1, **Office** shows the project's agents you can open at their desk
 1. Choose **Office** in the left rail, on the web or in the Windows app. The Android app doesn't have it, but your phone's browser can open it.
 2. Each agent has an icon for what it is doing: **Thinking**, **Reading**, **Writing**, **Researching**, **Using a computer**, **Emailing**, **On a call**, **In a video meeting** or **Working** (anything else). The key is under the map.
 3. An amber ring means the agent needs you. A red ring means its last run failed. The list beside the map shows the same agents under **Needs attention**, **Working now** and **Idle**.
-4. Choose an agent, on the map or in the list, to open its chat.
+4. Choose an agent in the list to open its chat. On the map, see [Chat with an agent or see its tasks](#chat-with-an-agent-or-see-its-tasks).
 
 ![Office: agents at their desks in four departments, with the list beside the map](images/member/office-whole.png)
 
@@ -720,10 +724,71 @@ When one agent asks another for help, or several work in the same group chat, th
 
 ![The Penny + Bill meeting room, with Bill Standing by](images/member/office-meeting-room.png)
 
+### Chat with an agent or see its tasks
+
+From 26.1229.1:
+
+1. Point at an agent on the map to see its name, title and what it is doing, at any zoom.
+2. Choose the agent. A menu opens with **Chat**, which opens its chat, and **Tasks**, which opens the Board showing only its tickets.
+
+![The Office: an agent's menu with Chat and Tasks](images/member/office-menu.png)
+
+### Help an agent that needs you
+
+From 26.1229.1, an agent waiting for an approval, an answer or a sign-in puts its hand up. Point at it to see a speech bubble with what it needs. If the bubble can't say more, it reads "Open to see what's needed".
+
+1. Choose the agent on the map. Its menu shows the request, with **Help** above **Chat** and **Tasks**. In the list beside the map, the agent has its own **Help** button.
+2. Choose **Help**. **Home** opens at that request under **Needs you**. Answer it there.
+
+![An agent's menu with its question, Help, Chat and Tasks](images/member/office-help.png)
+
+### Department colours
+
+From 26.1229.1, each department has its own colour on the map, and a dot of that colour next to its name.
+
 ### What others can see
 
+- From 26.1229.1, guests from outside the organization can't open the Office.
 - You see an agent's steps only from chats you can open. Work in a chat you can't open shows as **Working** at the agent's desk, never as a meeting.
 - A phone call or video meeting shows only to the person who sent the agent to it.
+
+## Pop out a view
+
+From 26.1229.1, on a computer you can open the Office, the Board or a chat in its own window, for example to keep it on a second screen. The Android app doesn't have this.
+
+### Pop out the Office or the Board
+
+1. Open **Office** or **Board** and choose **Pop out** at the top. The Board keeps its filters.
+2. The new window stays up to date. Choose **Pop out** again to bring it to the front.
+3. Links, **Help**, **Chat** and **Tasks** open in the main window.
+
+The window stays on its project. If you switch organization or sign out, it hides or empties. It doesn't mark chats as read and makes no sounds.
+
+![The Board in its own window](images/member/pop-out-board.png)
+
+![The Office in its own window](images/member/pop-out-office.png)
+
+### Pop out a chat
+
+1. Choose **Pop out** at the top of a chat, or in the chat's menu in the sidebar. Each chat gets one window.
+2. Write, attach files and answer questions in the window as usual. Using it marks the chat as read. Notifications still come from the main window.
+3. A private chat's window shows a lock.
+
+- Calls stay in the main window.
+- Up to 8 chat windows can be open at once. If the connection to the server doesn't use HTTP/2 or newer, the limit is 2. With too many open you see "Too many chats are popped out"; close one and try again.
+- If the chat is deleted, its window empties.
+
+![A chat in its own window](images/member/pop-out-chat.png)
+
+### If the window doesn't open
+
+If you see "Your browser blocked the window", allow pop-ups for the site and choose **Pop out** again, or choose **Open in a tab**.
+
+![Your browser blocked the window, with Open in a tab](images/member/pop-out-blocked.png)
+
+### Keep a window on top
+
+In the Windows app, a pin at the top right of a popped-out window turns on **Keep on top**, so it stays above other apps. Choose it again (**Stop keeping on top**) to turn it off. The app remembers each window's size and place. If you don't see the pin, update the Windows app. A browser can't keep a window on top.
 
 ## Use Artifacts and folders
 
@@ -734,6 +799,16 @@ Files your agents make, and files shared with the project, are in **Artifacts** 
 3. Files marked **Knowledge Agent** come from your organization's knowledge sources, kept up to date from their source, or were submitted and approved (see [Submit a file to the Knowledge Agent](#submit-a-file-to-the-knowledge-agent)). Change source files at the source, not in AgentZ.
 
 The project library is curated by admins: to add or file something there, ask an admin. Your own files go in a workstream.
+
+From 26.1229.1, owners, admins and Super Admins see **Add** in the project's **Artifacts**, and workstream editors see it in the workstream's **Knowledge & Artifacts**. It has three choices:
+
+- **Add artifact** (it was called **Upload file**): uploads a file.
+- **Add via Knowledge Agent**: uploads the file and submits it to the Knowledge Agent in one step, with an optional **Note for the reviewer (optional)**. Agents use it once a reviewer approves it. It shows only while your organization's Knowledge Agent is on.
+- **Add link**: adds a web address.
+
+If you don't see **Add**, use **Submit to Knowledge Agent** on a file (see below).
+
+![The Add menu with Add artifact, Add via Knowledge Agent and Add link](images/member/artifacts-add-menu.png)
 
 ### Organization artifacts
 
@@ -851,7 +926,23 @@ A public link to a PowerPoint file opens straight into Present. Visitors can dow
 
 ![What a visitor sees: the file with the organization's branding](images/member/public-link-page.png)
 
-## Pages shared with you
+## Find your Pages
+
+From 26.1229.1, choose **Pages** in the left rail, on the web or in the Windows app. It lists every Page you can open: those made for you in this project, and those shared with you from any project. Type in **Search pages** to search by title. **All Pages** and **Browse Pages** on **Home** open it too. This list and page groups aren't in the Android app.
+
+![Pages in the left rail](images/member/pages-in-rail.png)
+
+### Page groups
+
+1. On **Pages**, choose **New group**, or use the groups menu beside a Page to add it to a group or make a new one. A Page can be in several groups.
+2. Choose a group at the top to see only its Pages.
+3. Use the menu beside a group to rename it (**Rename group**) or delete it (**Delete group**). Deleting a group never deletes its Pages.
+
+Only you see your groups, and each project has its own, up to 100. Putting a Page in a group doesn't share it. If you leave a project, your groups there are deleted.
+
+![Page groups](images/member/pages-groups.png)
+
+### Pages shared with you
 
 Open the account menu (your initial at the bottom of the sidebar) and choose **Pages shared with you** to see the Pages other people have shared with you directly.
 
@@ -958,6 +1049,14 @@ To see every delegated ticket at once, open the view menu at the top right of th
 ![Progress notes on the Android Board](images/member/android-board-progress.png)
 
 ![The Progress screen on Android](images/member/android-progress-view.png)
+
+### See a ticket's status changes
+
+From 26.1229.1, open a ticket and choose **Status changes** to see its last 20 status changes, with who made each one and when. The list starts with the first change after the update.
+
+![A ticket's Status changes](images/member/board-status-changes.png)
+
+If an agent's progress note says it is done but the ticket is still open, the ticket says "The agent finished, but the ticket is still" and its status, with **Mark done**. Choose it to close the ticket. Nothing closes it automatically. An agent can't reopen a ticket that is **Done** or **Won't do** by accident.
 
 ### Choose a ticket type
 

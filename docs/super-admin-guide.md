@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1228.1 (server, Windows and Android).
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1229.1 (server, Windows and Android).
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -28,7 +28,7 @@ AgentZ has three levels of access:
 | Role | Who | Can manage |
 |------|-----|------------|
 | Super Admin | Verified accounts whose email is in `AGENTZ_ADMIN_EMAILS` | The whole server, plus everything in the organizations they belong to |
-| Organization owner or admin | Set per organization in **Settings → Organization → Members** | Their own organization: members, projects, agent ownership and call instructions, approvals, apps, knowledge sources, sign-in, its own domain, public link rules and the Archive |
+| Organization owner or admin | Set per organization in **Settings → Organization → Members** | Their own organization: members, projects, agent ownership and call instructions, approvals, apps, knowledge sources, sign-in, its own domain, public link rules and the Archive. From 26.1229.1, also whether agents share memory, the **Memory** map and **Usage → People** |
 | Member | Everyone else | Their own account, chats, files and devices |
 
 Only a Super Admin can:
@@ -100,12 +100,12 @@ Each agent's live session stays open for the whole meeting and is billed per min
 
 ### Release candidates
 
-A release candidate is a server-only build of the next release, for example `26.1228.01-rc1`, for testing on chosen servers before the release itself is published. It has no Android or Windows app builds, so the apps stay on the official release.
+A release candidate is a server-only build of the next release, for example `26.1229.01-rc1`, for testing on chosen servers before the release itself is published. It has no Android or Windows app builds, so the apps stay on the official release.
 
 1. Open **Settings → Updates**.
 2. Under **Release channel**, change **Official only** (the default) to **Include release candidates**. The page says "Release candidates are server-only builds for testing a release before it is published. They have no app builds, so the Android and Windows apps stay on the official release. Nightly updates always install official releases."
 3. Choose **Check for updates**. Each published candidate newer than both your server and the latest release is listed, labelled **Release candidate**, with its date and **Release notes**.
-4. Choose **Install** and the version, for example **Install 26.1228.01-rc1**. The update runs as usual: database backup, health check, and rollback if it fails.
+4. Choose **Install** and the version, for example **Install 26.1229.01-rc1**. The update runs as usual: database backup, health check, and rollback if it fails.
 
 ![Settings, Updates: Release channel set to Include release candidates, with 26.1225.1-rc1 listed](images/super-admin/release-channel.png)
 
@@ -275,7 +275,7 @@ Tip: Super Admins with a Personal organization: check the Project name before ad
 
 ## Connect organization services
 
-Each organization has its own connections for **Memory**, **Voice**, **Models** and **Image and video**. Only a Super Admin can connect, change, test or remove them, and only a Super Admin can change the switches below. Org owners and admins see them read-only, and members can't open **Services**. Anyone else who tries sees "Only a Super Admin can change this organization's services."
+Each organization has its own connections for **Memory**, **Voice**, **Models** and **Image and video**. Only a Super Admin can connect, change, test or remove them, and only a Super Admin can change the switches below. Org owners and admins see them read-only, except **Memory between agents** (see [Memory between agents](#memory-between-agents)), and members can't open **Services**. Anyone else who tries sees "Only a Super Admin can change this organization's services."
 
 ### Connect a service
 
@@ -360,6 +360,14 @@ Owners, admins and Super Admins always see every model. If a change can't be sav
 In a member's own Personal project, these settings don't apply while **Members can create agents in their Personal project** is on: the member sets up their agents there and can pick any model from the organization's **Models** key. That choice is theirs. See [Who sets up agents there](org-admin-guide.md#who-sets-up-agents-there).
 
 Changes to an agent's model are recorded in the audit log, with who changed it, when, and the old and new model.
+
+### Memory between agents
+
+From 26.1229.1, the **Memory** card in **Settings → Organization → Services** has **Memory between agents**: **Isolated** ("Each agent uses only its own memory.") or **Shared** ("Agents also use what the others in their project learn."). Owners, admins and Super Admins can change it, also when the organization uses the platform's memory. **Shared** asks first (**Share memory between agents?**). Private chats and private workstreams stay out, projects stay separate, and switching back to **Isolated** deletes nothing. An agent's own scope comes first, then a project's own memory connection, then this choice, then the connection's default. Each change is recorded in the audit log. See [Choose whether agents share memory](org-admin-guide.md#choose-whether-agents-share-memory).
+
+The memory service (Hindsight) doesn't learn from private chats or group chats limited to chosen people. Only a note someone approves for saving reaches it.
+
+The **Memory** map in the left rail is for the organization's owners and admins only. A Super Admin who isn't an owner or admin of the organization can't open it. See [See what agents remember](org-admin-guide.md#see-what-agents-remember).
 
 ### How agents pick a connection
 
@@ -504,6 +512,8 @@ If you are also a member of an organization, you are told when its knowledge dra
 ## Review usage
 
 **Settings → Usage** works as for organization admins (see "Review usage" in the [Organization admin guide](org-admin-guide.md)), with an **Organization** selector at the top: pick any organization on the server to see its runs, tokens and cost by model, **Type** and **Billed to**.
+
+From 26.1229.1, Super Admins can also open **Settings → Usage → People** for any organization (see [Usage by person](org-admin-guide.md#usage-by-person)). Super Admins who aren't members of the organization are added up in its **Other** row. Opening another person's usage is recorded in the audit log as `usage.person_viewed`.
 
 ## Move to a new server
 
