@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1229.1 (server, Windows and Android).
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1231.1 (server, Windows and Android).
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -514,6 +514,16 @@ If you are also a member of an organization, you are told when its knowledge dra
 **Settings → Usage** works as for organization admins (see "Review usage" in the [Organization admin guide](org-admin-guide.md)), with an **Organization** selector at the top: pick any organization on the server to see its runs, tokens and cost by model, **Type** and **Billed to**.
 
 From 26.1229.1, Super Admins can also open **Settings → Usage → People** for any organization (see [Usage by person](org-admin-guide.md#usage-by-person)). Super Admins who aren't members of the organization are added up in its **Other** row. Opening another person's usage is recorded in the audit log as `usage.person_viewed`.
+
+## Back up and restore
+
+### Back up and restore the platform
+
+> Placeholder for 26.1231.1: to be written once this feature is merged.
+
+### Back up and restore an organization
+
+> Placeholder for 26.1231.1: to be written once this feature is merged.
 
 ## Move to a new server
 

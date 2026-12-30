@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, set up the Archive, and see what agents remember and who uses what. It matches AgentZ 26.1229.1 (server, Windows and Android).
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, set up the Archive, and see what agents remember and who uses what. It matches AgentZ 26.1231.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -30,6 +30,7 @@ In an organization's projects, only owners and admins (and Super Admins) can:
 - Import a project's agents from a roster spreadsheet and export them (from 26.1218.6; see [Import agents from a roster](#import-agents-from-a-roster)), and keep people's profiles up to date (see [People profiles](#people-profiles)).
 - Create projects, and set the shared order of agents in the sidebar. Sections and pins are personal: each person arranges their own.
 - Add apps and knowledge sources, and choose the approval model. Memory, voice, models and image and video connections are managed by your Super Admin. From 26.1229.1, you choose whether agents share memory (see [Choose whether agents share memory](#choose-whether-agents-share-memory)).
+- From 26.1231.1, connect ElevenLabs Realtime or Meta Muse Realtime Voice for live calls (see [ElevenLabs and Meta](#elevenlabs-and-meta)), and archive all files every night (see [Move all files every night](#move-all-files-every-night)).
 - From 26.1229.1, open the **Memory** map (see [See what agents remember](#see-what-agents-remember)) and **Usage → People** (see [Usage by person](#usage-by-person)).
 - Add, move and lock files in a project's Artifacts.
 - Set the organization's domain, its public link rules and branding, and the Archive.
@@ -494,10 +495,12 @@ From 26.1218.5, agents can take calls with live voice: a realtime voice model he
 
 1. Open **Settings → Organization → Services → Voice calls** (on the **Voice** card, "Live voice and call settings"). From 26.1224.1, Voice calls is under Services. **Live voice** is the first section. With nothing connected it says "No live voice provider is connected."
 2. Choose **Connect a live voice provider**.
-3. Choose the **Provider**: **Grok Voice**, **OpenAI Realtime** or **Azure OpenAI Realtime**. Optionally enter a **Name (optional)**.
+3. Choose the **Provider**: **Grok Voice** (the default), **OpenAI Realtime**, **Azure OpenAI Realtime**, and from 26.1231.1 **ElevenLabs Realtime** or **Meta Muse Realtime Voice**. Optionally enter a **Name (optional)**.
 4. Enter the details:
    - Grok Voice and OpenAI Realtime: **API key**, and optionally **Model (optional)**.
    - Azure OpenAI Realtime: **API key**, **Endpoint** (for example https://name.openai.azure.com), **Deployment**, and optionally **API version (optional)**.
+   - ElevenLabs Realtime: **API key**, **Region**, **Model (optional)** and **Language**. See [ElevenLabs and Meta](#elevenlabs-and-meta).
+   - Meta Muse Realtime Voice: **API key** only.
 5. Choose **Save**. The connection is tested first (**Testing…**). If it works you see "Live voice connected". If not, you see "Couldn't connect the live voice provider" with the provider's message, and nothing is saved.
 
 The key is stored encrypted and never shown again. You can connect several providers. Each row shows its name, the provider, the key's last digits (for example "Key ending 2468") and **Connected** or **Failing**, with the last test's error. Members see only each connection's name, or "Live voice" if it has none.
@@ -506,9 +509,32 @@ The key is stored encrypted and never shown again. You can connect several provi
 
 ![Connect a live voice provider (here a test connection)](images/org-admin/live-voice-connect.png)
 
+### ElevenLabs and Meta
+
+From 26.1231.1, two more live voice providers are offered. Grok Voice stays the default.
+
+**ElevenLabs Realtime**
+
+- **Model (optional)**: a new connection starts on **Eleven Realtime v1 Max**. You can choose **Eleven Realtime v1 Mini (less reliable at tasks)** instead, but agents on it are less reliable at using their tools.
+- **Region**: **Global**, or **EU (Enterprise workspaces)**. The EU region works only with an ElevenLabs Enterprise workspace held in the EU, which has keys of its own. A key from a Global workspace doesn't work there.
+- **Language**: the language calls start in. English is the default.
+- The **Live** voice is **Default**, the one ElevenLabs gives the session.
+
+**Meta Muse Realtime Voice**
+
+- It speaks only in Meta's own voices. The form says "It speaks only in its own voices, not your organization's voice."
+- So the call mode that uses your organization's voice (for example **ElevenLabs voice**) isn't offered with it. An agent already set to that mode takes its calls as **Standard**.
+- The form also says "Meta doesn't document where voice data is held in the EU." Check this with Meta before you use it for EU data.
+
+In **Settings → Usage**, **Live voice minutes** shows an estimated cost for both, from their published price per minute ("Estimated from published prices per minute. The provider's bill may differ."). For ElevenLabs it reads "about" the amount "plus model tokens", because ElevenLabs bills model tokens on top.
+
 ### Change or remove a connection
 
-- **Test**: from 26.1224.1, checks the connection again, for example "Contoso live is working" or "Contoso live failed its test". The row then shows **Last tested** with the time.
+- **Test**: from 26.1224.1, checks the connection again, for example "Contoso live is working" or "Contoso live failed its test". The row then shows **Last tested** with the time. From 26.1231.1, **Test** opens a short live session with the saved key:
+  - On **ElevenLabs Realtime**, the model must also use a tool and speak the answer.
+  - On **Meta Muse Realtime Voice**, it plays a short spoken request, and Meta must hand it to the agent and speak the answer.
+  - A failed test says which part failed. Saving a connection runs the same check.
+  - You can test a few times a minute. After that you see "Too many tests. Try again in a minute." The provider bills the seconds a test takes.
 - **Change**: opens **Change live voice connection**. Leave **API key** blank to keep the saved key ("Leave blank to keep the saved key"). If you change an Azure OpenAI connection's **Endpoint**, **Deployment** or **API version**, enter the key again ("Enter the key again to change where this connection points"). Saving tests it again ("Live voice connection saved").
 - **Remove**: confirm "Remove" and the connection's name. Agents that used it go back to **Standard** calls, for example "Removed. 1 agent went back to Standard calls."
 
@@ -568,6 +594,14 @@ For actions in a group conversation, use a group call in a group chat in AgentZ 
 
 ![External calls with one phone call](images/org-admin/external-calls.png)
 
+### Teams calls by name
+
+> Placeholder for 26.1231.1: to be written once this feature is merged.
+
+### Recognize callers with a PIN
+
+> Placeholder for 26.1231.1: to be written once this feature is merged.
+
 ## Meetings
 
 From 26.1223.1, agents join meetings through your organization's own Recall.ai account. Open **Settings → Organization → Services → Meetings** (owners and admins). From 26.1224.1, Meetings is under Services, below the service cards ("Joining, Recall account and invites"), with the sections **Joining**, **In the meeting**, the Recall account, **Approximate cost** and **Invites received**:
@@ -581,6 +615,10 @@ From 26.1223.1, agents join meetings through your organization's own Recall.ai a
 ![Settings → Organization → Services → Meetings](images/org-admin/org-meetings-settings.png)
 
 From 26.1223.1, members can also send an agent a meeting link and ask it to join, and an agent with its own mailbox picks up a late invite within about a minute. See "Invite an agent to a meeting" in the [Member guide](member-guide.md#invite-an-agent-to-a-meeting).
+
+### Meeting actions and delegation
+
+> Placeholder for 26.1231.1: to be written once this feature is merged.
 
 ## Meeting invites
 
@@ -640,6 +678,10 @@ To read it:
 ### Teams messages to an agent's own account
 
 From 26.1223.1, people can also message an agent's own Teams account directly. In the agent's **Microsoft 365** settings, turn on **Answer Teams messages to its own account**. It's off by default and covers 1:1 and group chats, not channels. In group chats the agent answers only when @mentioned or named. If anyone outside the organization is in the chat, every reply waits for approval. The Teams app still answers outsiders by itself, but only from knowledge marked shareable. See [4.6](microsoft-365-setup.md#46-teams-messages-to-the-agents-own-account) in the Microsoft 365 setup playbook.
+
+### Teams files
+
+> Placeholder for 26.1231.1: to be written once this feature is merged.
 
 ### What people outside the organization get
 
@@ -1284,13 +1326,30 @@ Policies stay off until a location passes the test. Under **Policy**, choose:
 
 - **Off**: nothing new is archived. Files already archived stay there.
 - **Primary: new files**: new files go to the Archive. AgentZ keeps recent files in a local cache and deletes its own copy only after the Archive's copy is read back and its checksum matches. While the Archive can't be reached, files wait locally as **Waiting to upload** and upload when it is back.
-- **Scheduled: idle files**: files stay in AgentZ and move to the Archive at night once nobody has opened them for a while. Set it up in the schedule that appears:
+- **Scheduled: every night**: a nightly run moves files to the Archive. From 26.1231.1, this policy is called **Scheduled: every night** (it was "Scheduled: idle files"). Set it up in the schedule that appears:
   - **Runs at**: the hour of the nightly run (02:00 by default), in the **Time zone** below. The row shows the **Next run**.
-  - **Move files not opened for**: 7 to 3650 days (90 by default). Files never opened count from when they were created.
+  - **Files to move**: from 26.1231.1, **Files not opened for a while** (the default) or **All files, every night** (see [Move all files every night](#move-all-files-every-night)).
+  - **Move files not opened for**: 7 to 3650 days (90 by default). Files never opened count from when they were created. It shows only with **Files not opened for a while**.
   - **Keep in AgentZ**: **Pinned files** (on by default) keeps files pinned to the organization, a workstream, an agent or knowledge; **Recently shared publicly** keeps files that had a public link in the last 30 days.
   - **Run now** starts a run straight away. **Recent runs** shows each run's progress, for example "Moving 120 of 400", what it moved and what failed.
 
   Live Pages and meeting transcripts are never moved by the schedule. If the provider slows a run down, it pauses and carries on from the same file.
+
+#### Move all files every night
+
+From 26.1231.1, choose **All files, every night** under **Files to move** to keep AgentZ's copy of almost nothing. Each night every file moves to the Archive, and AgentZ removes its own copy once the Archive's copy is checked. There is no option to archive files and also keep them in AgentZ.
+
+These stay in AgentZ:
+
+- Meeting transcripts, always.
+- Pinned files, while **Pinned files** is on (the default). Turn it off to move them too.
+- Files shared by public link in the last 30 days, while **Recently shared publicly** is on (the default). Turn it off to move them too; their links keep working.
+- Files added or opened in the last hour. They may be in use, so they wait for the next night.
+- Any file whose copy in the Archive is missing or doesn't match AgentZ's. AgentZ keeps its own copy, counts the file as failed in **Recent runs**, raises an alert and tries again the next night.
+
+SharePoint adds its own properties to Office files (Word, Excel and PowerPoint) as they arrive. AgentZ compares everything else in the file, so these still move. If SharePoint changed anything else, or an Office file over 64 MB was changed at all, the file stays in AgentZ and counts as failed.
+
+A new version of an archived file moves the next night. A file opened from the Archive comes back to be read, and that copy is removed again on a later night. Chat cards, search, folders and public links keep working, and who can open a file doesn't change.
 
 ![Archive on a Google Shared Drive with the Scheduled policy and an alert](images/org-admin/archive-scheduled.png)
 

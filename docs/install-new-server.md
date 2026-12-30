@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1229.1 (server, Windows and Android).
+Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1231.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -212,6 +212,10 @@ cd /srv/agentz && sudo docker compose -p agentz-prod exec -T postgres sh -c 'psq
 ```
 
 The backup doesn't carry the database's statistics. Without them some pages, such as Usage, can be slow until the database catches up by itself.
+
+## Clean install
+
+> Placeholder for 26.1231.1: to be written once this feature is merged.
 
 ## Run it again
 

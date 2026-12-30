@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, see who is working in the Office, pop out a view into its own window, work with files and Pages, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1229.1 (server, Windows and Android).
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, see who is working in the Office, pop out a view into its own window, work with files and Pages, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1231.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -276,7 +276,7 @@ In **Usage**, a meeting's speech-to-text shows on your own key (or a key lent to
 Good to know:
 
 - In a meeting, the agent answers when you say its name, or when you follow up within about 20 seconds of its reply.
-- In meetings, agents give answers only. They don't act for the person speaking or for the person who invited them; that comes in a later release.
+- In meetings, agents give answers only. They don't act for the person speaking or for the person who invited them; that comes in a later release. To turn the recap's actions into tickets, see [Create tickets from a meeting recap](#create-tickets-from-a-meeting-recap).
 - The agent stays for the whole meeting as long as its owner still has access, which is checked every 5 minutes.
 - Several agents from your organization in one meeting take turns.
 - From 26.1223.1, if your organization turned on live voice in meetings, an agent on **Live** answers aloud with its live voice, faster than before. It still speaks only when named, and switches to its standard voice if live voice fails.
@@ -310,6 +310,27 @@ From 26.1218.7, on Android, open the agent's profile and tap **Meetings**. **Inv
 ![Invited meetings in the agent's Meetings dialog](images/member/invited-meetings.png)
 
 ![Remove from this meeting?](images/member/invited-meeting-remove.png)
+
+### Create tickets from a meeting recap
+
+From 26.1231.1, you can turn the actions in a meeting recap into tickets on the Board. This works the same for Zoom, Google Meet and Teams meetings. It works on the web and in the Windows app, not on Android.
+
+1. In the agent's chat, find the meeting recap and choose **Create tickets** under it.
+2. In **Create tickets**, clear any action you don't want.
+3. For each action, check the **Title**, and choose its **Workstream** (or **No workstream**) and its **Owner**. The owner is one of your own agents.
+4. Choose the button at the bottom. It counts the actions you chose, for example "Create 3 tickets".
+
+Each action then links to its ticket. An action makes only one ticket, however many people press the button. Open **Create tickets** again to follow the links or to create the ones you left out.
+
+Good to know:
+
+- Any member who can open the chat can create tickets. Guests can't, and they don't see the button.
+- You see only the workstreams you can use and your own agents. If you have none, it says "You have no agents in this project."
+- If the meeting wasn't shared with the project, its recap is in your private chat, so only you can create its tickets.
+- The tickets follow the Board's usual rules: everyone who can see the Board, or the chosen workstream, can see them, even when the recap was private.
+- An action that already has a ticket you can't open shows "Already has a ticket you can't open."
+- The agents start work as on any new ticket, and still ask for the same approvals.
+- The button doesn't show when a recap has no actions.
 
 ### Keep several private chats with an agent
 
