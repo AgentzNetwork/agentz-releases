@@ -317,7 +317,9 @@ From 26.1231.1, you can turn the actions in a meeting recap into tickets on the 
 
 1. In the agent's chat, find the meeting recap and choose **Create tickets** under it.
 2. In **Create tickets**, clear any action you don't want.
-3. For each action, check the **Title**, and choose its **Workstream** (or **No workstream**) and its **Owner**. The owner is one of your own agents.
+3. For each action, check the **Title**, and choose its **Workstream** (or **No workstream**) and its **Owner**.
+
+   > Pending for 26.1231.1: which agents you can choose as the owner is being changed. To be confirmed before release.
 4. Choose the button at the bottom. It counts the actions you chose, for example "Create 3 tickets".
 
 Each action then links to its ticket. An action makes only one ticket, however many people press the button. Open **Create tickets** again to follow the links or to create the ones you left out.
@@ -325,7 +327,7 @@ Each action then links to its ticket. An action makes only one ticket, however m
 Good to know:
 
 - Any member who can open the chat can create tickets. Guests can't, and they don't see the button.
-- You see only the workstreams you can use and your own agents. If you have none, it says "You have no agents in this project."
+- You see only the workstreams you can use.
 - If the meeting wasn't shared with the project, its recap is in your private chat, so only you can create its tickets.
 - The tickets follow the Board's usual rules: everyone who can see the Board, or the chosen workstream, can see them, even when the recap was private.
 - An action that already has a ticket you can't open shows "Already has a ticket you can't open."

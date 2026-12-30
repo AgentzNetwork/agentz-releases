@@ -518,7 +518,9 @@ From 26.1231.1, two more live voice providers are offered. Grok Voice stays the 
 - **Model (optional)**: a new connection starts on **Eleven Realtime v1 Max**. You can choose **Eleven Realtime v1 Mini (less reliable at tasks)** instead, but agents on it are less reliable at using their tools.
 - **Region**: **Global**, or **EU (Enterprise workspaces)**. The EU region works only with an ElevenLabs Enterprise workspace held in the EU, which has keys of its own. A key from a Global workspace doesn't work there.
 - **Language**: the language calls start in. English is the default.
-- The **Live** voice is **Default**, the one ElevenLabs gives the session.
+- **Voice**:
+
+  > Placeholder for 26.1231.1: an ElevenLabs voice picker is being added. To be written once it is merged.
 
 **Meta Muse Realtime Voice**
 
