@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1228.1 (server, Windows and Android).
+Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1229.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -202,6 +202,16 @@ Good to know:
 - Nightly updates don't move the server off the candidate. Once the official release is out, for example `v26.1218.2`, the next update installs it.
 - The app downloads the server serves stay on the release installed before the candidate.
 - To go back, restore the backup taken before the candidate, then install the previous release with `AGENTZ_VERSION`.
+
+### After restoring a backup
+
+From 26.1229.1, after you restore a database backup with `pg_restore`, run `ANALYZE` as the database owner:
+
+```bash
+cd /srv/agentz && sudo docker compose -p agentz-prod exec -T postgres sh -c 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c ANALYZE'
+```
+
+The backup doesn't carry the database's statistics. Without them some pages, such as Usage, can be slow until the database catches up by itself.
 
 ## Run it again
 
