@@ -570,7 +570,7 @@ After switching an agent to another ElevenLabs connection, choose its voice agai
 
 Who can do what:
 
-- Anyone who can edit an agent can choose its voice from the list or by ID.
+- Anyone who can edit an agent can choose its voice from the list or by ID. In a shared project, that's a Super Admin; in a Personal project, it's the person whose project it is.
 - Owners, admins and Super Admins can also use the library and **Test voice**, and set the organization's voice.
 - Guests, and people who can't edit the agent, can't change voices.
 
