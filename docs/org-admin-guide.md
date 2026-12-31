@@ -694,6 +694,8 @@ On the web, as an organization owner or admin, in the project whose agents shoul
    7. Agent is connected and waiting for calls
 8. Ask a member to call the agent by name in Teams.
 
+Calls use **Standard** voice until you set **Default call mode** to **Live** under **Settings → Organization → Services → Voice calls** (see [Live voice](#live-voice)).
+
 The card also shows "Service running" with the number of calls in use, and for each agent its last call (**Last call**, **Last group call**, **Last phone call** or **Last meeting**) and its last problem. The agent's own **Microsoft 365** section shows **Teams calls:** and its state; on Android it's the **Teams calls** row.
 
 Turning an agent off, archiving it, disconnecting its account or pausing its project ends its calls and signs it out of Teams. Changes to the switches are in the audit log. The connection string and the agent's sign-in are stored encrypted and never shown.
@@ -729,7 +731,7 @@ Microsoft retires Azure Communication Services as a standalone service on 30 Sep
 
 #### Check Teams calls by name
 
-Once, with real accounts. You need an agent set up as above, two members (Mia and Sam) and someone outside the organization (Olga). Keep the settings open and choose **Refresh** after each step.
+Once, with real accounts. AgentZ's own tests of Teams calls used a stand-in for Microsoft's software, so run this check before relying on them. You need an agent set up as above, two members (Mia and Sam) and someone outside the organization (Olga). Keep the settings open and choose **Refresh** after each step.
 
 1. Choose **Test**. Every step passes, and the agent shows Available in Mia's Teams.
 2. Mia calls the agent by name in Teams and asks "What can you help me with?" It answers within a few seconds and shows In a call. Afterwards, the call is in Mia's private chat with the agent, and Sam can't see it.
@@ -737,6 +739,8 @@ Once, with real accounts. You need an agent set up as above, two members (Mia an
 4. Mia calls Sam, then uses **Add people** to ring the agent. It joins and stays silent until someone says its name.
 5. With **Join Teams meetings with the agent's own account** on, Mia starts a meeting and rings the agent from **People**. It joins under its own name, and **Meetings** in its chat shows "Route: the agent's own account".
 6. If the agent has a Teams Phone number, call it from a mobile. The call is in **External calls**.
+7. In a group call, Mia alone says "Ava, create a ticket to fix the printer." The ticket is on the Board, made for Mia.
+8. Ask whoever runs the server to stop the service with `docker compose stop teams-calling`. Chats, web calls and phone calls on the ACS number still work, and the settings say the service isn't running. Then they start it again.
 
 ### Recognize callers with a PIN
 
@@ -816,6 +820,10 @@ It needs [Teams calls by name](#teams-calls-by-name). It doesn't work in meeting
 #### Turn it on or off
 
 It's on by default once agents take Teams calls. Open **Settings → Organization → Services → Meetings** and, under **In the meeting**, turn **Actions by voice in Teams** on or off. The switch shows only when the server runs Teams calling. Requests still waiting when you turn it off aren't done, and the chat says "Requests by voice are switched off, so I haven't done it." On Android, **Services → Meetings** shows the setting, but you change it on the web.
+
+![Services → Meetings, with Actions by voice in Teams under In the meeting](images/org-admin/meetings-voice-actions.png)
+
+[The same screen in dark theme](images/org-admin/meetings-voice-actions-dark.png)
 
 #### Whose access the agent uses
 
@@ -1212,6 +1220,8 @@ A skill is instructions only. It never gives an agent tools, access or approvals
 
 ![Settings → Organization → Skills, with the Legal pack added](images/org-admin/skills-list.png)
 
+[The same screen in dark theme](images/org-admin/skills-list-dark.png)
+
 ### How agents know when to use a skill
 
 You don't have to name a skill for an agent to use it.
@@ -1245,6 +1255,8 @@ Every skill in the packs says what to ask for when information is missing, the e
 Edit the drafts to fit your organization. To publish several at once, choose **Publish drafts**, select them (or **Select all**), choose **Choose agents**, then **Publish**. Have someone qualified check legal and finance skills before you publish.
 
 ![Skill packs, with Legal added](images/org-admin/skill-packs.png)
+
+[The same screen in dark theme](images/org-admin/skill-packs-dark.png)
 
 ### Write, test and publish
 
@@ -1282,6 +1294,8 @@ Use the words people really type, for example "DPA" as well as "data processing 
 An agent's settings list **Organization skills this agent can use**, with the reason for each. The choice is checked when a skill is offered and again when it's opened, in chats, group chats, tickets, routines and calls.
 
 ![A skill's page with Agents that use this and its settings](images/org-admin/skill-detail.png)
+
+[The same screen in dark theme](images/org-admin/skill-detail-dark.png)
 
 ### Skill settings
 
@@ -1327,8 +1341,6 @@ A skill can come with reference files, which the agent reads as text. AgentZ nev
 ### Skills on Android
 
 On Android, open the organization settings and choose **Skills** ("Add, write and publish skills on the web."). You can read published skills, turn them **On** or **Off**, change **How it is used** and **May be used when replying to people outside the organization**, and choose **Agents that use this**. The page also shows **Times used** and **Last used**. Writing, review and publishing are on the web and in the Windows app ("Change the text on the web."). An unpublished skill says **Not published** and "No agent can use this until it is published on the web."
-
-![Skills on Android](images/org-admin/android-skills.png)
 
 ### My agent didn't use the skill
 
@@ -1402,9 +1414,13 @@ From 26.1231.1, every app account and MCP server in an organization has **Agents
 
 1. Open **Connect apps** at the bottom of the sidebar and choose the app. On the organization's account row, choose **Agents**. For an MCP server, edit it in **Settings → Integrations → MCP servers**. You can also choose **Edit agents** on a row in **Settings → Organization → Shared connections**.
 2. Under **Agents that can use this**, change **All agents** to **Chosen departments, agents and workstreams**.
-3. Pick any mix under **Departments**, **Agents** and **Workstreams**. Use **Filter departments, agents and workstreams** to find one.
+3. Pick any mix under **Departments**, **Agents** and **Workstreams**. Type in the **Filter by name** box to find one.
 4. Optionally, write **What agents should use this for** (see below).
 5. Choose **Save**. The row then shows **Agents:** with what you chose.
+
+![Agents that can use this for a Xero account, with the Finance department and Ava chosen, and a note for agents](images/org-admin/app-agent-limit.png)
+
+[The same screen in dark theme](images/org-admin/app-agent-limit-dark.png)
 
 An agent can use the account when it's chosen itself, when its department is chosen, or while it works in a chosen workstream.
 
@@ -1915,6 +1931,10 @@ Members never see model or provider names, key or connection names, or other peo
 From 26.1231.1, owners and admins can make a locked copy of the organization and restore it into a new, empty organization, on the same AgentZ server or on another one running the same or a newer version. This is for one organization. To protect the whole server, a Super Admin uses [Back up and restore the platform](super-admin-guide.md#back-up-and-restore-the-platform).
 
 Open **Settings → Organization → Backup** ("A locked copy of this organization that you can restore into a new one."). Members and guests don't see the page. On Android, the page shows the password, the schedule and the backups, but you make changes on the web or in the Windows app. If the page says "A Super Admin turned backups off for this organization.", you can only delete backups.
+
+![Settings → Organization → Backup, with the password set, a daily backup at 2 AM and three backups](images/org-admin/organization-backup.png)
+
+[The same screen in dark theme](images/org-admin/organization-backup-dark.png)
 
 ### Set the backup password
 

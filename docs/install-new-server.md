@@ -333,7 +333,7 @@ If the account name is not `agentz-installer`, set `AGENTZ_INSTALL_USER` when ru
 
 - **Port 80 or 443 is in use**: another web server is running. Stop it (for example `systemctl disable --now apache2`) and run the installer again.
 - **The DNS check keeps waiting**: the A record does not point to this server's public IP yet. Fix the record and wait; the installer checks again every 20 seconds.
-- **The install key was refused**: check it was copied in full, is a classic token with `read:packages`, has not expired, and that the account has Read access on both packages.
+- **The install key was refused**: check it was copied in full, is a classic token with `read:packages`, has not expired, and that the account has Read access on each package (app, computer and, from 26.1231.1, teams-calling).
 - **HTTPS does not work**: check the DNS A record points to this server and ports 80 and 443 are open in your provider's firewall. Certificates are issued as soon as both are right.
 - **Settings → Updates shows a command instead of Update now**: the server was installed before in-app updates existed. Run `sudo bash /srv/agentz/install.sh --update` once.
 - **An update failed**: the page names the backup it took. Check the logs (below), then try again from Settings or run the update command on the server.
