@@ -590,7 +590,7 @@ A call with more than one person on it, whether a Teams group call or a member's
 - The agent speaks only when someone names it, or to follow up within about 20 seconds of its last reply. It doesn't use anyone's private access or memory.
 - It leaves the call 15 seconds after the last person leaves.
 
-From 26.1223.1, a Teams meeting or group call can also add an agent by dialling its phone number. List your organization's **Conference bridge numbers**, or turn on **Accept Teams meeting join prompts**, under **3. Microsoft Teams Voice Calls**, and the agent follows these group rules from the start, with no greeting, and hangs up after 10 minutes with no voice. Calling an agent by name from Teams doesn't reach it; people call its phone number. An experimental switch, **Call an agent by name in Teams**, passes such calls on to the agent's number, at the cost of two paid phone calls each. See [Calls](microsoft-365-setup.md#49-calls) and [3.7](microsoft-365-setup.md#37-call-an-agent-by-name-in-teams-experimental) in the Microsoft 365 setup playbook.
+From 26.1223.1, a Teams meeting or group call can also add an agent by dialling its phone number. List your organization's **Conference bridge numbers**, or turn on **Accept Teams meeting join prompts**, under **3. Microsoft Teams Voice Calls**, and the agent follows these group rules from the start, with no greeting, and hangs up after 10 minutes with no voice. From 26.1231.1, people can also call an agent by name in Teams, or ring it into a group call, once you set up [Teams calls by name](#teams-calls-by-name). See [Calls](microsoft-365-setup.md#49-calls) in the Microsoft 365 setup playbook.
 
 For actions in a group conversation, use a group call in a group chat in AgentZ (from 26.1218.5-rc2; see "Call a group chat" in the [Member guide](member-guide.md#call-a-group-chat)), where each speaker is known. In Teams meetings, agents give answers only for now. A member's call also ends if they lose access to the agent during it.
 
@@ -598,7 +598,121 @@ For actions in a group conversation, use a group call in a group chat in AgentZ 
 
 ### Teams calls by name
 
-> Placeholder for 26.1231.1: to be written once this feature is merged.
+From 26.1231.1, people can call an agent by its own name in Teams, the way they call a colleague, and the agent answers. It uses its own Microsoft 365 account and stays signed in to Teams on your AgentZ server. It's off until you set it up.
+
+These steps don't need a developer. You need an Entra administrator for the Microsoft part, and an AgentZ organization owner or admin for the AgentZ part. These steps haven't yet been tried with a real Microsoft account, so run the [checks at the end](#check-teams-calls-by-name) once before you rely on it.
+
+#### What the agent does
+
+| When | What the agent does |
+| --- | --- |
+| A member calls it in Teams | Answers with live voice, or the standard voice if live voice isn't set up. The call goes to that member's private chat with the agent. |
+| Someone else calls it: a guest, someone outside the organization, or an unknown caller | Answers as an outside caller, with answers only. The call goes to the agent's **External calls**. |
+| It's rung into a group call | Joins, listens, and speaks only when someone says its name. It answers questions but takes no actions. |
+| A meeting rings it, or it's invited | Joins under its own name for the member who rang or invited it. It can also join from a meeting link sent to it. Rings from outside the organization follow **Meeting invites from outside the organization**, and **Ask an admin** counts as declining. |
+| Someone calls its own Teams Phone number | Answers as an outside caller. |
+| It's busy or the call fails | Sends the caller a Teams message from its own account, at most once every 10 minutes for each caller: "I'm on as many calls as I can take right now. Please send me a message here, or try again in a few minutes." or "Sorry, I couldn't take your call just now. Please send me a message here, or try again in a few minutes." |
+| It's free, on a call or in a meeting | Shows Available, In a call or In a meeting in Teams. |
+
+A member is someone in the agent's project who signs in to AgentZ with the same Microsoft 365 account. AgentZ goes by the Microsoft account, never by the display name. A guest counts as an outside caller.
+
+What it can't do:
+
+- It can't join a group call that's already running unless someone rings it from the call. Microsoft doesn't allow this. To bring it in, use **Add people** in the call.
+- It can't join live events or meetings held on personal Microsoft accounts.
+- When it's turned off, or the service is down, it stops showing Available in Teams within about two minutes, and it can't send a message about a missed call, because the call never reaches AgentZ.
+
+#### What you need in Microsoft
+
+1. The Entra app from Part 1 of the [Microsoft 365 setup playbook](microsoft-365-setup.md#part-1-entra-id-app-sharepoint-onedrive-outlook-and-teams-chats). An Entra administrator gives it three permissions:
+   1. In the [Entra admin center](https://entra.microsoft.com), open **App registrations**, choose the app, then **API permissions → Add a permission → APIs my organization uses**.
+   2. Search for **Azure Communication Services**. Choose **Delegated permissions**, tick **Teams.ManageCalls** and **Teams.ManageChats**, and add them.
+   3. If **Azure Communication Services** isn't listed, ask someone with PowerShell to run these two lines as an Entra administrator, then search again:
+
+      ```powershell
+      Connect-MgGraph -Scopes "Application.ReadWrite.All"
+      New-MgServicePrincipal -AppId "1fd5118e-2576-4263-8130-9503064c837a"
+      ```
+
+   4. Choose **Add a permission → Microsoft Graph → Delegated permissions**, tick **Presence.ReadWrite**, and add it. This lets the agent show its status in Teams.
+   5. Choose **Grant admin consent**. You can also do this later with **Give admin consent** in AgentZ.
+2. An Azure Communication Services resource for the organization, in the same Microsoft tenant as the agents' accounts. It's a service you create in the Azure portal; you don't need an Azure server or virtual machine. The one from [3.1 in the setup playbook](microsoft-365-setup.md#31-create-the-communication-services-resource) works. Copy its **Primary connection string**.
+3. The agent's own Microsoft 365 account with a Teams licence (see [4.1 in the setup playbook](microsoft-365-setup.md#41-accounts-and-licences)), connected in AgentZ: open the agent, then its **Microsoft 365** section, and choose **Connect its own account**. A new licence can take up to a day to reach Teams.
+4. A Teams Phone licence on that account, only if the agent should have its own phone number.
+
+Don't sign in to calls with the agent's account in any other product while AgentZ uses it for calls.
+
+Agents don't sign in again: AgentZ uses the sign-in each agent already has. See Microsoft's [Teams identity quickstart](https://learn.microsoft.com/en-us/azure/communication-services/quickstarts/manage-teams-identity) and [set presence](https://learn.microsoft.com/en-us/graph/api/presence-setpresence?view=graph-rest-1.0).
+
+#### Turn on the service on the server
+
+> Pending for 26.1231.1: the install will ask whether to turn on Teams calls, and `install.sh --teams-calling on` (latest version) will turn it on for a server that's already installed. These steps will be written once that's merged.
+
+Until the service runs, AgentZ shows "This server doesn't run the Teams calling service yet." The service runs separately, so if it stops, chats, web calls, phone calls and Recall meetings keep working.
+
+#### Set it up in AgentZ
+
+On the web, as an organization owner or admin, in the project whose agents should take calls:
+
+1. Open **Settings → Organization → Microsoft 365**.
+2. Under **3. Microsoft Teams Voice Calls**, turn the switch on, paste the **ACS Connection String** and choose **Save**. Skip this if it's already saved.
+3. In **Teams calls to an agent's own account**, below section 3, turn on the switch. It stays greyed out until the connection string is saved, with "Save the Azure Communication Services connection string above first."
+4. Choose **Give admin consent** if you didn't grant it in Entra. Accept as an Entra administrator.
+5. Turn on the switch next to each agent that should take calls. An agent without its own account says "Connect its own Microsoft 365 account in the agent's settings first", and its switch is greyed out.
+6. Wait about a minute, then choose **Refresh**. The agent shows **Ready for calls**. **Connecting** means it's still signing in; **Offline** means it isn't reachable.
+7. Choose **Test** next to the agent. It checks each step in order, without placing a call, and stops at the first one that fails:
+   1. Teams calling service answers
+   2. Azure Communication Services connection works
+   3. Agent's own account is signed in
+   4. Admin consent is given
+   5. Agent can sign in to Teams calling
+   6. Agent can show its status in Teams
+   7. Agent is connected and waiting for calls
+8. Ask a member to call the agent by name in Teams.
+
+The card also shows "Service running" with the number of calls in use, and for each agent its last call (**Last call**, **Last group call**, **Last phone call** or **Last meeting**) and its last problem. The agent's own **Microsoft 365** section shows **Teams calls:** and its state; on Android it's the **Teams calls** row.
+
+Turning an agent off, archiving it, disconnecting its account or pausing its project ends its calls and signs it out of Teams. Changes to the switches are in the audit log. The connection string and the agent's sign-in are stored encrypted and never shown.
+
+To have agents join Teams meetings under their own name too, open **Settings → Organization → Services → Meetings** and turn on **Join Teams meetings with the agent's own account** (see [Teams meetings on the agent's own account](#teams-meetings-on-the-agents-own-account)).
+
+#### What the messages mean
+
+| AgentZ says | What to do |
+| --- | --- |
+| This server doesn't run the Teams calling service yet. | The service isn't turned on for this server. Ask whoever runs the server. |
+| The Teams calling service isn't running or can't be reached. | The service stopped. Ask whoever runs the server to check it. Other calls and chats still work. |
+| This agent has no Microsoft 365 account of its own. Connect one first. | Choose **Connect its own account** in the agent's **Microsoft 365** section. |
+| The agent's Microsoft sign-in has expired. Connect its account again. | Choose **Switch account** in the agent's **Microsoft 365** section and sign in as the agent again. |
+| Microsoft hasn't been given consent for Teams calling. An Entra admin must grant it. | Add the permissions above and choose **Give admin consent**. |
+| The Azure Communication Services connection is missing or was refused. Check the connection string. | Copy the **Primary connection string** again and save it. |
+| Azure Communication Services refused the agent's account. Check the admin consent and that the resource is in the same tenant. | The resource must be in the same Microsoft tenant as the agent's account. |
+| The agent's Microsoft account needs a Teams license. | Assign one in the Microsoft 365 admin center. Allow up to a day. |
+| The agent isn't connected to Teams yet. Turn it on, wait a minute and test again. | Wait a minute and choose **Test** again. If it keeps saying this, ask whoever runs the server to check the service. |
+| The server was already on its maximum number of Teams calls. | Too many calls at once. The server's administrator can raise the limit if there's enough memory. |
+| Microsoft couldn't be reached. | Try again. If it keeps happening, check the server's internet access. |
+| Nobody admitted the agent from the lobby. | Admit the agent from the meeting lobby next time. |
+
+#### Other ways to call
+
+- An agent's phone number, through the Azure Communication Services resource (see [Calls](microsoft-365-setup.md#49-calls)), keeps working without this service. It's the backup if Teams calls stop.
+- Recall is still needed for Google Meet and Zoom meetings, and it's the fallback for Teams meetings when the agent's own account can't join.
+- From 26.1231.1, the experimental **Call an agent by name in Teams** switch is gone. If you used it, set up Teams calls by name instead.
+
+Going back to 26.1229.1 or older means restoring the backup taken before the update.
+
+Microsoft retires Azure Communication Services as a standalone service on 30 September 2028 ([Microsoft's retirement guide](https://learn.microsoft.com/en-us/azure/communication-services/acs-retirement-and-breaking-changes-guide)).
+
+#### Check Teams calls by name
+
+Once, with real accounts. You need an agent set up as above, two members (Mia and Sam) and someone outside the organization (Olga). Keep the settings open and choose **Refresh** after each step.
+
+1. Choose **Test**. Every step passes, and the agent shows Available in Mia's Teams.
+2. Mia calls the agent by name in Teams and asks "What can you help me with?" It answers within a few seconds and shows In a call. Afterwards, the call is in Mia's private chat with the agent, and Sam can't see it.
+3. Olga calls the agent. The call is in **External calls**, and the agent tells her nothing about members' chats or files.
+4. Mia calls Sam, then uses **Add people** to ring the agent. It joins and stays silent until someone says its name.
+5. With **Join Teams meetings with the agent's own account** on, Mia starts a meeting and rings the agent from **People**. It joins under its own name, and **Meetings** in its chat shows "Route: the agent's own account".
+6. If the agent has a Teams Phone number, call it from a mobile. The call is in **External calls**.
 
 ### Recognize callers with a PIN
 
@@ -686,6 +800,15 @@ From 26.1223.1. Under the outside-invite rule, **Join Teams meetings when added*
 - Each agent shows **Listening** or **Not listening** with the reason. **Microsoft refused this: payment or limit** means Microsoft turned the agent's chat subscription down for licensing, billing or a limit; it stops until you save the switch again.
 
 See [Join when added to a Teams meeting](microsoft-365-setup.md#join-when-added-to-a-teams-meeting) for details and a test.
+
+### Teams meetings on the agent's own account
+
+From 26.1231.1. Once [Teams calls by name](#teams-calls-by-name) is set up, **Join Teams meetings with the agent's own account** appears under **Joining**. With it on, agents with Teams calls turned on join Teams meetings under their own name instead of through Recall. It works for meetings that ring or invite the agent, and for meeting links sent to it.
+
+- If the agent's own account can't join, or the Teams calling service is down, Recall joins instead when it's set up. AgentZ first makes sure the first try is over, so the agent is never in a meeting twice. After a dropped connection, this can take a few minutes.
+- Recall isn't sent when the agent was left in the lobby, when nobody else came, or when the agent is already in the meeting.
+- Zoom and Google Meet always use Recall.
+- **Meetings** in the agent's chat shows "Route: the agent's own account", "Route: Recall", or "Route: Recall, because the agent's own account couldn't join." with the reason.
 
 ![Join Teams meetings when added, under Joining](images/org-admin/meeting-invites-teams-added.png)
 

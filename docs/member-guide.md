@@ -194,6 +194,18 @@ From 26.1218.5, when you message an agent 1:1 in Teams, the message goes to your
 
 When you call an agent from Teams and AgentZ recognizes you as a member, the call goes to your private chat with that agent, unless your organization sends these calls to the agent's shared chat. Calls to an agent's phone number go to its **External calls**, which only admins can see, unless you enter your phone PIN (see [Call an agent from your phone](#call-an-agent-from-your-phone)).
 
+### Call an agent by name in Teams
+
+From 26.1231.1, if your organization set it up, you can call an agent in Teams by its name, as you would a colleague. Teams shows the agent as Available, In a call or In a meeting.
+
+1. In Teams, search for the agent's name and choose the call button.
+2. Talk as you would on any call. The agent answers within a few seconds.
+3. Hang up when you're done. The call is in your private chat with the agent, unless your organization sends these calls to the agent's shared chat.
+
+To bring an agent into a group call, ring it from the call with **Add people**. In a group call, it speaks only when someone says its name, and answers questions without taking actions. Guests and people outside the organization can call it too, but they get answers only, and their calls go to the agent's **External calls**.
+
+If the agent is on too many calls or the call fails, it sends you a Teams message instead, for example "I'm on as many calls as I can take right now. Please send me a message here, or try again in a few minutes."
+
 ### Call an agent from your phone
 
 From 26.1231.1, if your organization recognizes members who call by phone, you can call an agent's phone number and be answered as yourself. On Android, set this up on the web or in the Windows app.
@@ -315,7 +327,7 @@ From 26.1223.1, you don't have to plan ahead:
 
 If the agent left a meeting or was removed, it won't rejoin it for 2 hours. If a join failed, you can ask again.
 
-Calling an agent by name from Teams doesn't reach it unless your organization set that up; call its phone number instead.
+From 26.1231.1, if your organization set up Teams calls by name, you can also ring the agent into a Teams meeting or group call from the call, under **Add people**, and it joins under its own name (see [Call an agent by name in Teams](#call-an-agent-by-name-in-teams)). It can't join a group call that's already running unless someone rings it.
 - The agent hears the meeting as one mixed sound, without speakers' names. A very short reply said while an agent is talking may be missed, so repeat it once the agent stops.
 - Agents from different organizations in the same meeting don't take turns with each other, so they can talk over each other.
 

@@ -255,7 +255,7 @@ on it, a Calling Plan, Operator Connect or Direct Routing.
 4. Changes can take up to 24 hours to reach Teams. Note the resource account's object ID: in AgentZ
    the caller ID is `8:orgid:<object-id>` or, from 26.1223.1, the bare `<object-id>`.
 
-People reach the bot by calling the resource account's phone number. Calling the resource account by name from Teams doesn't reach it: Teams Phone extensibility takes phone calls only, and Microsoft lists incoming Teams calls as planned ([Teams Phone extensibility FAQ](https://learn.microsoft.com/en-us/azure/communication-services/concepts/interop/tpe/teams-phone-extensibility-faq)). For an experimental workaround, see 3.7.
+People reach the bot by calling the resource account's phone number. Calling the resource account by name from Teams doesn't reach it: Teams Phone extensibility takes phone calls only, and Microsoft lists incoming Teams calls as planned ([Teams Phone extensibility FAQ](https://learn.microsoft.com/en-us/azure/communication-services/concepts/interop/tpe/teams-phone-extensibility-faq)). From 26.1231.1, people can call an agent by name on its own account instead; see 3.7.
 
 ### 3.4 Send incoming calls to AgentZ
 
@@ -281,8 +281,8 @@ The **ACS Voice Media WebSocket** URL needs no setup in Azure: AgentZ hands it t
      `8:orgid:<object-id>` (or the bare object ID) from 3.3
    - **Default Voice Agent**: the bot that answers calls
    - **Teams and phone calls go to**: **Caller's private chat** (the default) or **Agent's shared chat**,
-     for Teams callers who are members. Callers who aren't members, and for now every call to a phone
-     number, go to the bot's **External calls**, which only admins can see.
+     for Teams callers who are members. Callers who aren't members, and phone callers who
+     don't enter a member's PIN (see 3.8), go to the bot's **External calls**, which only admins can see.
    - **Conference bridge numbers** and **Accept Teams meeting join prompts**: from 26.1223.1, for
      adding an agent to a Teams meeting by phone. See [4.9](#add-the-agent-to-a-teams-meeting-or-group-call-by-phone).
 3. **Save**.
@@ -300,34 +300,9 @@ The **ACS Voice Media WebSocket** URL needs no setup in Azure: AgentZ hands it t
 | In a bot chat, ask "Call me on Teams" (with your Teams user ID) or "Call +353…" | The call rings                            |
 | Open the caller's private chat with the bot, or its **External calls**          | Each spoken turn is in the transcript     |
 
-### 3.7 Call an agent by name in Teams (experimental)
+### 3.7 Call an agent by name in Teams
 
-From 26.1223.1, experimental and off by default. Teams Phone extensibility (3.3) takes phone calls only, so calling a resource account by name from Teams doesn't reach an agent. With this switch on, someone calls the calling bot by name in Teams, and the bot passes the unanswered call to the agent's own phone number, where the agent answers as it does any phone call. Callers reach the agent as outside callers.
-
-Limits: Teams on desktop and the web only, not Teams mobile, and one-to-one calls only. Group calls and meetings are turned down. Only callers from your own Microsoft 365 organization are passed on, and at most 3 calls a minute from each caller.
-
-Cost: "Each call is two paid phone calls: Microsoft bills the bot's number for an outbound call to the agent's number, and Azure Communication Services bills the agent's number for answering it." ([PSTN usage report](https://learn.microsoft.com/en-us/microsoftteams/teams-analytics-and-reports/pstn-usage-report)).
-
-1. In Entra, give the Azure Bot's app (the organization's Teams app, or the agent's own) the Microsoft Graph **application** permission `Calls.Initiate.All`, and grant admin consent.
-2. In the Azure portal, open the Azure Bot → **Channels → Microsoft Teams → Calling**. Turn calling on and set the webhook to the **Calling webhook for <agent>** shown in AgentZ (step 6).
-3. Create a resource account for the calling bot, separate from the Teams Phone extensibility one in 3.3:
-
-   ```powershell
-   New-CsOnlineApplicationInstance -UserPrincipalName agentz-calls@yourcompany.com -ApplicationId <bot app id> -DisplayName "Ava"
-   Sync-CsOnlineApplicationInstance -ObjectId (Get-CsOnlineApplicationInstance -Identity agentz-calls@yourcompany.com).ObjectId
-   ```
-
-   See Microsoft's [phone number setup](https://learn.microsoft.com/en-us/graph/cloud-communications-phone-number).
-4. Give that resource account a **Teams Phone Resource Account** licence and a phone number (`Set-CsPhoneNumberAssignment`), plus a pay-as-you-go Calling Plan with Communications Credits, or Direct Routing ([resource accounts](https://learn.microsoft.com/en-us/training/modules/configure-auto-attendants-call-queues/5-configure-resource-accounts/)).
-5. Give each agent its own phone number (4.9), preferably one from ACS. "Teams may not pass a call to a Teams Phone number in the same organization. A number from Azure Communication Services is more reliable."
-6. In **Settings → Organization → Microsoft 365**, section 3, open **Call an agent by name in Teams** (**Experimental**). Read **Before you turn this on**, enter **The calling bot's phone numbers** ("Calls are never passed to these numbers, so a call can't loop back to the bot."), turn the switch on and choose **Save call redirect**.
-7. "After turning this on, download the Teams app packages again and update the apps in the Teams admin center. Until then, Teams won't offer a call button for them."
-
-**Where calls go** lists each calling bot (**Organization's Teams app** or **Agent's own Teams app**) and its target number, with a warning for **No phone number set** or a **Teams Phone number**. The section shows **Last call passed on** and **Last problem**. If Teams sends a call with a Microsoft Entra token, the call fails and **Last problem** says so.
-
-![Call an agent by name in Teams, before turning it on](images/org-admin/m365-call-redirect.png)
-
-**Test:** see [4.12](#call-an-agent-by-name-in-teams-experimental).
+From 26.1231.1, people call an agent by its own name in Teams and the agent answers on its own Microsoft 365 account. It needs the ACS resource from 3.1, the agent's own account with a Teams licence (4.1 to 4.3), three more permissions on the Entra app and admin consent. The experimental redirect from 26.1223.1 (**Call an agent by name in Teams**) is gone. For the steps, see [Teams calls by name](org-admin-guide.md#teams-calls-by-name) in the Organization admin guide.
 
 <a id="per-agent-accounts"></a>
 <a id="set-up-an-agent-with-its-own-email-teams-calls-and-meetings"></a>
@@ -537,7 +512,7 @@ From 26.1223.1, the agent works on files in SharePoint and its OneDrive the way 
 No Azure change is needed: the Event Grid subscription from 3.4 already sends every incoming call to
 AgentZ, which hands calls to this number to the agent. Calls the agent places show this number. If two agents in the organization claim the same number or account, or none does, the **Default Voice Agent** answers.
 
-People reach the agent by calling its phone number. Calling a resource account by name from Teams doesn't reach the agent: Teams Phone extensibility takes phone calls only, and Microsoft lists incoming Teams calls as planned ([Teams Phone extensibility FAQ](https://learn.microsoft.com/en-us/azure/communication-services/concepts/interop/tpe/teams-phone-extensibility-faq)). To try calling by name anyway, see the experimental redirect in [3.7](#37-call-an-agent-by-name-in-teams-experimental).
+People reach the agent by calling its phone number. Calling a resource account by name from Teams doesn't reach the agent: Teams Phone extensibility takes phone calls only, and Microsoft lists incoming Teams calls as planned ([Teams Phone extensibility FAQ](https://learn.microsoft.com/en-us/azure/communication-services/concepts/interop/tpe/teams-phone-extensibility-faq)). From 26.1231.1, people can call the agent by name on its own account; see [3.7](#37-call-an-agent-by-name-in-teams).
 
 #### Add the agent to a Teams meeting or group call by phone
 
@@ -716,20 +691,9 @@ Check the menu names in your Teams version; they can differ from the steps below
 6. Have someone from another organization add it. It follows the outside-invite rule.
 7. Turn the switch off. The status shows **Off**.
 
-#### Call an agent by name in Teams (experimental)
+#### Call an agent by name in Teams
 
-See 3.7 for setup. Then:
-
-1. With the switch off, call the calling bot: nothing is passed on and no status changes.
-2. Turn it on and call the calling bot's resource account by name from Teams on desktop: the agent answers on its own number and **Last call passed on** updates.
-3. Call the calling bot by its app name: the same.
-4. Call an agent with its own Teams app and an ACS number: that agent answers.
-5. Choose a Teams Phone number as a target: see the warning, then note whether the call connects.
-6. Clear an agent's number and call: the call is turned down, and **Last problem** says the agent has no phone number set.
-7. Call 4 times within a minute: the 4th is turned down.
-8. Invite the calling bot to a group call: it's turned down.
-9. Call from a guest or another organization's account: it's turned down.
-10. Turn the switch off: after updating the Teams app package, calls are no longer passed on.
+From 26.1231.1, see [Check Teams calls by name](org-admin-guide.md#check-teams-calls-by-name) in the Organization admin guide.
 
 ## Troubleshooting
 
