@@ -226,6 +226,8 @@ When you call:
 
 You have 3 tries in a call and 10 in an hour. After 5 wrong PINs in a row, your PIN is locked ("Locked after too many wrong PINs. Set a new one to unlock it."). Set a new one under **New phone PIN**. To stop using it, choose **Remove PIN**.
 
+If an admin changes your number, your PIN is cleared and you get an email, "Set a new phone PIN". Set a new one under **How agents see me**.
+
 Good to know: anyone who calls from your number hears the PIN request, so they can tell the number is yours. Someone faking your number could lock your PIN, but they can never get in without it.
 
 ### Live calls

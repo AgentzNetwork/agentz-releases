@@ -518,9 +518,7 @@ From 26.1231.1, two more live voice providers are offered. Grok Voice stays the 
 - **Model (optional)**: a new connection starts on **Eleven Realtime v1 Max**. You can choose **Eleven Realtime v1 Mini (less reliable at tasks)** instead, but agents on it are less reliable at using their tools.
 - **Region**: **Global**, or **EU (Enterprise workspaces)**. The EU region works only with an ElevenLabs Enterprise workspace held in the EU, which has keys of its own. A key from a Global workspace doesn't work there.
 - **Language**: the language calls start in. English is the default.
-- **Voice**:
-
-  > Placeholder for 26.1231.1: an ElevenLabs voice picker is being added. To be written once it is merged.
+- **Voice**: calls can use the voices in your organization's own ElevenLabs account. See [ElevenLabs voices](#elevenlabs-voices).
 
 **Meta Muse Realtime Voice**
 
@@ -549,6 +547,32 @@ Under **Default call mode**, **Call mode** sets how agents take calls unless the
 - **Standard**: calls take turns: the agent listens, replies, then speaks.
 
 With nothing connected, only **Standard** is offered: "Connect a live voice provider above, or a voice provider that streams speech in Services, to offer more than Standard calls."
+
+### ElevenLabs voices
+
+From 26.1231.1, an ElevenLabs Realtime connection speaks in the voices in your organization's own ElevenLabs account. AgentZ reads them with the connection's key, so the key needs permission to read voices. Without it, only **ElevenLabs default** is offered, and the picker says "This connection's voices couldn't be loaded. An owner or admin can check that its key can read voices." To add voices from the library, the key also needs permission to add voices.
+
+Where to choose:
+
+- For the organization: in **Settings → Organization → Services → Voice calls**, under **Default call mode**, choose **Voice**. This voice is used only by agents on the organization's default connection, because another connection may use another ElevenLabs account.
+- For one agent: in the agent panel's **Settings**, under **Voice**, choose its **Call voice** (or its **Live call voice**). **Default voice** or **Organisation default** goes back to the organization's voice.
+
+How to choose:
+
+1. Open the voice list and type in **Search voices** to find a voice by name.
+2. Or choose **Enter Voice ID**, paste the voice's ID from ElevenLabs, and choose **Use this voice**. The voice must be in the connection's ElevenLabs account. If it isn't, AgentZ says "This voice isn't in the connection's account. Calls use the default voice if it's refused." **Choose from list** goes back to the list.
+3. Owners, admins and Super Admins can also choose **Search ElevenLabs library** to look through ElevenLabs' public voices. Search by **Name or description**, **Gender**, **Accent** or **Language**, play a preview, and choose **Add** to add the voice to your ElevenLabs account and use it.
+4. Owners, admins and Super Admins can choose **Test voice**. It checks that a live call can start and speak in that voice, and says "This voice works on live calls." Test voice plays no sound, so after choosing a voice, call the agent and listen. **Test** on the organization's default connection checks the organization's voice too; if the voice is refused, it says the connection works, but not in the chosen voice.
+
+If ElevenLabs refuses a voice when a call starts, the call goes ahead in ElevenLabs' default voice.
+
+After switching an agent to another ElevenLabs connection, choose its voice again. A voice belongs to one ElevenLabs account and isn't carried over.
+
+Who can do what:
+
+- Anyone who can edit an agent can choose its voice from the list or by ID.
+- Owners, admins and Super Admins can also use the library and **Test voice**, and set the organization's voice.
+- Guests, and people who can't edit the agent, can't change voices.
 
 ### An agent's call mode
 
@@ -640,7 +664,7 @@ What it can't do:
 3. The agent's own Microsoft 365 account with a Teams licence (see [4.1 in the setup playbook](microsoft-365-setup.md#41-accounts-and-licences)), connected in AgentZ: open the agent, then its **Microsoft 365** section, and choose **Connect its own account**. A new licence can take up to a day to reach Teams.
 4. A Teams Phone licence on that account, only if the agent should have its own phone number.
 
-Don't sign in to calls with the agent's account in any other product while AgentZ uses it for calls.
+Don't use this account for calls in another product at the same time, because both would ring and either could answer.
 
 Agents don't sign in again: AgentZ uses the sign-in each agent already has. See Microsoft's [Teams identity quickstart](https://learn.microsoft.com/en-us/azure/communication-services/quickstarts/manage-teams-identity) and [set presence](https://learn.microsoft.com/en-us/graph/api/presence-setpresence?view=graph-rest-1.0).
 
@@ -734,7 +758,7 @@ You can also see and set a member's number:
 
 You see the number and whether the member has set a PIN, for example "Locked after too many wrong PINs, until they set a new one". You never see the PIN, and only the member can set it. Removing the number removes the PIN too.
 
-> Pending for 26.1231.1: when an admin changes a member's number, the member's PIN will be cleared, so they set a new one. To be confirmed before release.
+When you change a member's number and they had a PIN, their PIN is cleared. Before you save, AgentZ says "Saving a new number clears their PIN. They need to set a new one before their calls are answered as theirs." The member gets an email, "Set a new phone PIN", asking them to set a new one. Until they do, their calls go to **External calls**. If the server can't send email, tell them yourself.
 
 How a call works:
 
