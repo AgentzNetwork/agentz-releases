@@ -1288,6 +1288,15 @@ On Android, **Vault** is in your account settings for members too, with the same
 
 ![Moving a personal item to the organization vault](images/member/vault-move-confirm.png)
 
+## Use skills
+
+> Placeholder for 26.1231.1: to be written once this feature is merged.
+
+### Skills on Android
+
+> Placeholder for 26.1231.1: to be written once this feature is merged.
+
+
 ## Your personal keys and tools
 
 Your own skills, tool servers, installed tools and their sign-ins, your personal vault items and your own model keys stay yours.
@@ -1318,6 +1327,15 @@ You only see apps that work. If **Apps** is empty ("None yet."), ask your admin 
 On Android, open **More → Integrations**. Apps your organization installed are under **Installed by your organization**. Under **Apps**, each app has the same lines, with **Connect** or **Disconnect**. With no apps, it shows **No apps yet**. Each app has the same source badge as on the web.
 
 ![Aoife's Integrations on Android in the Sales project: the organization's Issue tracker and her own Team wiki, each marked MCP server](images/member/android-member-apps.png)
+
+### Which apps your agents and workstreams can use
+
+> Placeholder for 26.1231.1: to be written once this feature is merged.
+
+#### App access on Android
+
+> Placeholder for 26.1231.1: to be written once this feature is merged.
+
 
 ## Share an app account with chosen people
 

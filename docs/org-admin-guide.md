@@ -1119,6 +1119,15 @@ The map only reads: it changes nothing and makes no model calls. It holds what a
 
 The approval model is used by the **Auto** approval mode ("A model approves routine actions and asks you about the rest"). Without one, Auto shows "Add a model in Settings to use this."
 
+## Skills and skill packs
+
+> Placeholder for 26.1231.1: to be written once this feature is merged.
+
+### Skills on Android
+
+> Placeholder for 26.1231.1: to be written once this feature is merged.
+
+
 ## Vaults
 
 **Settings → Vault** keeps the logins and keys agents can use ("Logins and keys your agents can use."). At the top, choose which vault to open:
@@ -1171,6 +1180,15 @@ If nothing is shared, the page says "No one has shared an app connection or MCP 
 ![Edit people for a shared MCP server, with Stop sharing, Cancel and Save](images/org-admin/shared-connections-mcp-server-edit.png)
 
 ![Connect Gmail for chosen people, only in the Sales project](images/org-admin/chosen-people-projects.png)
+
+### Which departments, agents and workstreams can use an app
+
+> Placeholder for 26.1231.1: to be written once this feature is merged.
+
+#### App access on Android
+
+> Placeholder for 26.1231.1: to be written once this feature is merged.
+
 
 ### Apps members connect themselves
 
