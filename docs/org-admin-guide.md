@@ -1228,7 +1228,7 @@ Fewer skills per agent means fewer wrong matches and lower cost. Don't give ever
 
 #### Replies to people outside the organization
 
-Each skill has **May be used when replying to people outside the organisation**. It is off by default, so an agent doesn't use the skill when it answers someone from outside, for example an email from a customer or a caller. Turn it on only for skills whose instructions and results are safe for an outsider to see, such as a customer reply draft. Leave it off for internal skills such as CV screening or contract review.
+Each skill has **May be used when replying to people outside the organization**. It is off by default, so an agent doesn't use the skill when it answers someone from outside, for example an email from a customer or a caller. Turn it on only for skills whose instructions and results are safe for an outsider to see, such as a customer reply draft. Leave it off for internal skills such as CV screening or contract review.
 
 ### Draft, test and publish
 
@@ -1277,7 +1277,7 @@ On Android you can see which skill a reply used (**Used skill**), and force a sk
 
 - **The skill is still a draft.** Publish it.
 - **The agent can't use it.** Check that the skill includes the agent's department, the agent itself or the workstream.
-- **The agent was replying to someone outside the organization.** Skills aren't used then unless **May be used when replying to people outside the organisation** is on.
+- **The agent was replying to someone outside the organization.** Skills aren't used then unless **May be used when replying to people outside the organization** is on.
 - **The "When to use" line doesn't match how people ask.** Rewrite it in their words, then test again.
 - **Two skills match the same request.** Make their lines clearly different, or merge them.
 - **It used the wrong skill.** Same as above: make the right skill's line more specific, and the wrong one's narrower.
