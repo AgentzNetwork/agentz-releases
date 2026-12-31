@@ -1091,7 +1091,7 @@ Only the person whose access the agent uses can start it: by giving it the ticke
 
 To take the work over, change **Owner** to a different agent. The earlier work stops, and the new agent works with your access. On a workstream's board, the quick **Add task** row works the same way.
 
-If the person can no longer use the agent (for example they leave, become a guest or lose access to a private workstream), its work stops, the ticket loses its owner and a comment says why. Give the ticket to an agent again to carry on. If a ticket still names an agent but nobody's access is stored, it says "This agent isn't working on the ticket." Choose **Start with my access** to start it with yours.
+If the person can no longer use the agent (for example they leave, become a guest or lose access to a private workstream), its work stops, the ticket loses its owner and a comment says why. Give the ticket to an agent again to carry on. If a ticket still names an agent but nobody's access is stored, it says "This agent isn't working on the ticket." Choose **Start with my access** to start it with yours. This button is on the web and in the Windows app only, not on Android yet.
 
 From 26.1223.1, an agent working a ticket can ask a teammate agent for help. The question and the reply are posted as ticket comments, and the reply wakes the ticket's owner to carry on, without anything landing in anyone's main chat. From 26.1231.1, a comment wakes the owner agent only when it comes from the person whose access it uses, and not while it's already working. Each ticket allows up to 6 such requests and 8 wake-ups.
 
