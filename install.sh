@@ -8,6 +8,11 @@
 # and starts them with HTTPS. Safe to run again: existing secrets and data are always kept.
 #
 # Update an installed server:  sudo bash /srv/agentz/install.sh --update
+# Agents answer Microsoft Teams calls by agent name (on or off, on the version already installed):
+#   sudo bash /srv/agentz/install.sh --teams-calling on
+# Restore a backup onto a new server (it installs AgentZ first when needed):
+#   curl -fsSL https://raw.githubusercontent.com/AgentzNetwork/agentz-releases/main/install.sh |
+#     sudo bash -s -- --restore /root/agentz-backup-....agentzbackup
 # Unattended install: set the answers as environment variables and pass --yes, for example
 #   AGENTZ_URL=https://ai.example.com AGENTZ_ADMIN_EMAIL=admin@example.com \
 #   AGENTZ_INSTALL_KEY=ghp_... bash install.sh --yes
@@ -16,7 +21,9 @@
 # AGENTZ_INSTALL_KEY, AGENTZ_INSTALL_USER (default agentz-installer),
 # AGENTZ_TIMEZONE, AGENTZ_AUTO_UPDATE (yes/no), AGENTZ_VERSION (pin a release, e.g. v26.1210.1, or
 # a release candidate, e.g. v26.1218.2-rc1; updates without it only follow Latest releases),
-# AGENTZ_DIR (default /srv/agentz), AGENTZ_SKIP_DNS_CHECK=1.
+# AGENTZ_TEAMS_CALLING (yes/no: answer Microsoft Teams calls by agent name; kept until changed),
+# AGENTZ_DIR (default /srv/agentz), AGENTZ_SKIP_DNS_CHECK=1, AGENTZ_RESTORE_SOURCE (the old server's
+# ID, checked by --restore; with --yes the backup password is the first line of standard input).
 
 set -Eeuo pipefail
 
@@ -24,32 +31,59 @@ readonly RELEASES_REPO="${AGENTZ_RELEASES_REPO:-AgentzNetwork/agentz-releases}"
 readonly IMAGE_REPO="${AGENTZ_IMAGE_REPO:-ghcr.io/agentznetwork/agentz}"
 readonly INSTALL_DIR="${AGENTZ_DIR:-/srv/agentz}"
 readonly COMPOSE_DIR="${INSTALL_DIR}/infra/compose"
-readonly ENV_FILE="${INSTALL_DIR}/.env"
+ENV_FILE="${INSTALL_DIR}/.env" DRY_ENV_FILE=""
 readonly SUMMARY_FILE="/root/agentz-install-summary.txt"
 readonly PROJECT="agentz-prod"
 readonly MIN_CPUS=2
 readonly MIN_RAM_MB=3800
 readonly MIN_DISK_GB="${AGENTZ_MIN_DISK_GB:-20}"
+readonly TEAMS_PROFILE="teams-calling"
+# What the installer writes in .env itself. Every other line there, whoever added it, is kept.
+readonly OWN_KEYS="AGENTZ_INSTALL_MODE NODE_ENV AGENTZ_HOST AGENTZ_PUBLIC_URL AGENTZ_PUBLIC_ORIGIN WEB_ORIGIN API_URL BETTER_AUTH_URL INGRESS_PUBLIC_URL AGENTZ_EXTRA_AUTH_ORIGINS EXTRA_AUTH_ORIGINS AGENTZ_ADMIN_EMAILS SIGNUPS_ENABLED PHONE_CALLS_ENABLED SANDBOX_PROVIDER AGENT_RUNTIME WAKEUP_DRIVER DATA_DIR AGENTZ_DEPLOY_DIR AGENTZ_IMAGE AGENTZ_IMAGE_TAG AGENTZ_COMPUTER_IMAGE AGENTZ_COMPUTER_IMAGE_TAG GIT_SHA POSTGRES_USER POSTGRES_DB POSTGRES_PASSWORD POSTGRES_APP_PASSWORD BETTER_AUTH_SECRET ENCRYPTION_KEY SANDBOX_SUPERVISOR_TOKEN SCREEN_PROXY_SECRET"
 
 MODE=install
 ASSUME_YES=false
 DRY_RUN=false
 STAY_ON_CURRENT=false
-for arg in "$@"; do
-  case "$arg" in
+RESTORE_FILE=""
+TEAMS_SWITCH=false
+while (($#)); do
+  case "$1" in
     --update) MODE=update ;;
+    --teams-calling)
+      case "${2:-}" in
+        on) AGENTZ_TEAMS_CALLING=yes ;;
+        off) AGENTZ_TEAMS_CALLING=no ;;
+        *) echo "--teams-calling needs on or off, for example --teams-calling on" >&2; exit 2 ;;
+      esac
+      TEAMS_SWITCH=true
+      shift
+      ;;
+    --restore)
+      MODE=restore RESTORE_FILE="${2:-}"
+      [[ -f "$RESTORE_FILE" ]] || { echo "--restore needs the backup file, for example --restore /root/agentz-backup.agentzbackup" >&2; exit 2; }
+      RESTORE_FILE="$(readlink -f "$RESTORE_FILE")"
+      shift
+      ;;
     --yes | -y) ASSUME_YES=true ;;
     --dry-run) DRY_RUN=true ;;
     --help | -h)
-      sed -n '2,20p' "$0" 2>/dev/null | sed 's/^# \{0,1\}//'
+      sed -n '2,27p' "$0" 2>/dev/null | sed 's/^# \{0,1\}//'
       exit 0
       ;;
     *)
-      echo "Unknown option: $arg (use --update, --yes, --dry-run or --help)" >&2
+      echo "Unknown option: $1 (use --update, --restore FILE, --teams-calling on|off, --yes, --dry-run or --help)" >&2
       exit 2
       ;;
   esac
+  shift
 done
+case "${AGENTZ_TEAMS_CALLING:-}" in
+  "" | yes | no) ;;
+  on) AGENTZ_TEAMS_CALLING=yes ;;
+  off) AGENTZ_TEAMS_CALLING=no ;;
+  *) echo "AGENTZ_TEAMS_CALLING must be yes or no" >&2; exit 2 ;;
+esac
 
 if [[ -t 1 ]]; then
   BOLD=$'\e[1m' DIM=$'\e[2m' GREEN=$'\e[32m' YELLOW=$'\e[33m' RED=$'\e[31m' RESET=$'\e[0m'
@@ -101,9 +135,29 @@ confirm() { # confirm "Question" default(y/n)
   [[ "$answer" =~ ^[Yy] ]]
 }
 
-env_value() { # env_value KEY -> value from the existing .env, if any
+env_raw() { # env_raw KEY -> the value as written in .env, quotes included (`export KEY=` too)
   [[ -f "$ENV_FILE" ]] || return 0
-  sed -nE "s/^[[:space:]]*$1=(.*)$/\1/p" "$ENV_FILE" | tail -n 1 | sed -E "s/^[\"'](.*)[\"']$/\1/"
+  sed -nE "s/^[[:space:]]*(export[[:space:]]+)?$1[[:space:]]*=[[:space:]]*(.*)$/\2/p" "$ENV_FILE" | tail -n 1
+}
+
+env_value() { # env_value KEY -> value from the existing .env, if any, without its quotes or # note
+  env_raw "$1" | sed -E "s/^\"((\\\\.|[^\"\\\\])*)\"[[:space:]]*(#.*)?$/\1/; t; s/^'([^']*)'[[:space:]]*(#.*)?$/\1/; t; s/[[:space:]]+#.*$//; s/[[:space:]]+$//"
+}
+
+set_env_value() { # set_env_value KEY VALUE: writes it to .env once; an empty value removes it
+  sed -i -E "/^[[:space:]]*(export[[:space:]]+)?$1[[:space:]]*=/d" "$ENV_FILE"
+  # A hand-edited file may not end its last line.
+  [[ ! -s "$ENV_FILE" || -z "$(tail -c 1 "$ENV_FILE")" ]] || echo >>"$ENV_FILE"
+  [[ -z "$2" ]] || printf '%s=%s\n' "$1" "$2" >>"$ENV_FILE"
+}
+
+# The extra sign-in addresses. Before 26.1231.1 the installer wrote them as EXTRA_AUTH_ORIGINS,
+# which nothing reads, so they are taken from there when the right name is not set.
+extra_origins_value() {
+  local value
+  value="$(env_value AGENTZ_EXTRA_AUTH_ORIGINS)"
+  [[ -n "$value" ]] || value="$(env_value EXTRA_AUTH_ORIGINS)"
+  printf '%s' "$value"
 }
 
 normalize_url() {
@@ -152,7 +206,7 @@ gen_hex() { openssl rand -hex "$1"; }
 gen_password() { openssl rand -base64 30 | tr -dc 'A-Za-z0-9' | head -c 20; }
 
 compose() {
-  docker compose --env-file "$ENV_FILE" \
+  docker compose --env-file "${DRY_ENV_FILE:-$ENV_FILE}" \
     -f "${COMPOSE_DIR}/docker-compose.prod.yml" \
     -f "${COMPOSE_DIR}/docker-compose.prod.docker.yml" \
     -f "${COMPOSE_DIR}/docker-compose.release.yml" \
@@ -284,7 +338,7 @@ gather_answers() {
   done
   check_dns "$PRIMARY_HOST"
 
-  ask AGENTZ_EXTRA_URLS "Other organization web addresses (optional, comma-separated)" "$(env_value EXTRA_AUTH_ORIGINS)"
+  ask AGENTZ_EXTRA_URLS "Other organization web addresses (optional, comma-separated)" "$(extra_origins_value)"
   EXTRA_ORIGINS=""
   if [[ -n "${AGENTZ_EXTRA_URLS// /}" ]]; then
     local item list=()
@@ -317,8 +371,7 @@ gather_answers() {
   done
 
   # Model keys are added per organization in Settings, not for the whole server. A key an older
-  # install already wrote to .env is kept, so rerunning the installer does not take models away.
-  OPENROUTER_API_KEY="$(env_value OPENROUTER_API_KEY)"
+  # install already wrote to .env is kept with the other settings (keep_other_settings).
 
   local current_tz
   current_tz="$(timedatectl show -p Timezone --value 2>/dev/null || echo UTC)"
@@ -330,6 +383,17 @@ gather_answers() {
       AGENTZ_AUTO_UPDATE=yes
     elif [[ -n "$TTY" ]]; then
       AGENTZ_AUTO_UPDATE=no
+    fi
+  fi
+
+  # Unattended installs leave it as it is (off on a new server) unless AGENTZ_TEAMS_CALLING says.
+  if [[ -z "${AGENTZ_TEAMS_CALLING:-}" && -n "$TTY" ]]; then
+    info "Agents can answer Microsoft Teams calls made to them by name. It runs one more service, which"
+    info "uses up to 4 GB memory during calls. You can change this later with --teams-calling on|off."
+    if confirm "Answer Microsoft Teams calls by agent name?" "$(teams_calling_on && echo y || { [[ -f "$ENV_FILE" ]] && echo n || echo y; })"; then
+      AGENTZ_TEAMS_CALLING=yes
+    else
+      AGENTZ_TEAMS_CALLING=no
     fi
   fi
 }
@@ -364,6 +428,34 @@ check_images() { # check_images TAG
   ok "images for $(display_version "$1") are published"
 }
 
+# --- Microsoft Teams calls by agent name (the teams-calling compose profile) ---------------------
+# On means COMPOSE_PROFILES has teams-calling and TEAMS_CALLING_SECRET is set.
+# On, or paused by an update that couldn't download its image (TEAMS_CALLING_PAUSED=yes).
+teams_calling_on() {
+  [[ "$(env_value TEAMS_CALLING_PAUSED)" == yes ]] ||
+    grep -qE "^[[:space:]]*${TEAMS_PROFILE}[[:space:]]*$" <<<"$(env_value COMPOSE_PROFILES | tr ',' '\n')"
+}
+
+profiles_without_teams() {
+  env_value COMPOSE_PROFILES | tr ',' '\n' | sed -E 's/^[[:space:]]+|[[:space:]]+$//g' |
+    { grep -vx -e "$TEAMS_PROFILE" -e '' || true; } | paste -sd, -
+}
+
+# The rest is in infra/compose/teams-calling.sh, which comes with the server files. Until they are
+# here (a new server, or a release from before 26.1231.1), Teams calls stay as they are.
+plan_teams_calling() { :; }
+configure_teams_calling() { :; }
+apply_teams_hold() { :; }
+record_teams_hold() { :; }
+pull_teams_image() { :; }
+finish_teams_calling() { :; }
+teams_summary() { teams_calling_on && echo on || echo off; }
+switch_teams_calling() { fail "this server's files have no Teams calling switch yet; update first: sudo bash ${INSTALL_DIR}/install.sh --update"; }
+load_teams_calling() {
+  # shellcheck source=../compose/teams-calling.sh
+  [[ ! -f "${COMPOSE_DIR}/teams-calling.sh" ]] || . "${COMPOSE_DIR}/teams-calling.sh"
+}
+
 fetch_bundle() {
   step "Downloading the AgentZ server files"
   local url tmp
@@ -396,6 +488,11 @@ fetch_bundle() {
     return 0
   fi
   check_images "$RELEASE_TAG"
+  if [[ "$DRY_RUN" == true && -f "$ENV_FILE" ]]; then
+    rm -rf "$tmp"
+    ok "AgentZ $(display_version "$RELEASE_TAG") (${RELEASE_COMMIT:0:12}); the server's files not changed (dry run)"
+    return 0
+  fi
   mkdir -p "$COMPOSE_DIR/downloads"
   cp -f "${tmp}"/agentz-server/infra/compose/* "$COMPOSE_DIR/" 2>/dev/null || true
   cp -f "${tmp}/agentz-server/VERSION" "${INSTALL_DIR}/VERSION"
@@ -405,25 +502,38 @@ fetch_bundle() {
   ok "AgentZ $(display_version "$RELEASE_TAG") (${RELEASE_COMMIT:0:12})"
 }
 
+# The six secrets. Changing ENCRYPTION_KEY or a database password would lock out the data, so they
+# are made only on a server with no settings and no data, and otherwise kept exactly as written.
+readonly SECRET_KEYS="POSTGRES_PASSWORD POSTGRES_APP_PASSWORD BETTER_AUTH_SECRET ENCRYPTION_KEY SANDBOX_SUPERVISOR_TOKEN SCREEN_PROXY_SECRET"
+read_secrets() {
+  local key
+  # Checked on a dry run too: it would write a .env with new keys for the next run to use.
+  [[ -f "$ENV_FILE" ]] || ! docker volume inspect "${PROJECT}_postgres" >/dev/null 2>&1 ||
+    fail "this server has AgentZ data but no ${ENV_FILE}, so its keys are missing. Nothing was changed. Put the .env back from a copy (an older one may be next to it as .env.bak.*), then run the installer again."
+  for key in $SECRET_KEYS; do
+    if [[ -f "$ENV_FILE" ]]; then
+      [[ -n "$(env_value "$key")" ]] || fail "${ENV_FILE} has no value for ${key}, which this server's data needs. Nothing was changed. Put the old value back (a copy of .env may be next to it as .env.bak.*), then run the installer again."
+      printf -v "$key" '%s' "$(env_raw "$key")"
+    else
+      printf -v "$key" '%s' "$(gen_hex "$([[ "$key" == POSTGRES_* ]] && echo 16 || echo 32)")"
+    fi
+  done
+}
+
 write_env() {
   step "Writing settings"
-  local key
-  # Secrets are made once. Changing ENCRYPTION_KEY or a database password would lock out the data.
-  for key in POSTGRES_PASSWORD POSTGRES_APP_PASSWORD; do
-    printf -v "$key" '%s' "$(env_value "$key")"
-    [[ -n "${!key}" ]] || printf -v "$key" '%s' "$(gen_hex 16)"
-  done
-  for key in BETTER_AUTH_SECRET ENCRYPTION_KEY SANDBOX_SUPERVISOR_TOKEN SCREEN_PROXY_SECRET; do
-    printf -v "$key" '%s' "$(env_value "$key")"
-    [[ -n "${!key}" ]] || printf -v "$key" '%s' "$(gen_hex 32)"
-  done
+  local signups phone_calls previous="" target="$ENV_FILE" tmp
   if [[ -f "$ENV_FILE" ]]; then
-    cp -p "$ENV_FILE" "${ENV_FILE}.bak.$(date +%Y%m%d%H%M%S)"
-    ok "kept the existing secrets (backup of the old settings saved next to .env)"
+    previous="$(mktemp)"
+    cp -p "$ENV_FILE" "$previous"
   fi
-  local signups
-  signups="$(env_value SIGNUPS_ENABLED)"
+  signups="$(env_value SIGNUPS_ENABLED)" phone_calls="$(env_value PHONE_CALLS_ENABLED)"
+  mkdir -p "$INSTALL_DIR"
   umask 077
+  # Written next to .env and moved into place, so .env is never half written. A dry run on an
+  # installed server writes nothing in its folder.
+  if [[ "$DRY_RUN" == true && -n "$previous" ]]; then tmp="$(mktemp)"; else tmp="$(mktemp "${ENV_FILE}.new.XXXXXX")"; fi
+  ENV_FILE="$tmp"
   cat >"$ENV_FILE" <<EOF
 # Written by the AgentZ installer on $(date -u +%Y-%m-%dT%H:%M:%SZ). Rerun it to change answers.
 # Keep a copy of ENCRYPTION_KEY somewhere safe: stored credentials cannot be read without it.
@@ -436,10 +546,10 @@ WEB_ORIGIN=${AGENTZ_URL}
 API_URL=${AGENTZ_URL}
 BETTER_AUTH_URL=${AGENTZ_URL}
 INGRESS_PUBLIC_URL=${AGENTZ_URL}
-EXTRA_AUTH_ORIGINS=${EXTRA_ORIGINS}
+AGENTZ_EXTRA_AUTH_ORIGINS=${EXTRA_ORIGINS}
 AGENTZ_ADMIN_EMAILS=${AGENTZ_ADMIN_EMAIL}
 SIGNUPS_ENABLED=${signups:-false}
-PHONE_CALLS_ENABLED=true
+PHONE_CALLS_ENABLED=${phone_calls:-true}
 
 SANDBOX_PROVIDER=docker
 AGENT_RUNTIME=pi
@@ -462,16 +572,79 @@ ENCRYPTION_KEY=${ENCRYPTION_KEY}
 SANDBOX_SUPERVISOR_TOKEN=${SANDBOX_SUPERVISOR_TOKEN}
 SCREEN_PROXY_SECRET=${SCREEN_PROXY_SECRET}
 EOF
-  # Only a key kept from an older install; new installs never write one.
-  [[ -n "${OPENROUTER_API_KEY:-}" ]] && printf '\nOPENROUTER_API_KEY=%s\n' "$OPENROUTER_API_KEY" >>"$ENV_FILE"
+  # Everything else the old file had stays as it was: settings added by hand, by a restore or by
+  # --teams-calling, and a model key an older install wrote (new installs never write one).
+  [[ -z "$previous" ]] || keep_other_settings "$previous"
+  configure_teams_calling
+  ENV_FILE="$target"
   umask 022
-  chmod 600 "$ENV_FILE"
-  ok "${ENV_FILE} (root only)"
+  chmod 600 "$tmp"
+  if [[ "$DRY_RUN" == true && -n "$previous" ]]; then
+    # A dry run on an installed server changes nothing; compose is checked against the new file.
+    DRY_ENV_FILE="$tmp"
+    trap 'rm -f "$DRY_ENV_FILE"' EXIT
+    # For the smoke tests: where to leave a copy of the settings a real rerun would write.
+    [[ -z "${AGENTZ_DRY_RUN_ENV:-}" ]] || install -m 0600 "$tmp" "$AGENTZ_DRY_RUN_ENV"
+    ok "settings checked; ${ENV_FILE} not changed (dry run)"
+  else
+    [[ -z "$previous" ]] || cp -p "$previous" "${ENV_FILE}.bak.$(date +%Y%m%d%H%M%S)"
+    mv -f "$tmp" "$ENV_FILE"
+    [[ -z "$previous" ]] || ok "kept the existing secrets and settings (a copy of the old file is saved next to .env)"
+    ok "${ENV_FILE} (root only)"
+  fi
+  rm -f "$previous"
 
   if [[ "$DRY_RUN" != true && -n "${AGENTZ_TIMEZONE:-}" ]] && command -v timedatectl >/dev/null 2>&1; then
     timedatectl set-timezone "$AGENTZ_TIMEZONE" 2>/dev/null && ok "timezone ${AGENTZ_TIMEZONE}" ||
       warn "unknown timezone '${AGENTZ_TIMEZONE}'; kept $(timedatectl show -p Timezone --value)"
   fi
+}
+
+# keep_other_settings FILE: appends FILE's lines whose key the installer doesn't write itself, in
+# their order, with the comments just above them. A quoted value over several lines comes along
+# whole, blank lines and lines starting with # included.
+# Whether TEXT closes QUOTE: the first such quote ends the value, whatever follows it (a # note).
+# Inside double quotes \" doesn't count. As restored-env.ts reads it for a restore.
+quote_closes() { # quote_closes TEXT QUOTE
+  local i
+  for ((i = 0; i < ${#1}; i++)); do
+    # shellcheck disable=SC1003 # a backslash, not an escaped quote
+    if [[ "$2" == '"' && "${1:i:1}" == '\' ]]; then
+      i=$((i + 1))
+    elif [[ "${1:i:1}" == "$2" ]]; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+keep_other_settings() {
+  local line key keep=false comments="" kept="" quote="" value
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    if [[ -n "$quote" ]]; then
+      [[ "$keep" == true ]] && kept+="${line}"$'\n'
+      ! quote_closes "$line" "$quote" || quote=""
+    elif [[ "$line" =~ ^[[:space:]]*(export[[:space:]]+)?([A-Za-z_][A-Za-z0-9_]*)[[:space:]]*=[[:space:]]*(.*)$ ]]; then
+      key="${BASH_REMATCH[2]}" value="${BASH_REMATCH[3]}"
+      if [[ " ${OWN_KEYS} " == *" ${key} "* ]]; then keep=false; else keep=true; fi
+      [[ "$keep" == true ]] && kept+="${comments}${line}"$'\n'
+      comments=""
+      # A value that opens a quote and doesn't close it on this line goes on below.
+      if [[ "$value" =~ ^([\"\']) ]]; then
+        quote="${BASH_REMATCH[1]}"
+        ! quote_closes "${value:1}" "$quote" || quote=""
+      fi
+    elif [[ "$line" =~ ^[[:space:]]*# ]]; then
+      # The installer's own header is written again; any other comment goes with the next setting.
+      [[ "$line" == "# Written by the AgentZ installer"* || "$line" == "# Keep a copy of ENCRYPTION_KEY"* || "$line" == "# Kept from the previous settings." ]] || comments+="${line}"$'\n'
+    elif [[ -z "${line//[[:space:]]/}" ]]; then
+      comments=""
+    elif [[ "$keep" == true ]]; then
+      kept+="${line}"$'\n'
+    fi
+  done <"$1"
+  [[ -n "$kept" ]] || return 0
+  printf '\n# Kept from the previous settings.\n%s' "$kept" >>"$ENV_FILE"
 }
 
 download_apps() {
@@ -502,15 +675,30 @@ download_apps() {
   done
 }
 
+# pull_images TAG: downloads TAG's images under the profiles in .env, before .env names TAG, so a
+# failed download changes nothing. A teams-calling image that won't download pauses Teams calls only.
+IMAGES_PULLED=false
+pull_images() {
+  [[ "$DRY_RUN" == true ]] && return 0
+  apply_teams_hold
+  pull_teams_image "$1"
+  AGENTZ_IMAGE_TAG="$1" AGENTZ_COMPUTER_IMAGE_TAG="$1" compose pull --quiet || return 1
+  IMAGES_PULLED=true
+}
+
 start_stack() {
-  step "Downloading AgentZ $(display_version "$RELEASE_TAG") (the first download is several GB and takes a few minutes)"
+  [[ "$IMAGES_PULLED" == true ]] ||
+    step "Downloading AgentZ $(display_version "$RELEASE_TAG") (the first download is several GB and takes a few minutes)"
   if [[ "$DRY_RUN" == true ]]; then
     compose config --quiet && ok "compose configuration is valid (dry run, nothing started)"
     return 0
   fi
-  compose pull --quiet
+  [[ "$IMAGES_PULLED" == true ]] || pull_images "$RELEASE_TAG" || fail "could not download the AgentZ $(display_version "$RELEASE_TAG") images. Check the server's internet connection and run the installer again."
+  # After the update's backup (an update saves it already), as the old container is replaced next.
+  record_teams_hold
   step "Starting AgentZ $(display_version "$RELEASE_TAG")"
   compose up -d --no-build --remove-orphans
+  finish_teams_calling
   info "Waiting for AgentZ to report healthy..."
 
   for _ in $(seq 1 90); do
@@ -548,14 +736,35 @@ bootstrap_admin() {
   fi
 }
 
+# Asks for the password full backups are locked with, once. host-backup.sh reads it at its own prompt,
+# so it is never in a variable, an argument or a file here.
+set_backup_password() {
+  local set
+  set="$(compose exec -T postgres psql -U agentz -d agentz -tAc \
+    'SELECT count(*) FROM platform_backup_settings WHERE "passwordSetAt" IS NOT NULL' 2>/dev/null | tr -d '[:space:]' || true)"
+  if [[ "$set" == 1 ]]; then
+    ok "full backups already have a password (Settings > Backups)"
+    return 0
+  fi
+  if [[ -n "$TTY" ]] && confirm "Set a backup password now, to back up everything daily? (You can do it later in Settings > Backups)" y; then
+    if bash "${COMPOSE_DIR}/host-backup.sh" set-password --daily <"$TTY"; then return 0; fi
+  fi
+  warn "Full backups are off until you set a password in Settings > Backups."
+}
+
 schedule_jobs() {
   step "Scheduling backups${AGENTZ_AUTO_UPDATE:+ and updates}"
   mkdir -p /srv/backups
-  cat >/etc/cron.d/agentz-backup <<EOF
-# Daily AgentZ database backup at 02:30, keeping 14 days.
+  if [[ "$MODE" != restore ]]; then set_backup_password; fi
+  # Only the database, so there is something from the first night. The first full daily backup that
+  # works replaces it for good; see infra/compose/host-backup.sh.
+  if [[ ! -f "${INSTALL_DIR}/backup/work/full-backups" ]]; then
+    cat >/etc/cron.d/agentz-backup <<EOF
+# Daily AgentZ database backup at 02:30, keeping 14 days, until full backups replace it.
 30 2 * * * root cd ${INSTALL_DIR} && docker compose -p ${PROJECT} --env-file .env -f infra/compose/docker-compose.prod.yml -f infra/compose/docker-compose.prod.docker.yml -f infra/compose/docker-compose.release.yml exec -T postgres pg_dump -U agentz -Fc agentz > /srv/backups/agentz-\$(date +\\%Y\\%m\\%d).dump 2>>/var/log/agentz-backup.log && find /srv/backups -name 'agentz-*.dump' -mtime +14 -delete
 EOF
-  ok "daily database backup to /srv/backups at 02:30 (14 days kept)"
+    ok "daily database-only backup to /srv/backups at 02:30, until the first full daily backup works"
+  fi
   if [[ "${AGENTZ_AUTO_UPDATE:-no}" == yes ]]; then
     cat >/etc/cron.d/agentz-update <<EOF
 # Nightly AgentZ update at 03:30 (rerun the installer to turn it off).
@@ -612,10 +821,11 @@ write_summary() {
   Android app:      ${AGENTZ_URL}/downloads/agentz.apk
   Windows app:      ${AGENTZ_URL}/downloads/AgentZ-Setup.exe
   Settings file:    ${ENV_FILE} (back up ENCRYPTION_KEY)
-  Backups:          /srv/backups (daily)
+  Backups:          /srv/backups (Settings > Backups)
+  Teams calls:      $(teams_summary)
   Update:           sudo bash ${INSTALL_DIR}/install.sh --update"
   umask 077
-  printf '%s\n' "$lines" >"$SUMMARY_FILE"
+  [[ "$DRY_RUN" == true && -f "$SUMMARY_FILE" ]] || printf '%s\n' "$lines" >"$SUMMARY_FILE"
   umask 022
   printf '\n%s==========================================%s\n' "$GREEN" "$RESET"
   printf '%s  AgentZ is ready%s\n' "$BOLD" "$RESET"
@@ -638,22 +848,62 @@ update_server() {
   [[ -n "$AGENTZ_INSTALL_KEY" ]] || fail "no saved install key; run the installer again to enter one."
   registry_login
   fetch_bundle
+  load_teams_calling
   # Before the early exit, so a server picks the host updater up on its next update run.
   install_host_updater
-  [[ "$STAY_ON_CURRENT" == true ]] && exit 0
-  if [[ "$RELEASE_TAG" == "$previous" && "${AGENTZ_FORCE:-}" != 1 ]]; then
-    ok "already on the latest release ($(display_version "$RELEASE_TAG"))"
+  if [[ "$STAY_ON_CURRENT" == true ]] || [[ "$RELEASE_TAG" == "$previous" && "${AGENTZ_FORCE:-}" != 1 ]]; then
+    [[ "$STAY_ON_CURRENT" == true ]] || ok "already on the latest release ($(display_version "$RELEASE_TAG"))"
+    # Nothing newer to install, as on a candidate: --teams-calling still turns the service on or off.
+    [[ -n "${AGENTZ_TEAMS_CALLING:-}" ]] && switch_teams_calling
     exit 0
   fi
+  plan_teams_calling "$RELEASE_TAG"
+  local copy
+  copy="$(mktemp)"
+  cp -p "$ENV_FILE" "$copy"
+  configure_teams_calling
+  step "Downloading AgentZ $(display_version "$RELEASE_TAG")"
+  if ! pull_images "$RELEASE_TAG"; then
+    cp -p "$copy" "$ENV_FILE"
+    rm -f "$copy"
+    fail "could not download the AgentZ $(display_version "$RELEASE_TAG") images. Nothing was changed: the server still runs $(display_version "${previous:-unknown}"). Check the server's internet connection and try again."
+  fi
+  rm -f "$copy"
   step "Backing up the database"
   mkdir -p /srv/backups
   compose exec -T postgres pg_dump -U agentz -Fc agentz >"/srv/backups/agentz-pre-${RELEASE_TAG}.dump"
   ok "database backed up to /srv/backups/agentz-pre-${RELEASE_TAG}.dump"
+  # Before .env names the new release, so the two never disagree.
+  record_teams_hold
   sed -i -E "s/^AGENTZ_IMAGE_TAG=.*/AGENTZ_IMAGE_TAG=${RELEASE_TAG}/; s/^AGENTZ_COMPUTER_IMAGE_TAG=.*/AGENTZ_COMPUTER_IMAGE_TAG=${RELEASE_TAG}/; s/^GIT_SHA=.*/GIT_SHA=${RELEASE_COMMIT}/" "$ENV_FILE"
+  # Servers installed before 26.1231.1 have their extra sign-in addresses under a name nothing reads.
+  if [[ -z "$(env_value AGENTZ_EXTRA_AUTH_ORIGINS)" && -n "$(env_value EXTRA_AUTH_ORIGINS)" ]]; then
+    set_env_value AGENTZ_EXTRA_AUTH_ORIGINS "$(env_value EXTRA_AUTH_ORIGINS)"
+    set_env_value EXTRA_AUTH_ORIGINS ""
+    ok "extra sign-in addresses moved to AGENTZ_EXTRA_AUTH_ORIGINS, where AgentZ reads them"
+  fi
   download_apps
   start_stack
   docker image prune -f >/dev/null 2>&1 || true
   ok "updated from $(display_version "${previous:-unknown}") to $(display_version "$RELEASE_TAG")"
+}
+
+# Restores RESTORE_FILE with host-backup.sh, which checks the file and the server before it changes
+# anything, and asks for the backup password at its own prompt.
+restore_backup() {
+  local options=()
+  step "Restoring the backup"
+  if [[ "$DRY_RUN" == true ]]; then
+    ok "skipped (dry run)"
+    return 0
+  fi
+  [[ "$ASSUME_YES" == true ]] && options+=(--yes)
+  [[ -n "${AGENTZ_RESTORE_SOURCE:-}" ]] && options+=(--source "$AGENTZ_RESTORE_SOURCE")
+  trap - ERR
+  if [[ -n "$TTY" ]]; then
+    exec bash "${COMPOSE_DIR}/host-backup.sh" restore "$RESTORE_FILE" "${options[@]}" <"$TTY"
+  fi
+  exec bash "${COMPOSE_DIR}/host-backup.sh" restore "$RESTORE_FILE" "${options[@]}" <&3
 }
 
 main() {
@@ -662,18 +912,40 @@ main() {
     update_server
     return
   fi
+  if [[ "$TEAMS_SWITCH" == true && "$MODE" == install && -f "$ENV_FILE" ]]; then
+    load_teams_calling
+    switch_teams_calling
+    return
+  fi
+  if [[ "$MODE" == restore ]]; then
+    # Kept for the backup password, so nothing that runs first can read it.
+    exec 3<&0 </dev/null
+    if [[ -f "$ENV_FILE" && -f "${COMPOSE_DIR}/host-backup.sh" && -n "$(compose ps --status running -q api 2>/dev/null || true)" ]]; then
+      restore_backup
+      return
+    fi
+  fi
   preflight
   if [[ "$DRY_RUN" != true ]]; then install_dependencies; fi
   gather_answers
+  # Before anything is downloaded or written: a server whose keys are missing stops here.
+  read_secrets
   registry_login
   fetch_bundle
+  load_teams_calling
+  plan_teams_calling "$RELEASE_TAG"
   write_env
   install_host_updater
   download_apps
   start_stack
-  bootstrap_admin
+  if [[ "$MODE" != restore ]]; then bootstrap_admin; fi
   if [[ "$DRY_RUN" != true ]]; then schedule_jobs; fi
-  write_summary
+  if [[ "$MODE" == restore ]]; then
+    restore_backup
+  else
+    write_summary
+  fi
 }
 
-main
+# On one line, so bash has read the exit before an update writes a new version over this file.
+main; exit

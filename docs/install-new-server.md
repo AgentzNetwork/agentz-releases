@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1229.1 (server, Windows and Android).
+Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1231.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -33,7 +33,7 @@ The short version, for a new server. Each step is explained in the sections belo
    curl -fsSL https://raw.githubusercontent.com/AgentzNetwork/agentz-releases/main/install.sh | sudo bash
    ```
 
-3. Answer its questions: **Web address**, **Other organization web addresses** (optional), **Super Admin email**, **Install key**, **Timezone** and nightly updates.
+3. Answer its questions: **Web address**, **Other organization web addresses** (optional), **Super Admin email**, **Install key**, **Timezone**, nightly updates and, from 26.1231.1, Teams calls by agent name and a backup password.
 4. When it finishes, open your web address and sign in with the Super Admin email and the temporary password from the summary (see [Sign in as the first Super Admin](#sign-in-as-the-first-super-admin)).
 5. Create the first organization and connect its models (see [First steps](#first-steps)), then turn on Microsoft or Google sign-in for it.
 6. Set up the apps (see [Apps for Windows and Android](#apps-for-windows-and-android)):
@@ -57,15 +57,38 @@ The short version, for a new server. Each step is explained in the sections belo
    3. **Super Admin email**. This account can manage the whole server.
    4. **Install key** (hidden while you type). It is checked against the AgentZ image registry before the install continues.
    5. **Timezone**, for example `Europe/Dublin`.
-   6. **Install new releases automatically every night** (at 03:30 server time). You can also update by hand or from Settings at any time.
+   6. **Install new releases automatically every night** (at 03:30 server time). You can also update by hand or from Settings at any time. To change it later, see [Turn nightly updates off or on](#turn-nightly-updates-off-or-on).
+   7. From 26.1231.1, **Answer Microsoft Teams calls by agent name?** The installer explains: "Agents can answer Microsoft Teams calls made to them by name. It runs one more service, which uses up to 4 GB memory during calls." Yes is the default on a new server. See [Teams calls by agent name](#teams-calls-by-agent-name).
 6. The installer writes the server settings to `/srv/agentz/.env` (readable by root only), downloads the latest AgentZ release, starts it with HTTPS, and waits up to 7 minutes for it to be ready.
 7. It copies the Android and Windows apps to your server, so people can download them from your web address.
-8. It creates the Super Admin account with a temporary password, without an organization, and schedules a daily database backup at 02:30 to `/srv/backups` (14 days are kept).
+8. It creates the Super Admin account with a temporary password, without an organization. From 26.1231.1, it then asks "Set a backup password now, to back up everything daily?". With a password, the whole server is backed up every day to `/srv/backups/agentz` (see [Back up and restore the platform](super-admin-guide.md#back-up-and-restore-the-platform)). Until the first of those works, the database alone is backed up at 02:30 to `/srv/backups` (14 days are kept).
 9. It prints a summary with the web address, the Super Admin email and the temporary password. The summary is also saved to `/root/agentz-install-summary.txt` (root only).
 
 The installer doesn't ask for a model key. Each organization connects its own models in **Settings → Organization → Services** (see [First steps](#first-steps)); until it does, its agents have no models. A server installed before 26.1217.3 keeps the `OPENROUTER_API_KEY` already in `/srv/agentz/.env` when you update or run the installer again.
 
 Sign-ups are closed by default: people join through invitations or through their organization's Microsoft or Google sign-in.
+
+## Teams calls by agent name
+
+From 26.1231.1, agents can answer Microsoft Teams calls made to them by name, on their own Microsoft 365 accounts. This runs one more service on the server. A new install asks "Answer Microsoft Teams calls by agent name?".
+
+Memory: the service uses up to 4 GB while calls are in progress, on top of the 4 GB AgentZ needs. An agent in a call uses a little more as the call goes on. Each call uses about 70 MB more in its first 40 minutes, then about 10 to 13 MB more an hour until it ends. We measured this with a stand-in for Microsoft's calling software, so check the figure during your first long real call: **Settings → Organization → Microsoft 365**, under **Teams calls to an agent's own account**, shows "Service running, … calls in use, … MB of memory". If the server has less memory, the installer warns you, for example "Teams calls can use up to 4 GB on top of the 4 GB AgentZ needs, so calls may fail or AgentZ may slow down while they run.", but carries on.
+
+To turn it on or off later, on the version the server already runs:
+
+```bash
+sudo bash /srv/agentz/install.sh --teams-calling on
+sudo bash /srv/agentz/install.sh --teams-calling off
+```
+
+- `on` first checks that the server's install key can download the Teams calling service for that version. If it can't, nothing is changed and it says why. Then it starts the service and says whether it's answering.
+- Running `on` again is safe. It starts the service again if it has stopped.
+- `off` stops the service.
+- Updates, from the terminal or from **Settings → Updates**, keep your choice and update the service with the rest.
+- If an update can't download the Teams calling service, everything else still updates and Teams calls pause: "Teams calls by agent name are paused: … Everything else continues." The next update that can download it turns Teams calls back on. To try again sooner, run `sudo bash /srv/agentz/install.sh --teams-calling on`.
+- **Settings → Organization → Microsoft 365** shows whether the service is running, and the command to run when it isn't.
+
+Then set up the calls themselves in AgentZ: see [Teams calls by name](org-admin-guide.md#teams-calls-by-name) in the Org admin guide.
 
 ## Sign in as the first Super Admin
 
@@ -176,6 +199,32 @@ Servers installed before this feature need one more `sudo bash /srv/agentz/insta
 
 It backs up the database to `/srv/backups/agentz-pre-<release>.dump` first, then installs the latest version. It refuses to start if the new release's images are not published yet, so the running server is never left half-updated. If you turned on nightly updates, the same command runs at 03:30.
 
+#### Turn nightly updates off or on
+
+Nightly updates are one file on the server, `/etc/cron.d/agentz-update`. `install.sh --update` never changes it, and it ignores `AGENTZ_AUTO_UPDATE`, so `AGENTZ_AUTO_UPDATE=no ... install.sh --update` leaves nightly updates on.
+
+- **Turn them off:**
+
+  ```bash
+  sudo rm -f /etc/cron.d/agentz-update
+  ```
+
+- **Turn them on:**
+
+  ```bash
+  echo '30 3 * * * root bash /srv/agentz/install.sh --update >>/var/log/agentz-update.log 2>&1' | sudo tee /etc/cron.d/agentz-update
+  ```
+
+Running the full installer again (without `--update`) also asks "Install new AgentZ releases automatically every night at 03:30?", or reads `AGENTZ_AUTO_UPDATE` with `--yes`, and writes or removes the file. It also installs the latest version unless you set `AGENTZ_VERSION`, so don't use it to change this setting after going back to an older version.
+
+### Go back to an older version
+
+Going back to an older version needs the database backup taken before the update, for example `/srv/backups/agentz-pre-<release>.dump`.
+
+First turn nightly updates off with `sudo rm -f /etc/cron.d/agentz-update` (see [Turn nightly updates off or on](#turn-nightly-updates-off-or-on)). Otherwise the server installs the latest version again at 03:30. Then restore that backup, then install the older release with `AGENTZ_VERSION` (see [After restoring a database backup by hand](#after-restoring-a-database-backup-by-hand)). Going back without that backup isn't supported.
+
+From 26.1231.1, this matters for tickets: older versions run every ticket with the access of the agent's owner, even when another member gave it the ticket. Going back to 26.1229.1 or earlier without restoring the backup taken before the update would do that.
+
 ## Install a release candidate
 
 A release candidate, for example `v26.1218.2-rc1`, is a server-only build for testing the next release on chosen servers. It is never the latest release, has no Android or Windows app builds, and is installed only when you name it.
@@ -201,9 +250,9 @@ Good to know:
 - The installer backs up the database first, to `/srv/backups/agentz-pre-v26.1218.2-rc1.dump`, and **Settings → Updates** shows the version as `26.1218.02-rc1`, labelled **Release candidate**.
 - Nightly updates don't move the server off the candidate. Once the official release is out, for example `v26.1218.2`, the next update installs it.
 - The app downloads the server serves stay on the release installed before the candidate.
-- To go back, restore the backup taken before the candidate, then install the previous release with `AGENTZ_VERSION`.
+- To go back, turn nightly updates off first (`sudo rm -f /etc/cron.d/agentz-update`), restore the backup taken before the candidate, then install the previous release with `AGENTZ_VERSION`.
 
-### After restoring a backup
+### After restoring a database backup by hand
 
 From 26.1229.1, after you restore a database backup with `pg_restore`, run `ANALYZE` as the database owner:
 
@@ -213,11 +262,49 @@ cd /srv/agentz && sudo docker compose -p agentz-prod exec -T postgres sh -c 'psq
 
 The backup doesn't carry the database's statistics. Without them some pages, such as Usage, can be slow until the database catches up by itself.
 
+## Clean install
+
+From 26.1231.1. Every step, start to finish, for a new Ubuntu 24.04 server at `platform.agentz.network`. Use your own web address in its place.
+
+1. Get a server: Ubuntu 24.04, Intel or AMD (`x86_64`), at least 2 CPU, 4 GB memory (8 GB recommended) and 20 GB free disk. Note its public IP address.
+2. At your DNS provider, add an **A record** for `platform` in `agentz.network` pointing to that IP address. Check it from your computer with `nslookup platform.agentz.network`: it should show the server's IP.
+3. In your server provider's firewall, open ports 80 and 443 to the internet. HTTPS certificates are issued through them automatically. Make sure nothing else on the server uses them.
+4. Sign in to the server as root (or a user with sudo), and check `uname -m` shows `x86_64`.
+5. Run the installer. It installs the latest version:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/AgentzNetwork/agentz-releases/main/install.sh | sudo bash
+   ```
+
+6. Answer its questions:
+   1. **Web address**: `https://platform.agentz.network`. If DNS doesn't point to the server yet, it checks again every 20 seconds.
+   2. **Other organization web addresses**: leave empty unless an organization signs in at its own address.
+   3. **Super Admin email**: the first Super Admin's address.
+   4. **Install key**, hidden while you type.
+   5. **Timezone**, for example `Europe/Dublin`.
+   6. "Install new AgentZ releases automatically every night at 03:30?": yes is recommended. You can also update from **Settings → Updates**.
+   7. "Answer Microsoft Teams calls by agent name?": answer yes if agents should take Teams calls on their own Microsoft 365 accounts, and the server has the memory for it (see [Teams calls by agent name](#teams-calls-by-agent-name)). You can change this later.
+
+   8. "Set a backup password now, to back up everything daily?": answer yes and enter a backup password of 12 characters or more, twice. Store it somewhere safe: nobody can recover it. You can also set it later in **Settings → Backups**.
+7. Wait for the summary. It shows the web address, the Super Admin email and a temporary password, and is saved to `/root/agentz-install-summary.txt`.
+8. Open `https://platform.agentz.network` and sign in with the Super Admin email and the temporary password. Create the first organization, then set your own password under **Settings → General → Security → Change password** (see [Sign in as the first Super Admin](#sign-in-as-the-first-super-admin)).
+9. Take the first backup: open **Settings → Backups**, set the password if you didn't at install, choose **Back up now**, turn on **Daily backup**, and set up **Copy to other storage** or download the backup. Write down the **Server ID**.
+
+## Restore a backup onto a new server
+
+From 26.1231.1, copy the backup file to a new, unused server and run the installer with it. It installs the latest version, asks for the backup password, shows where the backup came from, and restores it. AgentZ then stays paused until you switch it on.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AgentzNetwork/agentz-releases/main/install.sh | sudo bash -s -- --restore /root/agentz-backup-20270101T020000Z-example.agentzbackup
+```
+
+See [Restore onto a new server](super-admin-guide.md#restore-onto-a-new-server) for every step.
+
 ## Run it again
 
 Running the installer again is safe. It keeps the database, the encryption key and every password (a copy of the old settings is saved as `/srv/agentz/.env.bak.<time>`), and lets you change your answers, for example to add another organization web address.
 
-Back up `ENCRYPTION_KEY` from `/srv/agentz/.env` somewhere safe. Stored credentials cannot be read without it.
+From 26.1231.1, full backups hold every key the server needs, locked with the backup password (see [Back up and restore the platform](super-admin-guide.md#back-up-and-restore-the-platform)). Without them, keep a copy of `ENCRYPTION_KEY` from `/srv/agentz/.env` somewhere safe: stored credentials cannot be read without it.
 
 ## Unattended install
 
@@ -231,8 +318,11 @@ sudo AGENTZ_URL=https://ai.yourcompany.com \
   AGENTZ_EXTRA_URLS=https://ai.brand2.com \
   AGENTZ_TIMEZONE=Europe/Dublin \
   AGENTZ_AUTO_UPDATE=yes \
+  AGENTZ_TEAMS_CALLING=yes \
   bash install.sh --yes
 ```
+
+From 26.1231.1, `AGENTZ_TEAMS_CALLING=yes` turns on Teams calls by agent name. Without it, an unattended install leaves them off, and an unattended rerun leaves them as they are. `AGENTZ_AUTO_UPDATE=yes` or `no` turns nightly updates on or off; without it, a rerun leaves them as they are. It's read only by the full installer, never by `--update`.
 
 Other options:
 
@@ -247,7 +337,7 @@ The server images are private. Each server downloads them with its own install k
 One-time setup:
 
 1. Create a GitHub account for installs, for example `agentz-installer`, with its own email address. Turn on two-factor authentication.
-2. Open each package's settings: [app](https://github.com/users/AgentzNetwork/packages/container/agentz%2Fapp/settings), [computer](https://github.com/users/AgentzNetwork/packages/container/agentz%2Fcomputer/settings). Under **Manage access**, choose **Invite**, add `agentz-installer` with the **Read** role, and accept the invitation as `agentz-installer`.
+2. Open each package's settings: [app](https://github.com/users/AgentzNetwork/packages/container/agentz%2Fapp/settings), [computer](https://github.com/users/AgentzNetwork/packages/container/agentz%2Fcomputer/settings) and, from 26.1231.1, [teams-calling](https://github.com/users/AgentzNetwork/packages/container/agentz%2Fteams-calling/settings). Under **Manage access**, choose **Invite**, add `agentz-installer` with the **Read** role, and accept the invitation as `agentz-installer`.
 
 For each customer server:
 
@@ -263,7 +353,7 @@ If the account name is not `agentz-installer`, set `AGENTZ_INSTALL_USER` when ru
 
 - **Port 80 or 443 is in use**: another web server is running. Stop it (for example `systemctl disable --now apache2`) and run the installer again.
 - **The DNS check keeps waiting**: the A record does not point to this server's public IP yet. Fix the record and wait; the installer checks again every 20 seconds.
-- **The install key was refused**: check it was copied in full, is a classic token with `read:packages`, has not expired, and that the account has Read access on both packages.
+- **The install key was refused**: check it was copied in full, is a classic token with `read:packages`, has not expired, and that the account has Read access on each package (app, computer and, from 26.1231.1, teams-calling).
 - **HTTPS does not work**: check the DNS A record points to this server and ports 80 and 443 are open in your provider's firewall. Certificates are issued as soon as both are right.
 - **Settings → Updates shows a command instead of Update now**: the server was installed before in-app updates existed. Run `sudo bash /srv/agentz/install.sh --update` once.
 - **An update failed**: the page names the backup it took. Check the logs (below), then try again from Settings or run the update command on the server.

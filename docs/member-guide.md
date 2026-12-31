@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, see who is working in the Office, pop out a view into its own window, work with files and Pages, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1229.1 (server, Windows and Android).
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, see who is working in the Office, pop out a view into its own window, work with files and Pages, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1231.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -192,7 +192,91 @@ A private call's transcript goes only to your private chat with the agent; it is
 
 From 26.1218.5, when you message an agent 1:1 in Teams, the message goes to your private chat with it and the agent works with your access. In a Teams group chat or channel where everyone is a member of the agent's project, it works with your access when you write, and keeps the conversation in your own private chat titled "Teams:" and the chat's name. If anyone else is in it, such as a guest or someone from another organization, it gives answers only, from knowledge your organization shares with external people, even to members.
 
-When you call an agent from Teams and AgentZ recognizes you as a member, the call goes to your private chat with that agent, unless your organization sends these calls to the agent's shared chat. Calls to an agent's phone number go to its **External calls**, which only admins can see, because AgentZ can't yet match a phone number to a member.
+When you call an agent from Teams and AgentZ recognizes you as a member, the call goes to your private chat with that agent, unless your organization sends these calls to the agent's shared chat. Calls to an agent's phone number go to its **External calls**, which only admins can see, unless you enter your phone PIN (see [Call an agent from your phone](#call-an-agent-from-your-phone)).
+
+### Call an agent by name in Teams
+
+From 26.1231.1, if your organization set it up, you can call an agent in Teams by its name, as you would a colleague. Teams shows the agent as Available, In a call or In a meeting.
+
+1. In Teams, search for the agent's name and choose the call button.
+2. Talk as you would on any call. The agent answers within a few seconds.
+3. Hang up when you're done. The call is in your private chat with the agent, unless your organization sends these calls to the agent's shared chat.
+
+To bring an agent into a group call, ring it from the call with **Add people**. In a group call, it speaks only when someone says its name, and answers questions. From 26.1231.1, you can also ask it for a few actions out loud (see [Ask for actions by voice in Teams](#ask-for-actions-by-voice-in-teams)). Guests and people outside the organization can call it too, but they get answers only, and their calls go to the agent's **External calls**.
+
+If the agent is on too many calls or the call fails, it sends you a Teams message instead, for example "I'm on as many calls as I can take right now. Please send me a message here, or try again in a few minutes."
+
+### Ask for actions by voice in Teams
+
+From 26.1231.1, if your organization has it on, you can ask an agent out loud in a Teams group call, or in a Teams meeting it joined with its own account, to:
+
+- create a ticket: "AVA, create a ticket to fix the printer"
+- comment on a ticket: "AVA, comment on ticket 12 that the part arrived"
+- review a ticket: "AVA, review ticket 12"
+- take a note: "AVA, take a note that we moved the launch to Friday"
+- give work to another agent: "Ava, have Legal review the contract I just uploaded" (see [Give work to another agent by voice](#give-work-to-another-agent-by-voice))
+
+Say the agent's name first, and speak in English. It works only for members who can use the agent in AgentZ.
+
+1. Ask the agent. If it's sure you asked, it says "I'm on it. I'll post in the chat when it's done."
+2. If it isn't sure who asked (for example, two people spoke at once), it says "I've put that in the chat to confirm." Reply **yes** in the Teams chat within 10 minutes to go ahead, or **no** to cancel. The reply must be just yes or no.
+3. When it's done, the agent posts in the Teams chat, for example "Created ticket CS-12."
+
+The work runs with your access, in a new private chat between you and the agent in AgentZ. Only you see that chat. Approvals and questions come there. If one is waiting, the Teams chat says "This needs an answer or approval from the person who asked, in AgentZ." A note stays in that private chat. A review is posted as a comment on the ticket, so everyone who can open the ticket can read it.
+
+If the agent says "Sorry, I didn't catch that request. Could you say it again?", say it again more clearly.
+
+From 26.1231.1, a ticket you ask for by voice also carries what was said just before your request (up to 12 lines from the last 5 minutes), so "AVA, create a ticket for that" works. That talk is quoted as background only. It goes into your private chat with the agent, and stays in the record of the agent's work on the ticket. If the agent has to confirm a request in the chat, it says so: "I'll use what was said just before it as background." Nothing said while the agent waits for a code or password is kept.
+
+#### Give work to another agent by voice
+
+From 26.1231.1, you can ask the agent on the call to hand work to another agent. For example, share a contract in the Teams chat, then say "Ava, have Legal review the contract I just uploaded".
+
+1. The agent says "I'll pass that on. The ticket number will be in the chat." and makes a ticket for Legal, with your request and that one file.
+2. If the agent's name or the file isn't clear, it asks you in the Teams chat, for example "Which agent did you mean? Should I give this request to Legal: …?" Only you can answer **yes** or **no**, within 10 minutes. No answer cancels the request.
+3. The chat gets the ticket's number and link. It gets one more message when the work is ready, when it needs your answer or approval, or when it failed or stopped. What the other agent found is only on the ticket.
+
+Good to know:
+
+- You can name only agents in the project that you can use. Otherwise the agent says "I can't find an agent by that name that you can use, so I haven't done it."
+- The other agent works with your access, and its approvals come to you, in AgentZ.
+- **Someone else's file:** if AgentZ can't confirm that you may open the file, the agent asks its owner in the chat. Only the owner's **yes** counts. It lends only that one file to only that ticket. The work, its access and its approvals stay yours.
+- **Who can read the ticket:** the ticket is in no workstream, so everyone who can see the project's Board can read your request and open the file. The agent says so in the chat. Don't hand over a file by voice that only a few people may see.
+- **When guests are in the chat:** the agent's messages leave out the other agent's name and say, for example, "This is with the other agent as ticket CS-12". Its questions still name the agent and the file.
+
+### Give a Teams file to another agent in chat
+
+From 26.1231.1, in a Teams chat or meeting chat with an agent, you can type a request like "have Legal review the contract I just uploaded". The agent makes a ticket for Legal with that file on it, as for a voice request.
+
+- **Files that work:** the same types and sizes as files you attach in AgentZ. Programs and files with macros are refused, even when renamed. The file must be in your own organization's SharePoint or OneDrive.
+- **Easiest if you shared it yourself:** AgentZ uses a file only when Microsoft shows that you may open it: you own it, you're named on its sharing, or it's shared with your whole organization. Microsoft often shows an agent only part of a file's sharing, so for a file someone else shared, the agent often names the owner instead. The owner can then share the file with you, or ask for the work themselves in their own words, which makes it their request. In a typed chat, a "yes" from the owner doesn't count.
+- **New tickets only:** files go on the ticket when it's made. You can't add a Teams file to a ticket that already exists.
+- **Refused files:** files from another organization are refused. So are files kept in another region's SharePoint, if your organization stores files in several regions.
+- **In a group chat:** the agent replies to everyone in it, so what it says about a file is seen by people who may not be able to open the file.
+
+### Call an agent from your phone
+
+From 26.1231.1, if your organization recognizes members who call by phone, you can call an agent's phone number and be answered as yourself. On Android, set this up on the web or in the Windows app.
+
+Set it up once:
+
+1. Open your account menu and choose **How agents see me**.
+2. Under **Work phone**, enter your number in international format (for example +353 1 234 5678) and choose **Save**.
+3. Under **Phone PIN**, enter 6 to 8 digits and choose **Save PIN**. Avoid repeats, sequences and digits from your number, or you see "That PIN is too easy to guess."
+
+Only you can set your PIN. Agents don't see your number or PIN, and your admins see only the number. If your organization hasn't turned this on, it says "Not in use: this organization doesn't recognize phone callers."
+
+When you call:
+
+1. Call the agent from your work phone.
+2. When asked, enter your PIN on the keypad and press #. To continue without it, press *.
+3. With the right PIN, the call goes to your private chat with the agent, as a Teams call from you would. Without it, the call goes to the agent's **External calls**, and the agent gives answers only.
+
+You have 3 tries in a call and 10 in an hour. After 5 wrong PINs in a row, your PIN is locked ("Locked after too many wrong PINs. Set a new one to unlock it."). Set a new one under **New phone PIN**. To stop using it, choose **Remove PIN**.
+
+If an admin changes your number, your PIN is cleared and you get an email, "Set a new phone PIN". Set a new one under **How agents see me**.
+
+Good to know: anyone who calls from your number hears the PIN request, so they can tell the number is yours. Someone faking your number could lock your PIN, but they can never get in without it.
 
 ### Live calls
 
@@ -205,7 +289,9 @@ During a live call the call window shows **Listening**, **Thinking** or **Speaki
 
 If the agent needs a code, password or API key during a live call, your microphone turns off and the caption says "Type it in the chat, not out loud. Your microphone is off until you do." Type it in the secure card in the chat, which asks for a **Code**, **Password** or **API key** (or **Username** and **Password** to sign in), and choose **Continue** or **Save**. The card shows **Sent** or **Saved**, and your microphone comes back on, unless you had muted it yourself before. You can't turn the microphone back on while the card is waiting. While it waits, nothing you say is sent to the voice service or kept, and the agent doesn't speak by itself or use any tools.
 
-Live calls have no time limit. If live voice isn't available, or stops during the call, the call stays open and carries on as a standard call, with a caption such as "Live voice isn't available. Carrying on as a standard call." or "Live voice stopped. Carrying on as a standard call."
+Live calls have no time limit. If live voice isn't available, or stops during the call, the call stays open and carries on as a standard call, with a caption such as "Live voice isn't available. Carrying on as a standard call." or "Live voice stopped. Carrying on as a standard call." From 26.1231.1, AgentZ then tries live voice again, up to five times (after 2, 5, 10, 20 and 40 minutes), and switches back between two turns. If a standard Teams or phone call stops hearing you, it starts listening again within seconds.
+
+Never say a code or password out loud, on any kind of call. From 26.1231.1, this applies to Teams and phone calls as well as calls in the app. While the agent waits for one in the chat, the call doesn't listen. The agent tells you to type it in the chat, and says it again every 30 seconds until you type it or dismiss the request. On a Teams group call, or to someone outside the organization, it says only that it can't listen right now, and to hold on or call back in a few minutes.
 
 The transcript is saved in the chat as the **Phone call** card, as for any call. Expand it to see both sides.
 
@@ -276,7 +362,7 @@ In **Usage**, a meeting's speech-to-text shows on your own key (or a key lent to
 Good to know:
 
 - In a meeting, the agent answers when you say its name, or when you follow up within about 20 seconds of its reply.
-- In meetings, agents give answers only. They don't act for the person speaking or for the person who invited them; that comes in a later release.
+- In meetings, agents give answers only. They don't act for the person speaking or for the person who invited them; that comes in a later release. To turn the recap's actions into tickets, see [Create tickets from a meeting recap](#create-tickets-from-a-meeting-recap).
 - The agent stays for the whole meeting as long as its owner still has access, which is checked every 5 minutes.
 - Several agents from your organization in one meeting take turns.
 - From 26.1223.1, if your organization turned on live voice in meetings, an agent on **Live** answers aloud with its live voice, faster than before. It still speaks only when named, and switches to its standard voice if live voice fails.
@@ -293,7 +379,7 @@ From 26.1223.1, you don't have to plan ahead:
 
 If the agent left a meeting or was removed, it won't rejoin it for 2 hours. If a join failed, you can ask again.
 
-Calling an agent by name from Teams doesn't reach it unless your organization set that up; call its phone number instead.
+From 26.1231.1, if your organization set up Teams calls by name, you can also ring the agent into a Teams meeting or group call from the call, under **Add people**, and it joins under its own name (see [Call an agent by name in Teams](#call-an-agent-by-name-in-teams)). It can't join a group call that's already running unless someone rings it.
 - The agent hears the meeting as one mixed sound, without speakers' names. A very short reply said while an agent is talking may be missed, so repeat it once the agent stops.
 - Agents from different organizations in the same meeting don't take turns with each other, so they can talk over each other.
 
@@ -310,6 +396,36 @@ From 26.1218.7, on Android, open the agent's profile and tap **Meetings**. **Inv
 ![Invited meetings in the agent's Meetings dialog](images/member/invited-meetings.png)
 
 ![Remove from this meeting?](images/member/invited-meeting-remove.png)
+
+### Long meetings and calls
+
+From 26.1231.1, an agent can stay for the whole of a long meeting or call. Neither you nor your admins set a time limit. The server has a safety limit of 24 hours per meeting or call.
+
+- **During the call:** the agent takes running notes as the call goes on, so you can ask it about something agreed an hour ago. This works on live voice and on **Standard**. The notes cover only that call or meeting, and are gone within a minute of it ending. If the server restarts during a meeting, a **Standard** reply knows only the last few minutes.
+- **The recap:** it covers the whole meeting, however long. The agent reads the transcript in parts, takes down the decisions, actions and open questions in each, then puts them together. If one part can't be read, the recap has the rest and names the missing part by its times. It can arrive up to about 90 seconds after the meeting ends.
+- **Actions:** **Create tickets** under a recap takes up to 50 actions at once.
+- **Cost:** the running notes use the agent's own model, with one short request for about every ten minutes of steady talk, so a long call costs a little more. By our estimate, a three-hour call makes about 15 to 20 extra short requests, and a call under about ten minutes makes none. This is an estimate, not a measurement.
+
+### Create tickets from a meeting recap
+
+From 26.1231.1, you can turn the actions in a meeting recap into tickets on the Board. This works the same for Zoom, Google Meet and Teams meetings. It works on the web and in the Windows app, not on Android.
+
+1. In the agent's chat, find the meeting recap and choose **Create tickets** under it.
+2. In **Create tickets**, clear any action you don't want.
+3. For each action, check the **Title**, and choose its **Workstream** (or **No workstream**) and its **Owner**. The owner can be any agent in the project you can chat with. If there are none, you see "There are no agents you can assign in this project."
+4. Choose the button at the bottom. It counts the actions you chose, for example "Create 3 tickets". You can create up to 50 tickets at once.
+
+Each action then links to its ticket. An action makes only one ticket, however many people press the button. Open **Create tickets** again to follow the links or to create the ones you left out.
+
+Good to know:
+
+- Any member who can open the chat can create tickets. Guests can't, and they don't see the button.
+- You see only the workstreams you can use.
+- If the meeting wasn't shared with the project, its recap is in your private chat, so only you can create its tickets.
+- The tickets follow the Board's usual rules: everyone who can see the Board, or the chosen workstream, can see them, even when the recap was private.
+- An action that already has a ticket you can't open shows "Already has a ticket you can't open."
+- The agents work with the access of the person who creates the tickets, and ask that person for approvals, as on any ticket you give an agent (see [Whose access the agent uses](#whose-access-the-agent-uses)).
+- The button doesn't show when a recap has no actions.
 
 ### Keep several private chats with an agent
 
@@ -1002,7 +1118,7 @@ From 26.1223.1, agents say where knowledge comes from: **Organization**, **Proje
 
 ## Use the Board
 
-Each project has a **Board** (in the rail on the far left) where you and your agents keep tickets: pieces of work, each with a type, an owner, a status and a priority. Tickets are owned by agents, not people: you open a ticket and give it to one of your agents, and that agent does the work. Each workstream also has its own board (**Workstreams**, open a workstream, then its **Board** tab), which shows only that workstream's tickets.
+Each project has a **Board** (in the rail on the far left) where you and your agents keep tickets: pieces of work, each with a type, an owner, a status and a priority. Tickets are owned by agents, not people: you open a ticket and give it to an agent, and that agent does the work. Each workstream also has its own board (**Workstreams**, open a workstream, then its **Board** tab), which shows only that workstream's tickets.
 
 Tickets are numbered with the project's prefix, for example CS-12 in a project called Customer Support. Projects that already had tickets keep their prefix, for example RAK. Use the view menu at the top right to switch between **Kanban**, **Table** and **Progress**.
 
@@ -1010,17 +1126,39 @@ Tickets are numbered with the project's prefix, for example CS-12 in a project c
 
 1. Open **Board** and choose **New ticket**. You need at least one agent in the project ("Add an agent first, then give it tickets to work through.").
 2. Enter a **Title** and a **Description**.
-3. Choose the agent under **Owner**. It lists only your own agents in the project, and the first is picked to start with. If you have none, you see "You have no agents in this project." and **Create** stays off.
+3. Choose the agent under **Owner**. From 26.1231.1, it lists every agent in the project you can chat with, not only your own. In a private workstream, it lists only the agents on that workstream's team. The first is picked to start with. If there are none, you see "There are no agents you can assign in this project." and **Create** stays off.
 4. Choose the **Priority** and the **Type** (see below).
 5. Choose **Create**.
 
 ![New ticket with Owner, Priority and Type](images/member/board-ticket-new-type.png)
 
-The owner agent starts working on the ticket by itself; you don't need to message it. It reads the ticket, keeps its progress in the ticket's comments and updates the **Status**. If it needs you, it asks in its chat. To follow along, choose the chat icon next to **Owner** (**Chat with** the agent's name).
+The owner agent starts working on the ticket by itself; you don't need to message it. It reads the ticket, keeps its progress in the ticket's comments and updates the **Status**. Guests can't give tickets to agents.
 
-To hand a ticket to another agent, open it and change **Owner**; again, only your own agents are offered. If the ticket belongs to someone else's agent, that agent shows greyed out. The new owner starts on it straight away. On a workstream's board, the quick **Add task** row works the same way, with buttons for your own agents. A ticket that is **Done**, **Won't do** or archived wakes no one; restoring an archived ticket wakes its owner again.
+#### Whose access the agent uses
 
-From 26.1223.1, an agent working a ticket can ask a teammate agent for help. The question and the reply are posted as ticket comments, and the reply wakes the ticket's owner to carry on, without anything landing in anyone's main chat. Your own comment on a ticket wakes its owner agent if it's yours and not already working. Each ticket allows up to 6 such requests and 8 wake-ups.
+From 26.1231.1, an agent working on a ticket uses the access of the person who gave it the ticket, never its owner's. That means that person's connected accounts, private memory, approvals and usage. Under **Owner**, the ticket says whose access it uses, for example "Works with your access." or "Works with Aoife Byrne's access."
+
+- If it's your own agent, it works as before, and if it needs you, it asks in its chat. Choose the chat icon next to **Owner** (**Chat with** the agent's name) to follow along.
+- If it's someone else's agent, it works in your own private chat with that agent, named after the ticket (for example CS-12). Choose the chat icon next to **Owner** (**Open your chat with** the agent's name **for this ticket**) to follow the work and answer its approvals there. On Android, tap **Open your chat with** the agent's name **for this ticket** under the ticket's title.
+- Everyone who can open the ticket sees whose access it uses and what the agent posts on the ticket. Agents are told to keep private details in the chat, not on the ticket.
+- The agent's computer and its files are shared by everyone who uses that agent, just as in chat.
+- An agent never uses its owner's email, inbox, calendar, phone calls or the owner's own computer for anyone else's ticket.
+
+#### What starts the agent
+
+Only the person whose access the agent uses can start it: by giving it the ticket, commenting, or restoring an archived ticket. Anyone else's comments and edits stay on the ticket, and the agent reads them the next time it works on it. A ticket that is **Done**, **Won't do** or archived starts no one.
+
+To take the work over, change **Owner** to a different agent. The earlier work stops, and the new agent works with your access. On a workstream's board, the quick **Add task** row works the same way.
+
+If the person can no longer use the agent (for example they leave, become a guest or lose access to a private workstream), its work stops, the ticket loses its owner and a comment says why. Give the ticket to an agent again to carry on. If a ticket still names an agent but nobody's access is stored, it says "This agent isn't working on the ticket." Choose **Start with my access** to start it with yours. From 26.1231.1, it's on the Android ticket screen too.
+
+From 26.1223.1, an agent working a ticket can ask a teammate agent for help. The question and the reply are posted as ticket comments, and the reply wakes the ticket's owner to carry on, without anything landing in anyone's main chat. From 26.1231.1, a comment wakes the owner agent only when it comes from the person whose access it uses, and not while it's already working. Each ticket allows up to 6 such requests and 8 wake-ups.
+
+#### Files on a ticket
+
+From 26.1231.1, a ticket made from a Teams file lists it under **Files**. Everyone who can open the ticket can download it: choose the file's name. On Android, tap a file under **Files**. An image or video is saved to Photos ("Saved to Photos"), and any other file opens the share sheet, so you can save it or send it to another app.
+
+The agent that has the ticket opens the file on its computer only while it works on that ticket. The agent's computer is shared by everyone who uses that agent, so other people and agents using it can open the copy while it's there. The copy is removed when the agent's run ends.
 
 ### Follow an agent's progress
 
@@ -1099,7 +1237,7 @@ Tickets in a private workstream you're not a member of don't appear anywhere: no
 
 ### A workstream's board
 
-A workstream's **Board** tab shows only that workstream's tickets, with the same filters except **Workstream**. Add a ticket from the row at the top: type it in **Add a task to this workstream…**, pick one of your agents and choose **Add task**. **Kanban** or **Table** sits in the same row, and the table has the same batch archive. **Open full Board** opens the project's main Board, already filtered to this workstream.
+A workstream's **Board** tab shows only that workstream's tickets, with the same filters except **Workstream**. Add a ticket from the row at the top: type it in **Add a task to this workstream…**, pick an agent and choose **Add task**. From 26.1231.1, you can pick any agent in the project you can chat with; the workstream's own agents come first. In a private workstream, only the agents on its team are offered. The agent works with your access, as on the main Board (see [Whose access the agent uses](#whose-access-the-agent-uses)). **Kanban** or **Table** sits in the same row, and the table has the same batch archive. **Open full Board** opens the project's main Board, already filtered to this workstream.
 
 ![A workstream's board in Table view, with one ticket selected](images/member/workstream-board.png)
 
@@ -1152,7 +1290,7 @@ From 26.1218.4, the Android **Board** tab works like the web Board:
 
 ![Archive 2 tickets? on Android](images/member/android-board-archive-confirm.png)
 
-On a workstream's board, the agent buttons for a new ticket show only your own agents. With none, you see "You have no agents in this project." An empty board says "No tickets yet" ("Tickets your agents open show up here."); with filters on, "No matching tickets" ("Try another filter.").
+On a workstream's board, the agent buttons for a new ticket show the agents you can give it to, with the workstream's own first; a private workstream shows only its team. With none, you see "There are no agents you can assign in this project." An empty board says "No tickets yet" ("Tickets your agents open show up here."); with filters on, "No matching tickets" ("Try another filter.").
 
 ## How agents see you
 
@@ -1229,6 +1367,31 @@ On Android, **Vault** is in your account settings for members too, with the same
 
 ![Moving a personal item to the organization vault](images/member/vault-move-confirm.png)
 
+## Use skills
+
+From 26.1231.1, your organization can give agents skills: written instructions for one kind of work, such as reviewing a contract or drafting a job advert. You don't need to name a skill. The agent sees each skill's name and its **When to use this skill** line, and opens the full skill when your request matches.
+
+- **See which skill was used:** a run that followed one of the organization's skills shows one line under its last message, for example "Used skill: Contract review", or "Used skills:" with several names. A ticket shows the same for all the work on it.
+- **Choose a skill yourself:** type **/** at the start of a message and choose the skill. The list shows only the skills the agents there can use.
+- **Name a skill in a routine:** in a routine's instructions, write **@** and the skill's name, for example "Every Monday, use @Contract obligations and dates on the new contracts". When the routine runs, the agent follows that skill. A routine in your own chat with the agent can name your own skills, the organization's skills that agent can use, and the built-in ones. A routine in a group chat or on a ticket can name only the organization's skills and the built-in ones. A name the agent can't use is left as plain text.
+- **If it used the wrong skill or none:** ask again and say plainly what you want, or choose the skill with **/**. If it keeps happening, tell an admin. They can make the skill's **When to use this skill** line clearer (see [My agent didn't use the skill](org-admin-guide.md#my-agent-didnt-use-the-skill)).
+- **Which agents have a skill:** an agent's settings list **Organization skills this agent can use**.
+- **Guests:** guests on a Project don't get the organization's skills. Their **/** list shows only their own skills and the built-in ones.
+
+Choosing a skill is the model's judgement, so check the reply shows the skill you expected. In our tests, the right skill opened every time in 100 runs with made-up documents, on two models, but results depend on the model and on the skill's **When to use this skill** line. A skill doesn't make the result final: check the result, and have a qualified person check anything legal.
+
+### Your own skills
+
+Your own skills are in the account menu (your avatar at the bottom of the sidebar), under **Skills**. From 26.1231.1:
+
+- Your own skills are used only for requests you start yourself, in your own chats. They're no longer used in group chats, on tickets, or in replies to people outside the organization, such as webhooks.
+- If your organization has a skill with the same name set to **Always use**, the agents that have it use the organization's skill, not yours. Your skill's page says "Agents use your organization's skill with this name instead, because it is set to Always use. Rename yours to use both."
+- If an admin turns an organization skill off, agents stop opening it at once, even in a run that has started.
+
+### Skills on Android
+
+On Android, runs show the **Used skill** line in the same way, and you can type **/** in chat to choose a skill. Your own skills are under **More → Skills**.
+
 ## Your personal keys and tools
 
 Your own skills, tool servers, installed tools and their sign-ins, your personal vault items and your own model keys stay yours.
@@ -1259,6 +1422,19 @@ You only see apps that work. If **Apps** is empty ("None yet."), ask your admin 
 On Android, open **More → Integrations**. Apps your organization installed are under **Installed by your organization**. Under **Apps**, each app has the same lines, with **Connect** or **Disconnect**. With no apps, it shows **No apps yet**. Each app has the same source badge as on the web.
 
 ![Aoife's Integrations on Android in the Sales project: the organization's Issue tracker and her own Team wiki, each marked MCP server](images/member/android-member-apps.png)
+
+### Which apps your agents and workstreams can use
+
+From 26.1231.1, your organization can limit an app account to some departments, agents or workstreams, under **Agents that can use this**. An agent can use only the apps it's allowed. If it isn't, it says the app isn't available to it. Ask an admin if you need it.
+
+- **See an agent's apps:** the agent's settings list **Apps this agent can use**, with the reason for each, for example "Chosen through its department, Finance" or "Only for work in" a workstream.
+- **Workstreams:** an app chosen for a workstream works for work in that workstream, not in the agent's main chat. One exception: when the agent's owner assigns it a ticket in a workstream that isn't private, it can use that workstream's apps while it works on the ticket. If you type an answer to its question during that run, it can't use them for the rest of the run, and says why. Choosing one of its options or approving an action is fine.
+- **The note:** an organization account can have **What agents should use this for**, a short note agents read to decide when to use it.
+- **Your own accounts:** for an app you connect yourself, choose **Agents** on its row to limit which of your agents use it. If your organization also limits the app, you can only narrow that ("Your organization also limits this app to"), never widen it.
+
+#### App access on Android
+
+On Android, agents use the same apps as on the web. In **More → Integrations**, an account shows **Agents that can use this** and its note. If you can change who uses an account, such as one you connected yourself, choose **Change agents**.
 
 ## Share an app account with chosen people
 
@@ -1391,6 +1567,7 @@ If your organization lets only a Super Admin set up agents in Personal projects,
 - **My computer shows Offline**: open the AgentZ app on it and keep it signed in.
 - **No dot next to an agent**: it is idle. There is no separate offline state.
 - **No bell, but an agent is waiting**: open **Activity** to see **Needs attention**.
+- **My agent didn't use the skill**: say plainly what you want, or type **/** and the skill's name. If it keeps happening, ask an admin (see [My agent didn't use the skill](org-admin-guide.md#my-agent-didnt-use-the-skill)).
 - **An agent refused to change its setup**: that is expected for members. Ask an admin.
 - **A message or run stops with "This organization has no models set up. Ask a Super Admin."** (or the same for voice or memory): your organization has no connection for that service yet, and a key of your own doesn't change that. Ask an admin to contact the Super Admin.
 - **"Only the person who owns a private chat can delete it."**: only the person who started a private chat can delete it.

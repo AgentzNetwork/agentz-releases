@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, set up the Archive, and see what agents remember and who uses what. It matches AgentZ 26.1229.1 (server, Windows and Android).
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, set up the Archive, and see what agents remember and who uses what. It matches AgentZ 26.1231.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -30,6 +30,7 @@ In an organization's projects, only owners and admins (and Super Admins) can:
 - Import a project's agents from a roster spreadsheet and export them (from 26.1218.6; see [Import agents from a roster](#import-agents-from-a-roster)), and keep people's profiles up to date (see [People profiles](#people-profiles)).
 - Create projects, and set the shared order of agents in the sidebar. Sections and pins are personal: each person arranges their own.
 - Add apps and knowledge sources, and choose the approval model. Memory, voice, models and image and video connections are managed by your Super Admin. From 26.1229.1, you choose whether agents share memory (see [Choose whether agents share memory](#choose-whether-agents-share-memory)).
+- From 26.1231.1, connect ElevenLabs Realtime or Meta Muse Realtime Voice for live calls (see [ElevenLabs and Meta](#elevenlabs-and-meta)), and archive all files every night (see [Move all files every night](#move-all-files-every-night)).
 - From 26.1229.1, open the **Memory** map (see [See what agents remember](#see-what-agents-remember)) and **Usage → People** (see [Usage by person](#usage-by-person)).
 - Add, move and lock files in a project's Artifacts.
 - Set the organization's domain, its public link rules and branding, and the Archive.
@@ -494,10 +495,12 @@ From 26.1218.5, agents can take calls with live voice: a realtime voice model he
 
 1. Open **Settings → Organization → Services → Voice calls** (on the **Voice** card, "Live voice and call settings"). From 26.1224.1, Voice calls is under Services. **Live voice** is the first section. With nothing connected it says "No live voice provider is connected."
 2. Choose **Connect a live voice provider**.
-3. Choose the **Provider**: **Grok Voice**, **OpenAI Realtime** or **Azure OpenAI Realtime**. Optionally enter a **Name (optional)**.
+3. Choose the **Provider**: **Grok Voice** (the default), **OpenAI Realtime**, **Azure OpenAI Realtime**, and from 26.1231.1 **ElevenLabs Realtime** or **Meta Muse Realtime Voice**. Optionally enter a **Name (optional)**.
 4. Enter the details:
    - Grok Voice and OpenAI Realtime: **API key**, and optionally **Model (optional)**.
    - Azure OpenAI Realtime: **API key**, **Endpoint** (for example https://name.openai.azure.com), **Deployment**, and optionally **API version (optional)**.
+   - ElevenLabs Realtime: **API key**, **Region**, **Model (optional)** and **Language**. See [ElevenLabs and Meta](#elevenlabs-and-meta).
+   - Meta Muse Realtime Voice: **API key** only.
 5. Choose **Save**. The connection is tested first (**Testing…**). If it works you see "Live voice connected". If not, you see "Couldn't connect the live voice provider" with the provider's message, and nothing is saved.
 
 The key is stored encrypted and never shown again. You can connect several providers. Each row shows its name, the provider, the key's last digits (for example "Key ending 2468") and **Connected** or **Failing**, with the last test's error. Members see only each connection's name, or "Live voice" if it has none.
@@ -506,9 +509,32 @@ The key is stored encrypted and never shown again. You can connect several provi
 
 ![Connect a live voice provider (here a test connection)](images/org-admin/live-voice-connect.png)
 
+### ElevenLabs and Meta
+
+From 26.1231.1, two more live voice providers are offered. Grok Voice stays the default.
+
+**ElevenLabs Realtime**
+
+- **Model (optional)**: a new connection starts on **Eleven Realtime v1 Max**. You can choose **Eleven Realtime v1 Mini (less reliable at tasks)** instead, but agents on it are less reliable at using their tools.
+- **Region**: **Global**, or **EU (Enterprise workspaces)**. The EU region works only with an ElevenLabs Enterprise workspace held in the EU, which has keys of its own. A key from a Global workspace doesn't work there.
+- **Language**: the language calls start in. English is the default.
+- **Voice**: calls can use the voices in your organization's own ElevenLabs account. See [ElevenLabs voices](#elevenlabs-voices).
+
+**Meta Muse Realtime Voice**
+
+- It speaks only in Meta's own voices. The form says "It speaks only in its own voices, not your organization's voice."
+- So the call mode that uses your organization's voice (for example **ElevenLabs voice**) isn't offered with it. An agent already set to that mode takes its calls as **Standard**.
+- The form also says "Meta doesn't document where voice data is held in the EU." Check this with Meta before you use it for EU data.
+
+In **Settings → Usage**, **Live voice minutes** shows an estimated cost for both, from their published price per minute ("Estimated from published prices per minute. The provider's bill may differ."). For ElevenLabs it reads "about" the amount "plus model tokens", because ElevenLabs bills model tokens on top.
+
 ### Change or remove a connection
 
-- **Test**: from 26.1224.1, checks the connection again, for example "Contoso live is working" or "Contoso live failed its test". The row then shows **Last tested** with the time.
+- **Test**: from 26.1224.1, checks the connection again, for example "Contoso live is working" or "Contoso live failed its test". The row then shows **Last tested** with the time. From 26.1231.1, **Test** opens a short live session with the saved key:
+  - On **ElevenLabs Realtime**, the model must also use a tool and speak the answer.
+  - On **Meta Muse Realtime Voice**, it plays a short spoken request, and Meta must hand it to the agent and speak the answer.
+  - A failed test says which part failed. Saving a connection runs the same check.
+  - You can test a few times a minute. After that you see "Too many tests. Try again in a minute." The provider bills the seconds a test takes.
 - **Change**: opens **Change live voice connection**. Leave **API key** blank to keep the saved key ("Leave blank to keep the saved key"). If you change an Azure OpenAI connection's **Endpoint**, **Deployment** or **API version**, enter the key again ("Enter the key again to change where this connection points"). Saving tests it again ("Live voice connection saved").
 - **Remove**: confirm "Remove" and the connection's name. Agents that used it go back to **Standard** calls, for example "Removed. 1 agent went back to Standard calls."
 
@@ -521,6 +547,32 @@ Under **Default call mode**, **Call mode** sets how agents take calls unless the
 - **Standard**: calls take turns: the agent listens, replies, then speaks.
 
 With nothing connected, only **Standard** is offered: "Connect a live voice provider above, or a voice provider that streams speech in Services, to offer more than Standard calls."
+
+### ElevenLabs voices
+
+From 26.1231.1, an ElevenLabs Realtime connection speaks in the voices in your organization's own ElevenLabs account. AgentZ reads them with the connection's key, so the key needs permission to read voices. Without it, only **ElevenLabs default** is offered, and the picker says "This connection's voices couldn't be loaded. An owner or admin can check that its key can read voices." To add voices from the library, the key also needs permission to add voices.
+
+Where to choose:
+
+- For the organization: in **Settings → Organization → Services → Voice calls**, under **Default call mode**, choose **Voice**. This voice is used only by agents on the organization's default connection, because another connection may use another ElevenLabs account.
+- For one agent: in the agent panel's **Settings**, under **Voice**, choose its **Call voice** (or its **Live call voice**). **Default voice** or **Organisation default** goes back to the organization's voice.
+
+How to choose:
+
+1. Open the voice list and type in **Search voices** to find a voice by name.
+2. Or choose **Enter Voice ID**, paste the voice's ID from ElevenLabs, and choose **Use this voice**. The voice must be in the connection's ElevenLabs account. If it isn't, AgentZ says "This voice isn't in the connection's account. Calls use the default voice if it's refused." **Choose from list** goes back to the list.
+3. Owners, admins and Super Admins can also choose **Search ElevenLabs library** to look through ElevenLabs' public voices. Search by **Name or description**, **Gender**, **Accent** or **Language**, play a preview, and choose **Add** to add the voice to your ElevenLabs account and use it.
+4. Owners, admins and Super Admins can choose **Test voice**. It checks that a live call can start and speak in that voice, and says "This voice works on live calls." Test voice plays no sound, so after choosing a voice, call the agent and listen. **Test** on the organization's default connection checks the organization's voice too; if the voice is refused, it says the connection works, but not in the chosen voice.
+
+If ElevenLabs refuses a voice when a call starts, the call goes ahead in ElevenLabs' default voice.
+
+After switching an agent to another ElevenLabs connection, choose its voice again. A voice belongs to one ElevenLabs account and isn't carried over.
+
+Who can do what:
+
+- Anyone who can edit an agent can choose its voice from the list or by ID. In a shared project, that's a Super Admin; in a Personal project, it's the person whose project it is.
+- Owners, admins and Super Admins can also use the library and **Test voice**, and set the organization's voice.
+- Guests, and people who can't edit the agent, can't change voices.
 
 ### An agent's call mode
 
@@ -543,7 +595,7 @@ From 26.1218.6. Under the **Call mode**, an agent can also have its own **Live c
 People choose **Private call** or **Shared call** when they call an agent in AgentZ (see the member guide). For Teams calls and calls to an agent's phone number:
 
 1. A Teams caller AgentZ matches to a member goes to that member's private chat with the agent by default. To send these calls to the agent's shared chat instead, open **Settings → Organization → Microsoft 365**, and under **3. Microsoft Teams Voice Calls** change **Teams and phone calls go to** from **Caller's private chat** to **Agent's shared chat**. ("Callers who aren't members of this organization go to the agent's External calls, which only admins can see.")
-2. Callers who aren't members go to the agent's **External calls**. Calls to an agent's phone number always go there for now, because members don't have phone numbers in AgentZ to match. To read them, open the agent's private chats menu and choose **External calls**. **External calls with** and the agent's name says "Calls from people outside the organization. Only admins can see them."; with none, "No external calls yet." Only owners, admins and Super Admins see it, and each time it is read, the audit log records it. On Android, **External calls** is in the **…** menu of the agent's profile once the agent has any.
+2. Callers who aren't members go to the agent's **External calls**. Calls to an agent's phone number go there too, unless the caller is a member who enters their PIN (from 26.1231.1, see [Recognize callers with a PIN](#recognize-callers-with-a-pin)). To read them, open the agent's private chats menu and choose **External calls**. **External calls with** and the agent's name says "Calls from people outside the organization. Only admins can see them."; with none, "No external calls yet." Only owners, admins and Super Admins see it, and each time it is read, the audit log records it. On Android, **External calls** is in the **…** menu of the agent's profile once the agent has any.
 
 ![Teams and phone calls go to, in Microsoft 365 settings](images/org-admin/m365-calls-destination.png)
 
@@ -562,11 +614,170 @@ A call with more than one person on it, whether a Teams group call or a member's
 - The agent speaks only when someone names it, or to follow up within about 20 seconds of its last reply. It doesn't use anyone's private access or memory.
 - It leaves the call 15 seconds after the last person leaves.
 
-From 26.1223.1, a Teams meeting or group call can also add an agent by dialling its phone number. List your organization's **Conference bridge numbers**, or turn on **Accept Teams meeting join prompts**, under **3. Microsoft Teams Voice Calls**, and the agent follows these group rules from the start, with no greeting, and hangs up after 10 minutes with no voice. Calling an agent by name from Teams doesn't reach it; people call its phone number. An experimental switch, **Call an agent by name in Teams**, passes such calls on to the agent's number, at the cost of two paid phone calls each. See [Calls](microsoft-365-setup.md#49-calls) and [3.7](microsoft-365-setup.md#37-call-an-agent-by-name-in-teams-experimental) in the Microsoft 365 setup playbook.
+From 26.1223.1, a Teams meeting or group call can also add an agent by dialling its phone number. List your organization's **Conference bridge numbers**, or turn on **Accept Teams meeting join prompts**, under **3. Microsoft Teams Voice Calls**, and the agent follows these group rules from the start, with no greeting, and hangs up after 10 minutes with no voice. From 26.1231.1, people can also call an agent by name in Teams, or ring it into a group call, once you set up [Teams calls by name](#teams-calls-by-name). See [Calls](microsoft-365-setup.md#49-calls) in the Microsoft 365 setup playbook.
 
 For actions in a group conversation, use a group call in a group chat in AgentZ (from 26.1218.5-rc2; see "Call a group chat" in the [Member guide](member-guide.md#call-a-group-chat)), where each speaker is known. In Teams meetings, agents give answers only for now. A member's call also ends if they lose access to the agent during it.
 
 ![External calls with one phone call](images/org-admin/external-calls.png)
+
+### Teams calls by name
+
+From 26.1231.1, people can call an agent by its own name in Teams, the way they call a colleague, and the agent answers. It uses its own Microsoft 365 account and stays signed in to Teams on your AgentZ server. It's off until you set it up.
+
+These steps don't need a developer. You need an Entra administrator for the Microsoft part, and an AgentZ organization owner or admin for the AgentZ part. These steps haven't yet been tried with a real Microsoft account, so run the [checks at the end](#check-teams-calls-by-name) once before you rely on it.
+
+#### What the agent does
+
+| When | What the agent does |
+| --- | --- |
+| A member calls it in Teams | Answers with live voice, or the standard voice if live voice isn't set up. The call goes to that member's private chat with the agent. |
+| Someone else calls it: a guest, someone outside the organization, or an unknown caller | Answers as an outside caller, with answers only. The call goes to the agent's **External calls**. |
+| It's rung into a group call | Joins, listens, and speaks only when someone says its name. It answers questions, and from 26.1231.1 does a few actions members ask for (see [Meeting actions and delegation](#meeting-actions-and-delegation)). |
+| A meeting rings it, or it's invited | Joins under its own name for the member who rang or invited it. It can also join from a meeting link sent to it. Rings from outside the organization follow **Meeting invites from outside the organization**, and **Ask an admin** counts as declining. |
+| Someone calls its own Teams Phone number | Answers as an outside caller. |
+| It's busy or the call fails | Sends the caller a Teams message from its own account, at most once every 10 minutes for each caller: "I'm on as many calls as I can take right now. Please send me a message here, or try again in a few minutes." or "Sorry, I couldn't take your call just now. Please send me a message here, or try again in a few minutes." |
+| It's free, on a call or in a meeting | Shows Available, In a call or In a meeting in Teams. |
+
+A member is someone in the agent's project who signs in to AgentZ with the same Microsoft 365 account. AgentZ goes by the Microsoft account, never by the display name. A guest counts as an outside caller.
+
+What it can't do:
+
+- It can't join a group call that's already running unless someone rings it from the call. Microsoft doesn't allow this. To bring it in, use **Add people** in the call.
+- It can't join live events or meetings held on personal Microsoft accounts.
+- When it's turned off, or the service is down, it stops showing Available in Teams within about two minutes, and it can't send a message about a missed call, because the call never reaches AgentZ.
+
+#### What you need in Microsoft
+
+1. The Entra app from Part 1 of the [Microsoft 365 setup playbook](microsoft-365-setup.md#part-1-entra-id-app-sharepoint-onedrive-outlook-and-teams-chats). An Entra administrator gives it three permissions:
+   1. In the [Entra admin center](https://entra.microsoft.com), open **App registrations**, choose the app, then **API permissions → Add a permission → APIs my organization uses**.
+   2. Search for **Azure Communication Services**. Choose **Delegated permissions**, tick **Teams.ManageCalls** and **Teams.ManageChats**, and add them.
+   3. If **Azure Communication Services** isn't listed, ask someone with PowerShell to run these two lines as an Entra administrator, then search again:
+
+      ```powershell
+      Connect-MgGraph -Scopes "Application.ReadWrite.All"
+      New-MgServicePrincipal -AppId "1fd5118e-2576-4263-8130-9503064c837a"
+      ```
+
+   4. Choose **Add a permission → Microsoft Graph → Delegated permissions**, tick **Presence.ReadWrite**, and add it. This lets the agent show its status in Teams.
+   5. Choose **Grant admin consent**. You can also do this later with **Give admin consent** in AgentZ.
+2. An Azure Communication Services resource for the organization, in the same Microsoft tenant as the agents' accounts. It's a service you create in the Azure portal; you don't need an Azure server or virtual machine. The one from [3.1 in the setup playbook](microsoft-365-setup.md#31-create-the-communication-services-resource) works. Copy its **Primary connection string**.
+3. The agent's own Microsoft 365 account with a Teams licence (see [4.1 in the setup playbook](microsoft-365-setup.md#41-accounts-and-licences)), connected in AgentZ: open the agent, then its **Microsoft 365** section, and choose **Connect its own account**. A new licence can take up to a day to reach Teams.
+4. A Teams Phone licence on that account, only if the agent should have its own phone number.
+
+Don't use this account for calls in another product at the same time, because both would ring and either could answer.
+
+Agents don't sign in again: AgentZ uses the sign-in each agent already has. See Microsoft's [Teams identity quickstart](https://learn.microsoft.com/en-us/azure/communication-services/quickstarts/manage-teams-identity) and [set presence](https://learn.microsoft.com/en-us/graph/api/presence-setpresence?view=graph-rest-1.0).
+
+#### Turn on the service on the server
+
+Whoever runs the server turns it on. A new install asks "Answer Microsoft Teams calls by agent name?". On a server that's already installed, they run `sudo bash /srv/agentz/install.sh --teams-calling on`, which keeps the version the server already runs. The service uses up to 4 GB of memory during calls, on top of what AgentZ needs. Each call uses about 70 MB more in its first 40 minutes, then about 10 to 13 MB more an hour until it ends. We measured this with a stand-in for Microsoft's calling software, so check the figure during your first long real call: **Settings → Organization → Microsoft 365**, under **Teams calls to an agent's own account**, shows "Service running, … calls in use, … MB of memory". See [Teams calls by agent name](install-new-server.md#teams-calls-by-agent-name) in the install guide.
+
+Until the service runs, AgentZ shows "This server doesn't run the Teams calling service yet." The service runs separately, so if it stops, chats, web calls, phone calls and Recall meetings keep working.
+
+#### Set it up in AgentZ
+
+On the web, as an organization owner or admin, in the project whose agents should take calls:
+
+1. Open **Settings → Organization → Microsoft 365**.
+2. Under **3. Microsoft Teams Voice Calls**, turn the switch on, paste the **ACS Connection String** and choose **Save**. Skip this if it's already saved.
+3. In **Teams calls to an agent's own account**, below section 3, turn on the switch. It stays greyed out until the connection string is saved, with "Save the Azure Communication Services connection string above first."
+4. Choose **Give admin consent** if you didn't grant it in Entra. Accept as an Entra administrator.
+5. Turn on the switch next to each agent that should take calls. An agent without its own account says "Connect its own Microsoft 365 account in the agent's settings first", and its switch is greyed out.
+6. Wait about a minute, then choose **Refresh**. The agent shows **Ready for calls**. **Connecting** means it's still signing in; **Offline** means it isn't reachable.
+7. Choose **Test** next to the agent. It checks each step in order, without placing a call, and stops at the first one that fails:
+   1. Teams calling service answers
+   2. Azure Communication Services connection works
+   3. Agent's own account is signed in
+   4. Admin consent is given
+   5. Agent can sign in to Teams calling
+   6. Agent can show its status in Teams
+   7. Agent is connected and waiting for calls
+8. Ask a member to call the agent by name in Teams.
+
+Calls use **Standard** voice until you set **Default call mode** to **Live** under **Settings → Organization → Services → Voice calls** (see [Live voice](#live-voice)).
+
+The card also shows "Service running" with the number of calls in use, and for each agent its last call (**Last call**, **Last group call**, **Last phone call** or **Last meeting**) and its last problem. The agent's own **Microsoft 365** section shows **Teams calls:** and its state; on Android it's the **Teams calls** row.
+
+Turning an agent off, archiving it, disconnecting its account or pausing its project ends its calls and signs it out of Teams. Changes to the switches are in the audit log. The connection string and the agent's sign-in are stored encrypted and never shown.
+
+To have agents join Teams meetings under their own name too, open **Settings → Organization → Services → Meetings** and turn on **Join Teams meetings with the agent's own account** (see [Teams meetings on the agent's own account](#teams-meetings-on-the-agents-own-account)).
+
+#### What the messages mean
+
+| AgentZ says | What to do |
+| --- | --- |
+| This server doesn't run the Teams calling service yet. | The service isn't turned on for this server. Ask whoever runs the server. |
+| The Teams calling service isn't running or can't be reached. | The service stopped. Ask whoever runs the server to check it. Other calls and chats still work. |
+| This agent has no Microsoft 365 account of its own. Connect one first. | Choose **Connect its own account** in the agent's **Microsoft 365** section. |
+| The agent's Microsoft sign-in has expired. Connect its account again. | Choose **Switch account** in the agent's **Microsoft 365** section and sign in as the agent again. |
+| Microsoft hasn't been given consent for Teams calling. An Entra admin must grant it. | Add the permissions above and choose **Give admin consent**. |
+| The Azure Communication Services connection is missing or was refused. Check the connection string. | Copy the **Primary connection string** again and save it. |
+| Azure Communication Services refused the agent's account. Check the admin consent and that the resource is in the same tenant. | The resource must be in the same Microsoft tenant as the agent's account. |
+| The agent's Microsoft account needs a Teams license. | Assign one in the Microsoft 365 admin center. Allow up to a day. |
+| The agent isn't connected to Teams yet. Turn it on, wait a minute and test again. | Wait a minute and choose **Test** again. If it keeps saying this, ask whoever runs the server to check the service. |
+| The server was already on its maximum number of Teams calls. | Too many calls at once. The server's administrator can raise the limit if there's enough memory. |
+| Microsoft couldn't be reached. | Try again. If it keeps happening, check the server's internet access. |
+| Nobody admitted the agent from the lobby. | Admit the agent from the meeting lobby next time. |
+
+#### Other ways to call
+
+- An agent's phone number, through the Azure Communication Services resource (see [Calls](microsoft-365-setup.md#49-calls)), keeps working without this service. It's the backup if Teams calls stop.
+- Recall is still needed for Google Meet and Zoom meetings, and it's the fallback for Teams meetings when the agent's own account can't join.
+- From 26.1231.1, the experimental **Call an agent by name in Teams** switch is gone. If you used it, set up Teams calls by name instead.
+
+Going back to 26.1229.1 or older means restoring the backup taken before the update.
+
+Microsoft retires Azure Communication Services as a standalone service on 30 September 2028 ([Microsoft's retirement guide](https://learn.microsoft.com/en-us/azure/communication-services/acs-retirement-and-breaking-changes-guide)).
+
+#### Check Teams calls by name
+
+Once, with real accounts. AgentZ's own tests of Teams calls used a stand-in for Microsoft's software, so run this check before relying on them. You need an agent set up as above, two members (Mia and Sam) and someone outside the organization (Olga). Keep the settings open and choose **Refresh** after each step.
+
+1. Choose **Test**. Every step passes, and the agent shows Available in Mia's Teams.
+2. Mia calls the agent by name in Teams and asks "What can you help me with?" It answers within a few seconds and shows In a call. Afterwards, the call is in Mia's private chat with the agent, and Sam can't see it.
+3. Olga calls the agent. The call is in **External calls**, and the agent tells her nothing about members' chats or files.
+4. Mia calls Sam, then uses **Add people** to ring the agent. It joins and stays silent until someone says its name.
+5. With **Join Teams meetings with the agent's own account** on, Mia starts a meeting and rings the agent from **People**. It joins under its own name, and **Meetings** in its chat shows "Route: the agent's own account".
+6. If the agent has a Teams Phone number, call it from a mobile. The call is in **External calls**.
+7. In a group call, Mia alone says "Ava, create a ticket to fix the printer." The ticket is on the Board, made for Mia.
+8. Ask whoever runs the server to stop the service with `docker compose stop teams-calling`. Chats, web calls and phone calls on the ACS number still work, and the settings say the service isn't running. Then they start it again.
+
+### Recognize callers with a PIN
+
+From 26.1231.1, members can call an agent's phone number from their own phone and be answered as themselves. A phone number alone doesn't prove who is calling, because caller ID can be faked, so the member also enters a PIN on the keypad. It is off by default: until you turn it on, every phone caller goes to the agent's **External calls**.
+
+To turn it on:
+
+1. Open **Settings → Organization → Microsoft 365**.
+2. Under **3. Microsoft Teams Voice Calls**, turn on **Recognize members who call by phone**.
+3. Choose **Save**.
+
+Each member then adds their **Work phone** and sets a **Phone PIN** (see [Call an agent from your phone](member-guide.md#call-an-agent-from-your-phone) in the member guide).
+
+You can also see and set a member's number:
+
+1. Open **Settings → Organization → Members**.
+2. Open the member's actions and choose **Profile…**.
+3. Under **Work phone**, enter the number in international format (for example +353 1 234 5678) and choose **Save**, or choose **Remove**.
+
+You see the number and whether the member has set a PIN, for example "Locked after too many wrong PINs, until they set a new one". You never see the PIN, and only the member can set it. Removing the number removes the PIN too.
+
+When you change a member's number and they had a PIN, their PIN is cleared. Before you save, AgentZ says "Saving a new number clears their PIN. They need to set a new one before their calls are answered as theirs." The member gets an email, "Set a new phone PIN", asking them to set a new one. Until they do, their calls go to **External calls**. If the server can't send email, tell them yourself.
+
+How a call works:
+
+- When a call comes from a member's number, the agent asks for the PIN. The member enters it and presses #, or presses * to skip.
+- With the right PIN, the call goes where that member's Teams calls go: their private chat with the agent, unless you send these calls to the agent's shared chat.
+- With *, a wrong PIN or no answer, the call goes to **External calls**, and the agent gives answers only.
+- A caller has 3 tries in a call and 10 in an hour. After 5 wrong PINs in a row, the PIN is locked until the member sets a new one. Until then, their calls go to **External calls**.
+- If a second person joins the call, it moves to **External calls**.
+- Calls from a conference bridge number are never asked for a PIN.
+- The audit log records each accepted, wrong, skipped and locked PIN against the member, never the number or the digits.
+
+What this means for security:
+
+- Anyone who hears the PIN request knows the number belongs to a member.
+- Someone who fakes a member's number can lock that member's PIN by entering wrong PINs. They never get access without the PIN.
 
 ## Meetings
 
@@ -580,7 +791,88 @@ From 26.1223.1, agents join meetings through your organization's own Recall.ai a
 
 ![Settings → Organization → Services → Meetings](images/org-admin/org-meetings-settings.png)
 
+### Long meetings and calls
+
+From 26.1231.1, an agent can stay for the whole of a long meeting or call. Neither you nor members set a time limit; the server has a safety limit of 24 hours per meeting or call (standard Teams calls used to end after 2 hours).
+
+- The agent takes running notes during the call, so members can ask about anything said earlier, on live voice or **Standard**. On **Standard** it takes them only when someone speaks to it. The notes are for that meeting only and are gone within a minute of it ending.
+- The recap covers the whole meeting. If one part of the transcript can't be read, the recap has the rest and names the missing part by its times.
+- The recap can arrive up to about 90 seconds after the meeting ends.
+- **Create tickets** under a recap takes up to 50 actions at once.
+- Live voice that fails is tried again up to five times, after 2, 5, 10, 20 and 40 minutes. A standard Teams or phone call that stops hearing starts listening again within seconds, and hangs up after five failed tries.
+- While the agent waits for a code or password, the call doesn't listen, and the agent asks for it to be typed in the chat.
+
+The running notes use the agent's own model, so long calls cost a little more. By our estimate, not a measurement: a three-hour live call makes about 15 to 20 extra short requests, and a call under about ten minutes makes none. A three-hour recap reads about as much as before.
+
 From 26.1223.1, members can also send an agent a meeting link and ask it to join, and an agent with its own mailbox picks up a late invite within about a minute. See "Invite an agent to a meeting" in the [Member guide](member-guide.md#invite-an-agent-to-a-meeting).
+
+### Meeting actions and delegation
+
+From 26.1231.1, in a Teams group call or a Teams meeting that an agent joined with its own account, members can ask the agent out loud to:
+
+- create a ticket ("AVA, create a ticket to fix the printer")
+- comment on a ticket ("AVA, comment on ticket 12 that the part arrived")
+- review a ticket on the Board ("AVA, review ticket 12")
+- take a note ("AVA, take a note that we moved the launch to Friday")
+- give work to another agent ("Ava, have Legal review the contract I just uploaded")
+
+It needs [Teams calls by name](#teams-calls-by-name). It doesn't work in meetings joined through Recall, or in Google Meet or Zoom. Requests work in English only. A request in another language is answered like any other question, and nothing is done.
+
+#### Turn it on or off
+
+It's on by default once agents take Teams calls. Open **Settings → Organization → Services → Meetings** and, under **In the meeting**, turn **Actions by voice in Teams** on or off. The switch shows only when the server runs Teams calling. Requests still waiting when you turn it off aren't done, and the chat says "Requests by voice are switched off, so I haven't done it." On Android, **Services → Meetings** shows the setting, but you change it on the web.
+
+![Services → Meetings, with Actions by voice in Teams under In the meeting](images/org-admin/meetings-voice-actions.png)
+
+[The same screen in dark theme](images/org-admin/meetings-voice-actions-dark.png)
+
+#### Whose access the agent uses
+
+Each request runs in a new private chat between the agent and the member who asked, with that member's access and approvals. It can use only what that one action needs. A note stays in that private chat. A ticket made with "create a ticket" belongs to the agent that was asked. Work for another agent has its own rules (see [Work for another agent](#work-for-another-agent)).
+
+A ticket request also carries what was said just before it, up to 12 lines from the last 5 minutes, so "AVA, create a ticket for that" works. It's quoted as background in the member's private chat, and nothing in it is treated as a request. It stays in that private chat and in the record of the agent's work on the ticket, like any other message there. The other actions, including work for another agent, don't include it. Nothing said while the agent waits for a code or password is kept.
+
+#### Work for another agent
+
+"Ava, have Legal review the contract I just uploaded" makes a ticket for Legal and starts it. The ticket has the request and at most one file from the Teams chat, and nothing else that was said.
+
+- **Which agent:** any active agent in the project that the member who asked can give a ticket to. An exact name goes ahead. For a partial name, or one that fits several agents, the agent asks in the chat, one agent at a time and at most three. An agent the member can't use is treated like a name that doesn't exist: "I can't find an agent by that name that you can use, so I haven't done it."
+- **Which file:** a file whose name fits goes ahead if it's the only one. Otherwise the agent asks about the latest files in the chat in the same way. The file must pass the checks in [Teams files](#teams-files).
+- **Someone else's file:** when AgentZ can't confirm that the member may open it, the agent asks the owner in the chat, for example "Sam, can Mia use your file "Contract.pdf" …? Only you can reply yes or no, within 10 minutes." Only the owner's **yes** counts. It lends that one file to that one ticket. The work, its access and its approvals stay with the member who asked, and nothing else of the owner's is used.
+- **Whose access:** the other agent works as the member who asked, and that member's usual approvals apply.
+- **Who can read it:** the ticket is in no workstream, so everyone who can see the project's Board can read the request and open the file. The agent says so in the chat ("People who can see the ticket in AgentZ can open its file."). A guest who opens the link sees no ticket.
+
+Only the member who asked can answer the agent's questions about which agent or file. Each has 10 minutes, and no answer cancels the request.
+
+The agent posts the ticket's number and link, for example "Legal has this as ticket CS-12", then one more message when the work is ready ("Legal's review is ready. Ticket CS-12"), needs an answer or approval from the person who asked, or couldn't finish. What the other agent found is only on the ticket. These messages name the other agent only while everyone in the chat is a member of the project; otherwise they say, for example, "This is with the other agent as ticket CS-12". The questions do name the agent and the file, so guests in the chat can read those. This also works after the call has ended or the server restarted.
+
+#### When the agent isn't sure who asked
+
+If Teams showed one member, and nobody else, speaking during the request, the agent does it and says "I'm on it. I'll post in the chat when it's done." Otherwise it says "I've put that in the chat to confirm." This also happens on standard voice, which can't tell who spoke. In the Teams chat, it then posts: "I wasn't sure who asked. Can the requester confirm this request: …? Reply yes or no within 10 minutes."
+
+- The first member to reply **yes** confirms it, and it runs with that member's access.
+- A **no**, or no reply in 10 minutes, cancels it.
+- The reply must be just yes or no. A reply to a different message doesn't count.
+- Guests, people from other organizations and members without access to the agent can't confirm. The question stays open for those who can.
+- People sharing one microphone or Teams account count as that account.
+- Only one request at a time can wait in a chat. Otherwise the agent says "There's still a request waiting in the chat. Please answer that one first."
+
+#### What the Teams chat shows
+
+The chat shows only the request as it was said and the ticket number, for example "Created ticket CS-12." It never shows a ticket's title, a review or a note, because guests may read the chat. If the request needs an answer or an approval, the chat says "This needs an answer or approval from the person who asked, in AgentZ.", and that person finishes it in AgentZ, even after the call has ended.
+
+A review is posted as a comment on the ticket, which everyone who can open the ticket can read. When the request was confirmed in the chat, the agent reviews only from what everyone in the Project can see: not Knowledge, the member's own memory or tickets in private workstreams.
+
+#### Who can do what
+
+| Person | Can |
+| --- | --- |
+| Organization owner or admin, Super Admin | Turn **Actions by voice in Teams** on or off, on the web |
+| Member with access to the agent | Ask for an action, or confirm one, and see only their own private chat about it. For work for another agent, choose the agent and file when asked; only agents they can use are offered |
+| Owner of a file shared in the chat | Allow or refuse its use for someone else's request, when the agent asks them |
+| Guest or anyone else | Neither ask nor confirm. They see what the agent posts in the Teams chat |
+
+Each request, confirmation, refusal and result is recorded in the audit log, without the words that were said. The words are stored encrypted and removed once the request is settled.
 
 ## Meeting invites
 
@@ -614,6 +906,15 @@ From 26.1223.1. Under the outside-invite rule, **Join Teams meetings when added*
 
 See [Join when added to a Teams meeting](microsoft-365-setup.md#join-when-added-to-a-teams-meeting) for details and a test.
 
+### Teams meetings on the agent's own account
+
+From 26.1231.1. Once [Teams calls by name](#teams-calls-by-name) is set up, **Join Teams meetings with the agent's own account** appears under **Joining**. With it on, agents with Teams calls turned on join Teams meetings under their own name instead of through Recall. It works for meetings that ring or invite the agent, and for meeting links sent to it.
+
+- If the agent's own account can't join, or the Teams calling service is down, Recall joins instead when it's set up. AgentZ first makes sure the first try is over, so the agent is never in a meeting twice. After a dropped connection, this can take a few minutes.
+- Recall isn't sent when the agent was left in the lobby, when nobody else came, or when the agent is already in the meeting.
+- Zoom and Google Meet always use Recall.
+- **Meetings** in the agent's chat shows "Route: the agent's own account", "Route: Recall", or "Route: Recall, because the agent's own account couldn't join." with the reason.
+
 ![Join Teams meetings when added, under Joining](images/org-admin/meeting-invites-teams-added.png)
 
 ## Teams messages to agents
@@ -640,6 +941,21 @@ To read it:
 ### Teams messages to an agent's own account
 
 From 26.1223.1, people can also message an agent's own Teams account directly. In the agent's **Microsoft 365** settings, turn on **Answer Teams messages to its own account**. It's off by default and covers 1:1 and group chats, not channels. In group chats the agent answers only when @mentioned or named. If anyone outside the organization is in the chat, every reply waits for approval. The Teams app still answers outsiders by itself, but only from knowledge marked shareable. See [4.6](microsoft-365-setup.md#46-teams-messages-to-the-agents-own-account) in the Microsoft 365 setup playbook.
+
+### Teams files
+
+From 26.1231.1, an agent answering a member in a Teams chat or meeting chat can put a file shared there on a ticket for another agent, for example "have Legal review the contract I just uploaded". It needs no new Microsoft permission. It does need:
+
+- **OneDrive on the agent's account:** the agent's own Microsoft 365 account needs a licence that includes OneDrive.
+- **Files from your own organization:** the file must be in your organization's SharePoint or OneDrive. Files from another organization are refused. If your organization keeps files in several regions, files kept in another region are refused too.
+- **A member who may open it:** the member who asks must be in the chat now, not as a guest. Microsoft must show that they own the file, are named on its sharing, or that it's shared with the whole organization. A file being posted in the chat isn't proof.
+- **The usual file types:** the same types and sizes as files attached in AgentZ. Programs and files with macros are refused, even when renamed.
+
+Microsoft often shows only part of a file's sharing to someone who doesn't own it, so for a file someone else shared, the agent often names the owner and doesn't make the ticket. It's easiest when the person who shared the file asks. In a typed chat, the owner shares the file with the member, or asks for the work in their own words. By voice, the owner can answer **yes** (see [Work for another agent](#work-for-another-agent)).
+
+Files go on a ticket only when the ticket is made, not on tickets that already exist. Everyone who can open the ticket can download the file, on the web and on Android. The agent that has the ticket opens it on its computer only while working on that ticket. That computer is shared by everyone who uses the agent, so others using it could open the copy meanwhile. The copy is removed when the run ends. A ticket's files are deleted with the ticket or its board, which can take a day or two. In a group chat, everyone sees what the agent says about a file.
+
+See [Files shared in a Teams chat](microsoft-365-setup.md#files-shared-in-a-teams-chat) in the Microsoft 365 setup playbook.
 
 ### What people outside the organization get
 
@@ -895,6 +1211,153 @@ The map only reads: it changes nothing and makes no model calls. It holds what a
 
 The approval model is used by the **Auto** approval mode ("A model approves routine actions and asks you about the rest"). Without one, Auto shows "Add a model in Settings to use this."
 
+## Skills and skill packs
+
+From 26.1231.1, a skill is a set of plain written instructions that agents follow for one kind of work, for example reviewing a contract or checking an invoice. A skill pack is a ready-made set of skills for one kind of team. AgentZ comes with six packs and 31 skills.
+
+Owners, admins and Super Admins manage the organization's skills in **Settings → Organization → Skills** ("Written instructions your agents follow for a kind of work."), on the web and in the Windows app. The list shows who has each skill and marks those that are **Off**, a **Draft**, **In review** or **Not published**. Nobody else can read drafts or earlier versions.
+
+A skill is instructions only. It never gives an agent tools, access or approvals.
+
+![Settings → Organization → Skills, with the Legal pack added](images/org-admin/skills-list.png)
+
+[The same screen in dark theme](images/org-admin/skills-list-dark.png)
+
+### How agents know when to use a skill
+
+You don't have to name a skill for an agent to use it.
+
+1. On every run, the agent sees the **Name** and the **When to use this skill** line of each skill it may use. It doesn't see the full instructions yet.
+2. When the work in front of it matches a skill's **When to use this skill** line, the agent opens that skill and follows it.
+3. If nothing matches, it works without a skill.
+
+People can also choose a skill themselves: they type **/** at the start of a message in chat and choose it, for example /Contract review. Typing **/** lists only the skills the agents there can use.
+
+Matching work to a skill is the model's judgement, not a fixed rule. It can miss a skill that fits, or use one that doesn't. In our tests, the right skill opened every time in 100 runs with made-up documents, on two models. Your results depend on the model your agents use and on how well each **When to use this skill** line describes the work, so test every skill before you publish it (see [Write, test and publish](#write-test-and-publish)). A person must still check anything a Legal skill produces. The Legal skills flag points for a qualified person; they don't give legal advice.
+
+### Skill packs
+
+Choose **Skill packs** ("Skills are added as drafts you can edit. No agent uses them until you publish."), then **Add** next to a pack. The pack shows **Added**, and its skills appear in your list as drafts. Each pack names a suggested department, for example "Suggested department: Legal.", but doesn't choose it for you.
+
+| Pack | Skills |
+| --- | --- |
+| Legal | Contract review; GDPR document review; NDA check; Clause comparison against a standard; Contract obligations and dates; Risk summary for a non-lawyer |
+| Marketing | Brand voice; Campaign brief; Competitor summary; Content review; Social posts |
+| Talent | CV screening against set criteria; Interview questions; Job advert; Onboarding plan; Reference check questions |
+| Sales | Account research; Call follow-up; Call preparation; Outreach draft; Proposal check |
+| Finance | Budget versus actual; Expense review; Plain-language finance summary; Invoice check; Reconciliation support |
+| Support | Escalation note; Feedback summary; Help article; Customer reply draft; Ticket triage |
+
+Every skill in the packs says what to ask for when information is missing, the exact layout of the result, what needs a person's decision, and that the agent should say when it's unsure. They don't make up facts. Where a law matters, they ask which one applies.
+
+- **Legal** skills flag points for a qualified person. They don't give legal advice and never say a document is compliant.
+- **CV screening against set criteria** uses only the criteria you give it, never protected characteristics such as age, gender, ethnicity, religion, disability or pregnancy. It quotes the evidence for each criterion from the CV, and never scores, ranks or rejects anyone. A person makes every decision. Under the EU AI Act, AI used to screen or filter job applications is high-risk (Annex III, point 4(a)), and an employer using it must tell workers' representatives and the workers affected before putting it into use (Article 26(7)). It must also tell people when it is used to make or help make decisions about them (Article 26(11)). See [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng). Check with your legal team which duties apply to you.
+
+Edit the drafts to fit your organization. To publish several at once, choose **Publish drafts**, select them (or **Select all**), choose **Choose agents**, then **Publish**. Have someone qualified check legal and finance skills before you publish.
+
+![Skill packs, with Legal added](images/org-admin/skill-packs.png)
+
+[The same screen in dark theme](images/org-admin/skill-packs-dark.png)
+
+### Write, test and publish
+
+1. Choose **New skill** and fill in **Name**, **When to use this skill** and **Instructions**. Under **Project**, keep **All Projects** or choose one project. The editor shows **About … tokens** for the text.
+2. Choose **Save draft** ("Draft saved"). No agent can use a draft.
+3. Choose **Test**. In **Test draft**, choose the **Agent** and **Project**, type a **Message** that should match, and choose **Run test**. "Test started in a new private chat": the draft runs once in your own private chat, with your access. It's a real run, so the agent can do real work in it.
+4. Check that the reply shows **Used skill:** with the skill's name, and that the result follows the skill's layout. Test a request that shouldn't match too.
+5. Choose **Send for review** if someone else should read it first. The skill shows **Draft in review**. **Return to draft** takes it back.
+6. Choose **Publish** and check **Agents that use this** in **Publish skill**. A skill you haven't limited goes to **All agents**.
+
+Editing a published skill starts a new draft ("Agents keep using the published version until you publish this one."). **Discard draft** throws the draft away; the published version stays as it is. Under **Earlier versions**, choose **View** to read a version, or **Restore** to make it the draft again ("Restoring this version deletes the draft you have now.").
+
+### Write a good "When to use this skill" line
+
+**When to use this skill** is what the agent reads to decide. Name the documents, requests or tasks the skill is for, in the words people use. If the line is too short or vague, the editor warns: "This may be too general. Name the documents, requests or tasks the skill is for."
+
+| Weak | Why it's weak | Better |
+|---|---|---|
+| "GDPR" | Only a topic. It matches any mention of GDPR. | "Use when asked to review a contract, privacy notice or data processing agreement for GDPR." |
+| "Legal stuff" | Far too broad, so it clashes with every other Legal skill. | "Someone shares a contract and wants the main terms and possible issues flagged for a qualified person." |
+| "Use this skill to review documents using the checklist" | It says what the skill does, not when. | "Someone shares a privacy notice, DPA or data-sharing agreement for a GDPR check." |
+| "Always use for contracts" | Gives an order instead of a situation. | "Someone asks what a contract commits us to, in plain words, before they approve it." To apply a skill to every run, use **Always use** instead. |
+
+Use the words people really type, for example "DPA" as well as "data processing agreement". When two skills could both match, make their lines clearly different, or merge them.
+
+### Choose who uses it
+
+**Agents that use this** starts at **All agents**. Choose **Change** on the skill's page, then pick departments, agents and workstreams to limit it, and choose **Save**.
+
+- A new agent in a chosen department has the skill at once.
+- A chosen workstream covers work done in that workstream. Work in an agent's main chat doesn't count, because everyone in the project can read that chat. The exception is a ticket the agent's owner assigns it in a workstream that isn't private: the agent has the skill until someone writes to it during that run, and then says why it stopped. Choose the agent as well if it needs the skill there.
+- If everything chosen is deleted or archived, no agent can use the skill until you choose again.
+- Fewer skills per agent means fewer wrong matches. Don't give every skill to every agent.
+
+An agent's settings list **Organization skills this agent can use**, with the reason for each. The choice is checked when a skill is offered and again when it's opened, in chats, group chats, tickets, routines and calls.
+
+![A skill's page with Agents that use this and its settings](images/org-admin/skill-detail.png)
+
+[The same screen in dark theme](images/org-admin/skill-detail-dark.png)
+
+### Skill settings
+
+On the skill's page, under **Settings**:
+
+- **On:** turning a skill off stops agents opening it at once, even in a run that has already started. Text a run already has, from **Always use** or from opening the skill, stays until that run ends.
+- **How it is used:** **Agent decides** (the default; "The agent opens it when the work matches.") or **Always use**. With **Always use**, its full text is added to every run where it applies, which costs more: "Adds about … tokens to every run where it applies." Choosing it asks **Always use this skill?** first. All **Always use** skills together can hold 60,000 characters, about 15,000 tokens; going over is refused. Use it only for rules that apply to everything, such as a house style.
+- **May be used when replying to people outside the organization:** off for every skill until you turn it on. While it's off, a run that answers someone outside, such as an email or a webhook, doesn't have the skill. Turn it on only for skills whose instructions and results are safe for an outsider to see, such as **Customer reply draft**. Leave it off for internal skills such as CV screening or contract review.
+
+The page also shows **Used** (how many runs used it) and **Last used**. Changes to a skill, its settings and who uses it are in the organization's activity log.
+
+### Which skill is used
+
+- When names clash, a member's own skill comes first, then the project's, the organization's and the built-in one. If the one that comes first isn't for this agent, none of the others is used instead.
+- An organization skill set to **Always use** wins over a member's own skill with the same name, for the agents that have it. Those agents don't use the member's skill, and its page under the member's own skills says "Agents use your organization's skill with this name instead, because it is set to Always use. Rename yours to use both."
+- Members' own skills are no longer used in group chats, tickets, or replies to people outside the organization, such as webhooks. A run on a ticket has the organization's skills chosen for its agent, department or workstream.
+- A member can name a skill in a routine's instructions with **@** and its name, for example "@GDPR document review". A routine in the member's own chat with the agent can name their own skills, the organization's skills that agent can use, and the built-in ones. A routine in a group chat or on a ticket can name only the organization's skills and the built-in ones. The same limits on agents apply when it runs.
+- Guests don't get the organization's skills, in chats, the **/** list or routines.
+
+### Check which skill was used
+
+A chat shows one **Used skill** line under a run's last message, for example "Used skill: GDPR document review", or "Used skills:" with several names. It names the organization's skills the run used, including those set to **Always use**. A ticket shows the same for all work on it.
+
+### Worked example: GDPR document review for Legal
+
+Your Legal department wants agents to check documents that involve personal data, and flag points for the organization's data protection lead.
+
+1. Open **Settings → Organization → Skills**, choose **Skill packs** and **Add** the Legal pack.
+2. Open **GDPR document review**. Its **When to use this skill** reads: "A document that involves personal data has to be reviewed or checked for GDPR or data protection: a supplier contract, data processing agreement (DPA), privacy notice, consent form, retention schedule, data sharing agreement or policy. Use it for a contract even when nobody mentions GDPR, if the supplier will handle personal data."
+3. Read the **Instructions**. The skill asks for the full document with its annexes, which side the organization is on, and which country's data protection law applies if the document doesn't say. It quotes the document's words for every issue, sorts issues into High, Medium and Low, writes "check with a qualified person whether …" instead of deciding a legal test, and lists what it didn't review. Its result starts: "Not legal advice. For review by a qualified person." Add your own data protection policy to the instructions if you have one, and choose **Save draft**.
+4. Keep **How it is used** on **Agent decides**, so it costs nothing extra when people ask about other things.
+5. Choose **Test**. Pick a Legal agent, attach a made-up privacy notice with no real people's details, and type "Is this privacy notice OK under GDPR?". Check that the reply shows "Used skill: GDPR document review" and follows the layout.
+6. Test a request that shouldn't match, such as "Summarize this sales proposal". It shouldn't use this skill.
+7. Choose **Publish**. In **Publish skill**, under **Agents that use this**, choose the **Legal** department only, then **Publish**.
+8. Tell the Legal team they can choose it with /GDPR document review, and that the data protection lead still checks every result.
+
+### If someone else changed it
+
+If someone else changes who uses a skill while you have the choice open, your save or publish is refused: "Someone changed this while you had it open. Check what is saved now, then make your change again." You see what's saved now; make your change again from there.
+
+### Reference files and scripts
+
+A skill can come with reference files, which the agent reads as text. AgentZ never runs a script from a pack, a plugin or GitHub, and doesn't copy skill files to an agent's computer. An agent that can use a computer could still type out commands it read in a skill, so its usual approvals apply.
+
+### Skills on Android
+
+On Android, open the organization settings and choose **Skills** ("Add, write and publish skills on the web."). You can read published skills, turn them **On** or **Off**, change **How it is used** and **May be used when replying to people outside the organization**, and choose **Agents that use this**. The page also shows **Times used** and **Last used**. Writing, review and publishing are on the web and in the Windows app ("Change the text on the web."). An unpublished skill says **Not published** and "No agent can use this until it is published on the web."
+
+### My agent didn't use the skill
+
+- **The skill is still a draft, or Off.** Publish it, or turn it **On**.
+- **The agent can't use it.** Check **Agents that use this**, or the agent's **Organization skills this agent can use**.
+- **The agent was replying to someone outside the organization.** Skills aren't used then unless **May be used when replying to people outside the organization** is on.
+- **The work was in the agent's main chat, not the workstream.** Choose the agent itself as well.
+- **The When to use this skill line doesn't match how people ask.** Rewrite it in their words, then test again.
+- **Two skills match the same request.** Make their lines clearly different, or merge them.
+- **The request was too short to match.** Ask the person to say what they want, or to choose the skill with **/**.
+- **It must always apply.** Use **Always use**, knowing it costs more on every run.
+
+Matching is the model's judgement, so a skill can still be missed now and then. For work where that matters, choose the skill with **/**.
+
 ## Vaults
 
 **Settings → Vault** keeps the logins and keys agents can use ("Logins and keys your agents can use."). At the top, choose which vault to open:
@@ -947,6 +1410,73 @@ If nothing is shared, the page says "No one has shared an app connection or MCP 
 ![Edit people for a shared MCP server, with Stop sharing, Cancel and Save](images/org-admin/shared-connections-mcp-server-edit.png)
 
 ![Connect Gmail for chosen people, only in the Sales project](images/org-admin/chosen-people-projects.png)
+
+### Which departments, agents and workstreams can use an app
+
+From 26.1231.1, every app account and MCP server in an organization has **Agents that can use this**. It starts at **All agents**. You can narrow it to chosen departments, agents and workstreams, so only those agents can use it. An agent that isn't allowed doesn't get the app, and says it isn't available to it.
+
+1. Open **Connect apps** at the bottom of the sidebar and choose the app. On the organization's account row, choose **Agents**. For an MCP server, edit it in **Settings → Integrations → MCP servers**. You can also choose **Edit agents** on a row in **Settings → Organization → Shared connections**.
+2. Under **Agents that can use this**, change **All agents** to **Chosen departments, agents and workstreams**.
+3. Pick any mix under **Departments**, **Agents** and **Workstreams**. Type in the **Filter by name** box to find one.
+4. Optionally, write **What agents should use this for** (see below).
+5. Choose **Save**. The row then shows **Agents:** with what you chose.
+
+![Agents that can use this for a Xero account, with the Finance department and Ava chosen, and a note for agents](images/org-admin/app-agent-limit.png)
+
+[The same screen in dark theme](images/org-admin/app-agent-limit-dark.png)
+
+An agent can use the account when it's chosen itself, when its department is chosen, or while it works in a chosen workstream.
+
+- **This only narrows.** Who the account is shared with, and approvals, still apply.
+- **Who can change it:** the people who can change who an account is shared with. Everyone who can use the account sees the choice. A private workstream is named only to people who can see it; others see "1 more you can't see".
+- **When it's checked:** every time the agent uses the app, in chats, group chats, tickets, routines, hand-offs, messages, calls and meetings. Moving an agent to another department applies from its next use.
+- **Each account has its own choice,** so you can connect an app more than once, for example one Xero login for each company, each for different agents.
+
+An agent's settings list **Apps this agent can use**, with the reason for each: "Open to all agents", "Chosen for this agent", "Chosen through its department, Finance", "Only for work in" a workstream, or "Not available: it is for other agents".
+
+#### Workstreams and the agent's main chat
+
+Choosing a workstream lets agents use the app for work in that workstream. An agent's main chat doesn't count as work in a workstream, because everyone in the project can read it. That includes messages, routines and hand-offs sent there from a workstream.
+
+There's one exception: a ticket the agent's owner assigns it in a workstream that isn't private. The agent works on it in its main chat and can use the workstream's apps while the ticket stays assigned to it. If someone types an answer to the agent's question during that run, or the agent takes in a new message, it can't use those apps for the rest of the run, and says why. Choosing one of its options or approving an action doesn't change this.
+
+To let an agent use an app everywhere, choose the agent itself, as well as or instead of the workstream.
+
+#### If what you chose is deleted
+
+If every department, agent and workstream you chose is deleted or archived, nobody can use the app until you choose again. The row says "No agent can use this: everything chosen was deleted or archived". A single archived item shows "Archived, so it doesn't count".
+
+#### Tell agents what an app is for
+
+An account that belongs to the organization can have a note, **What agents should use this for**, of up to 300 characters, for example "Finance ledger: invoices, bills, supplier balances". Agents allowed to use the account see it beside the account's name, and read it, like a skill's **When to use this skill**, to decide whether the app fits the work. The note gives no access by itself. Write the situations to use it for, and what not to use it for.
+
+| Weak note | Better note |
+|---|---|
+| "Finance" | "Finance ledger: posted journals, invoices, supplier balances. Read only." |
+| "Use for everything" | Say the situations, and what it must not be used for. |
+
+Using an app because of its note is the model's judgement. Changes in the app still follow your organization's approval rules.
+
+#### Worked example: Xero for Finance, members' own logins too
+
+Your organization's Xero login should be for Finance only, and members with their own Xero login should use theirs.
+
+1. Connect the organization's Xero login under **Connect apps**, and set **Available to** to your organization.
+2. On its row, choose **Agents**. Choose **Chosen departments, agents and workstreams**, pick the **Finance** department, and write in **What agents should use this for**: "Finance ledger: invoices, bills, supplier balances. Read only. Not for payroll." Choose **Save**.
+3. Under **Settings → Organization → Apps and branding → Apps members connect themselves**, add Xero and choose **Both: members' own first, organization's as fallback**.
+4. Test it: as a member who connected their own Xero, ask any agent for an invoice. It uses that member's login. As a member without their own login, ask a Finance agent: it uses the organization's login. As the same member, ask a Sales agent: it says Xero isn't available to it, because the organization's login is limited to Finance and there's no fallback for agents it isn't open to.
+
+#### Limit members' own accounts
+
+Owners and admins can also limit members' own accounts of an app. Under **Settings → Organization → Apps and branding → Apps members connect themselves**, choose **Agents** beside the app. The limit covers every member's own account of that app in the organization, including in personal projects. A member can narrow their own account further, never widen it ("Your organization also limits this app to"). This is set on the web and in the Windows app only.
+
+#### If someone else changed it
+
+If someone else changes the agents or the note while you have them open, your save is refused: "Someone changed this while you had it open. Check what is saved now, then make your change again." The page shows what's saved now. Make your change again from there.
+
+#### App access on Android
+
+On Android, open **More → Integrations** and the app account, then choose **Change agents**. For an MCP server, choose the line under **Agents that can use this**. You can change the agents and the **What agents should use this for** note there. The organization's limit on members' own accounts is changed on the web or in the Windows app.
 
 ### Apps members connect themselves
 
@@ -1118,6 +1648,8 @@ Files published by the Knowledge Agent carry a **Knowledge Agent** badge with wh
 
 Members and agents use each project's Board as described in the [Member guide](member-guide.md#use-the-board). As an owner or admin you also see every ticket, including those in private workstreams you're not a member of, and you control two settings.
 
+From 26.1231.1, members can give a ticket to any agent in the project they can chat with, not only their own, and guests can't give tickets to agents. The agent works with the access of the person who gave it the ticket, never its owner's, and only that person's own actions start it. See [Whose access the agent uses](member-guide.md#whose-access-the-agent-uses).
+
 Managers can follow delegated work in the Board's **Progress** view, which shows each ticket's agent status and next step without showing the chat it came from. See the member guide's [Follow an agent's progress](member-guide.md#follow-an-agents-progress).
 
 ### Who can archive tickets
@@ -1284,13 +1816,30 @@ Policies stay off until a location passes the test. Under **Policy**, choose:
 
 - **Off**: nothing new is archived. Files already archived stay there.
 - **Primary: new files**: new files go to the Archive. AgentZ keeps recent files in a local cache and deletes its own copy only after the Archive's copy is read back and its checksum matches. While the Archive can't be reached, files wait locally as **Waiting to upload** and upload when it is back.
-- **Scheduled: idle files**: files stay in AgentZ and move to the Archive at night once nobody has opened them for a while. Set it up in the schedule that appears:
+- **Scheduled: every night**: a nightly run moves files to the Archive. From 26.1231.1, this policy is called **Scheduled: every night** (it was "Scheduled: idle files"). Set it up in the schedule that appears:
   - **Runs at**: the hour of the nightly run (02:00 by default), in the **Time zone** below. The row shows the **Next run**.
-  - **Move files not opened for**: 7 to 3650 days (90 by default). Files never opened count from when they were created.
+  - **Files to move**: from 26.1231.1, **Files not opened for a while** (the default) or **All files, every night** (see [Move all files every night](#move-all-files-every-night)).
+  - **Move files not opened for**: 7 to 3650 days (90 by default). Files never opened count from when they were created. It shows only with **Files not opened for a while**.
   - **Keep in AgentZ**: **Pinned files** (on by default) keeps files pinned to the organization, a workstream, an agent or knowledge; **Recently shared publicly** keeps files that had a public link in the last 30 days.
   - **Run now** starts a run straight away. **Recent runs** shows each run's progress, for example "Moving 120 of 400", what it moved and what failed.
 
   Live Pages and meeting transcripts are never moved by the schedule. If the provider slows a run down, it pauses and carries on from the same file.
+
+#### Move all files every night
+
+From 26.1231.1, choose **All files, every night** under **Files to move** to keep AgentZ's copy of almost nothing. Each night every file moves to the Archive, and AgentZ removes its own copy once the Archive's copy is checked. There is no option to archive files and also keep them in AgentZ.
+
+These stay in AgentZ:
+
+- Meeting transcripts, always.
+- Pinned files, while **Pinned files** is on (the default). Turn it off to move them too.
+- Files shared by public link in the last 30 days, while **Recently shared publicly** is on (the default). Turn it off to move them too; their links keep working.
+- Files added or opened in the last hour. They may be in use, so they wait for the next night.
+- Any file whose copy in the Archive is missing or doesn't match AgentZ's. AgentZ keeps its own copy, counts the file as failed in **Recent runs**, raises an alert and tries again the next night.
+
+SharePoint adds its own properties to Office files (Word, Excel and PowerPoint) as they arrive. AgentZ compares everything else in the file, so these still move. If SharePoint changed anything else, or an Office file over 64 MB was changed at all, the file stays in AgentZ and counts as failed.
+
+A new version of an archived file moves the next night. A file opened from the Archive comes back to be read, and that copy is removed again on a later night. Chat cards, search, folders and public links keep working, and who can open a file doesn't change.
 
 ![Archive on a Google Shared Drive with the Scheduled policy and an alert](images/org-admin/archive-scheduled.png)
 
@@ -1379,6 +1928,97 @@ In **Settings → Usage**, the **What members see** card decides what members se
 Members never see model or provider names, key or connection names, or other people's names. Your own view doesn't change. These settings are on the web and Windows app only.
 
 ![What members see: Members can see usage set to Their own, and Show costs to members](images/org-admin/usage-what-members-see.png)
+
+## Back up and restore your organization
+
+From 26.1231.1, owners and admins can make a locked copy of the organization and restore it into a new, empty organization, on the same AgentZ server or on another one running the same or a newer version. This is for one organization. To protect the whole server, a Super Admin uses [Back up and restore the platform](super-admin-guide.md#back-up-and-restore-the-platform).
+
+Open **Settings → Organization → Backup** ("A locked copy of this organization that you can restore into a new one."). Members and guests don't see the page. On Android, the page shows the password, the schedule and the backups, but you make changes on the web or in the Windows app. If the page says "A Super Admin turned backups off for this organization.", you can only delete backups.
+
+![Settings → Organization → Backup, with the password set, a daily backup at 2 AM and three backups](images/org-admin/organization-backup.png)
+
+[The same screen in dark theme](images/org-admin/organization-backup-dark.png)
+
+### Set the backup password
+
+1. Under **Backup password**, enter a **New password** ("At least 12 characters. Keep it somewhere safe.") and **Repeat password**.
+2. Choose **Save password** and confirm it's you.
+
+The backup is locked with this password. Nobody can recover a lost password, not even a Super Admin, and the server can't open its own backups. Changing the password with **Change password** affects later backups only; earlier ones keep the password they were made with.
+
+### Make a backup
+
+1. Choose **Back up now**. The list under **Backups** shows "Backing up" with the number of items so far. One backup runs at a time on a server, so yours may show **Waiting to start**.
+2. When it's done, the backup shows its size, who made it (or **Daily**), and **Left out:** with the number of each kind of item it left out, never their names.
+3. To keep a copy somewhere else, choose the download button beside it. A file ending in `.agentzbackup` is saved. Backups are kept in the server's own file storage, so download the ones you want to keep off the server.
+
+To stop a backup that's running, choose its stop button and **Stop backup** ("What was written so far is deleted."). To delete one, choose **Delete backup** ("This can't be undone."). You can keep 20 backups made by hand.
+
+### Daily backups
+
+1. Turn on **Daily backup**. It shows **Next:** with the date and time of the next one.
+2. Set **Runs at**, the **Time zone** and **Daily backups to keep** ("Older daily backups are deleted. Others stay.").
+
+Daily backups run without the password. A daily backup includes what the person who saved the schedule can open.
+
+### What a backup holds
+
+**What a backup holds** on the page lists what's included and left out for your organization.
+
+Included:
+
+- Everything you can open in the organization: people and roles, departments, projects, agents with their setup and history, chats, workstreams, files and folders, the Board with its files, Pages, knowledge, memory, skills with every version, routines, services and settings. Admins can open restricted chats and private workstreams, so those are included.
+- "Keys and passwords the organization's admins manage."
+- Skill drafts stay drafts. A skill for chosen agents, one of whom isn't in the backup, comes back switched off, so you can check who it's for before turning it on.
+
+Left out:
+
+- **Private content:** members' private chats, personal projects, and chats you can't open, unless a Super Admin allows private content for your organization. Each backup shows how many were left out.
+- **Keys managed by Super Admins:** the organization's service keys, and its model and memory keys, unless a Super Admin turns on **Include keys managed by Super Admins** for your organization. They need entering again after a restore.
+- Passwords and the memory key of a project you haven't joined.
+- Members' own keys and passwords, always.
+- Sign-in sessions, API keys, public links, custom addresses, Microsoft and Google sign-in, computers, billing and usage, tool servers that run a command on the server, and voice requests from a call that were still waiting or running.
+
+If **Include keys managed by Super Admins** is off, a Super Admin can still include those keys in a backup they start themselves, and only a Super Admin can download it. Daily backups follow the switch alone, whoever saved the schedule. With the switch on, the page says whether daily backups include them: "Service and model keys managed by Super Admins, but only in backups you start yourself. Daily backups leave them out."
+
+### Restore into a new organization
+
+A restore needs a new organization where nothing has been made yet, and you as its owner. A Super Admin creates it (see [Create an organization](super-admin-guide.md#create-an-organization)).
+
+1. As the new organization's owner, open **Settings → Organization → Backup**. Under **Restore**, choose **Choose file** and pick the `.agentzbackup` file. The upload can be up to 20 GB. Keep the page open while it says "Uploading … Keep this page open."
+2. Enter the **Backup password** and choose **Open backup**. You can try 10 times in 10 minutes.
+3. Check the organization's name, **Made** with the date, **Source** (an id that's the same for every backup of one organization) and the number of people. Check the date in particular: an older real backup could have been put in place of the one you meant.
+4. Choose **Restore**. "You can leave this page. If it stops, nothing is kept."
+5. When the **Restore report** shows, choose **Open organization**.
+
+A restore is all or nothing. If it fails, or the server restarts, nothing is kept, and nobody sees any of it until it finishes. If your own email address is in the backup, verify it first.
+
+The **Restore report** shows what was restored, **Left out when the backup was made**, **People** (or "Everyone has joined."), **Former owners**, and **Needs you** with what to set up again.
+
+### What to set up again
+
+- **Connected apps:** "Connected apps: connect them again."
+- **Services and model accounts:** "Services: a Super Admin enters the keys again in Services." and "Model accounts: connect them again in Models.", unless the new organization's **Include keys managed by Super Admins** switch is on or a Super Admin ran the restore.
+- **Routines:** "Routines: they are paused. Turn on the ones you need." Tool servers and knowledge sources are turned off too.
+- **Agents:** they get no mailbox, phone number, Teams calling or meeting access until you set it up again ("Agent mailboxes: give agents a new address.", "Meetings: turn them on again.").
+- **Archive:** "Archive: set it up again to open archived files." Archived files keep their links and open once the Archive uses the same store.
+- **Shared logins:** "Shared logins: check that they still work."
+- **App limits:** limits on which agents can use an app are kept. An agent, department or workstream that wasn't in the backup is taken off the limit. If none is left, no agent can use the app until you choose again.
+
+### How people come back
+
+- People are matched by email and invited. Nobody gets in until they accept with a verified email address. **People** in the report lists who hasn't joined yet.
+- Former owners join as admins. **Former owners** in the report lists them, so you can make them owners again. Nobody becomes a Super Admin.
+- Each person's private content opens only for them, once they accept. If they verify their address after joining, it opens within 15 minutes.
+- Tickets someone made or that were for someone go back to that person when they accept. Until then, they show you in their place.
+- Restored messages and comments say **Restored from a backup by** and your name, also in shared copies, exports and what agents read, because the file alone doesn't prove who wrote them.
+
+### Move your organization to another server
+
+1. On the old server, make a backup and download it.
+2. On the new server, which must run the same or a newer AgentZ version, ask a Super Admin to create a new organization with you as its owner.
+3. Restore the backup into it, then set up what the report lists under **Needs you**.
+4. Ask everyone to accept their invitations. Keep the old organization until you have checked the new one.
 
 ## Troubleshooting
 
