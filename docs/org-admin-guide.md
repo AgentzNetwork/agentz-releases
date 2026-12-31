@@ -1312,6 +1312,8 @@ The page also shows **Used** (how many runs used it) and **Last used**. Changes 
 - When names clash, a member's own skill comes first, then the project's, the organization's and the built-in one. If the one that comes first isn't for this agent, none of the others is used instead.
 - An organization skill set to **Always use** wins over a member's own skill with the same name, for the agents that have it. Those agents don't use the member's skill, and its page under the member's own skills says "Agents use your organization's skill with this name instead, because it is set to Always use. Rename yours to use both."
 - Members' own skills are no longer used in group chats, tickets, or replies to people outside the organization, such as webhooks. A run on a ticket has the organization's skills chosen for its agent, department or workstream.
+- A member can name a skill in a routine's instructions with **@** and its name, for example "@GDPR document review". A routine in the member's own chat with the agent can name their own skills, the organization's skills that agent can use, and the built-in ones. A routine in a group chat or on a ticket can name only the organization's skills and the built-in ones. The same limits on agents apply when it runs.
+- Guests don't get the organization's skills, in chats, the **/** list or routines.
 
 ### Check which skill was used
 

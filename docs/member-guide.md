@@ -1373,8 +1373,10 @@ From 26.1231.1, your organization can give agents skills: written instructions f
 
 - **See which skill was used:** a run that followed one of the organization's skills shows one line under its last message, for example "Used skill: Contract review", or "Used skills:" with several names. A ticket shows the same for all the work on it.
 - **Choose a skill yourself:** type **/** at the start of a message and choose the skill. The list shows only the skills the agents there can use.
+- **Name a skill in a routine:** in a routine's instructions, write **@** and the skill's name, for example "Every Monday, use @Contract obligations and dates on the new contracts". When the routine runs, the agent follows that skill. A routine in your own chat with the agent can name your own skills, the organization's skills that agent can use, and the built-in ones. A routine in a group chat or on a ticket can name only the organization's skills and the built-in ones. A name the agent can't use is left as plain text.
 - **If it used the wrong skill or none:** ask again and say plainly what you want, or choose the skill with **/**. If it keeps happening, tell an admin. They can make the skill's **When to use this skill** line clearer (see [My agent didn't use the skill](org-admin-guide.md#my-agent-didnt-use-the-skill)).
 - **Which agents have a skill:** an agent's settings list **Organization skills this agent can use**.
+- **Guests:** guests on a Project don't get the organization's skills. Their **/** list shows only their own skills and the built-in ones.
 
 Choosing a skill is the model's judgement, so check the reply shows the skill you expected. In our tests, the right skill opened every time in 100 runs with made-up documents, on two models, but results depend on the model and on the skill's **When to use this skill** line. A skill doesn't make the result final: check the result, and have a qualified person check anything legal.
 
