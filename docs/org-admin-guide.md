@@ -632,7 +632,7 @@ These steps don't need a developer. You need an Entra administrator for the Micr
 | --- | --- |
 | A member calls it in Teams | Answers with live voice, or the standard voice if live voice isn't set up. The call goes to that member's private chat with the agent. |
 | Someone else calls it: a guest, someone outside the organization, or an unknown caller | Answers as an outside caller, with answers only. The call goes to the agent's **External calls**. |
-| It's rung into a group call | Joins, listens, and speaks only when someone says its name. It answers questions but takes no actions. |
+| It's rung into a group call | Joins, listens, and speaks only when someone says its name. It answers questions, and from 26.1231.1 does a few actions members ask for (see [Meeting actions and delegation](#meeting-actions-and-delegation)). |
 | A meeting rings it, or it's invited | Joins under its own name for the member who rang or invited it. It can also join from a meeting link sent to it. Rings from outside the organization follow **Meeting invites from outside the organization**, and **Ask an admin** counts as declining. |
 | Someone calls its own Teams Phone number | Answers as an outside caller. |
 | It's busy or the call fails | Sends the caller a Teams message from its own account, at most once every 10 minutes for each caller: "I'm on as many calls as I can take right now. Please send me a message here, or try again in a few minutes." or "Sorry, I couldn't take your call just now. Please send me a message here, or try again in a few minutes." |
@@ -791,7 +791,49 @@ From 26.1223.1, members can also send an agent a meeting link and ask it to join
 
 ### Meeting actions and delegation
 
-> Placeholder for 26.1231.1: to be written once this feature is merged.
+From 26.1231.1, in a Teams group call or a Teams meeting that an agent joined with its own account, members can ask the agent out loud to:
+
+- create a ticket ("AVA, create a ticket to fix the printer")
+- comment on a ticket ("AVA, comment on ticket 12 that the part arrived")
+- review a ticket on the Board ("AVA, review ticket 12")
+- take a note ("AVA, take a note that we moved the launch to Friday")
+
+It needs [Teams calls by name](#teams-calls-by-name). It doesn't work in meetings joined through Recall, or in Google Meet or Zoom. Requests work in English only. A request in another language is answered like any other question, and nothing is done.
+
+#### Turn it on or off
+
+It's on by default once agents take Teams calls. Open **Settings → Organization → Services → Meetings** and, under **In the meeting**, turn **Actions by voice in Teams** on or off. The switch shows only when the server runs Teams calling. Requests still waiting when you turn it off aren't done, and the chat says "Requests by voice are switched off, so I haven't done it." On Android, **Services → Meetings** shows the setting, but you change it on the web.
+
+#### Whose access the agent uses
+
+Each request runs in a new private chat between the agent and the member who asked, with that member's access and approvals. It can use only what that one action needs. A note stays in that private chat. A ticket made this way belongs to the agent that was asked, and can't be given to another agent by voice.
+
+#### When the agent isn't sure who asked
+
+If Teams showed one member, and nobody else, speaking during the request, the agent does it and says "I'm on it. I'll post in the chat when it's done." Otherwise it says "I've put that in the chat to confirm." This also happens on standard voice, which can't tell who spoke. In the Teams chat, it then posts: "I wasn't sure who asked. Can the requester confirm this request: …? Reply yes or no within 10 minutes."
+
+- The first member to reply **yes** confirms it, and it runs with that member's access.
+- A **no**, or no reply in 10 minutes, cancels it.
+- The reply must be just yes or no. A reply to a different message doesn't count.
+- Guests, people from other organizations and members without access to the agent can't confirm. The question stays open for those who can.
+- People sharing one microphone or Teams account count as that account.
+- Only one request at a time can wait in a chat. Otherwise the agent says "There's still a request waiting in the chat. Please answer that one first."
+
+#### What the Teams chat shows
+
+The chat shows only the request as it was said and the ticket number, for example "Created ticket CS-12." It never shows a ticket's title, a review or a note, because guests may read the chat. If the request needs an answer or an approval, the chat says "This needs an answer or approval from the person who asked, in AgentZ.", and that person finishes it in AgentZ, even after the call has ended.
+
+A review is posted as a comment on the ticket, which everyone who can open the ticket can read. When the request was confirmed in the chat, the agent reviews only from what everyone in the Project can see: not Knowledge, the member's own memory or tickets in private workstreams.
+
+#### Who can do what
+
+| Person | Can |
+| --- | --- |
+| Organization owner or admin, Super Admin | Turn **Actions by voice in Teams** on or off, on the web |
+| Member with access to the agent | Ask for an action, or confirm one, and see only their own private chat about it |
+| Guest or anyone else | Neither ask nor confirm. They see what the agent posts in the Teams chat |
+
+Each request, confirmation, refusal and result is recorded in the audit log, without the words that were said. The words are stored encrypted and removed once the request is settled.
 
 ## Meeting invites
 

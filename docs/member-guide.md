@@ -202,9 +202,28 @@ From 26.1231.1, if your organization set it up, you can call an agent in Teams b
 2. Talk as you would on any call. The agent answers within a few seconds.
 3. Hang up when you're done. The call is in your private chat with the agent, unless your organization sends these calls to the agent's shared chat.
 
-To bring an agent into a group call, ring it from the call with **Add people**. In a group call, it speaks only when someone says its name, and answers questions without taking actions. Guests and people outside the organization can call it too, but they get answers only, and their calls go to the agent's **External calls**.
+To bring an agent into a group call, ring it from the call with **Add people**. In a group call, it speaks only when someone says its name, and answers questions. From 26.1231.1, you can also ask it for a few actions out loud (see [Ask for actions by voice in Teams](#ask-for-actions-by-voice-in-teams)). Guests and people outside the organization can call it too, but they get answers only, and their calls go to the agent's **External calls**.
 
 If the agent is on too many calls or the call fails, it sends you a Teams message instead, for example "I'm on as many calls as I can take right now. Please send me a message here, or try again in a few minutes."
+
+### Ask for actions by voice in Teams
+
+From 26.1231.1, if your organization has it on, you can ask an agent out loud in a Teams group call, or in a Teams meeting it joined with its own account, to:
+
+- create a ticket: "AVA, create a ticket to fix the printer"
+- comment on a ticket: "AVA, comment on ticket 12 that the part arrived"
+- review a ticket: "AVA, review ticket 12"
+- take a note: "AVA, take a note that we moved the launch to Friday"
+
+Say the agent's name first, and speak in English. It works only for members who can use the agent in AgentZ.
+
+1. Ask the agent. If it's sure you asked, it says "I'm on it. I'll post in the chat when it's done."
+2. If it isn't sure who asked (for example, two people spoke at once), it says "I've put that in the chat to confirm." Reply **yes** in the Teams chat within 10 minutes to go ahead, or **no** to cancel. The reply must be just yes or no.
+3. When it's done, the agent posts in the Teams chat, for example "Created ticket CS-12."
+
+The work runs with your access, in a new private chat between you and the agent in AgentZ. Only you see that chat. Approvals and questions come there. If one is waiting, the Teams chat says "This needs an answer or approval from the person who asked, in AgentZ." A note stays in that private chat. A review is posted as a comment on the ticket, so everyone who can open the ticket can read it.
+
+If the agent says "Sorry, I didn't catch that request. Could you say it again?", say it again more clearly.
 
 ### Call an agent from your phone
 
