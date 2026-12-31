@@ -332,6 +332,10 @@ Cost: "Each call is two paid phone calls: Microsoft bills the bot's number for a
 <a id="per-agent-accounts"></a>
 <a id="set-up-an-agent-with-its-own-email-teams-calls-and-meetings"></a>
 
+### 3.8 Recognize members who call by phone
+
+From 26.1231.1, members can call an agent's phone number and be answered as themselves once they enter a PIN. In **Settings → Organization → Microsoft 365**, under **3. Microsoft Teams Voice Calls**, turn on **Recognize members who call by phone** and choose **Save**. It is off by default. See [Recognize callers with a PIN](org-admin-guide.md#recognize-callers-with-a-pin) in the Organization admin guide for how members set their number and PIN, and what callers hear.
+
 ## Set up an agent as a Microsoft 365 colleague
 
 An agent can have its own Microsoft 365 user, so it works like a colleague: its own mail, calendar, files, Teams messages, phone number and meetings. Work through these steps in order. Each one ends with a test, and **Check setup** (4.4) shows in one place what the agent can do and what's missing.

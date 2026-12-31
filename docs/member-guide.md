@@ -192,7 +192,29 @@ A private call's transcript goes only to your private chat with the agent; it is
 
 From 26.1218.5, when you message an agent 1:1 in Teams, the message goes to your private chat with it and the agent works with your access. In a Teams group chat or channel where everyone is a member of the agent's project, it works with your access when you write, and keeps the conversation in your own private chat titled "Teams:" and the chat's name. If anyone else is in it, such as a guest or someone from another organization, it gives answers only, from knowledge your organization shares with external people, even to members.
 
-When you call an agent from Teams and AgentZ recognizes you as a member, the call goes to your private chat with that agent, unless your organization sends these calls to the agent's shared chat. Calls to an agent's phone number go to its **External calls**, which only admins can see, because AgentZ can't yet match a phone number to a member.
+When you call an agent from Teams and AgentZ recognizes you as a member, the call goes to your private chat with that agent, unless your organization sends these calls to the agent's shared chat. Calls to an agent's phone number go to its **External calls**, which only admins can see, unless you enter your phone PIN (see [Call an agent from your phone](#call-an-agent-from-your-phone)).
+
+### Call an agent from your phone
+
+From 26.1231.1, if your organization recognizes members who call by phone, you can call an agent's phone number and be answered as yourself. On Android, set this up on the web or in the Windows app.
+
+Set it up once:
+
+1. Open your account menu and choose **How agents see me**.
+2. Under **Work phone**, enter your number in international format (for example +353 1 234 5678) and choose **Save**.
+3. Under **Phone PIN**, enter 6 to 8 digits and choose **Save PIN**. Avoid repeats, sequences and digits from your number, or you see "That PIN is too easy to guess."
+
+Only you can set your PIN. Agents don't see your number or PIN, and your admins see only the number. If your organization hasn't turned this on, it says "Not in use: this organization doesn't recognize phone callers."
+
+When you call:
+
+1. Call the agent from your work phone.
+2. When asked, enter your PIN on the keypad and press #. To continue without it, press *.
+3. With the right PIN, the call goes to your private chat with the agent, as a Teams call from you would. Without it, the call goes to the agent's **External calls**, and the agent gives answers only.
+
+You have 3 tries in a call and 10 in an hour. After 5 wrong PINs in a row, your PIN is locked ("Locked after too many wrong PINs. Set a new one to unlock it."). Set a new one under **New phone PIN**. To stop using it, choose **Remove PIN**.
+
+Good to know: anyone who calls from your number hears the PIN request, so they can tell the number is yours. Someone faking your number could lock your PIN, but they can never get in without it.
 
 ### Live calls
 

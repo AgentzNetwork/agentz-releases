@@ -571,7 +571,7 @@ From 26.1218.6. Under the **Call mode**, an agent can also have its own **Live c
 People choose **Private call** or **Shared call** when they call an agent in AgentZ (see the member guide). For Teams calls and calls to an agent's phone number:
 
 1. A Teams caller AgentZ matches to a member goes to that member's private chat with the agent by default. To send these calls to the agent's shared chat instead, open **Settings → Organization → Microsoft 365**, and under **3. Microsoft Teams Voice Calls** change **Teams and phone calls go to** from **Caller's private chat** to **Agent's shared chat**. ("Callers who aren't members of this organization go to the agent's External calls, which only admins can see.")
-2. Callers who aren't members go to the agent's **External calls**. Calls to an agent's phone number always go there for now, because members don't have phone numbers in AgentZ to match. To read them, open the agent's private chats menu and choose **External calls**. **External calls with** and the agent's name says "Calls from people outside the organization. Only admins can see them."; with none, "No external calls yet." Only owners, admins and Super Admins see it, and each time it is read, the audit log records it. On Android, **External calls** is in the **…** menu of the agent's profile once the agent has any.
+2. Callers who aren't members go to the agent's **External calls**. Calls to an agent's phone number go there too, unless the caller is a member who enters their PIN (from 26.1231.1, see [Recognize callers with a PIN](#recognize-callers-with-a-pin)). To read them, open the agent's private chats menu and choose **External calls**. **External calls with** and the agent's name says "Calls from people outside the organization. Only admins can see them."; with none, "No external calls yet." Only owners, admins and Super Admins see it, and each time it is read, the audit log records it. On Android, **External calls** is in the **…** menu of the agent's profile once the agent has any.
 
 ![Teams and phone calls go to, in Microsoft 365 settings](images/org-admin/m365-calls-destination.png)
 
@@ -602,7 +602,40 @@ For actions in a group conversation, use a group call in a group chat in AgentZ 
 
 ### Recognize callers with a PIN
 
-> Placeholder for 26.1231.1: to be written once this feature is merged.
+From 26.1231.1, members can call an agent's phone number from their own phone and be answered as themselves. A phone number alone doesn't prove who is calling, because caller ID can be faked, so the member also enters a PIN on the keypad. It is off by default: until you turn it on, every phone caller goes to the agent's **External calls**.
+
+To turn it on:
+
+1. Open **Settings → Organization → Microsoft 365**.
+2. Under **3. Microsoft Teams Voice Calls**, turn on **Recognize members who call by phone**.
+3. Choose **Save**.
+
+Each member then adds their **Work phone** and sets a **Phone PIN** (see [Call an agent from your phone](member-guide.md#call-an-agent-from-your-phone) in the member guide).
+
+You can also see and set a member's number:
+
+1. Open **Settings → Organization → Members**.
+2. Open the member's actions and choose **Profile…**.
+3. Under **Work phone**, enter the number in international format (for example +353 1 234 5678) and choose **Save**, or choose **Remove**.
+
+You see the number and whether the member has set a PIN, for example "Locked after too many wrong PINs, until they set a new one". You never see the PIN, and only the member can set it. Removing the number removes the PIN too.
+
+> Pending for 26.1231.1: when an admin changes a member's number, the member's PIN will be cleared, so they set a new one. To be confirmed before release.
+
+How a call works:
+
+- When a call comes from a member's number, the agent asks for the PIN. The member enters it and presses #, or presses * to skip.
+- With the right PIN, the call goes where that member's Teams calls go: their private chat with the agent, unless you send these calls to the agent's shared chat.
+- With *, a wrong PIN or no answer, the call goes to **External calls**, and the agent gives answers only.
+- A caller has 3 tries in a call and 10 in an hour. After 5 wrong PINs in a row, the PIN is locked until the member sets a new one. Until then, their calls go to **External calls**.
+- If a second person joins the call, it moves to **External calls**.
+- Calls from a conference bridge number are never asked for a PIN.
+- The audit log records each accepted, wrong, skipped and locked PIN against the member, never the number or the digits.
+
+What this means for security:
+
+- Anyone who hears the PIN request knows the number belongs to a member.
+- Someone who fakes a member's number can lock that member's PIN by entering wrong PINs. They never get access without the PIN.
 
 ## Meetings
 
