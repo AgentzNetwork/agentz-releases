@@ -1369,19 +1369,26 @@ On Android, **Vault** is in your account settings for members too, with the same
 
 ## Use skills
 
-> Draft for 26.1231.1: the names on screen and the screenshots will be checked against the merged feature.
+From 26.1231.1, your organization can give agents skills: written instructions for one kind of work, such as reviewing a contract or drafting a job advert. You don't need to name a skill. The agent sees each skill's name and its **When to use this skill** line, and opens the full skill when your request matches.
 
-From 26.1231.1, your organization can give agents skills: written instructions for one type of task, such as reviewing a contract or drafting a job advert. You don't need to name a skill. The agent sees each skill's name and its "When to use" line, and opens the full skill when your request matches.
+- **See which skill was used:** a run that followed one of the organization's skills shows one line under its last message, for example "Used skill: Contract review", or "Used skills:" with several names. A ticket shows the same for all the work on it.
+- **Choose a skill yourself:** type **/** at the start of a message and choose the skill. The list shows only the skills the agents there can use.
+- **If it used the wrong skill or none:** ask again and say plainly what you want, or choose the skill with **/**. If it keeps happening, tell an admin. They can make the skill's **When to use this skill** line clearer (see [My agent didn't use the skill](org-admin-guide.md#my-agent-didnt-use-the-skill)).
+- **Which agents have a skill:** an agent's settings list **Organization skills this agent can use**.
 
-- **See which skill was used:** a reply that followed a skill shows **Used skill** and the skill's name under the message. Choose it to read the skill.
-- **Make the agent use a skill:** in chat, type **/** and the skill's name, for example /Contract review, then your request. In a routine's instructions, write **@** and the skill's name, for example @Invoice check.
-- **If it used the wrong skill or none:** ask again and say plainly what you want, or use /Name. If it keeps happening, tell an admin. They can make the skill's "When to use" line clearer (see [My agent didn't use the skill](org-admin-guide.md#my-agent-didnt-use-the-skill)).
+Choosing a skill is the model's judgement, so check the reply shows the skill you expected. In our tests, the right skill opened every time in 100 runs with made-up documents, on two models, but results depend on the model and on the skill's **When to use this skill** line. A skill doesn't make the result final: check the result, and have a qualified person check anything legal.
 
-Choosing a skill is the model's judgement, so check the reply shows the skill you expected. A skill doesn't make the result final: check the result, and have a qualified person check anything legal.
+### Your own skills
+
+Your own skills are in the account menu (your avatar at the bottom of the sidebar), under **Skills**. From 26.1231.1:
+
+- Your own skills are used only for requests you start yourself, in your own chats. They're no longer used in group chats, on tickets, or in replies to people outside the organization, such as webhooks.
+- If your organization has a skill with the same name set to **Always use**, the agents that have it use the organization's skill, not yours. Your skill's page says "Agents use your organization's skill with this name instead, because it is set to Always use. Rename yours to use both."
+- If an admin turns an organization skill off, agents stop opening it at once, even in a run that has started.
 
 ### Skills on Android
 
-On Android, replies show **Used skill** in the same way, and you can type **/** and the skill's name in chat. Routines and skill settings are on the web or in the Windows app.
+On Android, runs show the **Used skill** line in the same way, and you can type **/** in chat to choose a skill. Your own skills are under **More → Skills**.
 
 ## Your personal keys and tools
 
@@ -1416,13 +1423,16 @@ On Android, open **More → Integrations**. Apps your organization installed are
 
 ### Which apps your agents and workstreams can use
 
-> Draft for 26.1231.1: the names on screen and the screenshots will be checked against the merged feature.
+From 26.1231.1, your organization can limit an app account to some departments, agents or workstreams, under **Agents that can use this**. An agent can use only the apps it's allowed. If it isn't, it says the app isn't available to it. Ask an admin if you need it.
 
-From 26.1231.1, your organization can limit an app account to some departments, agents or workstreams. An agent can use only the apps it's allowed. Each app account has a note, "What agents should use this for", which agents read to decide when to use it. If an agent says it can't use an app you need, ask an admin.
+- **See an agent's apps:** the agent's settings list **Apps this agent can use**, with the reason for each, for example "Chosen through its department, Finance" or "Only for work in" a workstream.
+- **Workstreams:** an app chosen for a workstream works for work in that workstream, not in the agent's main chat. One exception: when the agent's owner assigns it a ticket in a workstream that isn't private, it can use that workstream's apps while it works on the ticket. If you type an answer to its question during that run, it can't use them for the rest of the run, and says why. Choosing one of its options or approving an action is fine.
+- **The note:** an organization account can have **What agents should use this for**, a short note agents read to decide when to use it.
+- **Your own accounts:** for an app you connect yourself, choose **Agents** on its row to limit which of your agents use it. If your organization also limits the app, you can only narrow that ("Your organization also limits this app to"), never widen it.
 
 #### App access on Android
 
-On Android, agents use the same apps as on the web. Admins change which agents can use an app on the web or in the Windows app.
+On Android, agents use the same apps as on the web. In **More → Integrations**, an account shows **Agents that can use this** and its note. If you can change who uses an account, such as one you connected yourself, choose **Change agents**.
 
 ## Share an app account with chosen people
 

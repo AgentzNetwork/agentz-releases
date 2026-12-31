@@ -602,7 +602,21 @@ Organization owners, admins and members can't see the page. Every action is in t
 
 ### Back up and restore an organization
 
-> Placeholder for 26.1231.1: to be written once this feature is merged.
+From 26.1231.1, owners and admins of an organization can back it up and restore it into a new, empty organization, on this server or another one (see [Back up and restore your organization](org-admin-guide.md#back-up-and-restore-your-organization)). A server backup above covers every organization at once; an organization backup covers one.
+
+A Super Admin who isn't an owner or admin of an organization can't make, see or download its backups. For each organization, you set three switches under **Admin → Organizations → Backups**:
+
+| Switch | Default | When it's off |
+| --- | --- | --- |
+| **Allow backups** | On | No backup, download or restore. Deleting backups still works |
+| **Include private content** | Off | Members' private chats, personal projects and chats the person backing up can't open are left out and counted |
+| **Include keys managed by Super Admins** | Off | Service and model keys are left out of its backups. A restore into it takes only each connection's name, whoever made the file |
+
+While **Include keys managed by Super Admins** is off, you can still include those keys in a backup you start by hand, after confirming it's you, and in a restore you run yourself. Nobody else can download that backup. Daily backups follow the switch alone, whoever saved the schedule.
+
+Turning a switch off stops any backup it affects. A backup with private content can then only be deleted, and one with managed keys can only be downloaded by a Super Admin. Every change is in the audit log.
+
+To restore into another organization, create a new organization with the person restoring as its owner (see [Create an organization](#create-an-organization)), and leave it empty. A file to restore can be up to 20 GB. On a server you run, you can change that limit with `ORGANIZATION_RESTORE_MAX_GB` in `/srv/agentz/.env`.
 
 ## Move to a new server
 

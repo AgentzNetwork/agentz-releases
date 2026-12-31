@@ -1204,128 +1204,144 @@ The approval model is used by the **Auto** approval mode ("A model approves rout
 
 ## Skills and skill packs
 
-> Draft for 26.1231.1: the names on screen and the screenshots will be checked against the merged feature.
+From 26.1231.1, a skill is a set of plain written instructions that agents follow for one kind of work, for example reviewing a contract or checking an invoice. A skill pack is a ready-made set of skills for one kind of team. AgentZ comes with six packs and 31 skills.
 
-From 26.1231.1, a skill is a set of plain written instructions that an agent follows for one type of task, for example reviewing a contract or checking an invoice. A skill pack is a ready-made group of skills for one kind of team. AgentZ comes with six packs: Legal, Marketing, Talent, Sales, Finance and Support.
+Owners, admins and Super Admins manage the organization's skills in **Settings → Organization → Skills** ("Written instructions your agents follow for a kind of work."), on the web and in the Windows app. The list shows who has each skill and marks those that are **Off**, a **Draft**, **In review** or **Not published**. Nobody else can read drafts or earlier versions.
+
+A skill is instructions only. It never gives an agent tools, access or approvals.
+
+![Settings → Organization → Skills, with the Legal pack added](images/org-admin/skills-list.png)
 
 ### How agents know when to use a skill
 
 You don't have to name a skill for an agent to use it.
 
-1. On every run, the agent sees the **Name** and the **When to use** line of each skill it is allowed to use. It doesn't see the full instructions yet.
-2. When the work in front of it matches a skill's **When to use** line, the agent opens that skill and follows its full instructions.
+1. On every run, the agent sees the **Name** and the **When to use this skill** line of each skill it may use. It doesn't see the full instructions yet.
+2. When the work in front of it matches a skill's **When to use this skill** line, the agent opens that skill and follows it.
 3. If nothing matches, it works without a skill.
 
-Each skill has one of two settings:
+People can also choose a skill themselves: they type **/** at the start of a message in chat and choose it, for example /Contract review. Typing **/** lists only the skills the agents there can use.
 
-- **Agent decides** (the default): the agent opens the skill only when the work matches it.
-- **Always use**: the agent follows the skill on every run, whatever the work. Because the full instructions go into every run, this costs more and leaves less room for the conversation. Use it only for rules that really do apply to everything, such as a house style.
+Matching work to a skill is the model's judgement, not a fixed rule. It can miss a skill that fits, or use one that doesn't. In our tests, the right skill opened every time in 100 runs with made-up documents, on two models. Your results depend on the model your agents use and on how well each **When to use this skill** line describes the work, so test every skill before you publish it (see [Write, test and publish](#write-test-and-publish)). A person must still check anything a Legal skill produces. The Legal skills flag points for a qualified person; they don't give legal advice.
 
-People can also make the agent use a skill. In chat, they type **/** and the skill's name, for example /Contract review. In a routine's instructions, they write **@** and the skill's name, for example @Invoice check.
+### Skill packs
 
-Deciding whether work matches a skill is the model's judgement, not a fixed rule. It can miss a skill that fits, or use one that doesn't. Test every skill before you publish it (see [Draft, test and publish](#draft-test-and-publish)). A person must still check anything a Legal skill produces. The Legal skills flag points for a qualified person; they don't give legal advice.
+Choose **Skill packs** ("Skills are added as drafts you can edit. No agent uses them until you publish."), then **Add** next to a pack. The pack shows **Added**, and its skills appear in your list as drafts. Each pack names a suggested department, for example "Suggested department: Legal.", but doesn't choose it for you.
 
-### Add a skill or a skill pack
+| Pack | Skills |
+| --- | --- |
+| Legal | Contract review; GDPR document review; NDA check; Clause comparison against a standard; Contract obligations and dates; Risk summary for a non-lawyer |
+| Marketing | Brand voice; Campaign brief; Competitor summary; Content review; Social posts |
+| Talent | CV screening against set criteria; Interview questions; Job advert; Onboarding plan; Reference check questions |
+| Sales | Account research; Call follow-up; Call preparation; Outreach draft; Proposal check |
+| Finance | Budget versus actual; Expense review; Plain-language finance summary; Invoice check; Reconciliation support |
+| Support | Escalation note; Feedback summary; Help article; Customer reply draft; Ticket triage |
 
-1. Open **Settings → Skills**.
-2. To add a ready-made pack, choose **Skill packs**, pick one (for example **Legal**) and choose **Add**. Its skills are added as drafts, so nothing changes for agents until you publish them.
-3. To write your own skill, choose **New skill**, then fill in:
-   - **Name**: short and different from every other skill, for example "GDPR document review".
-   - **When to use**: one line that describes the situation (see the next section).
-   - **Instructions**: the steps, in plain language.
-4. Choose the setting: **Agent decides** or **Always use**.
-5. Choose who may use it (see [Choose who can use a skill](#choose-who-can-use-a-skill)).
-6. Choose **Save**. The skill stays a draft until you publish it.
+Every skill in the packs says what to ask for when information is missing, the exact layout of the result, what needs a person's decision, and that the agent should say when it's unsure. They don't make up facts. Where a law matters, they ask which one applies.
 
-A good skill also says what to ask for when information is missing, the exact layout of the result, what needs a person's decision, and that the agent should say when it's unsure. The ready-made packs do all of this. Use them as models for your own.
+- **Legal** skills flag points for a qualified person. They don't give legal advice and never say a document is compliant.
+- **CV screening against set criteria** uses only the criteria you give it, never protected characteristics such as age, gender, ethnicity, religion, disability or pregnancy. It quotes the evidence for each criterion from the CV, and never scores, ranks or rejects anyone. A person makes every decision. Under the EU AI Act, AI used to screen or filter job applications is high-risk (Annex III, point 4(a)), and an employer using it must tell workers' representatives and the workers affected before putting it into use (Article 26(7)). It must also tell people when it is used to make or help make decisions about them (Article 26(11)). See [Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng). Check with your legal team which duties apply to you.
 
-### Write a good "When to use" line
+Edit the drafts to fit your organization. To publish several at once, choose **Publish drafts**, select them (or **Select all**), choose **Choose agents**, then **Publish**. Have someone qualified check legal and finance skills before you publish.
 
-The **When to use** line is what the agent reads to decide. Describe the situation and the request, in the words people use, not the topic alone.
+![Skill packs, with Legal added](images/org-admin/skill-packs.png)
+
+### Write, test and publish
+
+1. Choose **New skill** and fill in **Name**, **When to use this skill** and **Instructions**. Under **Project**, keep **All Projects** or choose one project. The editor shows **About … tokens** for the text.
+2. Choose **Save draft** ("Draft saved"). No agent can use a draft.
+3. Choose **Test**. In **Test draft**, choose the **Agent** and **Project**, type a **Message** that should match, and choose **Run test**. "Test started in a new private chat": the draft runs once in your own private chat, with your access. It's a real run, so the agent can do real work in it.
+4. Check that the reply shows **Used skill:** with the skill's name, and that the result follows the skill's layout. Test a request that shouldn't match too.
+5. Choose **Send for review** if someone else should read it first. The skill shows **Draft in review**. **Return to draft** takes it back.
+6. Choose **Publish** and check **Agents that use this** in **Publish skill**. A skill you haven't limited goes to **All agents**.
+
+Editing a published skill starts a new draft ("Agents keep using the published version until you publish this one."). **Discard draft** throws the draft away; the published version stays as it is. Under **Earlier versions**, choose **View** to read a version, or **Restore** to make it the draft again ("Restoring this version deletes the draft you have now.").
+
+### Write a good "When to use this skill" line
+
+**When to use this skill** is what the agent reads to decide. Name the documents, requests or tasks the skill is for, in the words people use. If the line is too short or vague, the editor warns: "This may be too general. Name the documents, requests or tasks the skill is for."
 
 | Weak | Why it's weak | Better |
 |---|---|---|
-| "GDPR" | Only a topic. It matches any mention of GDPR, even a question about the office coffee policy. | "Someone shares a document and asks whether it handles personal data in line with GDPR." |
+| "GDPR" | Only a topic. It matches any mention of GDPR. | "Use when asked to review a contract, privacy notice or data processing agreement for GDPR." |
 | "Legal stuff" | Far too broad, so it clashes with every other Legal skill. | "Someone shares a contract and wants the main terms and possible issues flagged for a qualified person." |
-| "Use this skill to review documents using the checklist" | It says what the skill does, not when. Every review sounds like a match. | "Someone shares a privacy notice, data processing agreement or data-sharing agreement for a GDPR check." |
-| "Always use for contracts" | Gives an order instead of a situation. To apply a skill to every run, use **Always use** instead. | "Someone asks what a contract commits us to, in plain words, before they approve it." |
+| "Use this skill to review documents using the checklist" | It says what the skill does, not when. | "Someone shares a privacy notice, DPA or data-sharing agreement for a GDPR check." |
+| "Always use for contracts" | Gives an order instead of a situation. | "Someone asks what a contract commits us to, in plain words, before they approve it." To apply a skill to every run, use **Always use** instead. |
 
-Tips:
+Use the words people really type, for example "DPA" as well as "data processing agreement". When two skills could both match, make their lines clearly different, or merge them.
 
-- Start with "Someone…" and say what they share and what they ask for.
-- Use the words people really type, for example "DPA" as well as "data processing agreement".
-- Keep it to one line, under about 120 characters where you can.
-- When two skills could both match, make their lines clearly different, or merge the two skills.
+### Choose who uses it
 
-### Choose who can use a skill
+**Agents that use this** starts at **All agents**. Choose **Change** on the skill's page, then pick departments, agents and workstreams to limit it, and choose **Save**.
 
-A skill can be used by the whole organization, or only by chosen **Departments**, **Agents** or **Workstreams**. An agent sees a skill only if one of these includes it.
+- A new agent in a chosen department has the skill at once.
+- A chosen workstream covers work done in that workstream. Work in an agent's main chat doesn't count, because everyone in the project can read that chat. The exception is a ticket the agent's owner assigns it in a workstream that isn't private: the agent has the skill until someone writes to it during that run, and then says why it stopped. Choose the agent as well if it needs the skill there.
+- If everything chosen is deleted or archived, no agent can use the skill until you choose again.
+- Fewer skills per agent means fewer wrong matches. Don't give every skill to every agent.
 
-- Give a Legal skill to the Legal department, so the agents there see it and others don't.
-- Give a skill to one agent when only that agent does the task.
-- Give a skill to a workstream when it belongs to that piece of work. Agents see it only when they work in that workstream.
+An agent's settings list **Organization skills this agent can use**, with the reason for each. The choice is checked when a skill is offered and again when it's opened, in chats, group chats, tickets, routines and calls.
 
-Fewer skills per agent means fewer wrong matches and lower cost. Don't give every skill to every agent.
+![A skill's page with Agents that use this and its settings](images/org-admin/skill-detail.png)
 
-#### Replies to people outside the organization
+### Skill settings
 
-Each skill has **May be used when replying to people outside the organization**. It is off by default, so an agent doesn't use the skill when it answers someone from outside, for example an email from a customer or a caller. Turn it on only for skills whose instructions and results are safe for an outsider to see, such as a customer reply draft. Leave it off for internal skills such as CV screening or contract review.
+On the skill's page, under **Settings**:
 
-### Draft, test and publish
+- **On:** turning a skill off stops agents opening it at once, even in a run that has already started. Text a run already has, from **Always use** or from opening the skill, stays until that run ends.
+- **How it is used:** **Agent decides** (the default; "The agent opens it when the work matches.") or **Always use**. With **Always use**, its full text is added to every run where it applies, which costs more: "Adds about … tokens to every run where it applies." Choosing it asks **Always use this skill?** first. All **Always use** skills together can hold 60,000 characters, about 15,000 tokens; going over is refused. Use it only for rules that apply to everything, such as a house style.
+- **May be used when replying to people outside the organization:** off for every skill until you turn it on. While it's off, a run that answers someone outside, such as an email or a webhook, doesn't have the skill. Turn it on only for skills whose instructions and results are safe for an outsider to see, such as **Customer reply draft**. Leave it off for internal skills such as CV screening or contract review.
 
-A new or changed skill is a **Draft**. Agents don't use drafts in normal work.
+The page also shows **Used** (how many runs used it) and **Last used**. Changes to a skill, its settings and who uses it are in the organization's activity log.
 
-1. Open the skill and choose **Test**.
-2. Pick an agent and type a request that should match, for example "Can you check this privacy notice against GDPR?" with a sample document.
-3. Check that the reply shows **Used skill** with the skill's name, and that the result follows the skill's layout.
-4. Try one or two requests that should not match, for example "What's our holiday policy?". Check that the skill isn't used.
-5. If the matching is wrong, change the **When to use** line and test again.
-6. When you're happy, choose **Publish**. Agents start using it on their next run.
+### Which skill is used
 
-To change a published skill, edit it, test the new draft, and publish again. Agents keep using the published version until you do.
+- When names clash, a member's own skill comes first, then the project's, the organization's and the built-in one. If the one that comes first isn't for this agent, none of the others is used instead.
+- An organization skill set to **Always use** wins over a member's own skill with the same name, for the agents that have it. Those agents don't use the member's skill, and its page under the member's own skills says "Agents use your organization's skill with this name instead, because it is set to Always use. Rename yours to use both."
+- Members' own skills are no longer used in group chats, tickets, or replies to people outside the organization, such as webhooks. A run on a ticket has the organization's skills chosen for its agent, department or workstream.
 
 ### Check which skill was used
 
-Every reply that followed a skill shows **Used skill** and the skill's name under the message. Choose it to open the skill. If a reply should have used a skill and doesn't show it, see [My agent didn't use the skill](#my-agent-didnt-use-the-skill).
+A chat shows one **Used skill** line under a run's last message, for example "Used skill: GDPR document review", or "Used skills:" with several names. It names the organization's skills the run used, including those set to **Always use**. A ticket shows the same for all work on it.
 
 ### Worked example: GDPR document review for Legal
 
-Your Legal department wants agents to check privacy documents against GDPR, and flag issues for the organization's data protection lead.
+Your Legal department wants agents to check documents that involve personal data, and flag points for the organization's data protection lead.
 
-1. Open **Settings → Skills** and choose **New skill**.
-2. **Name**: "GDPR document review".
-3. **When to use**: "Someone shares a privacy notice, DPA or data-sharing agreement and asks whether it meets GDPR."
-4. **Instructions**, in plain steps:
-   - Ask for the whole document, and for which organization is the controller and which the processor, if that's unclear.
-   - Ask whether GDPR applies, or another law too. Don't assume.
-   - For each point, quote the document's own words and the clause number.
-   - Don't state what GDPR requires unless the organization has given you the text to rely on; write "check with the data protection lead whether…".
-   - Lay the result out as a table: point, what the document says (quote), possible issue, question for the data protection lead.
-   - End with a "Not reviewed" list and an "Unsure" list.
-   - Never say the document is compliant. A qualified person decides that.
-5. Leave the setting on **Agent decides**, so it costs nothing extra when people ask about other things.
-6. Under who can use it, choose the **Legal** department only.
-7. Choose **Save**, then **Test** with a sample privacy notice and the request "Is this privacy notice OK under GDPR?". Check for **Used skill: GDPR document review** and the table layout.
-8. Test a request that shouldn't match, such as "Review this supplier contract". It should use the Contract review skill, or none, but not this one.
-9. Choose **Publish**.
-10. Tell the Legal team they can force it with /GDPR document review in chat, and that the data protection lead still checks every result.
+1. Open **Settings → Organization → Skills**, choose **Skill packs** and **Add** the Legal pack.
+2. Open **GDPR document review**. Its **When to use this skill** reads: "A document that involves personal data has to be reviewed or checked for GDPR or data protection: a supplier contract, data processing agreement (DPA), privacy notice, consent form, retention schedule, data sharing agreement or policy. Use it for a contract even when nobody mentions GDPR, if the supplier will handle personal data."
+3. Read the **Instructions**. The skill asks for the full document with its annexes, which side the organization is on, and which country's data protection law applies if the document doesn't say. It quotes the document's words for every issue, sorts issues into High, Medium and Low, writes "check with a qualified person whether …" instead of deciding a legal test, and lists what it didn't review. Its result starts: "Not legal advice. For review by a qualified person." Add your own data protection policy to the instructions if you have one, and choose **Save draft**.
+4. Keep **How it is used** on **Agent decides**, so it costs nothing extra when people ask about other things.
+5. Choose **Test**. Pick a Legal agent, attach a made-up privacy notice with no real people's details, and type "Is this privacy notice OK under GDPR?". Check that the reply shows "Used skill: GDPR document review" and follows the layout.
+6. Test a request that shouldn't match, such as "Summarize this sales proposal". It shouldn't use this skill.
+7. Choose **Publish**. In **Publish skill**, under **Agents that use this**, choose the **Legal** department only, then **Publish**.
+8. Tell the Legal team they can choose it with /GDPR document review, and that the data protection lead still checks every result.
+
+### If someone else changed it
+
+If someone else changes who uses a skill while you have the choice open, your save or publish is refused: "Someone changed this while you had it open. Check what is saved now, then make your change again." You see what's saved now; make your change again from there.
+
+### Reference files and scripts
+
+A skill can come with reference files, which the agent reads as text. AgentZ never runs a script from a pack, a plugin or GitHub, and doesn't copy skill files to an agent's computer. An agent that can use a computer could still type out commands it read in a skill, so its usual approvals apply.
 
 ### Skills on Android
 
-On Android you can see which skill a reply used (**Used skill**), and force a skill in chat by typing **/** and its name. Adding, editing, testing and publishing skills, and choosing who can use them, are done on the web or in the Windows app.
+On Android, open the organization settings and choose **Skills** ("Add, write and publish skills on the web."). You can read published skills, turn them **On** or **Off**, change **How it is used** and **May be used when replying to people outside the organization**, and choose **Agents that use this**. The page also shows **Times used** and **Last used**. Writing, review and publishing are on the web and in the Windows app ("Change the text on the web."). An unpublished skill says **Not published** and "No agent can use this until it is published on the web."
+
+![Skills on Android](images/org-admin/android-skills.png)
 
 ### My agent didn't use the skill
 
-- **The skill is still a draft.** Publish it.
-- **The agent can't use it.** Check that the skill includes the agent's department, the agent itself or the workstream.
+- **The skill is still a draft, or Off.** Publish it, or turn it **On**.
+- **The agent can't use it.** Check **Agents that use this**, or the agent's **Organization skills this agent can use**.
 - **The agent was replying to someone outside the organization.** Skills aren't used then unless **May be used when replying to people outside the organization** is on.
-- **The "When to use" line doesn't match how people ask.** Rewrite it in their words, then test again.
+- **The work was in the agent's main chat, not the workstream.** Choose the agent itself as well.
+- **The When to use this skill line doesn't match how people ask.** Rewrite it in their words, then test again.
 - **Two skills match the same request.** Make their lines clearly different, or merge them.
-- **It used the wrong skill.** Same as above: make the right skill's line more specific, and the wrong one's narrower.
-- **The request was too short to match.** Ask the person to say what they want, or to use /Name.
+- **The request was too short to match.** Ask the person to say what they want, or to choose the skill with **/**.
 - **It must always apply.** Use **Always use**, knowing it costs more on every run.
 
-Matching is the model's judgement, so a skill can still be missed now and then. For work where that matters, use /Name or @Name.
+Matching is the model's judgement, so a skill can still be missed now and then. For work where that matters, choose the skill with **/**.
 
 ## Vaults
 
@@ -1382,34 +1398,66 @@ If nothing is shared, the page says "No one has shared an app connection or MCP 
 
 ### Which departments, agents and workstreams can use an app
 
-> Draft for 26.1231.1: the names on screen and the screenshots will be checked against the merged feature.
+From 26.1231.1, every app account and MCP server in an organization has **Agents that can use this**. It starts at **All agents**. You can narrow it to chosen departments, agents and workstreams, so only those agents can use it. An agent that isn't allowed doesn't get the app, and says it isn't available to it.
 
-From 26.1231.1, each connected app account can be limited to chosen **Departments**, **Agents** or **Workstreams**, so only those agents can use it. An agent that isn't included doesn't see the app at all.
+1. Open **Connect apps** at the bottom of the sidebar and choose the app. On the organization's account row, choose **Agents**. For an MCP server, edit it in **Settings → Integrations → MCP servers**. You can also choose **Edit agents** on a row in **Settings → Organization → Shared connections**.
+2. Under **Agents that can use this**, change **All agents** to **Chosen departments, agents and workstreams**.
+3. Pick any mix under **Departments**, **Agents** and **Workstreams**. Use **Filter departments, agents and workstreams** to find one.
+4. Optionally, write **What agents should use this for** (see below).
+5. Choose **Save**. The row then shows **Agents:** with what you chose.
+
+An agent can use the account when it's chosen itself, when its department is chosen, or while it works in a chosen workstream.
+
+- **This only narrows.** Who the account is shared with, and approvals, still apply.
+- **Who can change it:** the people who can change who an account is shared with. Everyone who can use the account sees the choice. A private workstream is named only to people who can see it; others see "1 more you can't see".
+- **When it's checked:** every time the agent uses the app, in chats, group chats, tickets, routines, hand-offs, messages, calls and meetings. Moving an agent to another department applies from its next use.
+- **Each account has its own choice,** so you can connect an app more than once, for example one Xero login for each company, each for different agents.
+
+An agent's settings list **Apps this agent can use**, with the reason for each: "Open to all agents", "Chosen for this agent", "Chosen through its department, Finance", "Only for work in" a workstream, or "Not available: it is for other agents".
+
+#### Workstreams and the agent's main chat
+
+Choosing a workstream lets agents use the app for work in that workstream. An agent's main chat doesn't count as work in a workstream, because everyone in the project can read it. That includes messages, routines and hand-offs sent there from a workstream.
+
+There's one exception: a ticket the agent's owner assigns it in a workstream that isn't private. The agent works on it in its main chat and can use the workstream's apps while the ticket stays assigned to it. If someone types an answer to the agent's question during that run, or the agent takes in a new message, it can't use those apps for the rest of the run, and says why. Choosing one of its options or approving an action doesn't change this.
+
+To let an agent use an app everywhere, choose the agent itself, as well as or instead of the workstream.
+
+#### If what you chose is deleted
+
+If every department, agent and workstream you chose is deleted or archived, nobody can use the app until you choose again. The row says "No agent can use this: everything chosen was deleted or archived". A single archived item shows "Archived, so it doesn't count".
 
 #### Tell agents what an app is for
 
-Each app account has a note, **What agents should use this for**. Agents read it, like a skill's **When to use** line, to decide whether to use the app for the work in front of them. Write the situations to use it for, and what not to use it for.
-
-Worked example: a Finance ledger app.
-
-1. Connect the ledger app account in **Settings → Integrations**.
-2. Limit it to the **Finance** department.
-3. In **What agents should use this for**, write:
-
-   "Look up posted journal entries, invoices and account balances for month-end checks and invoice queries. Read only: don't create, change or delete entries. Not for payroll."
-
-4. Test it: ask a Finance agent "What's the balance on the suppliers account at the end of November?" and check that it uses the ledger app. Then ask a Sales agent the same question and check that it can't.
+An account that belongs to the organization can have a note, **What agents should use this for**, of up to 300 characters, for example "Finance ledger: invoices, bills, supplier balances". Agents allowed to use the account see it beside the account's name, and read it, like a skill's **When to use this skill**, to decide whether the app fits the work. The note gives no access by itself. Write the situations to use it for, and what not to use it for.
 
 | Weak note | Better note |
 |---|---|
-| "Finance" | "Look up posted journal entries and balances for month-end checks. Read only." |
+| "Finance" | "Finance ledger: posted journals, invoices, supplier balances. Read only." |
 | "Use for everything" | Say the situations, and what it must not be used for. |
 
-As with skills, using an app because of its note is the model's judgement. Changes in the app still follow your organization's approval rules.
+Using an app because of its note is the model's judgement. Changes in the app still follow your organization's approval rules.
+
+#### Worked example: Xero for Finance, members' own logins too
+
+Your organization's Xero login should be for Finance only, and members with their own Xero login should use theirs.
+
+1. Connect the organization's Xero login under **Connect apps**, and set **Available to** to your organization.
+2. On its row, choose **Agents**. Choose **Chosen departments, agents and workstreams**, pick the **Finance** department, and write in **What agents should use this for**: "Finance ledger: invoices, bills, supplier balances. Read only. Not for payroll." Choose **Save**.
+3. Under **Settings → Organization → Apps and branding → Apps members connect themselves**, add Xero and choose **Both: members' own first, organization's as fallback**.
+4. Test it: as a member who connected their own Xero, ask any agent for an invoice. It uses that member's login. As a member without their own login, ask a Finance agent: it uses the organization's login. As the same member, ask a Sales agent: it says Xero isn't available to it, because the organization's login is limited to Finance and there's no fallback for agents it isn't open to.
+
+#### Limit members' own accounts
+
+Owners and admins can also limit members' own accounts of an app. Under **Settings → Organization → Apps and branding → Apps members connect themselves**, choose **Agents** beside the app. The limit covers every member's own account of that app in the organization, including in personal projects. A member can narrow their own account further, never widen it ("Your organization also limits this app to"). This is set on the web and in the Windows app only.
+
+#### If someone else changed it
+
+If someone else changes the agents or the note while you have them open, your save is refused: "Someone changed this while you had it open. Check what is saved now, then make your change again." The page shows what's saved now. Make your change again from there.
 
 #### App access on Android
 
-On Android you can see which apps an agent uses. Limiting an app to departments, agents or workstreams, and writing its note, are done on the web or in the Windows app.
+On Android, open **More → Integrations** and the app account, then choose **Change agents**. For an MCP server, choose the line under **Agents that can use this**. You can change the agents and the **What agents should use this for** note there. The organization's limit on members' own accounts is changed on the web or in the Windows app.
 
 ### Apps members connect themselves
 
@@ -1861,6 +1909,93 @@ In **Settings → Usage**, the **What members see** card decides what members se
 Members never see model or provider names, key or connection names, or other people's names. Your own view doesn't change. These settings are on the web and Windows app only.
 
 ![What members see: Members can see usage set to Their own, and Show costs to members](images/org-admin/usage-what-members-see.png)
+
+## Back up and restore your organization
+
+From 26.1231.1, owners and admins can make a locked copy of the organization and restore it into a new, empty organization, on the same AgentZ server or on another one running the same or a newer version. This is for one organization. To protect the whole server, a Super Admin uses [Back up and restore the platform](super-admin-guide.md#back-up-and-restore-the-platform).
+
+Open **Settings → Organization → Backup** ("A locked copy of this organization that you can restore into a new one."). Members and guests don't see the page. On Android, the page shows the password, the schedule and the backups, but you make changes on the web or in the Windows app. If the page says "A Super Admin turned backups off for this organization.", you can only delete backups.
+
+### Set the backup password
+
+1. Under **Backup password**, enter a **New password** ("At least 12 characters. Keep it somewhere safe.") and **Repeat password**.
+2. Choose **Save password** and confirm it's you.
+
+The backup is locked with this password. Nobody can recover a lost password, not even a Super Admin, and the server can't open its own backups. Changing the password with **Change password** affects later backups only; earlier ones keep the password they were made with.
+
+### Make a backup
+
+1. Choose **Back up now**. The list under **Backups** shows "Backing up" with the number of items so far. One backup runs at a time on a server, so yours may show **Waiting to start**.
+2. When it's done, the backup shows its size, who made it (or **Daily**), and **Left out:** with the number of each kind of item it left out, never their names.
+3. To keep a copy somewhere else, choose the download button beside it. A file ending in `.agentzbackup` is saved. Backups are kept in the server's own file storage, so download the ones you want to keep off the server.
+
+To stop a backup that's running, choose its stop button and **Stop backup** ("What was written so far is deleted."). To delete one, choose **Delete backup** ("This can't be undone."). You can keep 20 backups made by hand.
+
+### Daily backups
+
+1. Turn on **Daily backup**. It shows **Next:** with the date and time of the next one.
+2. Set **Runs at**, the **Time zone** and **Daily backups to keep** ("Older daily backups are deleted. Others stay.").
+
+Daily backups run without the password. A daily backup includes what the person who saved the schedule can open.
+
+### What a backup holds
+
+**What a backup holds** on the page lists what's included and left out for your organization.
+
+Included:
+
+- Everything you can open in the organization: people and roles, departments, projects, agents with their setup and history, chats, workstreams, files and folders, the Board with its files, Pages, knowledge, memory, skills with every version, routines, services and settings. Admins can open restricted chats and private workstreams, so those are included.
+- "Keys and passwords the organization's admins manage."
+- Skill drafts stay drafts. A skill for chosen agents, one of whom isn't in the backup, comes back switched off, so you can check who it's for before turning it on.
+
+Left out:
+
+- **Private content:** members' private chats, personal projects, and chats you can't open, unless a Super Admin allows private content for your organization. Each backup shows how many were left out.
+- **Keys managed by Super Admins:** the organization's service keys, and its model and memory keys, unless a Super Admin turns on **Include keys managed by Super Admins** for your organization. They need entering again after a restore.
+- Passwords and the memory key of a project you haven't joined.
+- Members' own keys and passwords, always.
+- Sign-in sessions, API keys, public links, custom addresses, Microsoft and Google sign-in, computers, billing and usage, tool servers that run a command on the server, and voice requests from a call that were still waiting or running.
+
+If **Include keys managed by Super Admins** is off, a Super Admin can still include those keys in a backup they start themselves, and only a Super Admin can download it. Daily backups follow the switch alone, whoever saved the schedule. With the switch on, the page says whether daily backups include them: "Service and model keys managed by Super Admins, but only in backups you start yourself. Daily backups leave them out."
+
+### Restore into a new organization
+
+A restore needs a new organization where nothing has been made yet, and you as its owner. A Super Admin creates it (see [Create an organization](super-admin-guide.md#create-an-organization)).
+
+1. As the new organization's owner, open **Settings → Organization → Backup**. Under **Restore**, choose **Choose file** and pick the `.agentzbackup` file. The upload can be up to 20 GB. Keep the page open while it says "Uploading … Keep this page open."
+2. Enter the **Backup password** and choose **Open backup**. You can try 10 times in 10 minutes.
+3. Check the organization's name, **Made** with the date, **Source** (an id that's the same for every backup of one organization) and the number of people. Check the date in particular: an older real backup could have been put in place of the one you meant.
+4. Choose **Restore**. "You can leave this page. If it stops, nothing is kept."
+5. When the **Restore report** shows, choose **Open organization**.
+
+A restore is all or nothing. If it fails, or the server restarts, nothing is kept, and nobody sees any of it until it finishes. If your own email address is in the backup, verify it first.
+
+The **Restore report** shows what was restored, **Left out when the backup was made**, **People** (or "Everyone has joined."), **Former owners**, and **Needs you** with what to set up again.
+
+### What to set up again
+
+- **Connected apps:** "Connected apps: connect them again."
+- **Services and model accounts:** "Services: a Super Admin enters the keys again in Services." and "Model accounts: connect them again in Models.", unless the new organization's **Include keys managed by Super Admins** switch is on or a Super Admin ran the restore.
+- **Routines:** "Routines: they are paused. Turn on the ones you need." Tool servers and knowledge sources are turned off too.
+- **Agents:** they get no mailbox, phone number, Teams calling or meeting access until you set it up again ("Agent mailboxes: give agents a new address.", "Meetings: turn them on again.").
+- **Archive:** "Archive: set it up again to open archived files." Archived files keep their links and open once the Archive uses the same store.
+- **Shared logins:** "Shared logins: check that they still work."
+- **App limits:** limits on which agents can use an app are kept. An agent, department or workstream that wasn't in the backup is taken off the limit. If none is left, no agent can use the app until you choose again.
+
+### How people come back
+
+- People are matched by email and invited. Nobody gets in until they accept with a verified email address. **People** in the report lists who hasn't joined yet.
+- Former owners join as admins. **Former owners** in the report lists them, so you can make them owners again. Nobody becomes a Super Admin.
+- Each person's private content opens only for them, once they accept. If they verify their address after joining, it opens within 15 minutes.
+- Tickets someone made or that were for someone go back to that person when they accept. Until then, they show you in their place.
+- Restored messages and comments say **Restored from a backup by** and your name, also in shared copies, exports and what agents read, because the file alone doesn't prove who wrote them.
+
+### Move your organization to another server
+
+1. On the old server, make a backup and download it.
+2. On the new server, which must run the same or a newer AgentZ version, ask a Super Admin to create a new organization with you as its owner.
+3. Restore the backup into it, then set up what the report lists under **Needs you**.
+4. Ask everyone to accept their invitations. Keep the old organization until you have checked the new one.
 
 ## Troubleshooting
 
