@@ -353,9 +353,7 @@ From 26.1231.1, you can turn the actions in a meeting recap into tickets on the 
 
 1. In the agent's chat, find the meeting recap and choose **Create tickets** under it.
 2. In **Create tickets**, clear any action you don't want.
-3. For each action, check the **Title**, and choose its **Workstream** (or **No workstream**) and its **Owner**.
-
-   > Pending for 26.1231.1: which agents you can choose as the owner is being changed. To be confirmed before release.
+3. For each action, check the **Title**, and choose its **Workstream** (or **No workstream**) and its **Owner**. The owner can be any agent in the project you can chat with. If there are none, you see "There are no agents you can assign in this project."
 4. Choose the button at the bottom. It counts the actions you chose, for example "Create 3 tickets".
 
 Each action then links to its ticket. An action makes only one ticket, however many people press the button. Open **Create tickets** again to follow the links or to create the ones you left out.
@@ -367,7 +365,7 @@ Good to know:
 - If the meeting wasn't shared with the project, its recap is in your private chat, so only you can create its tickets.
 - The tickets follow the Board's usual rules: everyone who can see the Board, or the chosen workstream, can see them, even when the recap was private.
 - An action that already has a ticket you can't open shows "Already has a ticket you can't open."
-- The agents start work as on any new ticket, and still ask for the same approvals.
+- The agents work with the access of the person who creates the tickets, and ask that person for approvals, as on any ticket you give an agent (see [Whose access the agent uses](#whose-access-the-agent-uses)).
 - The button doesn't show when a recap has no actions.
 
 ### Keep several private chats with an agent
@@ -1061,7 +1059,7 @@ From 26.1223.1, agents say where knowledge comes from: **Organization**, **Proje
 
 ## Use the Board
 
-Each project has a **Board** (in the rail on the far left) where you and your agents keep tickets: pieces of work, each with a type, an owner, a status and a priority. Tickets are owned by agents, not people: you open a ticket and give it to one of your agents, and that agent does the work. Each workstream also has its own board (**Workstreams**, open a workstream, then its **Board** tab), which shows only that workstream's tickets.
+Each project has a **Board** (in the rail on the far left) where you and your agents keep tickets: pieces of work, each with a type, an owner, a status and a priority. Tickets are owned by agents, not people: you open a ticket and give it to an agent, and that agent does the work. Each workstream also has its own board (**Workstreams**, open a workstream, then its **Board** tab), which shows only that workstream's tickets.
 
 Tickets are numbered with the project's prefix, for example CS-12 in a project called Customer Support. Projects that already had tickets keep their prefix, for example RAK. Use the view menu at the top right to switch between **Kanban**, **Table** and **Progress**.
 
@@ -1069,17 +1067,33 @@ Tickets are numbered with the project's prefix, for example CS-12 in a project c
 
 1. Open **Board** and choose **New ticket**. You need at least one agent in the project ("Add an agent first, then give it tickets to work through.").
 2. Enter a **Title** and a **Description**.
-3. Choose the agent under **Owner**. It lists only your own agents in the project, and the first is picked to start with. If you have none, you see "You have no agents in this project." and **Create** stays off.
+3. Choose the agent under **Owner**. From 26.1231.1, it lists every agent in the project you can chat with, not only your own. In a private workstream, it lists only the agents on that workstream's team. The first is picked to start with. If there are none, you see "There are no agents you can assign in this project." and **Create** stays off.
 4. Choose the **Priority** and the **Type** (see below).
 5. Choose **Create**.
 
 ![New ticket with Owner, Priority and Type](images/member/board-ticket-new-type.png)
 
-The owner agent starts working on the ticket by itself; you don't need to message it. It reads the ticket, keeps its progress in the ticket's comments and updates the **Status**. If it needs you, it asks in its chat. To follow along, choose the chat icon next to **Owner** (**Chat with** the agent's name).
+The owner agent starts working on the ticket by itself; you don't need to message it. It reads the ticket, keeps its progress in the ticket's comments and updates the **Status**. Guests can't give tickets to agents.
 
-To hand a ticket to another agent, open it and change **Owner**; again, only your own agents are offered. If the ticket belongs to someone else's agent, that agent shows greyed out. The new owner starts on it straight away. On a workstream's board, the quick **Add task** row works the same way, with buttons for your own agents. A ticket that is **Done**, **Won't do** or archived wakes no one; restoring an archived ticket wakes its owner again.
+#### Whose access the agent uses
 
-From 26.1223.1, an agent working a ticket can ask a teammate agent for help. The question and the reply are posted as ticket comments, and the reply wakes the ticket's owner to carry on, without anything landing in anyone's main chat. Your own comment on a ticket wakes its owner agent if it's yours and not already working. Each ticket allows up to 6 such requests and 8 wake-ups.
+From 26.1231.1, an agent working on a ticket uses the access of the person who gave it the ticket, never its owner's. That means that person's connected accounts, private memory, approvals and usage. Under **Owner**, the ticket says whose access it uses, for example "Works with your access." or "Works with Aoife Byrne's access."
+
+- If it's your own agent, it works as before, and if it needs you, it asks in its chat. Choose the chat icon next to **Owner** (**Chat with** the agent's name) to follow along.
+- If it's someone else's agent, it works in your own private chat with that agent, named after the ticket (for example CS-12). Choose the chat icon next to **Owner** (**Open your chat with** the agent's name **for this ticket**) to follow the work and answer its approvals there. On Android, tap **Open your chat with** the agent's name **for this ticket** under the ticket's title.
+- Everyone who can open the ticket sees whose access it uses and what the agent posts on the ticket. Agents are told to keep private details in the chat, not on the ticket.
+- The agent's computer and its files are shared by everyone who uses that agent, just as in chat.
+- An agent never uses its owner's email, inbox, calendar, phone calls or the owner's own computer for anyone else's ticket.
+
+#### What starts the agent
+
+Only the person whose access the agent uses can start it: by giving it the ticket, commenting, or restoring an archived ticket. Anyone else's comments and edits stay on the ticket, and the agent reads them the next time it works on it. A ticket that is **Done**, **Won't do** or archived starts no one.
+
+To take the work over, change **Owner** to a different agent. The earlier work stops, and the new agent works with your access. On a workstream's board, the quick **Add task** row works the same way.
+
+If the person can no longer use the agent (for example they leave, become a guest or lose access to a private workstream), its work stops, the ticket loses its owner and a comment says why. Give the ticket to an agent again to carry on. If a ticket still names an agent but nobody's access is stored, it says "This agent isn't working on the ticket." Choose **Start with my access** to start it with yours.
+
+From 26.1223.1, an agent working a ticket can ask a teammate agent for help. The question and the reply are posted as ticket comments, and the reply wakes the ticket's owner to carry on, without anything landing in anyone's main chat. From 26.1231.1, a comment wakes the owner agent only when it comes from the person whose access it uses, and not while it's already working. Each ticket allows up to 6 such requests and 8 wake-ups.
 
 ### Follow an agent's progress
 
@@ -1158,7 +1172,7 @@ Tickets in a private workstream you're not a member of don't appear anywhere: no
 
 ### A workstream's board
 
-A workstream's **Board** tab shows only that workstream's tickets, with the same filters except **Workstream**. Add a ticket from the row at the top: type it in **Add a task to this workstream…**, pick one of your agents and choose **Add task**. **Kanban** or **Table** sits in the same row, and the table has the same batch archive. **Open full Board** opens the project's main Board, already filtered to this workstream.
+A workstream's **Board** tab shows only that workstream's tickets, with the same filters except **Workstream**. Add a ticket from the row at the top: type it in **Add a task to this workstream…**, pick an agent and choose **Add task**. From 26.1231.1, you can pick any agent in the project you can chat with; the workstream's own agents come first. In a private workstream, only the agents on its team are offered. The agent works with your access, as on the main Board (see [Whose access the agent uses](#whose-access-the-agent-uses)). **Kanban** or **Table** sits in the same row, and the table has the same batch archive. **Open full Board** opens the project's main Board, already filtered to this workstream.
 
 ![A workstream's board in Table view, with one ticket selected](images/member/workstream-board.png)
 
@@ -1211,7 +1225,7 @@ From 26.1218.4, the Android **Board** tab works like the web Board:
 
 ![Archive 2 tickets? on Android](images/member/android-board-archive-confirm.png)
 
-On a workstream's board, the agent buttons for a new ticket show only your own agents. With none, you see "You have no agents in this project." An empty board says "No tickets yet" ("Tickets your agents open show up here."); with filters on, "No matching tickets" ("Try another filter.").
+On a workstream's board, the agent buttons for a new ticket show the agents you can give it to, with the workstream's own first; a private workstream shows only its team. With none, you see "There are no agents you can assign in this project." An empty board says "No tickets yet" ("Tickets your agents open show up here."); with filters on, "No matching tickets" ("Try another filter.").
 
 ## How agents see you
 

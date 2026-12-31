@@ -1360,6 +1360,8 @@ Files published by the Knowledge Agent carry a **Knowledge Agent** badge with wh
 
 Members and agents use each project's Board as described in the [Member guide](member-guide.md#use-the-board). As an owner or admin you also see every ticket, including those in private workstreams you're not a member of, and you control two settings.
 
+From 26.1231.1, members can give a ticket to any agent in the project they can chat with, not only their own, and guests can't give tickets to agents. The agent works with the access of the person who gave it the ticket, never its owner's, and only that person's own actions start it. See [Whose access the agent uses](member-guide.md#whose-access-the-agent-uses).
+
 Managers can follow delegated work in the Board's **Progress** view, which shows each ticket's agent status and next step without showing the chat it came from. See the member guide's [Follow an agent's progress](member-guide.md#follow-an-agents-progress).
 
 ### Who can archive tickets

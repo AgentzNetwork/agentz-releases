@@ -176,6 +176,12 @@ Servers installed before this feature need one more `sudo bash /srv/agentz/insta
 
 It backs up the database to `/srv/backups/agentz-pre-<release>.dump` first, then installs the latest version. It refuses to start if the new release's images are not published yet, so the running server is never left half-updated. If you turned on nightly updates, the same command runs at 03:30.
 
+### Go back to an older version
+
+Going back to an older version needs the database backup taken before the update, for example `/srv/backups/agentz-pre-<release>.dump`. Restore that backup, then install the older release with `AGENTZ_VERSION` (see [After restoring a database backup by hand](#after-restoring-a-database-backup-by-hand)). Going back without that backup isn't supported.
+
+From 26.1231.1, this matters for tickets: older versions run every ticket with the access of the agent's owner, even when another member gave it the ticket. Going back to 26.1229.1 or earlier without restoring the backup taken before the update would do that.
+
 ## Install a release candidate
 
 A release candidate, for example `v26.1218.2-rc1`, is a server-only build for testing the next release on chosen servers. It is never the latest release, has no Android or Windows app builds, and is installed only when you name it.
