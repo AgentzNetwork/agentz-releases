@@ -670,7 +670,7 @@ Agents don't sign in again: AgentZ uses the sign-in each agent already has. See 
 
 #### Turn on the service on the server
 
-Whoever runs the server turns it on. A new install asks "Answer Microsoft Teams calls by agent name?". On a server that's already installed, they run `sudo bash /srv/agentz/install.sh --teams-calling on`, which keeps the version the server already runs. The service uses up to 4 GB of memory during calls, on top of what AgentZ needs. See [Teams calls by agent name](install-new-server.md#teams-calls-by-agent-name) in the install guide.
+Whoever runs the server turns it on. A new install asks "Answer Microsoft Teams calls by agent name?". On a server that's already installed, they run `sudo bash /srv/agentz/install.sh --teams-calling on`, which keeps the version the server already runs. The service uses up to 4 GB of memory during calls, on top of what AgentZ needs. Each call uses about 70 MB more in its first 40 minutes, then about 10 to 13 MB more an hour until it ends. We measured this with a stand-in for Microsoft's calling software, so check the figure during your first long real call: **Settings → Organization → Microsoft 365**, under **Teams calls to an agent's own account**, shows "Service running, … calls in use, … MB of memory". See [Teams calls by agent name](install-new-server.md#teams-calls-by-agent-name) in the install guide.
 
 Until the service runs, AgentZ shows "This server doesn't run the Teams calling service yet." The service runs separately, so if it stops, chats, web calls, phone calls and Recall meetings keep working.
 
@@ -797,6 +797,7 @@ From 26.1231.1, an agent can stay for the whole of a long meeting or call. Neith
 
 - The agent takes running notes during the call, so members can ask about anything said earlier, on live voice or **Standard**. On **Standard** it takes them only when someone speaks to it. The notes are for that meeting only and are gone within a minute of it ending.
 - The recap covers the whole meeting. If one part of the transcript can't be read, the recap has the rest and names the missing part by its times.
+- The recap can arrive up to about 90 seconds after the meeting ends.
 - **Create tickets** under a recap takes up to 50 actions at once.
 - Live voice that fails is tried again up to five times, after 2, 5, 10, 20 and 40 minutes. A standard Teams or phone call that stops hearing starts listening again within seconds, and hangs up after five failed tries.
 - While the agent waits for a code or password, the call doesn't listen, and the agent asks for it to be typed in the chat.

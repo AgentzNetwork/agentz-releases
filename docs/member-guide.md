@@ -402,7 +402,7 @@ From 26.1218.7, on Android, open the agent's profile and tap **Meetings**. **Inv
 From 26.1231.1, an agent can stay for the whole of a long meeting or call. Neither you nor your admins set a time limit. The server has a safety limit of 24 hours per meeting or call.
 
 - **During the call:** the agent takes running notes as the call goes on, so you can ask it about something agreed an hour ago. This works on live voice and on **Standard**. The notes cover only that call or meeting, and are gone within a minute of it ending. If the server restarts during a meeting, a **Standard** reply knows only the last few minutes.
-- **The recap:** it covers the whole meeting, however long. The agent reads the transcript in parts, takes down the decisions, actions and open questions in each, then puts them together. If one part can't be read, the recap has the rest and names the missing part by its times.
+- **The recap:** it covers the whole meeting, however long. The agent reads the transcript in parts, takes down the decisions, actions and open questions in each, then puts them together. If one part can't be read, the recap has the rest and names the missing part by its times. It can arrive up to about 90 seconds after the meeting ends.
 - **Actions:** **Create tickets** under a recap takes up to 50 actions at once.
 - **Cost:** the running notes use the agent's own model, with one short request for about every ten minutes of steady talk, so a long call costs a little more. By our estimate, a three-hour call makes about 15 to 20 extra short requests, and a call under about ten minutes makes none. This is an estimate, not a measurement.
 

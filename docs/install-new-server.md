@@ -57,7 +57,7 @@ The short version, for a new server. Each step is explained in the sections belo
    3. **Super Admin email**. This account can manage the whole server.
    4. **Install key** (hidden while you type). It is checked against the AgentZ image registry before the install continues.
    5. **Timezone**, for example `Europe/Dublin`.
-   6. **Install new releases automatically every night** (at 03:30 server time). You can also update by hand or from Settings at any time.
+   6. **Install new releases automatically every night** (at 03:30 server time). You can also update by hand or from Settings at any time. To change it later, see [Turn nightly updates off or on](#turn-nightly-updates-off-or-on).
    7. From 26.1231.1, **Answer Microsoft Teams calls by agent name?** The installer explains: "Agents can answer Microsoft Teams calls made to them by name. It runs one more service, which uses up to 4 GB memory during calls." Yes is the default on a new server. See [Teams calls by agent name](#teams-calls-by-agent-name).
 6. The installer writes the server settings to `/srv/agentz/.env` (readable by root only), downloads the latest AgentZ release, starts it with HTTPS, and waits up to 7 minutes for it to be ready.
 7. It copies the Android and Windows apps to your server, so people can download them from your web address.
@@ -72,7 +72,7 @@ Sign-ups are closed by default: people join through invitations or through their
 
 From 26.1231.1, agents can answer Microsoft Teams calls made to them by name, on their own Microsoft 365 accounts. This runs one more service on the server. A new install asks "Answer Microsoft Teams calls by agent name?".
 
-Memory: the service uses up to 4 GB while calls are in progress, on top of the 4 GB AgentZ needs. An agent in a call uses a little more as the call goes on: in our tests, about 70 MB more in the first 40 minutes, then only a little. If the server has less memory, the installer warns you, for example "Teams calls can use up to 4 GB on top of the 4 GB AgentZ needs, so calls may fail or AgentZ may slow down while they run.", but carries on.
+Memory: the service uses up to 4 GB while calls are in progress, on top of the 4 GB AgentZ needs. An agent in a call uses a little more as the call goes on. Each call uses about 70 MB more in its first 40 minutes, then about 10 to 13 MB more an hour until it ends. We measured this with a stand-in for Microsoft's calling software, so check the figure during your first long real call: **Settings → Organization → Microsoft 365**, under **Teams calls to an agent's own account**, shows "Service running, … calls in use, … MB of memory". If the server has less memory, the installer warns you, for example "Teams calls can use up to 4 GB on top of the 4 GB AgentZ needs, so calls may fail or AgentZ may slow down while they run.", but carries on.
 
 To turn it on or off later, on the version the server already runs:
 
@@ -199,9 +199,29 @@ Servers installed before this feature need one more `sudo bash /srv/agentz/insta
 
 It backs up the database to `/srv/backups/agentz-pre-<release>.dump` first, then installs the latest version. It refuses to start if the new release's images are not published yet, so the running server is never left half-updated. If you turned on nightly updates, the same command runs at 03:30.
 
+#### Turn nightly updates off or on
+
+Nightly updates are one file on the server, `/etc/cron.d/agentz-update`. `install.sh --update` never changes it, and it ignores `AGENTZ_AUTO_UPDATE`, so `AGENTZ_AUTO_UPDATE=no ... install.sh --update` leaves nightly updates on.
+
+- **Turn them off:**
+
+  ```bash
+  sudo rm -f /etc/cron.d/agentz-update
+  ```
+
+- **Turn them on:**
+
+  ```bash
+  echo '30 3 * * * root bash /srv/agentz/install.sh --update >>/var/log/agentz-update.log 2>&1' | sudo tee /etc/cron.d/agentz-update
+  ```
+
+Running the full installer again (without `--update`) also asks "Install new AgentZ releases automatically every night at 03:30?", or reads `AGENTZ_AUTO_UPDATE` with `--yes`, and writes or removes the file. It also installs the latest version unless you set `AGENTZ_VERSION`, so don't use it to change this setting after going back to an older version.
+
 ### Go back to an older version
 
-Going back to an older version needs the database backup taken before the update, for example `/srv/backups/agentz-pre-<release>.dump`. Restore that backup, then install the older release with `AGENTZ_VERSION` (see [After restoring a database backup by hand](#after-restoring-a-database-backup-by-hand)). Going back without that backup isn't supported.
+Going back to an older version needs the database backup taken before the update, for example `/srv/backups/agentz-pre-<release>.dump`.
+
+First turn nightly updates off with `sudo rm -f /etc/cron.d/agentz-update` (see [Turn nightly updates off or on](#turn-nightly-updates-off-or-on)). Otherwise the server installs the latest version again at 03:30. Then restore that backup, then install the older release with `AGENTZ_VERSION` (see [After restoring a database backup by hand](#after-restoring-a-database-backup-by-hand)). Going back without that backup isn't supported.
 
 From 26.1231.1, this matters for tickets: older versions run every ticket with the access of the agent's owner, even when another member gave it the ticket. Going back to 26.1229.1 or earlier without restoring the backup taken before the update would do that.
 
@@ -230,7 +250,7 @@ Good to know:
 - The installer backs up the database first, to `/srv/backups/agentz-pre-v26.1218.2-rc1.dump`, and **Settings → Updates** shows the version as `26.1218.02-rc1`, labelled **Release candidate**.
 - Nightly updates don't move the server off the candidate. Once the official release is out, for example `v26.1218.2`, the next update installs it.
 - The app downloads the server serves stay on the release installed before the candidate.
-- To go back, restore the backup taken before the candidate, then install the previous release with `AGENTZ_VERSION`.
+- To go back, turn nightly updates off first (`sudo rm -f /etc/cron.d/agentz-update`), restore the backup taken before the candidate, then install the previous release with `AGENTZ_VERSION`.
 
 ### After restoring a database backup by hand
 
@@ -302,7 +322,7 @@ sudo AGENTZ_URL=https://ai.yourcompany.com \
   bash install.sh --yes
 ```
 
-From 26.1231.1, `AGENTZ_TEAMS_CALLING=yes` turns on Teams calls by agent name. Without it, an unattended install leaves them off, and an unattended rerun leaves them as they are.
+From 26.1231.1, `AGENTZ_TEAMS_CALLING=yes` turns on Teams calls by agent name. Without it, an unattended install leaves them off, and an unattended rerun leaves them as they are. `AGENTZ_AUTO_UPDATE=yes` or `no` turns nightly updates on or off; without it, a rerun leaves them as they are. It's read only by the full installer, never by `--update`.
 
 Other options:
 
