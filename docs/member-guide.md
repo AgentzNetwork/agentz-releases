@@ -347,7 +347,7 @@ From 26.1218.7, on Android, a group chat with a call on shows **Call in progress
 
 ### Invite an agent to a meeting
 
-From 26.1218.5, you can invite an agent to a Teams meeting the way you invite a colleague: add the agent's email address to the invite in Outlook or Teams. This works for agents with their own Microsoft 365 user and mailbox, in an organization with a meeting service (Recall.ai) set up; without it, the agent can accept invites but can't join. From 26.1223.1, an owner or admin sets it up in **Settings → Organization → Services → Meetings** (see [Meetings](microsoft-365-setup.md#411-meetings) in the Microsoft 365 setup playbook).
+From 26.1218.5, you can invite an agent to a Teams meeting the way you invite a colleague: add the agent's email address to the invite in Outlook or Teams. This works for agents with their own Microsoft 365 user and mailbox, in an organization with a meeting service (Recall.ai) set up; without it, the agent can accept invites but can't join. From 26.1231.1, Recall isn't needed for Teams meetings when an owner or admin turns on **Join Teams meetings with the agent's own account** and the agent has Teams calls turned on: the agent then joins under its own name (see [Teams meetings on the agent's own account](org-admin-guide.md#teams-meetings-on-the-agents-own-account) in the Organization admin guide). Zoom and Google Meet still need Recall. From 26.1223.1, an owner or admin sets it up in **Settings → Organization → Services → Meetings** (see [Meetings](microsoft-365-setup.md#411-meetings) in the Microsoft 365 setup playbook).
 
 - Within about 5 minutes the agent accepts. It follows the meeting if it moves, its link changes or it is cancelled.
 - It accepts automatically only when the invite comes from a member of the agent's project, from inside your organization. Invites from anyone else follow your organization's rule, which declines them by default (see [Meeting invites](org-admin-guide.md#meeting-invites) in the Organization admin guide).
@@ -362,7 +362,7 @@ In **Usage**, a meeting's speech-to-text shows on your own key (or a key lent to
 Good to know:
 
 - In a meeting, the agent answers when you say its name, or when you follow up within about 20 seconds of its reply.
-- In meetings, agents give answers only. They don't act for the person speaking or for the person who invited them; that comes in a later release. To turn the recap's actions into tickets, see [Create tickets from a meeting recap](#create-tickets-from-a-meeting-recap).
+- From 26.1231.1, in a Teams meeting the agent joined with its own account, members can ask it out loud, in English, for the actions listed under [Meeting actions and delegation](org-admin-guide.md#meeting-actions-and-delegation) in the Organization admin guide (see also [Ask for actions by voice in Teams](#ask-for-actions-by-voice-in-teams)). In meetings joined through Recall, and in Google Meet and Zoom, agents give answers only. To turn the recap's actions into tickets, see [Create tickets from a meeting recap](#create-tickets-from-a-meeting-recap).
 - The agent stays for the whole meeting as long as its owner still has access, which is checked every 5 minutes.
 - Several agents from your organization in one meeting take turns.
 - From 26.1223.1, if your organization turned on live voice in meetings, an agent on **Live** answers aloud with its live voice, faster than before. It still speaks only when named, and switches to its standard voice if live voice fails.
