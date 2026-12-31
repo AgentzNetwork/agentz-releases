@@ -214,6 +214,7 @@ From 26.1231.1, if your organization has it on, you can ask an agent out loud in
 - comment on a ticket: "AVA, comment on ticket 12 that the part arrived"
 - review a ticket: "AVA, review ticket 12"
 - take a note: "AVA, take a note that we moved the launch to Friday"
+- give work to another agent: "Ava, have Legal review the contract I just uploaded" (see [Give work to another agent by voice](#give-work-to-another-agent-by-voice))
 
 Say the agent's name first, and speak in English. It works only for members who can use the agent in AgentZ.
 
@@ -224,6 +225,34 @@ Say the agent's name first, and speak in English. It works only for members who 
 The work runs with your access, in a new private chat between you and the agent in AgentZ. Only you see that chat. Approvals and questions come there. If one is waiting, the Teams chat says "This needs an answer or approval from the person who asked, in AgentZ." A note stays in that private chat. A review is posted as a comment on the ticket, so everyone who can open the ticket can read it.
 
 If the agent says "Sorry, I didn't catch that request. Could you say it again?", say it again more clearly.
+
+From 26.1231.1, a ticket you ask for by voice also carries what was said just before your request (up to 12 lines from the last 5 minutes), so "AVA, create a ticket for that" works. That talk is quoted as background only. It goes into your private chat with the agent, and stays in the record of the agent's work on the ticket. If the agent has to confirm a request in the chat, it says so: "I'll use what was said just before it as background." Nothing said while the agent waits for a code or password is kept.
+
+#### Give work to another agent by voice
+
+From 26.1231.1, you can ask the agent on the call to hand work to another agent. For example, share a contract in the Teams chat, then say "Ava, have Legal review the contract I just uploaded".
+
+1. The agent says "I'll pass that on. The ticket number will be in the chat." and makes a ticket for Legal, with your request and that one file.
+2. If the agent's name or the file isn't clear, it asks you in the Teams chat, for example "Which agent did you mean? Should I give this request to Legal: …?" Only you can answer **yes** or **no**, within 10 minutes. No answer cancels the request.
+3. The chat gets the ticket's number and link. It gets one more message when the work is ready, when it needs your answer or approval, or when it failed or stopped. What the other agent found is only on the ticket.
+
+Good to know:
+
+- You can name only agents in the project that you can use. Otherwise the agent says "I can't find an agent by that name that you can use, so I haven't done it."
+- The other agent works with your access, and its approvals come to you, in AgentZ.
+- **Someone else's file:** if AgentZ can't confirm that you may open the file, the agent asks its owner in the chat. Only the owner's **yes** counts. It lends only that one file to only that ticket. The work, its access and its approvals stay yours.
+- **Who can read the ticket:** the ticket is in no workstream, so everyone who can see the project's Board can read your request and open the file. The agent says so in the chat. Don't hand over a file by voice that only a few people may see.
+- **When guests are in the chat:** the agent's messages leave out the other agent's name and say, for example, "This is with the other agent as ticket CS-12". Its questions still name the agent and the file.
+
+### Give a Teams file to another agent in chat
+
+From 26.1231.1, in a Teams chat or meeting chat with an agent, you can type a request like "have Legal review the contract I just uploaded". The agent makes a ticket for Legal with that file on it, as for a voice request.
+
+- **Files that work:** the same types and sizes as files you attach in AgentZ. Programs and files with macros are refused, even when renamed. The file must be in your own organization's SharePoint or OneDrive.
+- **Easiest if you shared it yourself:** AgentZ uses a file only when Microsoft shows that you may open it: you own it, you're named on its sharing, or it's shared with your whole organization. Microsoft often shows an agent only part of a file's sharing, so for a file someone else shared, the agent often names the owner instead. The owner can then share the file with you, or ask for the work themselves in their own words, which makes it their request. In a typed chat, a "yes" from the owner doesn't count.
+- **New tickets only:** files go on the ticket when it's made. You can't add a Teams file to a ticket that already exists.
+- **Refused files:** files from another organization are refused. So are files kept in another region's SharePoint, if your organization stores files in several regions.
+- **In a group chat:** the agent replies to everyone in it, so what it says about a file is seen by people who may not be able to open the file.
 
 ### Call an agent from your phone
 
@@ -260,7 +289,9 @@ During a live call the call window shows **Listening**, **Thinking** or **Speaki
 
 If the agent needs a code, password or API key during a live call, your microphone turns off and the caption says "Type it in the chat, not out loud. Your microphone is off until you do." Type it in the secure card in the chat, which asks for a **Code**, **Password** or **API key** (or **Username** and **Password** to sign in), and choose **Continue** or **Save**. The card shows **Sent** or **Saved**, and your microphone comes back on, unless you had muted it yourself before. You can't turn the microphone back on while the card is waiting. While it waits, nothing you say is sent to the voice service or kept, and the agent doesn't speak by itself or use any tools.
 
-Live calls have no time limit. If live voice isn't available, or stops during the call, the call stays open and carries on as a standard call, with a caption such as "Live voice isn't available. Carrying on as a standard call." or "Live voice stopped. Carrying on as a standard call."
+Live calls have no time limit. If live voice isn't available, or stops during the call, the call stays open and carries on as a standard call, with a caption such as "Live voice isn't available. Carrying on as a standard call." or "Live voice stopped. Carrying on as a standard call." From 26.1231.1, AgentZ then tries live voice again, up to five times (after 2, 5, 10, 20 and 40 minutes), and switches back between two turns. If a standard Teams or phone call stops hearing you, it starts listening again within seconds.
+
+Never say a code or password out loud, on any kind of call. From 26.1231.1, this applies to Teams and phone calls as well as calls in the app. While the agent waits for one in the chat, the call doesn't listen. The agent tells you to type it in the chat, and says it again every 30 seconds until you type it or dismiss the request. On a Teams group call, or to someone outside the organization, it says only that it can't listen right now, and to hold on or call back in a few minutes.
 
 The transcript is saved in the chat as the **Phone call** card, as for any call. Expand it to see both sides.
 
@@ -366,6 +397,15 @@ From 26.1218.7, on Android, open the agent's profile and tap **Meetings**. **Inv
 
 ![Remove from this meeting?](images/member/invited-meeting-remove.png)
 
+### Long meetings and calls
+
+From 26.1231.1, an agent can stay for the whole of a long meeting or call. Neither you nor your admins set a time limit. The server has a safety limit of 24 hours per meeting or call.
+
+- **During the call:** the agent takes running notes as the call goes on, so you can ask it about something agreed an hour ago. This works on live voice and on **Standard**. The notes cover only that call or meeting, and are gone within a minute of it ending. If the server restarts during a meeting, a **Standard** reply knows only the last few minutes.
+- **The recap:** it covers the whole meeting, however long. The agent reads the transcript in parts, takes down the decisions, actions and open questions in each, then puts them together. If one part can't be read, the recap has the rest and names the missing part by its times.
+- **Actions:** **Create tickets** under a recap takes up to 50 actions at once.
+- **Cost:** the running notes use the agent's own model, with one short request for about every ten minutes of steady talk, so a long call costs a little more. By our estimate, a three-hour call makes about 15 to 20 extra short requests, and a call under about ten minutes makes none. This is an estimate, not a measurement.
+
 ### Create tickets from a meeting recap
 
 From 26.1231.1, you can turn the actions in a meeting recap into tickets on the Board. This works the same for Zoom, Google Meet and Teams meetings. It works on the web and in the Windows app, not on Android.
@@ -373,7 +413,7 @@ From 26.1231.1, you can turn the actions in a meeting recap into tickets on the 
 1. In the agent's chat, find the meeting recap and choose **Create tickets** under it.
 2. In **Create tickets**, clear any action you don't want.
 3. For each action, check the **Title**, and choose its **Workstream** (or **No workstream**) and its **Owner**. The owner can be any agent in the project you can chat with. If there are none, you see "There are no agents you can assign in this project."
-4. Choose the button at the bottom. It counts the actions you chose, for example "Create 3 tickets".
+4. Choose the button at the bottom. It counts the actions you chose, for example "Create 3 tickets". You can create up to 50 tickets at once.
 
 Each action then links to its ticket. An action makes only one ticket, however many people press the button. Open **Create tickets** again to follow the links or to create the ones you left out.
 
@@ -1110,9 +1150,15 @@ Only the person whose access the agent uses can start it: by giving it the ticke
 
 To take the work over, change **Owner** to a different agent. The earlier work stops, and the new agent works with your access. On a workstream's board, the quick **Add task** row works the same way.
 
-If the person can no longer use the agent (for example they leave, become a guest or lose access to a private workstream), its work stops, the ticket loses its owner and a comment says why. Give the ticket to an agent again to carry on. If a ticket still names an agent but nobody's access is stored, it says "This agent isn't working on the ticket." Choose **Start with my access** to start it with yours. This button is on the web and in the Windows app only, not on Android yet.
+If the person can no longer use the agent (for example they leave, become a guest or lose access to a private workstream), its work stops, the ticket loses its owner and a comment says why. Give the ticket to an agent again to carry on. If a ticket still names an agent but nobody's access is stored, it says "This agent isn't working on the ticket." Choose **Start with my access** to start it with yours. From 26.1231.1, it's on the Android ticket screen too.
 
 From 26.1223.1, an agent working a ticket can ask a teammate agent for help. The question and the reply are posted as ticket comments, and the reply wakes the ticket's owner to carry on, without anything landing in anyone's main chat. From 26.1231.1, a comment wakes the owner agent only when it comes from the person whose access it uses, and not while it's already working. Each ticket allows up to 6 such requests and 8 wake-ups.
+
+#### Files on a ticket
+
+From 26.1231.1, a ticket made from a Teams file lists it under **Files**. Everyone who can open the ticket can download it: choose the file's name. On Android, tap a file under **Files**. An image or video is saved to Photos ("Saved to Photos"), and any other file opens the share sheet, so you can save it or send it to another app.
+
+The agent that has the ticket opens the file on its computer only while it works on that ticket. The agent's computer is shared by everyone who uses that agent, so other people and agents using it can open the copy while it's there. The copy is removed when the agent's run ends.
 
 ### Follow an agent's progress
 

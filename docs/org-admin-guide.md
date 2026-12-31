@@ -670,7 +670,7 @@ Agents don't sign in again: AgentZ uses the sign-in each agent already has. See 
 
 #### Turn on the service on the server
 
-> Pending for 26.1231.1: the install will ask whether to turn on Teams calls, and `install.sh --teams-calling on` (latest version) will turn it on for a server that's already installed. These steps will be written once that's merged.
+Whoever runs the server turns it on. A new install asks "Answer Microsoft Teams calls by agent name?". On a server that's already installed, they run `sudo bash /srv/agentz/install.sh --teams-calling on`, which keeps the version the server already runs. The service uses up to 4 GB of memory during calls, on top of what AgentZ needs. See [Teams calls by agent name](install-new-server.md#teams-calls-by-agent-name) in the install guide.
 
 Until the service runs, AgentZ shows "This server doesn't run the Teams calling service yet." The service runs separately, so if it stops, chats, web calls, phone calls and Recall meetings keep working.
 
@@ -787,6 +787,18 @@ From 26.1223.1, agents join meetings through your organization's own Recall.ai a
 
 ![Settings → Organization → Services → Meetings](images/org-admin/org-meetings-settings.png)
 
+### Long meetings and calls
+
+From 26.1231.1, an agent can stay for the whole of a long meeting or call. Neither you nor members set a time limit; the server has a safety limit of 24 hours per meeting or call (standard Teams calls used to end after 2 hours).
+
+- The agent takes running notes during the call, so members can ask about anything said earlier, on live voice or **Standard**. On **Standard** it takes them only when someone speaks to it. The notes are for that meeting only and are gone within a minute of it ending.
+- The recap covers the whole meeting. If one part of the transcript can't be read, the recap has the rest and names the missing part by its times.
+- **Create tickets** under a recap takes up to 50 actions at once.
+- Live voice that fails is tried again up to five times, after 2, 5, 10, 20 and 40 minutes. A standard Teams or phone call that stops hearing starts listening again within seconds, and hangs up after five failed tries.
+- While the agent waits for a code or password, the call doesn't listen, and the agent asks for it to be typed in the chat.
+
+The running notes use the agent's own model, so long calls cost a little more. By our estimate, not a measurement: a three-hour live call makes about 15 to 20 extra short requests, and a call under about ten minutes makes none. A three-hour recap reads about as much as before.
+
 From 26.1223.1, members can also send an agent a meeting link and ask it to join, and an agent with its own mailbox picks up a late invite within about a minute. See "Invite an agent to a meeting" in the [Member guide](member-guide.md#invite-an-agent-to-a-meeting).
 
 ### Meeting actions and delegation
@@ -797,6 +809,7 @@ From 26.1231.1, in a Teams group call or a Teams meeting that an agent joined wi
 - comment on a ticket ("AVA, comment on ticket 12 that the part arrived")
 - review a ticket on the Board ("AVA, review ticket 12")
 - take a note ("AVA, take a note that we moved the launch to Friday")
+- give work to another agent ("Ava, have Legal review the contract I just uploaded")
 
 It needs [Teams calls by name](#teams-calls-by-name). It doesn't work in meetings joined through Recall, or in Google Meet or Zoom. Requests work in English only. A request in another language is answered like any other question, and nothing is done.
 
@@ -806,7 +819,23 @@ It's on by default once agents take Teams calls. Open **Settings → Organizatio
 
 #### Whose access the agent uses
 
-Each request runs in a new private chat between the agent and the member who asked, with that member's access and approvals. It can use only what that one action needs. A note stays in that private chat. A ticket made this way belongs to the agent that was asked, and can't be given to another agent by voice.
+Each request runs in a new private chat between the agent and the member who asked, with that member's access and approvals. It can use only what that one action needs. A note stays in that private chat. A ticket made with "create a ticket" belongs to the agent that was asked. Work for another agent has its own rules (see [Work for another agent](#work-for-another-agent)).
+
+A ticket request also carries what was said just before it, up to 12 lines from the last 5 minutes, so "AVA, create a ticket for that" works. It's quoted as background in the member's private chat, and nothing in it is treated as a request. It stays in that private chat and in the record of the agent's work on the ticket, like any other message there. The other actions, including work for another agent, don't include it. Nothing said while the agent waits for a code or password is kept.
+
+#### Work for another agent
+
+"Ava, have Legal review the contract I just uploaded" makes a ticket for Legal and starts it. The ticket has the request and at most one file from the Teams chat, and nothing else that was said.
+
+- **Which agent:** any active agent in the project that the member who asked can give a ticket to. An exact name goes ahead. For a partial name, or one that fits several agents, the agent asks in the chat, one agent at a time and at most three. An agent the member can't use is treated like a name that doesn't exist: "I can't find an agent by that name that you can use, so I haven't done it."
+- **Which file:** a file whose name fits goes ahead if it's the only one. Otherwise the agent asks about the latest files in the chat in the same way. The file must pass the checks in [Teams files](#teams-files).
+- **Someone else's file:** when AgentZ can't confirm that the member may open it, the agent asks the owner in the chat, for example "Sam, can Mia use your file "Contract.pdf" …? Only you can reply yes or no, within 10 minutes." Only the owner's **yes** counts. It lends that one file to that one ticket. The work, its access and its approvals stay with the member who asked, and nothing else of the owner's is used.
+- **Whose access:** the other agent works as the member who asked, and that member's usual approvals apply.
+- **Who can read it:** the ticket is in no workstream, so everyone who can see the project's Board can read the request and open the file. The agent says so in the chat ("People who can see the ticket in AgentZ can open its file."). A guest who opens the link sees no ticket.
+
+Only the member who asked can answer the agent's questions about which agent or file. Each has 10 minutes, and no answer cancels the request.
+
+The agent posts the ticket's number and link, for example "Legal has this as ticket CS-12", then one more message when the work is ready ("Legal's review is ready. Ticket CS-12"), needs an answer or approval from the person who asked, or couldn't finish. What the other agent found is only on the ticket. These messages name the other agent only while everyone in the chat is a member of the project; otherwise they say, for example, "This is with the other agent as ticket CS-12". The questions do name the agent and the file, so guests in the chat can read those. This also works after the call has ended or the server restarted.
 
 #### When the agent isn't sure who asked
 
@@ -830,7 +859,8 @@ A review is posted as a comment on the ticket, which everyone who can open the t
 | Person | Can |
 | --- | --- |
 | Organization owner or admin, Super Admin | Turn **Actions by voice in Teams** on or off, on the web |
-| Member with access to the agent | Ask for an action, or confirm one, and see only their own private chat about it |
+| Member with access to the agent | Ask for an action, or confirm one, and see only their own private chat about it. For work for another agent, choose the agent and file when asked; only agents they can use are offered |
+| Owner of a file shared in the chat | Allow or refuse its use for someone else's request, when the agent asks them |
 | Guest or anyone else | Neither ask nor confirm. They see what the agent posts in the Teams chat |
 
 Each request, confirmation, refusal and result is recorded in the audit log, without the words that were said. The words are stored encrypted and removed once the request is settled.
@@ -905,7 +935,18 @@ From 26.1223.1, people can also message an agent's own Teams account directly. I
 
 ### Teams files
 
-> Placeholder for 26.1231.1: to be written once this feature is merged.
+From 26.1231.1, an agent answering a member in a Teams chat or meeting chat can put a file shared there on a ticket for another agent, for example "have Legal review the contract I just uploaded". It needs no new Microsoft permission. It does need:
+
+- **OneDrive on the agent's account:** the agent's own Microsoft 365 account needs a licence that includes OneDrive.
+- **Files from your own organization:** the file must be in your organization's SharePoint or OneDrive. Files from another organization are refused. If your organization keeps files in several regions, files kept in another region are refused too.
+- **A member who may open it:** the member who asks must be in the chat now, not as a guest. Microsoft must show that they own the file, are named on its sharing, or that it's shared with the whole organization. A file being posted in the chat isn't proof.
+- **The usual file types:** the same types and sizes as files attached in AgentZ. Programs and files with macros are refused, even when renamed.
+
+Microsoft often shows only part of a file's sharing to someone who doesn't own it, so for a file someone else shared, the agent often names the owner and doesn't make the ticket. It's easiest when the person who shared the file asks. In a typed chat, the owner shares the file with the member, or asks for the work in their own words. By voice, the owner can answer **yes** (see [Work for another agent](#work-for-another-agent)).
+
+Files go on a ticket only when the ticket is made, not on tickets that already exist. Everyone who can open the ticket can download the file, on the web and on Android. The agent that has the ticket opens it on its computer only while working on that ticket. That computer is shared by everyone who uses the agent, so others using it could open the copy meanwhile. The copy is removed when the run ends. A ticket's files are deleted with the ticket or its board, which can take a day or two. In a group chat, everyone sees what the agent says about a file.
+
+See [Files shared in a Teams chat](microsoft-365-setup.md#files-shared-in-a-teams-chat) in the Microsoft 365 setup playbook.
 
 ### What people outside the organization get
 

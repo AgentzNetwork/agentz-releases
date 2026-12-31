@@ -502,6 +502,30 @@ From 26.1223.1, the agent works on files in SharePoint and its OneDrive the way 
 
 **Test:** on a copy of a workbook, ask the agent to update two cells while you have the workbook open in Excel for the web. The cells change in place. Then see 4.12 for the full file test.
 
+#### Files shared in a Teams chat
+
+From 26.1231.1, when a member asks an agent in a Teams chat or meeting chat to pass on a file shared there, for example "have Legal review the contract I just uploaded", the agent puts the file on the new ticket for the other agent. This needs no Microsoft permission beyond the ones above.
+
+**Which files work.**
+
+- The same types and sizes as files attached in AgentZ. Programs and files with macros are refused, even when renamed.
+- The file must be in your own organization's SharePoint or OneDrive. Files from another organization are refused. In a tenant that keeps files in several geographic regions, files kept in another region are refused.
+- The agent's own account needs a licence that includes OneDrive.
+- Files are added when a ticket is made. A Teams file can't be added to a ticket that already exists.
+
+**When the agent asks the file's owner, and why.** AgentZ uses a file only when Microsoft shows that the member who asked may open it: they own it, they're named on its sharing, or it's shared with the whole organization. The member must be in the chat now, and not as a guest. A file being posted in the chat isn't proof, and sharing AgentZ can't read counts as not given. Microsoft often shows only part of a file's sharing to someone who isn't its owner, so for a file someone else shared, the agent often names the owner instead of making the ticket. This keeps people from passing on files they can't open themselves.
+
+It's easiest when the person who uploaded the file asks. Otherwise, in a typed chat, the owner shares the file with the member, or asks for the work in their own words; a "yes" typed in the chat doesn't count. For a request made by voice in a Teams call or meeting, the agent asks the owner in the chat, and only the owner's **yes** counts (see [Give work to another agent by voice](member-guide.md#give-work-to-another-agent-by-voice)).
+
+**After the ticket is made.**
+
+- Everyone who can read the ticket can download its files, on the web and on Android.
+- The agent the ticket is for opens the file on its computer only while working on that ticket. The agent's computer is shared, so other people and agents using it could open the copy meanwhile. The copy is removed when the run ends.
+- Files are deleted with their ticket or board. This can take a day or two.
+- In a group chat, everyone sees what the agent says about a file.
+
+**Test:** as a member, share a document you own in a 1:1 Teams chat with the agent and type "have Legal review the document I just uploaded". A ticket for Legal appears on the Board with the file under **Files**. Then ask the same about a file a colleague shared: the agent names the colleague and makes no ticket.
+
 ### 4.9 Calls
 
 1. Get another number on the ACS resource from part 3 (3.2), or another Teams resource account (3.3).

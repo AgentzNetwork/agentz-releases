@@ -33,7 +33,7 @@ The short version, for a new server. Each step is explained in the sections belo
    curl -fsSL https://raw.githubusercontent.com/AgentzNetwork/agentz-releases/main/install.sh | sudo bash
    ```
 
-3. Answer its questions: **Web address**, **Other organization web addresses** (optional), **Super Admin email**, **Install key**, **Timezone**, nightly updates and, from 26.1231.1, a backup password.
+3. Answer its questions: **Web address**, **Other organization web addresses** (optional), **Super Admin email**, **Install key**, **Timezone**, nightly updates and, from 26.1231.1, Teams calls by agent name and a backup password.
 4. When it finishes, open your web address and sign in with the Super Admin email and the temporary password from the summary (see [Sign in as the first Super Admin](#sign-in-as-the-first-super-admin)).
 5. Create the first organization and connect its models (see [First steps](#first-steps)), then turn on Microsoft or Google sign-in for it.
 6. Set up the apps (see [Apps for Windows and Android](#apps-for-windows-and-android)):
@@ -58,6 +58,7 @@ The short version, for a new server. Each step is explained in the sections belo
    4. **Install key** (hidden while you type). It is checked against the AgentZ image registry before the install continues.
    5. **Timezone**, for example `Europe/Dublin`.
    6. **Install new releases automatically every night** (at 03:30 server time). You can also update by hand or from Settings at any time.
+   7. From 26.1231.1, **Answer Microsoft Teams calls by agent name?** The installer explains: "Agents can answer Microsoft Teams calls made to them by name. It runs one more service, which uses up to 4 GB memory during calls." Yes is the default on a new server. See [Teams calls by agent name](#teams-calls-by-agent-name).
 6. The installer writes the server settings to `/srv/agentz/.env` (readable by root only), downloads the latest AgentZ release, starts it with HTTPS, and waits up to 7 minutes for it to be ready.
 7. It copies the Android and Windows apps to your server, so people can download them from your web address.
 8. It creates the Super Admin account with a temporary password, without an organization. From 26.1231.1, it then asks "Set a backup password now, to back up everything daily?". With a password, the whole server is backed up every day to `/srv/backups/agentz` (see [Back up and restore the platform](super-admin-guide.md#back-up-and-restore-the-platform)). Until the first of those works, the database alone is backed up at 02:30 to `/srv/backups` (14 days are kept).
@@ -66,6 +67,28 @@ The short version, for a new server. Each step is explained in the sections belo
 The installer doesn't ask for a model key. Each organization connects its own models in **Settings → Organization → Services** (see [First steps](#first-steps)); until it does, its agents have no models. A server installed before 26.1217.3 keeps the `OPENROUTER_API_KEY` already in `/srv/agentz/.env` when you update or run the installer again.
 
 Sign-ups are closed by default: people join through invitations or through their organization's Microsoft or Google sign-in.
+
+## Teams calls by agent name
+
+From 26.1231.1, agents can answer Microsoft Teams calls made to them by name, on their own Microsoft 365 accounts. This runs one more service on the server. A new install asks "Answer Microsoft Teams calls by agent name?".
+
+Memory: the service uses up to 4 GB while calls are in progress, on top of the 4 GB AgentZ needs. An agent in a call uses a little more as the call goes on: in our tests, about 70 MB more in the first 40 minutes, then only a little. If the server has less memory, the installer warns you, for example "Teams calls can use up to 4 GB on top of the 4 GB AgentZ needs, so calls may fail or AgentZ may slow down while they run.", but carries on.
+
+To turn it on or off later, on the version the server already runs:
+
+```bash
+sudo bash /srv/agentz/install.sh --teams-calling on
+sudo bash /srv/agentz/install.sh --teams-calling off
+```
+
+- `on` first checks that the server's install key can download the Teams calling service for that version. If it can't, nothing is changed and it says why. Then it starts the service and says whether it's answering.
+- Running `on` again is safe. It starts the service again if it has stopped.
+- `off` stops the service.
+- Updates, from the terminal or from **Settings → Updates**, keep your choice and update the service with the rest.
+- If an update can't download the Teams calling service, everything else still updates and Teams calls pause: "Teams calls by agent name are paused: … Everything else continues." The next update that can download it turns Teams calls back on. To try again sooner, run `sudo bash /srv/agentz/install.sh --teams-calling on`.
+- **Settings → Organization → Microsoft 365** shows whether the service is running, and the command to run when it isn't.
+
+Then set up the calls themselves in AgentZ: see [Teams calls by name](org-admin-guide.md#teams-calls-by-name) in the Org admin guide.
 
 ## Sign in as the first Super Admin
 
@@ -240,9 +263,7 @@ From 26.1231.1. Every step, start to finish, for a new Ubuntu 24.04 server at `p
    4. **Install key**, hidden while you type.
    5. **Timezone**, for example `Europe/Dublin`.
    6. "Install new AgentZ releases automatically every night at 03:30?": yes is recommended. You can also update from **Settings → Updates**.
-   7. Teams calls to agents' own accounts:
-
-      > Pending for 26.1231.1: the installer will ask whether to turn on Teams calls. To be written once that's merged.
+   7. "Answer Microsoft Teams calls by agent name?": answer yes if agents should take Teams calls on their own Microsoft 365 accounts, and the server has the memory for it (see [Teams calls by agent name](#teams-calls-by-agent-name)). You can change this later.
 
    8. "Set a backup password now, to back up everything daily?": answer yes and enter a backup password of 12 characters or more, twice. Store it somewhere safe: nobody can recover it. You can also set it later in **Settings → Backups**.
 7. Wait for the summary. It shows the web address, the Super Admin email and a temporary password, and is saved to `/root/agentz-install-summary.txt`.
@@ -277,8 +298,11 @@ sudo AGENTZ_URL=https://ai.yourcompany.com \
   AGENTZ_EXTRA_URLS=https://ai.brand2.com \
   AGENTZ_TIMEZONE=Europe/Dublin \
   AGENTZ_AUTO_UPDATE=yes \
+  AGENTZ_TEAMS_CALLING=yes \
   bash install.sh --yes
 ```
+
+From 26.1231.1, `AGENTZ_TEAMS_CALLING=yes` turns on Teams calls by agent name. Without it, an unattended install leaves them off, and an unattended rerun leaves them as they are.
 
 Other options:
 
@@ -293,7 +317,7 @@ The server images are private. Each server downloads them with its own install k
 One-time setup:
 
 1. Create a GitHub account for installs, for example `agentz-installer`, with its own email address. Turn on two-factor authentication.
-2. Open each package's settings: [app](https://github.com/users/AgentzNetwork/packages/container/agentz%2Fapp/settings), [computer](https://github.com/users/AgentzNetwork/packages/container/agentz%2Fcomputer/settings). Under **Manage access**, choose **Invite**, add `agentz-installer` with the **Read** role, and accept the invitation as `agentz-installer`.
+2. Open each package's settings: [app](https://github.com/users/AgentzNetwork/packages/container/agentz%2Fapp/settings), [computer](https://github.com/users/AgentzNetwork/packages/container/agentz%2Fcomputer/settings) and, from 26.1231.1, [teams-calling](https://github.com/users/AgentzNetwork/packages/container/agentz%2Fteams-calling/settings). Under **Manage access**, choose **Invite**, add `agentz-installer` with the **Read** role, and accept the invitation as `agentz-installer`.
 
 For each customer server:
 
