@@ -1121,12 +1121,128 @@ The approval model is used by the **Auto** approval mode ("A model approves rout
 
 ## Skills and skill packs
 
-> Placeholder for 26.1231.1: to be written once this feature is merged.
+> Draft for 26.1231.1: the names on screen and the screenshots will be checked against the merged feature.
+
+From 26.1231.1, a skill is a set of plain written instructions that an agent follows for one type of task, for example reviewing a contract or checking an invoice. A skill pack is a ready-made group of skills for one kind of team. AgentZ comes with six packs: Legal, Marketing, Talent, Sales, Finance and Support.
+
+### How agents know when to use a skill
+
+You don't have to name a skill for an agent to use it.
+
+1. On every run, the agent sees the **Name** and the **When to use** line of each skill it is allowed to use. It doesn't see the full instructions yet.
+2. When the work in front of it matches a skill's **When to use** line, the agent opens that skill and follows its full instructions.
+3. If nothing matches, it works without a skill.
+
+Each skill has one of two settings:
+
+- **Agent decides** (the default): the agent opens the skill only when the work matches it.
+- **Always use**: the agent follows the skill on every run, whatever the work. Because the full instructions go into every run, this costs more and leaves less room for the conversation. Use it only for rules that really do apply to everything, such as a house style.
+
+People can also make the agent use a skill. In chat, they type **/** and the skill's name, for example /Contract review. In a routine's instructions, they write **@** and the skill's name, for example @Invoice check.
+
+Deciding whether work matches a skill is the model's judgement, not a fixed rule. It can miss a skill that fits, or use one that doesn't. Test every skill before you publish it (see [Draft, test and publish](#draft-test-and-publish)). A person must still check anything a Legal skill produces. The Legal skills flag points for a qualified person; they don't give legal advice.
+
+### Add a skill or a skill pack
+
+1. Open **Settings → Skills**.
+2. To add a ready-made pack, choose **Skill packs**, pick one (for example **Legal**) and choose **Add**. Its skills are added as drafts, so nothing changes for agents until you publish them.
+3. To write your own skill, choose **New skill**, then fill in:
+   - **Name**: short and different from every other skill, for example "GDPR document review".
+   - **When to use**: one line that describes the situation (see the next section).
+   - **Instructions**: the steps, in plain language.
+4. Choose the setting: **Agent decides** or **Always use**.
+5. Choose who may use it (see [Choose who can use a skill](#choose-who-can-use-a-skill)).
+6. Choose **Save**. The skill stays a draft until you publish it.
+
+A good skill also says what to ask for when information is missing, the exact layout of the result, what needs a person's decision, and that the agent should say when it's unsure. The ready-made packs do all of this. Use them as models for your own.
+
+### Write a good "When to use" line
+
+The **When to use** line is what the agent reads to decide. Describe the situation and the request, in the words people use, not the topic alone.
+
+| Weak | Why it's weak | Better |
+|---|---|---|
+| "GDPR" | Only a topic. It matches any mention of GDPR, even a question about the office coffee policy. | "Someone shares a document and asks whether it handles personal data in line with GDPR." |
+| "Legal stuff" | Far too broad, so it clashes with every other Legal skill. | "Someone shares a contract and wants the main terms and possible issues flagged for a qualified person." |
+| "Use this skill to review documents using the checklist" | It says what the skill does, not when. Every review sounds like a match. | "Someone shares a privacy notice, data processing agreement or data-sharing agreement for a GDPR check." |
+| "Always use for contracts" | Gives an order instead of a situation. To apply a skill to every run, use **Always use** instead. | "Someone asks what a contract commits us to, in plain words, before they approve it." |
+
+Tips:
+
+- Start with "Someone…" and say what they share and what they ask for.
+- Use the words people really type, for example "DPA" as well as "data processing agreement".
+- Keep it to one line, under about 120 characters where you can.
+- When two skills could both match, make their lines clearly different, or merge the two skills.
+
+### Choose who can use a skill
+
+A skill can be used by the whole organization, or only by chosen **Departments**, **Agents** or **Workstreams**. An agent sees a skill only if one of these includes it.
+
+- Give a Legal skill to the Legal department, so the agents there see it and others don't.
+- Give a skill to one agent when only that agent does the task.
+- Give a skill to a workstream when it belongs to that piece of work. Agents see it only when they work in that workstream.
+
+Fewer skills per agent means fewer wrong matches and lower cost. Don't give every skill to every agent.
+
+#### Replies to people outside the organization
+
+Each skill has **May be used when replying to people outside the organisation**. It is off by default, so an agent doesn't use the skill when it answers someone from outside, for example an email from a customer or a caller. Turn it on only for skills whose instructions and results are safe for an outsider to see, such as a customer reply draft. Leave it off for internal skills such as CV screening or contract review.
+
+### Draft, test and publish
+
+A new or changed skill is a **Draft**. Agents don't use drafts in normal work.
+
+1. Open the skill and choose **Test**.
+2. Pick an agent and type a request that should match, for example "Can you check this privacy notice against GDPR?" with a sample document.
+3. Check that the reply shows **Used skill** with the skill's name, and that the result follows the skill's layout.
+4. Try one or two requests that should not match, for example "What's our holiday policy?". Check that the skill isn't used.
+5. If the matching is wrong, change the **When to use** line and test again.
+6. When you're happy, choose **Publish**. Agents start using it on their next run.
+
+To change a published skill, edit it, test the new draft, and publish again. Agents keep using the published version until you do.
+
+### Check which skill was used
+
+Every reply that followed a skill shows **Used skill** and the skill's name under the message. Choose it to open the skill. If a reply should have used a skill and doesn't show it, see [My agent didn't use the skill](#my-agent-didnt-use-the-skill).
+
+### Worked example: GDPR document review for Legal
+
+Your Legal department wants agents to check privacy documents against GDPR, and flag issues for the organization's data protection lead.
+
+1. Open **Settings → Skills** and choose **New skill**.
+2. **Name**: "GDPR document review".
+3. **When to use**: "Someone shares a privacy notice, DPA or data-sharing agreement and asks whether it meets GDPR."
+4. **Instructions**, in plain steps:
+   - Ask for the whole document, and for which organization is the controller and which the processor, if that's unclear.
+   - Ask whether GDPR applies, or another law too. Don't assume.
+   - For each point, quote the document's own words and the clause number.
+   - Don't state what GDPR requires unless the organization has given you the text to rely on; write "check with the data protection lead whether…".
+   - Lay the result out as a table: point, what the document says (quote), possible issue, question for the data protection lead.
+   - End with a "Not reviewed" list and an "Unsure" list.
+   - Never say the document is compliant. A qualified person decides that.
+5. Leave the setting on **Agent decides**, so it costs nothing extra when people ask about other things.
+6. Under who can use it, choose the **Legal** department only.
+7. Choose **Save**, then **Test** with a sample privacy notice and the request "Is this privacy notice OK under GDPR?". Check for **Used skill: GDPR document review** and the table layout.
+8. Test a request that shouldn't match, such as "Review this supplier contract". It should use the Contract review skill, or none, but not this one.
+9. Choose **Publish**.
+10. Tell the Legal team they can force it with /GDPR document review in chat, and that the data protection lead still checks every result.
 
 ### Skills on Android
 
-> Placeholder for 26.1231.1: to be written once this feature is merged.
+On Android you can see which skill a reply used (**Used skill**), and force a skill in chat by typing **/** and its name. Adding, editing, testing and publishing skills, and choosing who can use them, are done on the web or in the Windows app.
 
+### My agent didn't use the skill
+
+- **The skill is still a draft.** Publish it.
+- **The agent can't use it.** Check that the skill includes the agent's department, the agent itself or the workstream.
+- **The agent was replying to someone outside the organization.** Skills aren't used then unless **May be used when replying to people outside the organisation** is on.
+- **The "When to use" line doesn't match how people ask.** Rewrite it in their words, then test again.
+- **Two skills match the same request.** Make their lines clearly different, or merge them.
+- **It used the wrong skill.** Same as above: make the right skill's line more specific, and the wrong one's narrower.
+- **The request was too short to match.** Ask the person to say what they want, or to use /Name.
+- **It must always apply.** Use **Always use**, knowing it costs more on every run.
+
+Matching is the model's judgement, so a skill can still be missed now and then. For work where that matters, use /Name or @Name.
 
 ## Vaults
 
@@ -1183,12 +1299,34 @@ If nothing is shared, the page says "No one has shared an app connection or MCP 
 
 ### Which departments, agents and workstreams can use an app
 
-> Placeholder for 26.1231.1: to be written once this feature is merged.
+> Draft for 26.1231.1: the names on screen and the screenshots will be checked against the merged feature.
+
+From 26.1231.1, each connected app account can be limited to chosen **Departments**, **Agents** or **Workstreams**, so only those agents can use it. An agent that isn't included doesn't see the app at all.
+
+#### Tell agents what an app is for
+
+Each app account has a note, **What agents should use this for**. Agents read it, like a skill's **When to use** line, to decide whether to use the app for the work in front of them. Write the situations to use it for, and what not to use it for.
+
+Worked example: a Finance ledger app.
+
+1. Connect the ledger app account in **Settings → Integrations**.
+2. Limit it to the **Finance** department.
+3. In **What agents should use this for**, write:
+
+   "Look up posted journal entries, invoices and account balances for month-end checks and invoice queries. Read only: don't create, change or delete entries. Not for payroll."
+
+4. Test it: ask a Finance agent "What's the balance on the suppliers account at the end of November?" and check that it uses the ledger app. Then ask a Sales agent the same question and check that it can't.
+
+| Weak note | Better note |
+|---|---|
+| "Finance" | "Look up posted journal entries and balances for month-end checks. Read only." |
+| "Use for everything" | Say the situations, and what it must not be used for. |
+
+As with skills, using an app because of its note is the model's judgement. Changes in the app still follow your organization's approval rules.
 
 #### App access on Android
 
-> Placeholder for 26.1231.1: to be written once this feature is merged.
-
+On Android you can see which apps an agent uses. Limiting an app to departments, agents or workstreams, and writing its note, are done on the web or in the Windows app.
 
 ### Apps members connect themselves
 

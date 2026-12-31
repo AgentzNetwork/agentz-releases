@@ -1304,12 +1304,19 @@ On Android, **Vault** is in your account settings for members too, with the same
 
 ## Use skills
 
-> Placeholder for 26.1231.1: to be written once this feature is merged.
+> Draft for 26.1231.1: the names on screen and the screenshots will be checked against the merged feature.
+
+From 26.1231.1, your organization can give agents skills: written instructions for one type of task, such as reviewing a contract or drafting a job advert. You don't need to name a skill. The agent sees each skill's name and its "When to use" line, and opens the full skill when your request matches.
+
+- **See which skill was used:** a reply that followed a skill shows **Used skill** and the skill's name under the message. Choose it to read the skill.
+- **Make the agent use a skill:** in chat, type **/** and the skill's name, for example /Contract review, then your request. In a routine's instructions, write **@** and the skill's name, for example @Invoice check.
+- **If it used the wrong skill or none:** ask again and say plainly what you want, or use /Name. If it keeps happening, tell an admin. They can make the skill's "When to use" line clearer (see [My agent didn't use the skill](org-admin-guide.md#my-agent-didnt-use-the-skill)).
+
+Choosing a skill is the model's judgement, so check the reply shows the skill you expected. A skill doesn't make the result final: check the result, and have a qualified person check anything legal.
 
 ### Skills on Android
 
-> Placeholder for 26.1231.1: to be written once this feature is merged.
-
+On Android, replies show **Used skill** in the same way, and you can type **/** and the skill's name in chat. Routines and skill settings are on the web or in the Windows app.
 
 ## Your personal keys and tools
 
@@ -1344,12 +1351,13 @@ On Android, open **More → Integrations**. Apps your organization installed are
 
 ### Which apps your agents and workstreams can use
 
-> Placeholder for 26.1231.1: to be written once this feature is merged.
+> Draft for 26.1231.1: the names on screen and the screenshots will be checked against the merged feature.
+
+From 26.1231.1, your organization can limit an app account to some departments, agents or workstreams. An agent can use only the apps it's allowed. Each app account has a note, "What agents should use this for", which agents read to decide when to use it. If an agent says it can't use an app you need, ask an admin.
 
 #### App access on Android
 
-> Placeholder for 26.1231.1: to be written once this feature is merged.
-
+On Android, agents use the same apps as on the web. Admins change which agents can use an app on the web or in the Windows app.
 
 ## Share an app account with chosen people
 
@@ -1482,6 +1490,7 @@ If your organization lets only a Super Admin set up agents in Personal projects,
 - **My computer shows Offline**: open the AgentZ app on it and keep it signed in.
 - **No dot next to an agent**: it is idle. There is no separate offline state.
 - **No bell, but an agent is waiting**: open **Activity** to see **Needs attention**.
+- **My agent didn't use the skill**: say plainly what you want, or type **/** and the skill's name. If it keeps happening, ask an admin (see [My agent didn't use the skill](org-admin-guide.md#my-agent-didnt-use-the-skill)).
 - **An agent refused to change its setup**: that is expected for members. Ask an admin.
 - **A message or run stops with "This organization has no models set up. Ask a Super Admin."** (or the same for voice or memory): your organization has no connection for that service yet, and a key of your own doesn't change that. Ask an admin to contact the Super Admin.
 - **"Only the person who owns a private chat can delete it."**: only the person who started a private chat can delete it.
