@@ -35,6 +35,7 @@ Only a Super Admin can:
 
 - Open the admin pages at `https://<your address>/admin`.
 - Update the server from **Settings → Updates**, and choose its **Release channel**.
+- From 26.1231.1, back up the whole server from **Settings → Backups**, and download or delete backups.
 - Create, suspend, expire, reset and delete any account on the server.
 - Allow an organization's Microsoft Entra or Google Workspace sign-in, and manage any organization's sign-in without being a member of it.
 - Configure the Knowledge Agent: its model, instructions, tools, limits and refresh schedule.
@@ -519,13 +520,93 @@ From 26.1229.1, Super Admins can also open **Settings → Usage → People** for
 
 ### Back up and restore the platform
 
-> Placeholder for 26.1231.1: to be written once this feature is merged.
+From 26.1231.1, on a server set up with the installer. A backup is one file, locked with a password, that holds the whole server. You can restore it onto a new server if the old one is lost, or to move to another server.
+
+> **A backup is the whole server.** Anyone with the file and its password controls everything: they can read every organization's data, private chats included, and run a copy of the server. Keep the password safe, keep a copy of the file away from the server, and make someone a Super Admin only if you'd trust them with this.
+
+These steps haven't yet been tried on real outside services (an S3 storage bucket, email delivery, or a restore onto a separate real server). Try a restore onto a spare server once before you rely on it.
+
+#### What a backup holds
+
+| In the backup | Not in the backup |
+| --- | --- |
+| Every organization's data: people, agents, chats, routines and settings | Agent memory, which is kept on the separate Hindsight memory server. A restored server connects to the same memory server again. Back up memory there with `hindsight-admin backup memory-backup.zip`. |
+| Uploaded files and agents' workspaces on the server | Uploaded files when they're kept in outside object storage (S3). The restored server reads them from the same storage. |
+| The server's settings file with every key, including `ENCRYPTION_KEY` | Keys or secrets kept in an outside key service. The restored server must reach it too. |
+| The AgentZ version, the date and the **Server ID** | Work that was running, and the HTTPS certificates, which are made again |
+
+**What a backup holds** on the page shows which of these apply to your server.
+
+#### Set up backups
+
+1. Open **Settings → Backups** ("Copies of this whole server, to restore onto a new one."). If it says "Backups are not set up on this server yet. Run this on it once:", run the command it shows on the server, then reload the page. A server updated from **Settings → Updates** doesn't need this.
+2. Choose **Set password**. Enter it under **Password** and **Password again** (at least 12 characters), tick "I have stored it somewhere safe. A lost password can't be recovered." and choose **Save password**. Nobody can recover a lost password, not even AgentZ: the server doesn't keep it, so without it a backup can't be opened by anyone. Backups already made keep the password they were made with.
+3. Choose **Back up now**. The backup shows **Backing up…**, then appears in the list. AgentZ stays in use while it runs.
+4. Turn on **Daily backup**, then choose the **Time** and **Daily backups to keep**. Older ones are deleted once a new one works, including backups made by hand, but the newest good backup is always kept. If a daily backup fails, the page says so and Super Admins get an email, when the server can send email.
+5. Keep a copy away from the server, because the server's own disk doesn't survive losing the server. Either:
+   - under **Copy to other storage**, choose **Set up**, enter an S3-type **Bucket**, its address (starting with `https://`, or empty for Amazon S3), **Region**, **Access key** and **Secret key**, and choose **Check and save**. Copies are locked with the same password. Or
+   - download backups regularly: open a backup's menu and choose **Download**.
+6. Write down the **Server ID**. When you restore, you can check that the backup came from this server.
+
+Downloading or setting the password asks for your account password again (or an emailed code or a new single sign-on, if you have no password). Every other Super Admin then gets an email saying who did it and when. Without server email, it's only in the security audit log.
+
+From the terminal, `sudo bash /srv/agentz/infra/compose/host-backup.sh create` does the same as **Back up now**. Backups are kept in `/srv/backups/agentz`. Until the first daily backup works, the older database-only backup keeps running at 02:30.
+
+#### Restore onto a new server
+
+You need the backup file, its password and a new server that nobody has used yet, on the same or a newer AgentZ version. A restore only runs from the server's terminal, never from the web page.
+
+1. Set up the new server as in [Clean install](install-new-server.md#clean-install), up to and including the DNS record, but don't run the installer yet.
+2. Copy the backup file to the new server, for example to `/root`.
+3. Run the installer with the file. It installs the latest version of AgentZ, then restores the backup:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/AgentzNetwork/agentz-releases/main/install.sh | sudo bash -s -- --restore /root/agentz-backup-20270101T020000Z-example.agentzbackup
+   ```
+
+4. Enter the backup password when asked. It's never part of the command or saved.
+5. Check the date, version and web address it shows. If you have the old server's **Server ID**, enter it, so a backup from any other server is refused.
+6. Type `restore`. Everything on the new server is replaced, including the account made at install. The new server keeps its own web address.
+7. Write down the one-time code it prints.
+
+Everything is checked before anything changes. If a step fails, the new server goes back to how it was.
+
+#### Switch the restored server on
+
+A restored server starts paused: nobody can sign in, and no routines, messages, email or calls go out.
+
+1. Turn the old server off first, so the two never both act.
+2. Open `https://<new address>/api/restored`. It says "This server was restored and is paused".
+3. Enter the one-time code with a Super Admin's **Super Admin email** and **Password**, and choose **Switch on**. After ten wrong tries the code stops working. On the server, `sudo bash /srv/agentz/infra/compose/host-backup.sh switch-on` switches it on without the code.
+4. If the web address changed, the page lists what to update: the DNS record for the web address and organizations' own domains, the sign-in redirect addresses at Microsoft and Google, and webhook addresses (Slack, Teams, phone, email, GitHub and payment providers). Keep the page open until you have.
+5. Everyone signs in again.
+
+After the switch-on:
+
+- Work that was running when the backup was made is cancelled, and meetings an agent was booked to join must be asked for again. Routines, passkeys and API keys keep working.
+- Teams calls to an agent's own account must be turned on again on the new server (see [Teams calls by name](org-admin-guide.md#teams-calls-by-name)).
+- If the restore says some saved credentials couldn't be opened, enter them again.
+- The backup password, daily backup and other storage carry over. The new server gets its own **Server ID**, so write it down again.
+
+#### Who can back up and restore
+
+| Action | Who |
+| --- | --- |
+| See **Settings → Backups**, back up now, change the daily backup | Super Admins |
+| Set the password, download a backup | Super Admins, entering their password again each time |
+| Set up or remove other storage, delete a backup | Super Admins, after confirming it's them |
+| Restore | Whoever has root on the new server, the file and its password |
+| Switch a restored server on | A Super Admin of the restored server with the one-time code, or root on the server |
+
+Organization owners, admins and members can't see the page. Every action is in the security audit log.
 
 ### Back up and restore an organization
 
 > Placeholder for 26.1231.1: to be written once this feature is merged.
 
 ## Move to a new server
+
+From 26.1231.1, to move the whole server, [restore a backup](#restore-onto-a-new-server) instead. The steps below move one account's agents and chats.
 
 Account export carries your agents with their titles, departments (recreated by name in the new organization) and fallback model lists. Exporting a single agent, and **Clone…**, carry the same.
 

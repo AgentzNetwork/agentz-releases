@@ -33,7 +33,7 @@ The short version, for a new server. Each step is explained in the sections belo
    curl -fsSL https://raw.githubusercontent.com/AgentzNetwork/agentz-releases/main/install.sh | sudo bash
    ```
 
-3. Answer its questions: **Web address**, **Other organization web addresses** (optional), **Super Admin email**, **Install key**, **Timezone** and nightly updates.
+3. Answer its questions: **Web address**, **Other organization web addresses** (optional), **Super Admin email**, **Install key**, **Timezone**, nightly updates and, from 26.1231.1, a backup password.
 4. When it finishes, open your web address and sign in with the Super Admin email and the temporary password from the summary (see [Sign in as the first Super Admin](#sign-in-as-the-first-super-admin)).
 5. Create the first organization and connect its models (see [First steps](#first-steps)), then turn on Microsoft or Google sign-in for it.
 6. Set up the apps (see [Apps for Windows and Android](#apps-for-windows-and-android)):
@@ -60,7 +60,7 @@ The short version, for a new server. Each step is explained in the sections belo
    6. **Install new releases automatically every night** (at 03:30 server time). You can also update by hand or from Settings at any time.
 6. The installer writes the server settings to `/srv/agentz/.env` (readable by root only), downloads the latest AgentZ release, starts it with HTTPS, and waits up to 7 minutes for it to be ready.
 7. It copies the Android and Windows apps to your server, so people can download them from your web address.
-8. It creates the Super Admin account with a temporary password, without an organization, and schedules a daily database backup at 02:30 to `/srv/backups` (14 days are kept).
+8. It creates the Super Admin account with a temporary password, without an organization. From 26.1231.1, it then asks "Set a backup password now, to back up everything daily?". With a password, the whole server is backed up every day to `/srv/backups/agentz` (see [Back up and restore the platform](super-admin-guide.md#back-up-and-restore-the-platform)). Until the first of those works, the database alone is backed up at 02:30 to `/srv/backups` (14 days are kept).
 9. It prints a summary with the web address, the Super Admin email and the temporary password. The summary is also saved to `/root/agentz-install-summary.txt` (root only).
 
 The installer doesn't ask for a model key. Each organization connects its own models in **Settings → Organization → Services** (see [First steps](#first-steps)); until it does, its agents have no models. A server installed before 26.1217.3 keeps the `OPENROUTER_API_KEY` already in `/srv/agentz/.env` when you update or run the installer again.
@@ -203,7 +203,7 @@ Good to know:
 - The app downloads the server serves stay on the release installed before the candidate.
 - To go back, restore the backup taken before the candidate, then install the previous release with `AGENTZ_VERSION`.
 
-### After restoring a backup
+### After restoring a database backup by hand
 
 From 26.1229.1, after you restore a database backup with `pg_restore`, run `ANALYZE` as the database owner:
 
@@ -215,13 +215,49 @@ The backup doesn't carry the database's statistics. Without them some pages, suc
 
 ## Clean install
 
-> Placeholder for 26.1231.1: to be written once this feature is merged.
+From 26.1231.1. Every step, start to finish, for a new Ubuntu 24.04 server at `platform.agentz.network`. Use your own web address in its place.
+
+1. Get a server: Ubuntu 24.04, Intel or AMD (`x86_64`), at least 2 CPU, 4 GB memory (8 GB recommended) and 20 GB free disk. Note its public IP address.
+2. At your DNS provider, add an **A record** for `platform` in `agentz.network` pointing to that IP address. Check it from your computer with `nslookup platform.agentz.network`: it should show the server's IP.
+3. In your server provider's firewall, open ports 80 and 443 to the internet. HTTPS certificates are issued through them automatically. Make sure nothing else on the server uses them.
+4. Sign in to the server as root (or a user with sudo), and check `uname -m` shows `x86_64`.
+5. Run the installer. It installs the latest version:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/AgentzNetwork/agentz-releases/main/install.sh | sudo bash
+   ```
+
+6. Answer its questions:
+   1. **Web address**: `https://platform.agentz.network`. If DNS doesn't point to the server yet, it checks again every 20 seconds.
+   2. **Other organization web addresses**: leave empty unless an organization signs in at its own address.
+   3. **Super Admin email**: the first Super Admin's address.
+   4. **Install key**, hidden while you type.
+   5. **Timezone**, for example `Europe/Dublin`.
+   6. "Install new AgentZ releases automatically every night at 03:30?": yes is recommended. You can also update from **Settings → Updates**.
+   7. Teams calls to agents' own accounts:
+
+      > Pending for 26.1231.1: the installer will ask whether to turn on Teams calls. To be written once that's merged.
+
+   8. "Set a backup password now, to back up everything daily?": answer yes and enter a backup password of 12 characters or more, twice. Store it somewhere safe: nobody can recover it. You can also set it later in **Settings → Backups**.
+7. Wait for the summary. It shows the web address, the Super Admin email and a temporary password, and is saved to `/root/agentz-install-summary.txt`.
+8. Open `https://platform.agentz.network` and sign in with the Super Admin email and the temporary password. Create the first organization, then set your own password under **Settings → General → Security → Change password** (see [Sign in as the first Super Admin](#sign-in-as-the-first-super-admin)).
+9. Take the first backup: open **Settings → Backups**, set the password if you didn't at install, choose **Back up now**, turn on **Daily backup**, and set up **Copy to other storage** or download the backup. Write down the **Server ID**.
+
+## Restore a backup onto a new server
+
+From 26.1231.1, copy the backup file to a new, unused server and run the installer with it. It installs the latest version, asks for the backup password, shows where the backup came from, and restores it. AgentZ then stays paused until you switch it on.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AgentzNetwork/agentz-releases/main/install.sh | sudo bash -s -- --restore /root/agentz-backup-20270101T020000Z-example.agentzbackup
+```
+
+See [Restore onto a new server](super-admin-guide.md#restore-onto-a-new-server) for every step.
 
 ## Run it again
 
 Running the installer again is safe. It keeps the database, the encryption key and every password (a copy of the old settings is saved as `/srv/agentz/.env.bak.<time>`), and lets you change your answers, for example to add another organization web address.
 
-Back up `ENCRYPTION_KEY` from `/srv/agentz/.env` somewhere safe. Stored credentials cannot be read without it.
+From 26.1231.1, full backups hold every key the server needs, locked with the backup password (see [Back up and restore the platform](super-admin-guide.md#back-up-and-restore-the-platform)). Without them, keep a copy of `ENCRYPTION_KEY` from `/srv/agentz/.env` somewhere safe: stored credentials cannot be read without it.
 
 ## Unattended install
 
