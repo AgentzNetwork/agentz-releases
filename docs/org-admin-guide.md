@@ -616,7 +616,7 @@ A call with more than one person on it, whether a Teams group call or a member's
 
 From 26.1223.1, a Teams meeting or group call can also add an agent by dialling its phone number. List your organization's **Conference bridge numbers**, or turn on **Accept Teams meeting join prompts**, under **3. Microsoft Teams Voice Calls**, and the agent follows these group rules from the start, with no greeting, and hangs up after 10 minutes with no voice. From 26.1231.1, people can also call an agent by name in Teams, or ring it into a group call, once you set up [Teams calls by name](#teams-calls-by-name). See [Calls](microsoft-365-setup.md#49-calls) in the Microsoft 365 setup playbook.
 
-For actions in a group conversation, use a group call in a group chat in AgentZ (from 26.1218.5-rc2; see "Call a group chat" in the [Member guide](member-guide.md#call-a-group-chat)), where each speaker is known. In Teams meetings, agents give answers only for now. A member's call also ends if they lose access to the agent during it.
+For actions in a group conversation, use a group call in a group chat in AgentZ (from 26.1218.5-rc2; see "Call a group chat" in the [Member guide](member-guide.md#call-a-group-chat)), where each speaker is known. From 26.1231.1, with **Join Teams meetings with the agent's own account** on and the agent joined with its own account, members can ask by voice, in English, for the actions in [Meeting actions and delegation](#meeting-actions-and-delegation). In meetings joined through Recall, and in Google Meet and Zoom, agents give answers only. A member's call also ends if they lose access to the agent during it.
 
 ![External calls with one phone call](images/org-admin/external-calls.png)
 
@@ -898,7 +898,7 @@ From 26.1218.7, on Android, open the organization settings and tap **Services â†
 
 ### Join Teams meetings when added
 
-From 26.1223.1. Under the outside-invite rule, **Join Teams meetings when added** lets a member of an agent's project add the agent to a Teams meeting by name. It's off by default. It needs the agent's own Microsoft 365 account, Recall set up for meetings, and a server reachable from the internet, and only people in the same Microsoft 365 organization count as members.
+From 26.1223.1. Under the outside-invite rule, **Join Teams meetings when added** lets a member of an agent's project add the agent to a Teams meeting by name. It's off by default. It needs the agent's own Microsoft 365 account, Recall set up for meetings (from 26.1231.1, or [Teams meetings on the agent's own account](#teams-meetings-on-the-agents-own-account) for agents with Teams calls on), and a server reachable from the internet, and only people in the same Microsoft 365 organization count as members.
 
 - The agent joins at once if the meeting is running, otherwise when its call starts. One add covers one meeting: the call running then, or the first one within 24 hours. **Meet now** meetings work; plain group calls don't.
 - It doesn't answer the ring. Microsoft doesn't charge for this; Recall and live voice cost as usual.

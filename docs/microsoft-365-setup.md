@@ -321,7 +321,7 @@ An agent can have its own Microsoft 365 user, so it works like a colleague: its 
 2. Give it access to the mailboxes, SharePoint sites and Teams it should use, and nothing else.
 3. Sign in once as that user in a private browser window to set its password and MFA.
 4. For the agent's own phone number (4.9), you also need another ACS number from part 3 (3.2) or another Teams resource account (3.3).
-5. For meetings (4.11), the organization needs a Recall.ai account in **Settings → Organization → Services → Meetings**.
+5. For meetings (4.11), the organization needs a Recall.ai account in **Settings → Organization → Services → Meetings**. From 26.1231.1, Teams meetings can use the agent's own account instead (see [Teams meetings on the agent's own account](org-admin-guide.md#teams-meetings-on-the-agents-own-account)); Zoom and Google Meet still need Recall.
 
 **Test:** the user can sign in to Outlook on the web and Teams.
 
@@ -567,12 +567,12 @@ With its own mailbox, the agent accepts Teams meeting invites from members of it
 
 From 26.1223.1. On the **Meetings** page under **Services**, under the rule for outside invites, **Join Teams meetings when added** lets a member add the agent to a Teams meeting by name, as they would a colleague. It's off by default and set per organization.
 
-- It needs the agent's own Microsoft 365 account, Recall set up for meetings (4.11), and a server reachable from the internet over https.
+- It needs the agent's own Microsoft 365 account, Recall set up for meetings (4.11) or, from 26.1231.1, [Teams meetings on the agent's own account](org-admin-guide.md#teams-meetings-on-the-agents-own-account) for agents with Teams calls on, and a server reachable from the internet over https.
 - Only people in the same Microsoft 365 organization count as members. Someone outside follows the outside-invite rule, and the agent joins only when the meeting is shown to be running; **Ask an admin** counts as declining here.
 - It works for a meeting that's running, one whose call starts within 24 hours, and meetings started with **Meet now**.
 - It doesn't work for a plain Teams group call with no meeting, which has no join link. Dial the agent's number instead (4.9).
 - One add is one meeting: the call running then, or the first one within 24 hours. Later meetings need a new add or a calendar invite.
-- The agent doesn't answer the ring. It joins through Recall once the meeting's call is live.
+- The agent doesn't answer the ring. It joins once the meeting's call is live: through Recall, or from 26.1231.1 with its own account when that is turned on.
 - Microsoft doesn't charge for this ([metered API list](https://learn.microsoft.com/en-us/graph/metered-api-list)). Recall and live voice cost as usual (4.11).
 
 The page lists each agent's status: **Listening**, **Starting**, **Off**, or **Not listening** with the reason, for example "Not listening: no Microsoft 365 account of its own", "Not listening: meetings are off or Recall isn't set up" or "Not listening: this server isn't reachable from the internet". **Microsoft refused this: payment or limit** means Microsoft turned down the agent's chat subscription, for a licence, billing or limit reason. Admins are alerted once, and the agent stops listening until the switch is saved again.
@@ -583,7 +583,7 @@ The page lists each agent's status: **Listening**, **Starting**, **Off**, or **N
 
 ### 4.11 Meetings
 
-The agent joins Zoom, Google Meet and Teams meetings through the organization's own Recall.ai account. Recordings and transcripts are billed to that account.
+The agent joins Zoom, Google Meet and Teams meetings through the organization's own Recall.ai account. Recordings and transcripts are billed to that account. From 26.1231.1, Teams meetings can use the agent's own account instead (see [Teams meetings on the agent's own account](org-admin-guide.md#teams-meetings-on-the-agents-own-account)).
 
 #### Connect the organization's Recall account
 
@@ -632,7 +632,7 @@ A meeting the agent joined and left, or was removed from, isn't rejoined for 2 h
 - The agent must be admitted from the lobby within 3 minutes, or it leaves.
 - It doesn't speak when it joins. It posts one short note in the meeting chat: "Hi, I'm" and its name, "Say my name if you need me. AgentZ is capturing audio to create a meeting transcript." With live voice on, the note adds "It also processes speech in real time with AI services and may reply aloud when addressed by name."
 - It leaves about 15 seconds after everyone else leaves, or after 3 minutes if nobody joins.
-- It answers only when it's named, or for a follow-up shortly after its reply. In meetings it gives answers only: it has no tools and doesn't write to chats, threads or memory. Several agents take turns.
+- It answers only when it's named, or for a follow-up shortly after its reply. In meetings joined through Recall, and in Google Meet and Zoom, it gives answers only: it has no tools and doesn't write to chats, threads or memory. From 26.1231.1, in a Teams meeting it joined with its own account, members can ask it by voice, in English, for the actions in [Meeting actions and delegation](org-admin-guide.md#meeting-actions-and-delegation). Several agents take turns.
 
 #### Live voice in meetings
 
