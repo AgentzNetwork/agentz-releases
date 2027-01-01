@@ -494,6 +494,7 @@ fetch_bundle() {
     return 0
   fi
   mkdir -p "$COMPOSE_DIR/downloads"
+  [[ "$MODE" != update ]] || keep_host_backup "${tmp}/agentz-server/infra/compose/host-backup.sh"
   cp -f "${tmp}"/agentz-server/infra/compose/* "$COMPOSE_DIR/" 2>/dev/null || true
   cp -f "${tmp}/agentz-server/VERSION" "${INSTALL_DIR}/VERSION"
   cp -f "${tmp}/agentz-server/install.sh" "${INSTALL_DIR}/install.sh" 2>/dev/null || true
@@ -686,6 +687,43 @@ pull_images() {
   IMAGES_PULLED=true
 }
 
+# What an update that did not finish says: what happened, where the database is, what to do next.
+RETRYING=false UPDATE_BACKUP="" OLDER_INSTALLER=false
+update_command() {
+  local options="${AGENTZ_VERSION:+AGENTZ_VERSION=${AGENTZ_VERSION} }"
+  [[ "$OLDER_INSTALLER" != true ]] || options="AGENTZ_VERSION=${RELEASE_TAG} AGENTZ_FORCE=1 "
+  printf 'sudo %sbash %s/install.sh --update' "$options" "$INSTALL_DIR"
+}
+# start_failed REASON SERVICE...: the services whose log says more
+start_failed() {
+  local reason="$1" message first
+  shift
+  message="AgentZ $(display_version "$RELEASE_TAG") did not start properly: ${reason}."
+  if [[ "$MODE" != update ]]; then
+    fail "${message} To see why: sudo docker compose -p ${PROJECT} logs --tail=80 $*. Then run the installer again; it keeps what is already done."
+  fi
+  first="$(host_backup way-back "$RELEASE_TAG" 2>/dev/null || true)"
+  first="${first:-$UPDATE_BACKUP}"
+  message="The update did not finish. ${message} People may not be able to use AgentZ until it does."
+  [[ -z "$first" ]] || message+=" The database from before the update is safe in ${first}; keep that file."
+  message+=" Next: run this again on the server: $(update_command). If you can still open AgentZ, Try again under Settings > Platform Updates does the same. It saves the database again first and carries on, or only confirms the update if AgentZ is healthy by then. If it stops here twice, delete nothing, and see why with: sudo docker compose -p ${PROJECT} logs --tail=80 $*"
+  note_update failed "$message" "$first"
+  fail "$message"
+}
+# Settings > Platform Updates shows how the last update ended, also one started in the terminal.
+note_update() { # note_update failed|done [MESSAGE] [BACKUP]
+  AGENTZ_DIR="$INSTALL_DIR" bash "${COMPOSE_DIR}/host-updater.sh" note "$1" "$RELEASE_TAG" "${2:-}" "${3:-}" >/dev/null 2>&1 || true
+}
+api_answers() {
+  compose exec -T api node -e "fetch('http://127.0.0.1:3100/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" >/dev/null 2>&1
+}
+wait_for_api() {
+  for _ in $(seq 1 90); do
+    if api_answers; then return 0; fi
+    sleep 5
+  done
+  return 1
+}
 start_stack() {
   [[ "$IMAGES_PULLED" == true ]] ||
     step "Downloading AgentZ $(display_version "$RELEASE_TAG") (the first download is several GB and takes a few minutes)"
@@ -697,18 +735,27 @@ start_stack() {
   # After the update's backup (an update saves it already), as the old container is replaced next.
   record_teams_hold
   step "Starting AgentZ $(display_version "$RELEASE_TAG")"
-  compose up -d --no-build --remove-orphans
+  local problem
+  if ! compose up -d --no-build --remove-orphans; then
+    # Compose gives up on a slow start, and then leaves out what waits for the API.
+    if [[ -n "$(compose ps -q --status running api 2>/dev/null || true)" ]]; then
+      info "AgentZ is taking longer than usual to start..."
+      wait_for_api || start_failed "the api service did not become healthy within 7 minutes" api migrate
+      compose up -d --no-build --remove-orphans || start_failed "$(why_not_running)" api worker web
+    else
+      problem="$(why_not_running)"
+      start_failed "$problem" migrate api supervisor
+    fi
+  fi
   finish_teams_calling
   info "Waiting for AgentZ to report healthy..."
-
-  for _ in $(seq 1 90); do
-    if compose exec -T api node -e "fetch('http://127.0.0.1:3100/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))" >/dev/null 2>&1; then
-      ok "AgentZ is running"
-      return 0
-    fi
-    sleep 5
-  done
-  fail "AgentZ did not become healthy within 7 minutes. See: docker compose -p ${PROJECT} logs --tail=80 api migrate"
+  wait_for_api || start_failed "the api service did not become healthy within 7 minutes" api migrate
+  ok "AgentZ is running"
+}
+why_not_running() {
+  local problem
+  problem="$(host_backup check "$RELEASE_TAG" 2>/dev/null || true)"
+  printf '%s' "${problem:-Docker could not start all of its services}"
 }
 
 bootstrap_admin() {
@@ -761,7 +808,7 @@ schedule_jobs() {
   if [[ ! -f "${INSTALL_DIR}/backup/work/full-backups" ]]; then
     cat >/etc/cron.d/agentz-backup <<EOF
 # Daily AgentZ database backup at 02:30, keeping 14 days, until full backups replace it.
-30 2 * * * root cd ${INSTALL_DIR} && docker compose -p ${PROJECT} --env-file .env -f infra/compose/docker-compose.prod.yml -f infra/compose/docker-compose.prod.docker.yml -f infra/compose/docker-compose.release.yml exec -T postgres pg_dump -U agentz -Fc agentz > /srv/backups/agentz-\$(date +\\%Y\\%m\\%d).dump 2>>/var/log/agentz-backup.log && find /srv/backups -name 'agentz-*.dump' -mtime +14 -delete
+30 2 * * * root cd ${INSTALL_DIR} && docker compose -p ${PROJECT} --env-file .env -f infra/compose/docker-compose.prod.yml -f infra/compose/docker-compose.prod.docker.yml -f infra/compose/docker-compose.release.yml exec -T postgres pg_dump -U agentz -Fc agentz > /srv/backups/agentz-\$(date +\\%Y\\%m\\%d).dump 2>>/var/log/agentz-backup.log && AGENTZ_DIR=${INSTALL_DIR} bash ${COMPOSE_DIR}/host-backup.sh tidy
 EOF
     ok "daily database-only backup to /srv/backups at 02:30, until the first full daily backup works"
   fi
@@ -835,11 +882,29 @@ write_summary() {
   printf '  %sThis summary is saved in %s (root only).%s\n\n' "$DIM" "$SUMMARY_FILE" "$RESET"
 }
 
+HOST_BACKUP="${COMPOSE_DIR}/host-backup.sh"
+host_backup() { AGENTZ_DIR="$INSTALL_DIR" bash "$HOST_BACKUP" "$@"; }
+# keep_host_backup THEIRS: going back to a release whose host-backup.sh can't save the database for an
+# update or check the server afterwards, this run goes on with the newer one that is here.
+keep_host_backup() {
+  ! grep -q '^  way-back)' "$1" 2>/dev/null || return 0
+  grep -q '^  way-back)' "$HOST_BACKUP" 2>/dev/null ||
+    fail "this installer is newer than AgentZ $(display_version "$RELEASE_TAG") and than this server's files, so it can't check the result. Nothing was changed. Use the server's own installer: sudo AGENTZ_VERSION=${RELEASE_TAG} bash ${INSTALL_DIR}/install.sh --update"
+  install -d -m 0700 "${INSTALL_DIR}/backup/work"
+  cp -f "$HOST_BACKUP" "${INSTALL_DIR}/backup/work/host-backup.newer.sh"
+  HOST_BACKUP="${INSTALL_DIR}/backup/work/host-backup.newer.sh"
+  # From here on the server has that release's installer, which takes a version it names for a working one.
+  OLDER_INSTALLER=true
+}
+
 # ---------------------------------------------------------------------------------------------
 update_server() {
   [[ "$(id -u)" -eq 0 ]] || fail "run as root: sudo bash ${INSTALL_DIR}/install.sh --update"
   [[ -f "$ENV_FILE" ]] || fail "no AgentZ install found in ${INSTALL_DIR}; run the installer without --update."
   step "Updating AgentZ"
+  # One update at a time, however it was started, and none while Settings removes what one left.
+  exec 7>"${INSTALL_DIR}/.update.lock"
+  flock -w 60 7 || fail "another update is running. Try again when it has finished."
   local previous
   previous="$(env_value AGENTZ_IMAGE_TAG)"
   AGENTZ_URL="$(env_value WEB_ORIGIN)"
@@ -851,12 +916,31 @@ update_server() {
   load_teams_calling
   # Before the early exit, so a server picks the host updater up on its next update run.
   install_host_updater
-  if [[ "$STAY_ON_CURRENT" == true ]] || [[ "$RELEASE_TAG" == "$previous" && "${AGENTZ_FORCE:-}" != 1 ]]; then
-    [[ "$STAY_ON_CURRENT" == true ]] || ok "already on the latest release ($(display_version "$RELEASE_TAG"))"
-    # Nothing newer to install, as on a candidate: --teams-calling still turns the service on or off.
-    [[ -n "${AGENTZ_TEAMS_CALLING:-}" ]] && switch_teams_calling
-    exit 0
+  local installed="$RELEASE_TAG" problem="" checked=0 still
+  [[ "$STAY_ON_CURRENT" != true ]] || installed="$previous"
+  if [[ "$installed" == "$previous" ]] && [[ "$STAY_ON_CURRENT" == true || "${AGENTZ_FORCE:-}" != 1 ]]; then
+    # The settings name a version as soon as its update starts, so they don't show that it worked.
+    problem="$(host_backup check "$installed" 2>/dev/null)" || checked=$?
+    if ((checked == 0)); then
+      # It got healthy after an update stopped waiting for it, so that update ends here.
+      if ! host_backup recorded "$installed"; then
+        host_backup after-update "$installed" || true
+      fi
+      RELEASE_TAG="$installed"
+      note_update done
+      [[ "$STAY_ON_CURRENT" == true ]] || ok "already on the latest release ($(display_version "$installed"))"
+      # Nothing newer to install, as on a candidate: --teams-calling still turns the service on or off.
+      [[ -n "${AGENTZ_TEAMS_CALLING:-}" ]] && switch_teams_calling
+      exit 0
+    fi
+    problem="${problem:-not all of its services are running}"
+    [[ "$STAY_ON_CURRENT" != true ]] ||
+      fail "AgentZ $(display_version "$installed") is installed, but it is not running properly: ${problem}. The latest release is older, so nothing was changed. To finish installing this version, run: sudo AGENTZ_VERSION=${installed} bash ${INSTALL_DIR}/install.sh --update"
+    RETRYING=true
+    warn "AgentZ $(display_version "$installed") is installed, but it is not running properly: ${problem}. Going through the update again."
   fi
+  still="Nothing was changed: the server still runs $(display_version "${previous:-unknown}")."
+  [[ "$RETRYING" != true ]] || still="Nothing was changed, so AgentZ is still not running properly. Earlier backups are safe in ${AGENTZ_OLD_DUMPS:-/srv/backups}."
   plan_teams_calling "$RELEASE_TAG"
   local copy
   copy="$(mktemp)"
@@ -866,13 +950,23 @@ update_server() {
   if ! pull_images "$RELEASE_TAG"; then
     cp -p "$copy" "$ENV_FILE"
     rm -f "$copy"
-    fail "could not download the AgentZ $(display_version "$RELEASE_TAG") images. Nothing was changed: the server still runs $(display_version "${previous:-unknown}"). Check the server's internet connection and try again."
+    fail "could not download the AgentZ $(display_version "$RELEASE_TAG") images. ${still} Check the server's internet connection, then run: $(update_command)"
   fi
   rm -f "$copy"
   step "Backing up the database"
-  mkdir -p /srv/backups
-  compose exec -T postgres pg_dump -U agentz -Fc agentz >"/srv/backups/agentz-pre-${RELEASE_TAG}.dump"
-  ok "database backed up to /srv/backups/agentz-pre-${RELEASE_TAG}.dump"
+  local backup first
+  if [[ "$RETRYING" == true ]]; then
+    # The try that failed may have left the database stopped.
+    compose up -d --no-build --no-deps --wait postgres || warn "the database service did not start"
+  fi
+  backup="$(host_backup before-update "$RELEASE_TAG")" || fail "the database could not be backed up, so the update did not go on. ${still} Check the free disk space (df -h /srv) and that the database runs (sudo docker compose -p ${PROJECT} logs --tail=80 postgres), then run: $(update_command)"
+  ok "database backed up to ${backup}"
+  UPDATE_BACKUP="$backup"
+  if [[ "$RETRYING" == true ]]; then
+    # Settings shows the last file named here.
+    first="$(host_backup way-back "$RELEASE_TAG" || true)"
+    [[ -z "$first" || "$first" == "$backup" ]] || ok "to go back, use the database backed up to ${first} before the first try"
+  fi
   # Before .env names the new release, so the two never disagree.
   record_teams_hold
   sed -i -E "s/^AGENTZ_IMAGE_TAG=.*/AGENTZ_IMAGE_TAG=${RELEASE_TAG}/; s/^AGENTZ_COMPUTER_IMAGE_TAG=.*/AGENTZ_COMPUTER_IMAGE_TAG=${RELEASE_TAG}/; s/^GIT_SHA=.*/GIT_SHA=${RELEASE_COMMIT}/" "$ENV_FILE"
@@ -884,8 +978,21 @@ update_server() {
   fi
   download_apps
   start_stack
-  docker image prune -f >/dev/null 2>&1 || true
-  ok "updated from $(display_version "${previous:-unknown}") to $(display_version "$RELEASE_TAG")"
+  [[ "$DRY_RUN" == true ]] || problem="$(host_backup wait "$RELEASE_TAG" 2>/dev/null)" ||
+    start_failed "${problem:-not all of its services are running}" api worker web supervisor caddy
+  # Older versions stay unless this one is confirmed healthy; see infra/compose/host-backup.sh.
+  if host_backup after-update "$RELEASE_TAG"; then
+    docker image prune -f >/dev/null 2>&1 || true
+  else
+    warn "older versions of AgentZ were kept; Settings > Backups shows their size"
+  fi
+  note_update done
+  [[ "$OLDER_INSTALLER" != true ]] || rm -f "$HOST_BACKUP"
+  if [[ "$RETRYING" == true ]]; then
+    ok "the update is finished: AgentZ $(display_version "$RELEASE_TAG") is running and healthy"
+  else
+    ok "updated from $(display_version "${previous:-unknown}") to $(display_version "$RELEASE_TAG")"
+  fi
 }
 
 # Restores RESTORE_FILE with host-backup.sh, which checks the file and the server before it changes
