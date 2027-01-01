@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches AgentZ 26.1231.1 (server, Windows and Android).
+This guide covers what only a Super Admin can do on an AgentZ server: update the platform and try release candidates, manage every account, allow each organization's Microsoft or Google sign-in, configure the Knowledge Agent, set up the app catalog, and set server-wide defaults such as the model and agent computers. It matches the latest version of AgentZ, 27.101.1 (server, Windows and Android).
 
 Everything an organization's owner or admin can do inside their own organization (members, projects, agents, organization models, knowledge sources, branding) is in the [Organization admin guide](org-admin-guide.md). A Super Admin can do those things too, in any organization they belong to.
 
@@ -71,6 +71,8 @@ From 26.1223.1, updates run only on an Intel or AMD (x86_64) server. Check with 
 The same page has **Download APK** and **Download Windows (.exe)** for the apps. If the page shows **Run this on the server to update it:** instead of **Update now**, the server needs one update from the command line first; see [Update](install-new-server.md#update).
 
 If a server on 26.1218.4 or 26.1218.5-rc1 says "Release … is not published" when the release is published, choose **Retry**. If it still fails, update once from the command line (see [Update](install-new-server.md#update)). From 26.1218.5-rc2 the updater is fixed, and later updates from **Settings → Updates** work.
+
+From 27.101.1, an update counts as done only when the server is healthy on the new version with all its services running. If it fails, the page says what happened and where the database backup is. Choose **Try again**, or run the same command on the server again.
 
 ### Live voice on Android
 
@@ -181,10 +183,23 @@ On any organization's project Boards you can do what its owners and admins do: y
    - **Reset password** issues a new temporary password.
    - **Suspend** blocks sign-in and ends the person's active sessions at once. **Unsuspend** restores it.
    - The **Account expiry** date sets or clears an automatic suspension date.
+   - From 27.101.1, **Reset password**, **Suspend** and **Delete** are in the row's **…** menu.
    - **Delete** permanently removes the account and all of its sessions, projects, agents, chats, files, secrets and computers. This cannot be undone.
 4. Use **Filter by name or email…**, **All statuses**, **All organizations** and **Any expiry** to find accounts.
 
 ![Users: create an account and manage existing ones](images/super-admin/users.png)
+
+#### Change someone's organization or role
+
+From 27.101.1, each organization on a person's row shows their role there: **Owner**, **Admin** or **Member**. If you're an owner or admin of that organization, choose the role to open its menu:
+
+- **Make owner**, **Make admin** or **Make member** changes the role.
+- **Move** adds the person to another organization, as a member unless you choose otherwise, and takes them out of this one. You must run both organizations.
+- **Remove** takes them out of the organization. They lose access at once.
+
+The confirmation says what happens to the person's projects, agents, chats and connections. The last owner can't be demoted, removed or moved. If a row says "Removal not finished. They have no access.", choose **Finish removal**. Both organizations' activity logs record a move.
+
+If your directory makes someone an admin through a group, they can become an admin again at their next sign-in or sync.
 
 People who sign in with their organization's Microsoft or Google account are created automatically; you do not need to create them here.
 
@@ -416,6 +431,14 @@ Values set in the server's deployment environment appear on each card under **Fr
 
 In **Settings → Usage**, calls made on these connections show **Platform** under **Billed to**, so you can recharge them.
 
+### Set approval rules for every organization
+
+From 27.101.1, **Approvals for every organization** in **Settings → Platform defaults** holds rules for everyone on the server. They work as in [Set approval rules for everyone](org-admin-guide.md#set-approval-rules-for-everyone).
+
+For an **Ask**, turn on **Organizations can't loosen this** to stop organizations changing it to **Allow**. They can always be stricter, and no one can loosen a **Block**.
+
+![Approvals for every organization](images/super-admin/approvals-platform.png)
+
 ## Vaults
 
 **Settings → Vault** keeps the logins and keys agents can use ("Logins and keys your agents can use."). At the top, choose which vault to open:
@@ -423,21 +446,22 @@ In **Settings → Usage**, calls made on these connections show **Platform** und
 | Vault | What it says | Who can change it |
 |---|---|---|
 | **Personal** | "Your agents use these only when you ask them yourself." | You |
+| **Workstream** (from 27.101.1) | "Agents can use these only while working in" the workstream | Owners and admins of the organization, and the Super Admin |
 | **Project** | "Every agent in this Project can use these." | Owners and admins of the project's organization, and the Super Admin |
 | **Organization** | "Every agent in Northwind can use these.", with your organization's name | Owners and admins of the organization, and the Super Admin |
 
-1. Open **Settings → Vault** and choose **Personal**, **Project** or **Organization**. It always shows the vaults of the project you have open. **Organization** shows only in an organization's project; a personal project, or one in a personal organization, has **Personal** and **Project**.
+1. Open **Settings → Vault** and choose **Personal**, **Workstream**, **Project** or **Organization**. Under **Workstream**, pick the workstream. It always shows the vaults of the project you have open. **Organization** shows only in an organization's project; a personal project, or one in a personal organization, has **Personal** and **Project**.
 2. Choose **New** to add an item, or choose an item to see it.
 3. If you can't change a vault, its items are read-only and the description adds "Only people who manage this Project can change them." or "Only organization admins can change them."
 4. Personal items reach only runs you started yourself, with your own message in AgentZ or in your own chat app. That includes one of your agents messaging another of yours as part of that request. They are never used in group chats, even when you ask, and never for schedules, routines, webhooks, calls or anyone else's request, including admins and Super Admins.
-5. To share one of your personal items, open it and choose **Move to project vault** or **Move to organization vault**. These are offered only for vaults you can change, and the value stays hidden. Confirm with the button that names the vault, for example **Move to Northwind**. A moved item can't be moved back.
+5. To share one of your personal items, open it and choose **Move to workstream vault**, **Move to project vault** or **Move to organization vault**. These are offered only for vaults you can change, and the value stays hidden. Confirm with the button that names the vault, for example **Move to Northwind**. A moved item can't be moved back.
 6. A member who created a project still can't change its vault; ask an admin of the organization.
 
 Good to know:
 
 - Project items reach every agent in that project, including scheduled runs. Organization items reach every agent in every project of the organization.
 - Members see shared items but can't show their values, add, change or remove them. Guests get the Project vault but not the Organization vault.
-- If items in different vaults have the same name, the personal one is used first, then the project's, then the organization's.
+- If items in different vaults have the same name, the personal one is used first, then the workstream's, the project's and the organization's.
 - A moved item keeps its title, note and policy, but its agent limits are dropped, because shared items reach every agent. The audit log records the move by the item's name only. Logins from a credential provider can't be moved.
 - "You can't change this vault." means you can only view it. "This vault already has an item with this name. Choose another name." means an item with the same name is already there.
 
@@ -446,6 +470,8 @@ On Android, **Vault** has the same **Personal**, **Project** and **Organization*
 ![Android Vault with Organization selected](images/org-admin/android-vault-organization.png)
 
 ![The Organization vault in Settings → Vault](images/org-admin/vault-organization.png)
+
+For the workstream vault, see [Workstream vault](org-admin-guide.md#workstream-vault) in the Organization admin guide.
 
 ## Allow an organization's Microsoft or Google sign-in
 
@@ -599,6 +625,15 @@ After the switch-on:
 | Switch a restored server on | A Super Admin of the restored server with the one-time code, or root on the server |
 
 Organization owners, admins and members can't see the page. Every action is in the security audit log.
+
+### Update backups and old versions
+
+From 27.101.1, **Settings → Backups** also lists what updates leave on the server:
+
+- **Update backups**: the database copy saved before each update. They hold only the database and can't be downloaded. AgentZ deletes them after 14 days, except the newest and any marked **Needed to go back**.
+- **Installed versions**: earlier AgentZ versions still on the server, with their size. The current version and any in use can't be removed.
+
+You can delete either after confirming it's you. A warning tells you when going back would no longer be possible. After a healthy update, the server keeps the current and previous versions and removes older ones. This starts with the first update after the one to 27.101.1.
 
 ### Back up and restore an organization
 

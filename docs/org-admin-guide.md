@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, set up the Archive, and see what agents remember and who uses what. It matches AgentZ 26.1231.1 (server, Windows and Android).
+This guide covers what an organization's owner or admin does after a Super Admin has created the organization: invite people, turn on Microsoft Entra or Google sign-in and user sync, organize projects and sections, create and configure agents, share models and apps, add knowledge sources, set the organization's branding and own domain, control public links, set up the Archive, and see what agents remember and who uses what. It matches the latest version of AgentZ, 27.101.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -61,6 +61,8 @@ Each step is ticked off on its own once it is done. Done steps fold into a **Don
 
 ![Members: invite by email](images/org-admin/members-invite.png)
 
+If you see "Could not remove member", choose **Remove** again. When you're removing someone from the organization, they have already lost access, and the second try finishes handing over their work. When you're removing someone from a single project, nothing changed the first time.
+
 If the organization uses Microsoft or Google sign-in, you do not need to invite people one by one: they are added when they first sign in or when the daily sync runs.
 
 ## Add and manage users
@@ -74,8 +76,8 @@ You can create an account for someone yourself instead of inviting them, and man
 5. Choose **Add user**. The **User added** dialog shows the temporary password once ("The password isn't shown again; they can change it after signing in."). Choose **Copy**, send it to the person through a secure channel, then choose **Done**.
 6. To manage an account later, open the **⋯** menu on the member's row:
    - **Reset password** shows a new password once, in a dialog titled with the person's email ("New password for" followed by the email).
-   - **Set end date…** asks when the person's access ends. They're suspended at the end of that day in your timezone; leave the date empty for no end date. A date already past suspends them now, and a later date reactivates them.
-   - **Suspend** signs the person out of every session at once and blocks sign-in; **Reactivate** lets them sign in again.
+   - **Set end date…** asks when the person's access ends. They're suspended at the end of that day in your timezone; leave the date empty for no end date. A date already past suspends them now, and a later date reactivates them. From 27.101.1, when an account expires, its paired computers also disconnect and its alerts stop.
+   - **Suspend** signs the person out of every session at once and blocks sign-in; **Reactivate** lets them sign in again. From 27.101.1, suspending or removing someone also closes any live agent screen they have open.
 7. Rows show **Suspended**, **Access ended** or **Until** with the end date in your timezone.
 
 ![Add user: Email, Name, Password and Access ends](images/org-admin/add-user.png)
@@ -219,6 +221,10 @@ While people from your directory haven't signed in yet, **Members** and each pro
 ![People filtered to Never signed in](images/org-admin/sign-in-people-never.png)
 
 A person who is removed or disabled in Entra or Google is removed from the organization through the normal removal process. Only people the sync added are removed by it.
+
+After someone leaves your directory, check that they've gone from **Members**. If they haven't, choose **Remove** on their row. This matters most with Microsoft Entra without allowed groups, which rarely sends AgentZ a full list of people.
+
+If someone is **Disabled** in your directory and you want them back, enable them in Entra or Google first, then add them back in AgentZ. Otherwise the next sync removes them again.
 
 **Disabled** means the account is turned off in the directory. **Removed** means it was deleted there or is no longer in the allowed groups. The audit log records each **Sync now** under the admin who chose it, and the daily sync under the system.
 
@@ -373,8 +379,9 @@ A Project is a shared area with its own members, agents, chats and files. A sect
    ![Project headings in the sidebar with their organization](images/org-admin/sidebar-project-organization.png)
 
 2. To manage a project, open **Settings → Projects** and choose it, or use the settings icon next to its heading in the sidebar. There you can rename it, choose **Invite** to add organization members (or **Invite by email** and **Copy invite link** for people outside the organization, who then see only this project), and see **Settings for this project**. In an organization's project, each row says "Same as your organization" until it is customized, and **Use organization settings** puts it back. Owners and admins (and Super Admins) can **Customize** **Approvals** and **Vault** here. **Models** and **Voice** can be customized only by a Super Admin, unless the organization has **Members may use their own keys** turned on; then owners and admins can customize them too. A row that a Super Admin has customized shows "Set by your platform administrator" (the Super Admin). The **Memory provider** is for the Super Admin only. Members see "Set by organization admins" and can't change any of these. An agent's skills, secrets and computer stay with the Super Admin. The **Memory provider** row says "Same as your account", because memory follows the owner's account. Personal projects say "Same as your account" and **Use account settings**, and their owner can customize every row.
-3. Sections are personal: each person files their own chats into their own sections (see "Organize your sidebar" in the [Member guide](member-guide.md)). Sections that existed before 26.1216.1 were copied to every member once. The order of agents that admins set stays shared.
-4. To choose the project new people land in, set **Project for new people** in **Settings → Organization → Sign-in**.
+3. Sections are personal: each person files their own chats into their own sections (see "Organize your sidebar" in the [Member guide](member-guide.md)). Sections that existed before 26.1216.1 were copied to every member once. The order of agents that admins set stays shared. In an organization's project, only owners, admins and Super Admins can create, rename, colour or delete sections. Members can move chats between the sections they already have.
+4. Only owners, admins and Super Admins can restore or delete an archived group chat in an organization's project. From 27.101.1, members no longer see those buttons.
+5. To choose the project new people land in, set **Project for new people** in **Settings → Organization → Sign-in**.
 
 ![Settings for this project as an Org admin sees it: Customize on Approvals and Vault only, and Voice set by your platform administrator](images/org-admin/project-settings.png)
 
@@ -446,7 +453,11 @@ On Android, open **More → Group chats**. Filter with **Project**, **Visibility
 
 Every time an admin opens a restricted chat they aren't listed in, the audit log records a `chat.admin_viewed` event.
 
+From 27.101.1, someone who leaves a project, or is removed from it, also leaves its restricted chats. People who left before the server was updated to 27.101.1 are still listed in those chats. If one of them comes back, check who is in the project's restricted chats.
+
 Agent activity from a restricted chat shows only to the people in it and to admins who can view it. What an agent remembers in a restricted chat stays in that chat unless a member shares it to the project.
+
+An agent's to-do list and computer are not separate for each chat. It keeps one list for all its chats, and agents in a project share a computer unless **Own computer** is on for an agent. What it notes or saves there during private work can turn up when it works for others, and others in the project may see it. For private or sensitive work, set up a separate agent in a project that only the people involved are in. **Own computer** keeps files from other agents, not from other people who use the same agent. See [Use a separate agent for private work](member-guide.md#use-a-separate-agent-for-private-work).
 
 ### Delete messages and clear chats
 
@@ -1122,6 +1133,25 @@ From 26.1223.1, for an OpenRouter model that isn't in AgentZ's built-in catalog,
 
 Changes to an agent's model are recorded in the organization's audit log.
 
+### What members see about models, voice and memory
+
+From 27.101.1, members don't see which companies supply the models, voice and memory your organization provides. In **Settings → Models** they read "Models are provided by your organization", and usage shows no provider. Owners, admins and Super Admins see it where they manage models. Anyone using their own key still sees theirs. For voice and memory, members read "Voices provided by your organization" and "Memory provided by your organization".
+
+**AI data sharing** in the Android app still names each company to everyone, because it tells people who receives their data.
+
+If those models can't answer, members read "Your organization's models can't answer right now. Ask an organization admin." You see the full error.
+
+![Settings → Models for a member](images/org-admin/member-models.png)
+
+### Tasks members teach an agent
+
+From 27.101.1, members can [teach an agent a task](member-guide.md#teach-an-agent-a-task). A new task works only for the member who taught it.
+
+- You see every taught task in the project, and can edit, share and remove them. The person who taught it stays its owner.
+- To let everyone in the project use one, choose **Share with everyone** on its card. If the member edits it later, it stops being shared until you share it again.
+- Tasks taught before the update stay shared, and so do tasks an admin teaches.
+- There's no switch to stop members teaching.
+
 ## Transfer ownership of an agent
 
 Available from version 26.1214.5. Every agent has an owner, shown as **Owner:** and their name, under the agent's name in the agent panel. An agent acts for its owner: it uses the owner's computer, phone and calendar.
@@ -1211,6 +1241,31 @@ The map only reads: it changes nothing and makes no model calls. It holds what a
 
 The approval model is used by the **Auto** approval mode ("A model approves routine actions and asks you about the rest"). Without one, Auto shows "Add a model in Settings to use this."
 
+### Set approval rules for everyone
+
+From 27.101.1, owners and admins can decide what agents may do without asking, for everyone in the organization.
+
+1. Open **Settings → Organization → Approvals** on the web or in the Windows app.
+2. Next to **Agents contacting other agents**, **Email** or **Purchases**, choose:
+   - **Not set**: no rule here. Each person's own choice applies, or the platform's rule if there is one.
+   - **Allow**: agents don't ask, unless the person chose to be asked or to block it. Anything that always asks still does.
+   - **Ask**: a person approves every time, whatever their own mode. The card says **Set by your organization** and has no **Always allow**.
+   - **Block**: refused for everyone, even if a card for it was already waiting.
+3. For one tool or app, choose **Add rule**, search for it and pick it. It starts on **Ask**. Change it, or choose the bin icon to remove it.
+
+![Organization approvals, with the platform's rules above](images/org-admin/approvals-organization.png)
+
+Good to know:
+
+- People can be stricter for their own work, never looser.
+- **Set by the platform** lists the rules your Super Admin set. You can be stricter. You can loosen an **Ask**, unless it says **Organizations can't loosen this**. You can't change a **Block**. If your organization already had **Allow** where the platform now asks, its row says that it has no effect.
+- **Agents contacting other agents** covers messages, hand-offs, group posts, creating an agent and giving one a routine. With **Ask**, one approval covers the rest of that piece of work. It doesn't cover work given through tickets, the temporary helpers an agent starts for part of its own work, or an agent asking to connect to another agent. Messages sent over that connection afterwards are covered.
+- With **Allow**, the card shown before one piece of work reaches a sixth agent no longer appears. The limits of private workstreams stay.
+- An agent contacts an agent in another organization only when both organizations allow it. If either asks, you're asked.
+- A rule for an app covers what agents do in that app, except through an MCP server. People may still be asked about a tool on one specific MCP connection, even with **Allow**. **Ask** and **Block** do apply there.
+- Changes are recorded in the activity log.
+- Organization backups include the rules. After a restore, each **Allow** does nothing until an owner chooses **Confirm**. **Ask** and **Block** work straight away.
+
 ## Skills and skill packs
 
 From 26.1231.1, a skill is a set of plain written instructions that agents follow for one kind of work, for example reviewing a contract or checking an invoice. A skill pack is a ready-made set of skills for one kind of team. AgentZ comes with six packs and 31 skills.
@@ -1265,10 +1320,29 @@ Edit the drafts to fit your organization. To publish several at once, choose **P
 2. Choose **Save draft** ("Draft saved"). No agent can use a draft.
 3. Choose **Test**. In **Test draft**, choose the **Agent** and **Project**, type a **Message** that should match, and choose **Run test**. "Test started in a new private chat": the draft runs once in your own private chat, with your access. It's a real run, so the agent can do real work in it.
 4. Check that the reply shows **Used skill:** with the skill's name, and that the result follows the skill's layout. Test a request that shouldn't match too.
-5. Choose **Send for review** if someone else should read it first. The skill shows **Draft in review**. **Return to draft** takes it back.
+5. Choose **Send for review** if someone else should read it first (see [Ask someone to review a draft](#ask-someone-to-review-a-draft)).
 6. Choose **Publish** and check **Agents that use this** in **Publish skill**. A skill you haven't limited goes to **All agents**.
 
 Editing a published skill starts a new draft ("Agents keep using the published version until you publish this one."). **Discard draft** throws the draft away; the published version stays as it is. Under **Earlier versions**, choose **View** to read a version, or **Restore** to make it the draft again ("Restoring this version deletes the draft you have now.").
+
+### Ask someone to review a draft
+
+From 27.101.1, **Send for review** asks one owner or admin to read a draft.
+
+1. On the draft, choose **Send for review** and pick the reviewer. You can't pick yourself or the last person who edited it.
+2. The reviewer gets an alert and, where email is set up, an email. **Settings** also counts the drafts waiting for them.
+3. The reviewer chooses **Approve**, or **Send back** with a comment.
+4. Publish it. **Approving doesn't publish**, and you can still publish without a review.
+
+Good to know:
+
+- Any later edit cancels the approval: "This draft changed. It needs a new review."
+- **Change reviewer** asks someone else. **Return to draft** takes the request back.
+- If the reviewer leaves or stops being an admin, the draft says so and asks you to choose someone else.
+- The activity log records each step, never the comment. Deleting a draft deletes its reviews.
+- Android shows the status only.
+
+![A draft in review: Approve, Send back, Publish and Change reviewer](images/org-admin/skill-review.png)
 
 ### Write a good "When to use this skill" line
 
@@ -1365,21 +1439,22 @@ Matching is the model's judgement, so a skill can still be missed now and then. 
 | Vault | What it says | Who can change it |
 |---|---|---|
 | **Personal** | "Your agents use these only when you ask them yourself." | You |
+| **Workstream** (from 27.101.1) | "Agents can use these only while working in" the workstream | Owners and admins of the organization, and the Super Admin |
 | **Project** | "Every agent in this Project can use these." | Owners and admins of the project's organization, and the Super Admin |
 | **Organization** | "Every agent in Northwind can use these.", with your organization's name | Owners and admins of the organization, and the Super Admin |
 
-1. Open **Settings → Vault** and choose **Personal**, **Project** or **Organization**. It always shows the vaults of the project you have open. **Organization** shows only in an organization's project; a personal project, or one in a personal organization, has **Personal** and **Project**.
+1. Open **Settings → Vault** and choose **Personal**, **Workstream**, **Project** or **Organization**. Under **Workstream**, pick the workstream. It always shows the vaults of the project you have open. **Organization** shows only in an organization's project; a personal project, or one in a personal organization, has **Personal** and **Project**.
 2. Choose **New** to add an item, or choose an item to see it.
 3. If you can't change a vault, its items are read-only and the description adds "Only people who manage this Project can change them." or "Only organization admins can change them."
 4. Personal items reach only runs you started yourself, with your own message in AgentZ or in your own chat app. That includes one of your agents messaging another of yours as part of that request. They are never used in group chats, even when you ask, and never for schedules, routines, webhooks, calls or anyone else's request, including admins and Super Admins.
-5. To share one of your personal items, open it and choose **Move to project vault** or **Move to organization vault**. These are offered only for vaults you can change, and the value stays hidden. Confirm with the button that names the vault, for example **Move to Northwind**. A moved item can't be moved back.
+5. To share one of your personal items, open it and choose **Move to workstream vault**, **Move to project vault** or **Move to organization vault**. These are offered only for vaults you can change, and the value stays hidden. Confirm with the button that names the vault, for example **Move to Northwind**. A moved item can't be moved back.
 6. A member who created a project still can't change its vault; ask an admin of the organization.
 
 Good to know:
 
 - Project items reach every agent in that project, including scheduled runs. Organization items reach every agent in every project of the organization.
 - Members see shared items but can't show their values, add, change or remove them. Guests get the Project vault but not the Organization vault.
-- If items in different vaults have the same name, the personal one is used first, then the project's, then the organization's.
+- If items in different vaults have the same name, the personal one is used first, then the workstream's, the project's and the organization's.
 - A moved item keeps its title, note and policy, but its agent limits are dropped, because shared items reach every agent. The audit log records the move by the item's name only. Logins from a credential provider can't be moved.
 - "You can't change this vault." means you can only view it. "This vault already has an item with this name. Choose another name." means an item with the same name is already there.
 
@@ -1388,6 +1463,20 @@ On Android, **Vault** has the same **Personal**, **Project** and **Organization*
 ![Android Vault with Organization selected](images/org-admin/android-vault-organization.png)
 
 ![The Organization vault in Settings → Vault](images/org-admin/vault-organization.png)
+
+### Workstream vault
+
+From 27.101.1, a workstream can have logins and keys of its own. Agents use them only while working in that workstream: in its chat, or on its tickets. An agent's main chat doesn't count.
+
+- **Who sees them:** people who can see the workstream see the items' names, never the values. A guest must be a member of it.
+- **Private workstreams:** the organization's owners and admins see the item names there too. While a private workstream has items, only people who manage its vault can make it public.
+- **Archiving** the workstream stops its items being used. **Deleting** it deletes them, after the warning "The logins and keys saved in its vault are deleted with it. This can't be undone."
+
+![Settings → Vault with the Website workstream selected](images/org-admin/vault-workstream.png)
+
+To move one of your personal items there, open it, choose **Move to workstream vault**, pick the workstream and confirm. It can't be moved back.
+
+![Moving a personal item to the Website workstream's vault](images/org-admin/vault-workstream-move.png)
 
 ## Connect apps for members
 
@@ -1623,6 +1712,13 @@ Any member can choose **Submit to Knowledge Agent** on a file and send it to a w
 
 The submitter is told the outcome. An approved file gets the **Knowledge Agent** badge, and agents at that level can find it in knowledge search.
 
+From 27.101.1, the decision, any warning and the settings are at the top of a submission, with the content below. The buttons stay visible while you scroll.
+
+To add something yourself, **Add** in a project's **Artifacts** explains each way before a file picker opens:
+
+- **Add artifact** keeps the item there: **Upload from this computer**, **Add a link**, **New folder** or **Connected source**.
+- **Add via Knowledge Agent** takes an upload, or **Choose a file already in AgentZ**. You choose where it goes. The agent reads it and writes notes, then someone reviews it.
+
 To make a folder take submissions by itself, make it a **Knowledge folder**: in **Artifacts**, open the folder filter, choose **Manage folders**, and in **Folders** choose the folder's book icon (**Make** and the folder's name **a Knowledge folder**). Everything uploaded or moved there is submitted automatically, and the folder shows a **Knowledge folder** badge. Owners and admins can do this on any folder; workstream owners in their workstream's library. Locked folders can't be Knowledge folders.
 
 Submissions, approvals and rejections are recorded in the audit log, without the file's content. On Android, review from the **Artifacts** tab:
@@ -1697,17 +1793,44 @@ From 26.1223.1, a private workstream is for its members only, admins included:
 - Its chat, alerts and unread counts reach only its members. Admins who aren't members can read its chat, but can't post, call or approve its cards, and get no alerts.
 - Its chat's people always match the workstream's members; change them on **Team**. On upgrade, existing private workstream chats are reset to their members.
 - Anything its work sends outside it asks a workstream member every time, in every approval mode, including **Always allow**, Auto review and routines. The agent's computer, shell, web fetches and browsing aren't covered.
-- Its tickets, routines and assignment runs stay with its team, and its knowledge reaches only agents on its team, labelled **Workstream:** and its name.
+- Its tickets, routines and assignment runs stay with its team, and its knowledge reaches only agents on its team, labelled **Workstream:** and its name. Its agents' to-do lists and computers aren't separate: use [a separate agent for private work](member-guide.md#use-a-separate-agent-for-private-work).
 - One piece of work reaching more than five agents asks a person first, in every approval mode.
+
+From 27.101.1:
+
+- A workstream's chat stays until the workstream is deleted, even if you delete its agents.
+- When you use a file of a private chat or private workstream you aren't in, the activity log records it. Seeing only file names isn't recorded.
+- The audit log marks when an owner or admin from outside a private workstream shares its file to the **Organization library** or submits it to Knowledge, as it already does for sharing with the project and public links.
+- A workstream can have its own logins and keys (see [Workstream vault](#workstream-vault)).
+- When a private workstream is deleted, its tickets stay limited to owners, admins and the people involved in them (see [What happens when a workstream is deleted](member-guide.md#what-happens-when-a-workstream-is-deleted)).
+- Organization backups leave out the files kept from deleted private workstreams. **Settings → Organization → Backup** names those in projects you look after.
+- Deleting a co-owner's account no longer deletes the workstreams they created. Another owner takes them over.
 
 See [Private workstreams](member-guide.md#private-workstreams) in the Member guide.
 
 ## Branding and personal projects
 
 1. Open **Settings → Organization → Apps and branding**.
-2. **App name**: what members' Android and Windows apps are called once they sign in here.
-3. **App icon**: used for the Windows shortcut and on public pages.
-4. **Brand colour**: a bar in this colour runs along the top of public pages.
+2. From 27.101.1, choose your organization's look. A preview shows it in light and dark, and nothing changes until you save.
+   - **App name**: AgentZ, AVA, AIDA or **Custom** (up to 30 characters).
+   - **Name under the Android icon**: AgentZ, AVA or AIDA. Android can't show a custom name there; it shows inside the app.
+   - **Logo**: PNG, JPEG or WebP, up to 256 KB. **If your logo is an SVG from before 27.101.1, upload it again in one of these formats.**
+   - **Main colour** and **Second colour**: AgentZ adjusts the shades so text stays readable. Warnings, errors and Delete keep their own colours.
+   - **Style**: **Classic**, **Soft**, **Bold** or **Crisp**.
+   - **Font**: the system font or one of nine others. Languages a font doesn't cover use the system font.
+3. Choose **Save branding**, or **Turn on branding** the first time. **Turn off branding** goes back to the plain look and keeps the app name.
+
+It shows on the web, in the Windows and Android apps, on public pages, and in invitations and access requests sent by email. Password resets and sign-in codes stay plain. At your organization's own address, the sign-in page shows it from the start. At a shared address, it appears once someone types an email address on a domain you have proven.
+
+![Branding: name, logo, colours, style and font, with the light and dark preview](images/org-admin/branding.png)
+
+### Let members use API keys
+
+From 27.101.1, **Members can use API keys** on the same page decides whether members can reach your agents with their own API keys and with AI apps they signed in.
+
+**It's off at first.** After the update to 27.101.1, members' existing keys and signed-in AI apps stop reaching your organization until you turn it on. Owners and admins can always use theirs. Guests never can. Turning it off again works at once. See [API keys and AI apps](member-guide.md#api-keys-and-ai-apps) in the Member guide.
+
+![Members can use API keys, under Apps and branding](images/org-admin/members-api-keys.png)
 
 ### Personal projects
 
@@ -2002,7 +2125,6 @@ The **Restore report** shows what was restored, **Left out when the backup was m
 - **Routines:** "Routines: they are paused. Turn on the ones you need." Tool servers and knowledge sources are turned off too.
 - **Agents:** they get no mailbox, phone number, Teams calling or meeting access until you set it up again ("Agent mailboxes: give agents a new address.", "Meetings: turn them on again.").
 - **Archive:** "Archive: set it up again to open archived files." Archived files keep their links and open once the Archive uses the same store.
-- **Shared logins:** "Shared logins: check that they still work."
 - **App limits:** limits on which agents can use an app are kept. An agent, department or workstream that wasn't in the backup is taken off the limit. If none is left, no agent can use the app until you choose again.
 
 ### How people come back

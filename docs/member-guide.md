@@ -4,7 +4,7 @@
 
 ## Purpose
 
-This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, see who is working in the Office, pop out a view into its own window, work with files and Pages, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches AgentZ 26.1231.1 (server, Windows and Android).
+This guide shows how to use AgentZ day to day: sign in, install the Windows and Android apps, chat with agents, answer their questions and approvals, keep track of what needs you on Home and in the command menu, follow an agent's activity, see who is working in the Office, pop out a view into its own window, work with files and Pages, workstreams and the Board, share files with public links, present slides, and let agents use your computer. It matches the latest version of AgentZ, 27.101.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -447,6 +447,17 @@ You can have several private chats with each agent, each with its own title. The
 
 When an agent in your private chat hands work to another agent, that agent does it in a hidden conversation tied to your private chat, never in its own shared chat. The answer comes back to your private chat, with a **Delegated to** chip naming the agent; choose it to see the exchange. Only you see that work in Activity, and clearing or stopping your private chat also clears or stops it. Delegated work can't write to the agent's memory.
 
+From 27.101.1, a routine made in your private chat shows only to you and admins.
+
+### Use a separate agent for private work
+
+A private chat, a restricted group chat or a private workstream keeps its messages and memory to itself. Two things are not separate for each chat:
+
+- **The agent's to-do list**, shown as **Open work** on the agent's page. It has one list for all its chats.
+- **The agent's computer.** It uses one workspace for all its chats, and agents in the same project share a computer unless **Own computer** is on for an agent.
+
+So something an agent notes or saves there during private work can turn up when it works for someone else, and others in the project may see it. For private work, use a separate agent in a project that only the people involved are in. For work that is only yours, that can be your Personal project, if you have one. Otherwise, ask an organization admin.
+
 ### Clear or delete a private chat
 
 Available from version 26.1217.3. You can always clear or delete your own private chats. Nobody else can delete them, including admins who can read them.
@@ -455,6 +466,8 @@ Available from version 26.1217.3. You can always clear or delete your own privat
 2. Choose **Clear chat** to remove its messages and keep the chat. Confirm **Clear this chat?**.
 3. Choose **Delete chat** to remove the chat itself. The dialog **Delete this chat?** says "This can't be undone. Its messages, files and pages, and what the agent remembers from it, are deleted." Choose **Delete chat**.
 4. To delete all your private chats with one agent, right-click the agent, or open the agent panel's **…** menu, and choose **Delete all my private chats with** and the agent's name. The dialog says "This can't be undone. Only your own private chats are deleted, with everything made in them. The shared chat and other people's private chats stay." Choose **Delete all**.
+
+From 27.101.1, deleting a private chat also stops work under way there and deletes the routines made in it.
 
 To delete a single message in your private chat, point at it, choose **More** (**⋯**) and **Delete message**. **Delete this message?** says "This can't be undone. The message and its files are deleted, and the agent no longer reads it." Choose **Delete message**. No note is left in its place.
 
@@ -581,7 +594,7 @@ If the agent wants to save something to the project's memory from one of these c
 
 ### Files in private and restricted chats
 
-Files, Pages and images made in a private chat or a restricted group chat stay with that chat, and so do files you upload there. Only the chat's people and the organization's admins see them; they don't appear in the project's **Artifacts**, search or public links for anyone else.
+Files, Pages and images made in a private chat or a restricted group chat stay with that chat, and so do files you upload there. Only the chat's people and the organization's admins see them; they don't appear in the project's **Artifacts**, search or public links for anyone else. Files an agent saves only on its computer are different: see [Use a separate agent for private work](#use-a-separate-agent-for-private-work).
 
 1. In a private chat, choose **Show files in this chat** under the notice at the top. It shows the count, for example **Show files in this chat (2)**, once the chat has a file. In a group chat, the files are under **Files** in its settings.
 2. To give everyone in the project a file, choose the share button next to it (its tooltip reads **Share to** and the project's name), or open it in **Artifacts** and choose **Share to** there.
@@ -590,6 +603,8 @@ Files, Pages and images made in a private chat or a restricted group chat stay w
 ## Organize your sidebar
 
 Your sections, pins and chat order are your own: only you see your sections. When this arrived, any shared sections were copied to everyone once, so your sidebar looked the same. Chats that aren't in a section are listed under **Chats** (previously **Unassigned**).
+
+**In an organization's project, only owners, admins and Super Admins can create, rename, colour or delete sections.** From 27.101.1, members no longer see those choices, on the web or Android. As a member you can still pin chats, put them in order and move them between the sections you already have. In your Personal project you can do everything below.
 
 1. To add a section, choose **+** at the top of the sidebar and **New section**, or use **New section** in the command menu. Enter a name and choose **Create**.
 2. To file a chat, drag it onto a section heading, or right-click it, choose **Move to** and pick a section; **Chats** takes it out again. In the command menu, **Move** followed by the chat name **to section…** opens **Move to section**, where **No section** also takes it out.
@@ -634,6 +649,28 @@ On Android, the **Chats** tab shows the same sections and private chats:
 
 If you see "Could not move the chat", the move wasn't saved. Check your connection and try again.
 
+## Message one person
+
+From 27.101.1, you can message someone directly, on the web and in the Windows and Android apps. You need to share a project with them.
+
+1. Search for their name and choose them.
+2. Write your first message and send it. The first message is text only; after that you can send files too.
+
+![The first message to Sam Lee, with who can see the chat](images/member/direct-chat-first-message.png)
+
+![A direct chat in the sidebar and open](images/member/direct-chat.png)
+
+Good to know:
+
+- Only the two of you, and your organization's owners, admins and Super Admins, can read the chat. When an admin opens it, that is recorded, and they see file names only.
+- No agent sees it. Nothing in it goes to a model, memory or Knowledge.
+- Files stay in the chat, and only the person who sent a file can delete it. To share one more widely, upload it where it belongs.
+- You can't add people or make calls in it.
+- If one of you leaves the project, the chat closes for that person. The other can still read it. It doesn't reopen if they come back: a new message starts a new chat.
+- Your account export includes the chat and the files you sent.
+- Search finds people in the current project's organization.
+- If your organization turned off **Let group chats be limited to chosen people**, you can't start a new direct chat. Existing ones stay.
+
 ## Start a group chat
 
 A group chat brings several agents, and the people you choose, into one conversation. In an organization's project, any member can start one with the project's existing agents.
@@ -641,7 +678,7 @@ A group chat brings several agents, and the people you choose, into one conversa
 1. Choose **+** at the top of the sidebar and **New group chat**.
 2. Under **Who can see it**, choose **Everyone in this project** or **Only people I add**.
 3. Under **People** (with the count, for example **People (2)**), add colleagues from the same project (use **Filter people** to find them). You are always included, shown as your name with **(you)**.
-4. Under **Agents**, pick the agents, name the chat and choose **Create group**.
+4. Under **Agents**, pick at least two agents, name the chat and choose **Create group**.
 
 ![New group: Only people I add, with People and Agents](images/member/restricted-group-create.png)
 
@@ -651,19 +688,35 @@ On Android, choose **+** on **Home** or **Chats** and **New group chat**. It has
 
 Everyone listed can post. As the creator, you can later rename the chat, change its agents, change who can see it and add or remove people; someone you remove loses the chat at once. Archiving or deleting the chat and changing agents' own settings stay with admins.
 
-A chat limited to chosen people shows **Admins can view this chat** in its header. Your organization's admins (and the server's Super Admins) can read it without being listed, and each time they do it is recorded in the audit log. They can post only if they join the chat, and then the chat shows that they joined as an admin. If an agent in the chat hands work to an agent that isn't in it, that agent works in a hidden helper conversation, so nothing from the group reaches its own chat.
+A chat limited to chosen people shows **Admins can view this chat** in its header. Your organization's admins (and the server's Super Admins) can read it without being listed, and opening the chat is recorded in the audit log. They can post only if they join the chat, and then the chat shows that they joined as an admin. If an agent in the chat hands work to an agent that isn't in it, that agent works in a hidden helper conversation, so nothing from the group reaches its own chat.
 
 ![A restricted group chat: Admins can view this chat](images/member/restricted-group-header.png)
 
+From 27.101.1, if you leave a project, or are removed from it, you also leave its restricted chats. If you come back, someone has to add you to them again.
+
+When you delete a group chat, its messages, files and pages are deleted. From 27.101.1, work under way there stops and routines made there are deleted too. The warning says how many. That number can include other people's routines in conversations you can't open.
+
+![Delete a group chat: what is deleted](images/member/group-delete-warning.png)
+
 ### Mention people
 
-From 26.1223.1, you can @mention people, not only agents, in group chats and in Board ticket comments.
+From 26.1223.1, you can @mention people, not only agents, in group chats and in Board ticket comments. From 27.101.1, you can mention them in a workstream's chat too.
 
 1. Type **@**. The list shows agents, and people as **Member**, with their job title where you may see it.
-2. Choose a person. They show as a chip in your message, and get one alert and a row under **Needs you** on Home until they open the chat or ticket, or dismiss it.
+2. Choose a person. They show as a chip in your message, and get one alert and a row under **Needs you** on Home. From 27.101.1, typing their full name after **@** works too. It alerts them only if exactly one person who can open the chat has that name. Otherwise, AgentZ says "Nobody was alerted for" and the name, and you can pick them from the list.
 3. Mentioning only people starts no agent. Mentioning people and agents starts only the agents you named.
 
 Only people who can open the chat or ticket are offered. **@everyone** still reaches the agents only. Where **@everyone, including people** ("Alerts everyone who can open this chat") is also listed, **@everyone** reads "Every agent in this group"; otherwise, for example in a workstream's chat, it reads "Everyone in this group". **@everyone, including people** also alerts every person who can open it, once per message, up to 3 times an hour per person and 5 times an hour per chat. With more than 10 people, you're asked first, for example **Alert 14 people?**, with **Alert everyone**.
+
+From 27.101.1, a mention of you is hard to miss:
+
+- It has an outline, bold text and an **@** icon in the chat, and the chat opens at your first new mention.
+- The chat has an **@** in the chat list until you open it. A workstream has the same mark under **Streams**, on the web and in the Windows app.
+- It shows inside AgentZ even when your browser's notifications are off.
+- Phone alerts leave out the message text for restricted group chats, direct chats, private workstreams and their tickets. A few can still show some, for example what an agent needs to know during a phone call. The open app shows the text.
+- On Home, a mention you have opened stays for 7 days, marked **Seen**, below the new ones, or until you clear it. Only new ones are counted.
+
+In a public workstream's chat, the workstream's team is listed first. In a private one, only its members are listed.
 
 Agents can mention people too, when a named person in the chat must act or answer. A person is alerted only when the name matches exactly one person who can open the chat, at most 3 people per reply. Agents can't alert anyone from routines, email or outside messages, or after reading outside content.
 
@@ -723,6 +776,16 @@ From 26.1223.1, approval cards show only what the tool will really use:
 
 ![Everything this sends, for the private Northwind workstream](images/member/approval-full-view.png)
 
+### Rules set above you
+
+From 27.101.1, your organization or the platform can decide what agents may do without asking. In **Settings → Approvals**, **Set above you** lists those rules and who set each one. You can be stricter in your own settings, not looser. Android shows the list too.
+
+A card for one of these rules says **Set by your organization** or **Set by the platform**. You can allow it once, but not always. When an agent wants to contact another agent, allowing it covers the rest of that piece of work.
+
+![Approvals: what is set above you](images/member/approvals-set-above-you.png)
+
+![A card set by the organization](images/member/approval-card-set-by-organization.png)
+
 ### Review all waiting approvals
 
 When several approvals are waiting, a strip under the card says, for example, **2 more waiting**. Choose **Review all** to open **Approvals**, a queue of every approval waiting for you across chats. You can also open it from **Review all** under **Needs you** on Home, or from **Approvals queue** in the command menu.
@@ -769,6 +832,16 @@ To choose what AgentZ opens on, go to **Settings** > **Account** > **Start page*
 On Android, tap **Home** in the bottom bar. It shows **Needs you**, where you answer approvals in place (for example **Allow once** or **Deny**), and **Working now**. The search icon at the top opens search, and **+** opens the same create menu as **Chats**.
 
 ![Home on Android](images/member/android-home.png)
+
+### Open Settings from any page
+
+From 27.101.1, **Settings** has its own button at the foot of the left bar. It opens over the page you're on, so closing it takes you back to where you were. **Settings** is still in the account menu too.
+
+The window is larger on large screens. Drag any edge or corner to resize it, or use the button at its top right to maximize it. AgentZ remembers the size on that computer.
+
+**Tweaks** in Settings has optional features to try. It was called **Labs** before 27.101.1.
+
+![The Board with Settings at the foot of the left bar](images/member/settings-left-bar.png)
 
 ## Find anything with the command menu
 
@@ -839,6 +912,19 @@ In a large office the map shows only the icons. Names appear as you zoom in.
 When one agent asks another for help, or several work in the same group chat, they walk to a meeting room named for their departments or names, for example **Penny + Bill**. **Standing by** means the agent is waiting for a colleague. They go back to their desks when the work ends.
 
 ![The Penny + Bill meeting room, with Bill Standing by](images/member/office-meeting-room.png)
+
+### Agents in meetings and calls
+
+From 27.101.1, an agent in a video meeting or call has a room with a TV.
+
+- **If you're in the meeting,** the TV names the service and shows whether the agent is listening or speaking.
+- **If you're not,** you see a room marked **In use**, with the TV off and the agent at its desk.
+
+For a Teams call an agent joined with its own account, "in the meeting" means you're in the call now and your Microsoft account is linked in AgentZ. When you leave, your view changes to **In use**, usually within a minute. For a meeting joined through the meeting service, only the person who sent the agent sees the TV.
+
+![The Office for someone in the meeting: the TV shows Microsoft Teams and Listening](images/member/office-meeting-inside.png)
+
+![The same moment for someone who isn't in it: a room In use](images/member/office-meeting-outside.png)
 
 ### Chat with an agent or see its tasks
 
@@ -1048,6 +1134,14 @@ From 26.1229.1, choose **Pages** in the left rail, on the web or in the Windows 
 
 ![Pages in the left rail](images/member/pages-in-rail.png)
 
+### Find people when you share
+
+From 27.101.1, when you share a Page, or add people to a project or a workstream, type part of a name or email under **Add people**. Choose people from the list, up to 20 at a time, then add them together.
+
+- **Has access** marks people who already have it.
+- To share a Page or project with someone outside the organization, type their full email address. It's marked **External** before you add it. A workstream takes only people already in its project.
+- Guests find only people in the projects they belong to.
+
 ### Page groups
 
 1. On **Pages**, choose **New group**, or use the groups menu beside a Page to add it to a group or make a new one. A Page can be in several groups.
@@ -1106,11 +1200,27 @@ From 26.1223.1, a private workstream is for its members only:
 - You can't add people to the chat itself; change the workstream's members on **Team** instead.
 - To switch, an owner chooses **Make private** or **Make public** on **Team** and confirms. Making it private: "Only its members will see it from now on. Anything already saved or copied elsewhere stays where it is." Making it public: "Everyone in the Project will be able to read this workstream's whole chat history."
 - Anything its work sends outside the workstream, such as an email, a message or a shared file, waits for a card that only a workstream member can allow, every time, whatever the approval settings. The card says "These cards cover what the agent sends with its email, chat, posting, file sharing, form and connector tools. They don't cover its computer, shell, web fetches or browsing."
-- Its tickets, routines and helper conversations stay with its team.
+- Its tickets, routines and helper conversations stay with its team. From 27.101.1, an agent working for someone outside the workstream can't find its chat or routines for them. Its agents' to-do lists and computers aren't separate: see [Use a separate agent for private work](#use-a-separate-agent-for-private-work).
 
 ![Send outside the private Launch workstream? A card only the workstream's members can allow](images/member/approval-outbound-card.png)
 
 ![Make Launch private?](images/member/workstream-make-private.png)
+
+### What happens when a workstream is deleted
+
+From 27.101.1, a workstream's chat, with its messages and files, stays until the workstream itself is deleted. Deleting one of its agents leaves the chat in place, and the chat can't be archived or deleted on its own. The chat works for its people even with no agent left. A line above the message box then says that no agent is here to reply.
+
+Files in a private workstream open only for its members, your organization's owners and admins, and Super Admins, until someone shares them with the project. When an admin who isn't a member uses one, the activity log records it.
+
+When a private workstream is deleted, files made or sent in its chat are deleted with it. A file added to the workstream stays, but only the person who added it, owners, admins and Super Admins can open it. If that person had already left the workstream, only the admins can. Files already shared with the project stay shared.
+
+Work under way in its chat stops, and routines made there are deleted. The warning says how many. That number can include other people's routines in conversations you can't open.
+
+![Delete a private workstream: what goes and what stays](images/member/workstream-delete-warning.png)
+
+Its tickets stay too, but each opens only for owners, admins, and these people if they could already open it: the person who created it, the person its agent works for and anyone mentioned on it. Phone alerts about these tickets say "Private chat", or only the ticket's number for a mention.
+
+If you leave the project or are removed from it, you can no longer open the files and tickets kept from its deleted private workstreams. Only admins can, even if you come back later.
 
 ### Where agents' answers come from
 
@@ -1221,7 +1331,7 @@ The bar above the tickets narrows what you see. Combine as many filters as you l
 - **Status**, **Priority** and **Type**.
 - Dates: **Any time**, **Today**, **Last 7 days**, **Last 30 days** or **Custom** (with **From** and **To**). Once you pick a range, choose **Created** or **Updated** next to it.
 
-A filter with one value reads, for example, **Type: Bug**; with more, it shows how many, such as **Workstream** 2. The count at the right says how many tickets match, for example **3 tickets**. **Clear filters** removes them all; with no matches you see "No matching tickets" and a **Clear filters** button.
+A filter with one value reads, for example, **Type: Bug**; with more, it shows how many, such as **Workstream** 2. The count at the right says how many tickets match, for example **3 tickets**. From 27.101.1, **Reset filters** clears the search, the filters and the dates in one click, and they stay cleared. With no matches you see "No matching tickets".
 
 ![The Board in Table view filtered by two workstreams and two types, with the Workstream column](images/member/board-filters.png)
 
@@ -1337,21 +1447,22 @@ Your agents use your computer only in chats you start with them, never from rout
 | Vault | What it says | Who can change it |
 |---|---|---|
 | **Personal** | "Your agents use these only when you ask them yourself." | You |
+| **Workstream** (from 27.101.1) | "Agents can use these only while working in" the workstream | Owners and admins of the organization, and the Super Admin |
 | **Project** | "Every agent in this Project can use these." | Owners and admins of the project's organization, and the Super Admin |
 | **Organization** | "Every agent in Northwind can use these.", with your organization's name | Owners and admins of the organization, and the Super Admin |
 
-1. Open **Settings → Vault** and choose **Personal**, **Project** or **Organization**. It always shows the vaults of the project you have open. **Organization** shows only in an organization's project; a personal project, or one in a personal organization, has **Personal** and **Project**.
+1. Open **Settings → Vault** and choose **Personal**, **Workstream**, **Project** or **Organization**. Under **Workstream**, pick the workstream. It always shows the vaults of the project you have open. **Organization** shows only in an organization's project; a personal project, or one in a personal organization, has **Personal** and **Project**.
 2. Choose **New** to add an item, or choose an item to see it.
 3. If you can't change a vault, its items are read-only and the description adds "Only people who manage this Project can change them." or "Only organization admins can change them."
 4. Personal items reach only runs you started yourself, with your own message in AgentZ or in your own chat app. That includes one of your agents messaging another of yours as part of that request. They are never used in group chats, even when you ask, and never for schedules, routines, webhooks, calls or anyone else's request, including admins and Super Admins.
-5. To share one of your personal items, open it and choose **Move to project vault** or **Move to organization vault**. These are offered only for vaults you can change, and the value stays hidden. Confirm with the button that names the vault, for example **Move to Northwind**. A moved item can't be moved back.
+5. To share one of your personal items, open it and choose **Move to workstream vault**, **Move to project vault** or **Move to organization vault**. These are offered only for vaults you can change, and the value stays hidden. Confirm with the button that names the vault, for example **Move to Northwind**. A moved item can't be moved back.
 6. A member who created a project still can't change its vault; ask an admin of the organization.
 
 Good to know:
 
 - Project items reach every agent in that project, including scheduled runs. Organization items reach every agent in every project of the organization.
 - Members see shared items but can't show their values, add, change or remove them. Guests get the Project vault but not the Organization vault.
-- If items in different vaults have the same name, the personal one is used first, then the project's, then the organization's.
+- If items in different vaults have the same name, the personal one is used first, then the workstream's, the project's and the organization's.
 - A moved item keeps its title, note and policy, but its agent limits are dropped, because shared items reach every agent. The audit log records the move by the item's name only. Logins from a credential provider can't be moved.
 - "You can't change this vault." means you can only view it. "This vault already has an item with this name. Choose another name." means an item with the same name is already there.
 
@@ -1366,6 +1477,16 @@ On Android, **Vault** is in your account settings for members too, with the same
 ![The Project vault, read-only for a member](images/member/vault-project-read-only.png)
 
 ![Moving a personal item to the organization vault](images/member/vault-move-confirm.png)
+
+### Workstream vault
+
+From 27.101.1, a workstream can have logins and keys of its own. Agents use them only while working in that workstream: in its chat, or on its tickets. An agent's main chat doesn't count.
+
+- **Who sees them:** people who can see the workstream see the items' names, never the values. A guest must be a member of it.
+- **Private workstreams:** the organization's owners and admins see the item names there too. While a private workstream has items, only people who manage its vault can make it public.
+- **Archiving** the workstream stops its items being used. **Deleting** it deletes them, after the warning "The logins and keys saved in its vault are deleted with it. This can't be undone."
+
+![Settings → Vault with the Website workstream selected](images/member/vault-workstream.png)
 
 ## Use skills
 
@@ -1392,6 +1513,23 @@ Your own skills are in the account menu (your avatar at the bottom of the sideba
 
 On Android, runs show the **Used skill** line in the same way, and you can type **/** in chat to choose a skill. Your own skills are under **More → Skills**.
 
+## Teach an agent a task
+
+From 27.101.1, members can teach an agent a task by showing it. Until now only admins could. It works on the web and in the Windows app, in your organization's projects. Guests can't teach.
+
+1. In the agent's chat, choose its name in the header to open its panel. Under **Computer**, choose **Open**, or **Wake** if it's asleep.
+2. Choose **Take control**, then **Teach a task**. Describe the result, for example "Export this week's list and save it in the shared folder".
+3. Choose **Start recording** and do the task on the agent's screen. The agent watches and doesn't act. Other work it was doing stops.
+4. Type passwords with **Protected input**, so they aren't recorded.
+5. Choose **Stop teaching**. The agent posts a card with the steps it learned. Correct anything that's off, then choose **Save skill**.
+
+**Who can use it.** The card says "Who can use it: only you. An admin can share it." The agent uses the task only when it works for you. An owner or admin can choose **Share with everyone** on the card; then it works for everyone in the project. If you edit a shared task, it goes back to only you until an admin shares it again.
+
+Good to know:
+
+- While someone is teaching an agent, others see "Someone is teaching this agent. You can send a message when they finish."
+- Others in the project can see an unshared task's name if you add it to a routine or ask for it in a shared chat, but not its steps. Admins can see all of it.
+
 ## Your personal keys and tools
 
 Your own skills, tool servers, installed tools and their sign-ins, your personal vault items and your own model keys stay yours.
@@ -1401,6 +1539,112 @@ Your own skills, tool servers, installed tools and their sign-ins, your personal
 3. When one of your agents messages another of yours as part of your own request, that counts as your request, so your keys and items can be used. A message that starts from a teammate's request or in a group never does.
 4. In an organization shared with others, replies in team chats and knowledge building use the organization's models, not anyone's own key.
 5. In a personal project, a setting that lets members use the project owner's model keys still works. It doesn't apply in an organization's projects.
+
+## API keys and AI apps
+
+You can reach your agents from your own scripts and from other AI apps. A key acts as you: it can use the agents you can use, and nothing else in your account.
+
+From 27.101.1, your organization decides whether members can use API keys, and **it's off until an owner or admin turns it on**. A key you already have, or an AI app you signed in to AgentZ, stops reaching the organization's agents until then. It isn't deleted, and works again once the setting is on. Owners and admins can always use theirs. Guests never can. While it's off you see "Your organization has turned off API keys".
+
+### Create a key
+
+1. Open **Settings → General** and find **API keys**.
+2. Choose **Create key** and give it a name.
+3. Confirm it's you. The key is shown once. Copy it now and keep it as safe as a password.
+
+To stop everything that uses a key, delete it in the same place.
+
+### Use your key
+
+Your organization needs a working model first. There are three ways to connect. In each example, replace `platform.agentz.network` with the address you open AgentZ at, `YOUR_KEY` with your key, and `Research` with the name of an agent you can use.
+
+| What you have | Address |
+|---|---|
+| An app or script made for OpenAI | `https://platform.agentz.network/api/v1` |
+| A script that starts longer jobs | `https://platform.agentz.network/api/v1/tasks` |
+| An AI app that connects to MCP servers | `https://platform.agentz.network/api/mcp` |
+
+#### An app or script made for OpenAI
+
+Enter the address as the base URL, your key as the API key, and an agent's name as the model. To try it from a terminal:
+
+```bash
+curl https://platform.agentz.network/api/v1/chat/completions \
+  -H "Authorization: Bearer YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "Research", "messages": [{"role": "user", "content": "What changed on our pricing page this week?"}]}'
+```
+
+The agent's answer is in `choices`, under `message` and `content`. The call waits until the agent finishes, for up to 15 minutes. To list the agents you can use, open `https://platform.agentz.network/api/v1/models` with the same `Authorization` header.
+
+#### A script that starts longer jobs
+
+Start a task:
+
+```bash
+curl https://platform.agentz.network/api/v1/tasks \
+  -H "Authorization: Bearer YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"bot": "Research", "input": "Summarize what changed on our pricing page this week"}'
+```
+
+The answer has the task's `id`. Use it in place of `TASK_ID` to read the result:
+
+```bash
+curl https://platform.agentz.network/api/v1/tasks/TASK_ID \
+  -H "Authorization: Bearer YOUR_KEY"
+```
+
+`status` is `working`, `needs_input`, `completed`, `failed` or `cancelled`. The agent's answer is in `output`.
+
+#### An AI app that connects to MCP servers
+
+If the app can sign in, add `https://platform.agentz.network/api/mcp` as an MCP server and sign in to AgentZ when it asks. If it takes a configuration file, use your key:
+
+```json
+{
+  "mcpServers": {
+    "agentz": {
+      "type": "http",
+      "url": "https://platform.agentz.network/api/mcp",
+      "headers": { "Authorization": "Bearer YOUR_KEY" }
+    }
+  }
+}
+```
+
+The app can then list your agents, start a task, read it and send a follow-up. A follow-up to a task that has already finished starts a new task, and the reply gives the new task's id.
+
+### If a call is refused
+
+A refused call returns an error code and a message:
+
+| Code | What it means | What to do |
+|---|---|---|
+| 401 | The key is wrong or was deleted | Check the key, or create a new one |
+| 403 | "Your organization has turned off API keys" | Ask an owner or admin to turn on **Members can use API keys** |
+| 429 | Too many requests in a minute | Wait, then try again |
+
+For example, a task refused by your organization's setting returns this:
+
+```json
+{
+  "error": {
+    "message": "Your organization has turned off API keys. Ask an owner or admin of the organization to turn on Members can use API keys",
+    "status": 403
+  }
+}
+```
+
+While the setting is off, the organization's agents are also missing from the list of agents.
+
+Good to know:
+
+- What you send goes into your own chat with the agent, so you can watch it and step in.
+- If the agent needs an approval, give it in AgentZ. An app or script can't approve for you.
+- Each key can make 60 requests a minute, unless your server's operator changed that.
+- To disconnect an AI app you signed in, open **Settings → General → MCP clients**.
+- Keys and signed-in AI apps stop when your account expires.
 
 ## Connect your own app accounts
 
@@ -1520,10 +1764,12 @@ Only owners and admins can:
 
 - Transfer agents to a new owner.
 - Change other organization setup through chat, such as groups, projects, MCP servers, connected apps, skills and email addresses. If you ask, the agent answers "Only your organization's admins can change this agent's setup — ask an admin."
+- Create, rename, colour or delete sidebar sections in an organization's project. You can still move chats between the sections you have.
+- Restore or delete an archived group chat in an organization's project.
 - Change the shared order of agents in the sidebar. Your own sections and pins are yours to arrange. When you right-click an agent, you see **Mark as Unread**, **Snooze**, **Export chat** and **Delete all my private chats with** and the agent's name.
 - Invite people, change models for the organization, or add knowledge sources outside a workstream.
 
-Ask an admin (or, for agent setup, a Super Admin) for these. In **Settings**, members see **General**, **Projects**, **Models** (read-only: "Organization admins choose the models used here"), **Vault** (your Personal vault, with the Project and Organization vaults read-only), **Computers**, plus **Labs** when the server has optional features to try. Plan limits are for admins.
+Ask an admin (or, for agent setup, a Super Admin) for these. In **Settings**, members see **General**, **Projects**, **Models** ("Models are provided by your organization"), **Vault** (your Personal vault, with the Workstream, Project and Organization vaults read-only), **Computers**, plus **Tweaks** (called **Labs** before 27.101.1) when the server has optional features to try. Plan limits are for admins.
 
 ### See your usage
 

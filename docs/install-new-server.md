@@ -4,7 +4,7 @@
 
 ## Purpose
 
-Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches AgentZ 26.1231.1 (server, Windows and Android).
+Install AgentZ on your own server with one command, sign in as the first Super Admin, turn on Microsoft or Google sign-in for each organization, and keep the server up to date. It matches the latest version of AgentZ, 27.101.1 (server, Windows and Android).
 
 ## Who it's for
 
@@ -72,7 +72,7 @@ Sign-ups are closed by default: people join through invitations or through their
 
 From 26.1231.1, agents can answer Microsoft Teams calls made to them by name, on their own Microsoft 365 accounts. This runs one more service on the server. A new install asks "Answer Microsoft Teams calls by agent name?".
 
-Memory: the service uses up to 4 GB while calls are in progress, on top of the 4 GB AgentZ needs. An agent in a call uses a little more as the call goes on. Each call uses about 70 MB more in its first 40 minutes, then about 10 to 13 MB more an hour until it ends. We measured this with a stand-in for Microsoft's calling software, so check the figure during your first long real call: **Settings → Organization → Microsoft 365**, under **Teams calls to an agent's own account**, shows "Service running, … calls in use, … MB of memory". If the server has less memory, the installer warns you, for example "Teams calls can use up to 4 GB on top of the 4 GB AgentZ needs, so calls may fail or AgentZ may slow down while they run.", but carries on.
+Memory: the service uses up to 4 GB while calls are in progress, on top of the 4 GB AgentZ needs. An agent in a call uses more as the call goes on. In a three-hour test of 26.1231.1, each call rose from about 60 MB to about 115 MB in the first half hour, then by about 10 to 13 MB an hour without levelling off. On 27.101.1, one call rose to about 140 MB in the first half hour, then stayed level until the test ended at 90 minutes. Several calls at once haven't been tested for longer than 30 minutes on that version. Leave room for this on every call you expect at once. We measured this with a stand-in for Microsoft's calling software, so check the figure during your first long real call: **Settings → Organization → Microsoft 365**, under **Teams calls to an agent's own account**, shows "Service running, … calls in use, … MB of memory". If the server has less memory, the installer warns you, for example "Teams calls can use up to 4 GB on top of the 4 GB AgentZ needs, so calls may fail or AgentZ may slow down while they run.", but carries on.
 
 To turn it on or off later, on the version the server already runs:
 
@@ -199,6 +199,29 @@ Servers installed before this feature need one more `sudo bash /srv/agentz/insta
 
 It backs up the database to `/srv/backups/agentz-pre-<release>.dump` first, then installs the latest version. It refuses to start if the new release's images are not published yet, so the running server is never left half-updated. If you turned on nightly updates, the same command runs at 03:30.
 
+#### Update from 26.1231.1 to 27.101.1
+
+This one update needs a second run, because the first is still done by the old installer.
+
+1. Ask people not to use AgentZ while it updates.
+2. Update as usual, from Settings or on the server.
+3. On the server, keep a copy of the backup made before the update, in case a retry replaces it:
+
+   ```bash
+   sudo cp -p /srv/backups/agentz-pre-v27.101.1.dump /srv/backups/original-before-27.101.1.dump
+   ```
+
+4. Then run this, whatever the first run said. If the first run fails, it may only say "a command failed on line 209". The old installer words it that way. Your data is safe: keep the backup copy and do the second run, which explains any problem properly.
+
+   ```bash
+   sudo bash /srv/agentz/install.sh --update
+   ```
+
+5. Wait until it says AgentZ is healthy or already on the latest release. **Don't delete anything in `/srv/backups` before then.**
+6. If members use API keys or AI apps they signed in, an owner or admin of each organization turns on **Members can use API keys** (see [Let members use API keys](org-admin-guide.md#let-members-use-api-keys)). Until then those stop reaching the organization.
+
+If nightly updates are on, the server installs 27.101.1 by itself at 03:30. Do steps 3 to 6 the next morning.
+
 #### Turn nightly updates off or on
 
 Nightly updates are one file on the server, `/etc/cron.d/agentz-update`. `install.sh --update` never changes it, and it ignores `AGENTZ_AUTO_UPDATE`, so `AGENTZ_AUTO_UPDATE=no ... install.sh --update` leaves nightly updates on.
@@ -224,6 +247,8 @@ Going back to an older version needs the database backup taken before the update
 First turn nightly updates off with `sudo rm -f /etc/cron.d/agentz-update` (see [Turn nightly updates off or on](#turn-nightly-updates-off-or-on)). Otherwise the server installs the latest version again at 03:30. Then restore that backup, then install the older release with `AGENTZ_VERSION` (see [After restoring a database backup by hand](#after-restoring-a-database-backup-by-hand)). Going back without that backup isn't supported.
 
 From 26.1231.1, this matters for tickets: older versions run every ticket with the access of the agent's owner, even when another member gave it the ticket. Going back to 26.1229.1 or earlier without restoring the backup taken before the update would do that.
+
+From 27.101.1, tickets of a deleted private workstream stay limited to the people who could see them. Older versions show them to everyone in the project, including when you delete a private workstream after going back, until you update again. Going back without restoring the backup would also open the tickets 27.101.1 kept private.
 
 ## Install a release candidate
 
